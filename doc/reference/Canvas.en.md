@@ -667,14 +667,21 @@ Method
 
 | Arguments | Type | Default | Description |
 | --- | --- | --- | --- |
-| `font` | `Font` | `&nbsp;` | Font. |
+| `font` | `Font` | `&nbsp;` | Font (a Font object; either a layer's font or new Font()). |
 | `x` | `int` | `&nbsp;` | X position. |
 | `y` | `int` | `&nbsp;` | Y position. |
 | `text` | `string` | `&nbsp;` | Text. |
-| `color` | `int` | `&nbsp;` | Color. |
+| `color` | `int` | `&nbsp;` | Color (0xAARRGGBB). |
 
 **Description**
 
-Draws text (not implemented)
+Draws text
+
+Renders the text into an image with the engine's font rendering (the same rasterizer and placement as Layer.drawText),
+then draws it with the same conventions as drawTexture. Position, scaling, and rotation are specified with matrix, and blendMode / clipping are respected.
+(x, y) is the top-left of the text box, as in Layer.drawText; matrix is applied after that.
+The color is 0xAARRGGBB like the other Canvas colors (unlike Layer.drawText, which takes 0xRRGGBB plus an opacity).
+Nothing is drawn when the alpha is 0 or text is empty.
+Images for the same font, string, and color are reused per Canvas, so drawing the same text every frame does not recreate them.
 
 ---

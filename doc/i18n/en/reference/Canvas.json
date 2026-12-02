@@ -545,25 +545,27 @@
       }
     },
     "Canvas.drawText": {
-      "hash": "6ac87d1ca24c",
+      "hash": "6079fb5c0f15",
       "ja": {
-        "summary": "テキスト描画(未実装)",
+        "summary": "テキストを描画",
+        "description": "文字を本体のフォント描画 (Layer.drawText と同じラスタライザ・同じ配置) で画像にしてから、\ndrawTexture と同じ規約で描きます。位置や拡大縮小、回転は matrix で指定し、blendMode / クリップにも従います。\n(x, y) は Layer.drawText と同じく文字の枠の左上で、matrix はその後に掛かります。\n色は Canvas のほかの色と同じ 0xAARRGGBB です (Layer.drawText の 0xRRGGBB + 不透明度とは違います)。\nα が 0 のときや text が空のときは何も描きません。\n同じフォント・文字列・色の画像は Canvas ごとに使い回すので、毎フレーム同じ文字を描いても作り直しません。",
         "params": {
-          "font": "フォント",
+          "font": "フォント (Font オブジェクト。レイヤーの font でも new Font() でもよい)",
           "x": "X位置",
           "y": "Y位置",
           "text": "テキスト",
-          "color": "色指定"
+          "color": "色 (0xAARRGGBB)"
         }
       },
       "tr": {
-        "summary": "Draws text (not implemented)",
+        "summary": "Draws text",
+        "description": "Renders the text into an image with the engine's font rendering (the same rasterizer and placement as Layer.drawText),\nthen draws it with the same conventions as drawTexture. Position, scaling, and rotation are specified with matrix, and blendMode / clipping are respected.\n(x, y) is the top-left of the text box, as in Layer.drawText; matrix is applied after that.\nThe color is 0xAARRGGBB like the other Canvas colors (unlike Layer.drawText, which takes 0xRRGGBB plus an opacity).\nNothing is drawn when the alpha is 0 or text is empty.\nImages for the same font, string, and color are reused per Canvas, so drawing the same text every frame does not recreate them.",
         "params": {
-          "font": "Font.",
+          "font": "Font (a Font object; either a layer's font or new Font()).",
           "x": "X position.",
           "y": "Y position.",
           "text": "Text.",
-          "color": "Color."
+          "color": "Color (0xAARRGGBB)."
         }
       }
     }
