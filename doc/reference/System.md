@@ -59,6 +59,7 @@ System クラスは 吉里吉里本体や、吉里吉里が実行されている
 - [padAxisRightTrigger](#padaxisrighttrigger)
 - [padEnabled](#padenabled)
 - [replActive](#replactive)
+- [backKeyAsEscape](#backkeyasescape)
 
 ### メソッド
 
@@ -1256,6 +1257,27 @@ REPL を含まないビルド ( MASTER 等 ) では常に偽です。
 
 WINVER ビルドでは REPL が起動スクリプトの後に有効になるため、`startup.tjs` の実行中は
 まだ偽です。起動直後に判定したい場合は `System.getArgument("-replfile")` 等を併用してください。
+
+---
+
+### backKeyAsEscape
+
+プロパティ \ アクセス: `rw`
+
+**型**: `Boolean`
+
+**解説**
+
+端末の「戻る」キー ( Android の戻るボタン / 戻るジェスチャ ) をどのキーコードで渡すか
+
+真 ( 既定 ) なら `VK_ESCAPE` として、偽なら `VK_BROWSER_BACK` として [Window.onKeyDown](Window.md#onkeydown) 等に渡します。
+既定のままなら、 ESC で画面を閉じる作りのスクリプトは戻るキーでもそのまま閉じます。
+タイトルでは終了確認を出す等、戻るキーだけ別の挙動にしたい場合は偽にして `VK_BROWSER_BACK` を受け取ってください。
+
+起動オプション `-backkey=escape` / `-backkey=back` でも指定できます ( プロパティへの代入が優先 )。
+戻るキーの無い機種では値を持つだけです。
+
+Android のタッチ操作では、 2 本指タップも ESC として渡ります ( iOS と同じ )。
 
 ---
 
