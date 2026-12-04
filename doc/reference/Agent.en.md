@@ -12,9 +12,9 @@ The Agent class provides an API for agent-driven operation (testing / automation
 
 This class provides injection of input events ( mouse / key / wheel ), capture of the actual screen, and observation and manipulation of Elements dialogs. It is intended for driving Kirikiri from an external agent to verify behavior.
 
-This class is only available when the REPL feature is enabled ( any of the command-line options `-repl` / `-replfile` / `-replweb` ) and in builds with Elements enabled ( see REPL.md for REPL-driven operation ).
+This class is available when the REPL feature is enabled ( any of the command-line options `-repl` / `-replfile` / `-replweb` ) ( see REPL.md for REPL-driven operation ). It is also available in builds without Elements ( `KRKRZ_USE_ELEMENTS=OFF` ), where input injection, `ignoreRealMouse`, `text`, `imeStatus`, `captureScreen` and `lastCapture` can be used.
 
-All coordinates are logical coordinates. The `shift` argument is a bit flag of the shift state; the default is 0. The `button` argument is 0 = left button / 1 = right button / 2 = middle button. The `vk` argument is a numeric virtual key code. The dialog-related methods ( `dialogs` / `dialogTree` / `closeDialog` / `closeAllDialogs` / `dialogClick` / `dialogFocus` / `text` ) only work in builds with Elements enabled.
+All coordinates are logical coordinates. The `shift` argument is a bit flag of the shift state; the default is 0. The `button` argument is 0 = left button / 1 = right button / 2 = middle button. The `vk` argument is a numeric virtual key code. The dialog and screen reader methods ( `dialogs` / `dialogTree` / `closeDialog` / `closeAllDialogs` / `dialogClick` / `dialogFocus` / `a11yTree` / `a11yLog` / `a11yAction` ) exist only in builds with Elements enabled; in builds without Elements these members do not exist at all.
 
 ## Members
 
