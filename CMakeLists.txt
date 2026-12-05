@@ -105,6 +105,10 @@ if (KRKRZ_VARIANT STREQUAL "WIN")
 #   (krkrlive2d / krkreffekseer / krkrgles)。libpsd (→ psd.dll) は今後使わない
 #   方針のため除外 — PSD 読み込みは psdparse ベースの psdfile のみ。
 # ----------------------------------------------------
+# motion は git 化済み: src/plugins/motion (submodule、wamsoft/motion は private。
+# このブランチだけが参照する)。PLUGINS_DIR が WAMSOFT_WORK_DIR より先にあるので
+# wamsoft_work/motion (SVN の旧置き場) が残っていても submodule 側が使われる。
+# m2lib SDK は motion/CMakeLists.txt の MOTIONDRIVER_FOLDER を参照。
 list(APPEND TVP_PLUGINS
 motion           # M2Motion/Emote
 )

@@ -190,3 +190,7 @@
 [submodule "src/tools/krkrz_tools"]
 	path = src/tools/krkrz_tools
 	url = https://github.com/wamsoft/krkrz_tools.git
+[submodule "src/plugins/motion"]
+	path = src/plugins/motion
+	url = https://github.com/wamsoft/motion.git
+	branch = master
