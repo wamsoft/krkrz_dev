@@ -47,6 +47,7 @@ For a plugin overview and usage examples, see `src/plugins/krkrthreepp/README.md
 | [Fog](Threepp.Fog.md) | Fog (linear) |
 | [FogExp2](Threepp.FogExp2.md) | Fog (exponential) |
 | [GLRenderer](Threepp.GLRenderer.md) | OpenGL renderer |
+| [GPURenderer](Threepp.GPURenderer.md) | SDL_GPU renderer (for GPU mode, prototype) |
 | [GLTFLoader](Threepp.GLTFLoader.md) | General-purpose glTF/GLB loader |
 | [GLTFModel](Threepp.GLTFModel.md) | Loaded glTF model (return value of GLTFLoader) |
 | [GridHelper](Threepp.GridHelper.md) | Grid helper |

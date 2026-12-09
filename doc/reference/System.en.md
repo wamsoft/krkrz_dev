@@ -59,6 +59,7 @@ The System class gets and sets information about the Kirikiri engine and the env
 - [padAxisRightTrigger](#padaxisrighttrigger)
 - [padEnabled](#padenabled)
 - [replActive](#replactive)
+- [backKeyAsEscape](#backkeyasescape)
 
 ### Methods
 
@@ -1252,6 +1253,27 @@ In builds without the REPL (MASTER, etc.) it is always false.
 
 In the WINVER build the REPL becomes active after the startup script, so it is still false while `startup.tjs`
 is running. To check right at startup, also use `System.getArgument("-replfile")` or similar.
+
+---
+
+### backKeyAsEscape
+
+Property \ Access: `rw`
+
+**Type**: `Boolean`
+
+**Description**
+
+Which key code the device "back" key (Android back button / back gesture) is delivered as
+
+If true (default) it is delivered to [Window.onKeyDown](Window.md#onkeydown) etc. as `VK_ESCAPE`; if false, as `VK_BROWSER_BACK`.
+With the default, scripts that close screens with ESC also close them with the back key.
+To give the back key its own behavior (for example, an exit confirmation on the title screen), set it to false and handle `VK_BROWSER_BACK`.
+
+It can also be set with the startup option `-backkey=escape` / `-backkey=back` (assigning the property takes precedence).
+On platforms without a back key it only holds the value.
+
+With Android touch input, a two-finger tap is also delivered as ESC (same as iOS).
 
 ---
 

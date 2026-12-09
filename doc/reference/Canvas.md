@@ -667,14 +667,21 @@ onDraw中にrenderTargetを入れ替えると、内部的にflushは呼ばれる
 
 | 引数 | 型 | 既定値 | 説明 |
 | --- | --- | --- | --- |
-| `font` | `Font` | `&nbsp;` | フォント |
+| `font` | `Font` | `&nbsp;` | フォント (Font オブジェクト。レイヤーの font でも new Font() でもよい) |
 | `x` | `int` | `&nbsp;` | X位置 |
 | `y` | `int` | `&nbsp;` | Y位置 |
 | `text` | `string` | `&nbsp;` | テキスト |
-| `color` | `int` | `&nbsp;` | 色指定 |
+| `color` | `int` | `&nbsp;` | 色 (0xAARRGGBB) |
 
 **解説**
 
-テキスト描画(未実装)
+テキストを描画
+
+文字を本体のフォント描画 (Layer.drawText と同じラスタライザ・同じ配置) で画像にしてから、
+drawTexture と同じ規約で描きます。位置や拡大縮小、回転は matrix で指定し、blendMode / クリップにも従います。
+(x, y) は Layer.drawText と同じく文字の枠の左上で、matrix はその後に掛かります。
+色は Canvas のほかの色と同じ 0xAARRGGBB です (Layer.drawText の 0xRRGGBB + 不透明度とは違います)。
+α が 0 のときや text が空のときは何も描きません。
+同じフォント・文字列・色の画像は Canvas ごとに使い回すので、毎フレーム同じ文字を描いても作り直しません。
 
 ---

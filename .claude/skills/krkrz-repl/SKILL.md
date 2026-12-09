@@ -241,8 +241,13 @@ function Send-Cmd($script, $timeoutMs = 5000) {
 ## Agent API (入力注入 / キャプチャ / ダイアログ制御)
 
 `Agent` は `System` 同様インスタンス不要でクラスメソッドを呼ぶ (SDL3 / WINVER +
-`KRKRZ_USE_ELEMENTS` + `KRKRZ_USE_REPL` で登録。`KRKRZ_REPL=OFF` で消える)。入力は
+`KRKRZ_USE_REPL` で登録。`KRKRZ_REPL=OFF` で消える)。入力は
 実入力と同じ経路を通るのでゲームにも Elements ダイアログにも届く。
+**Elements なしのビルド (`KRKRZ_USE_ELEMENTS=OFF`) でも登録される**が、使えるのは
+入力注入 (`mouse*` / `click` / `wheel` / `key*` / `text`)・`ignoreRealMouse`・`imeStatus`・
+`captureScreen`・`lastCapture` だけ。ダイアログ / 読み上げ系 (`dialogs` / `dialogTree` /
+`dialogClick` / `dialogFocus` / `closeDialog` / `closeAllDialogs` / `a11y*`) はメンバーごと無く、
+REPL の `.dlg` / `.dlgclose` / `.a11y*` / `.say` は «not available» を返す。
 
 | メソッド | 用途 |
 |---|---|

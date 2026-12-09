@@ -1,0 +1,156 @@
+{
+  "class": "Threepp.GPURenderer",
+  "entries": {
+    "krkrthreepp:Threepp.GPURenderer": {
+      "hash": "c1f76d8151c7",
+      "ja": {
+        "summary": "SDL_GPU レンダラー (GPU モード用、試作)",
+        "description": "本体が GPU モード (SDL_GPU 版 Canvas のビルド) のときに、VRM / glTF を\nSDL_GPU で描く。呼び方は GLRenderer と同じで、GLCompositor.capture のコールバックの\n中で onBeginScene / render / onEndScene を呼ぶ (onBeginScene / onEndScene は何もしない)。\nVRM / glTF 表示向けの描画部で、MToon (輪郭線を含む)・スキニング・モーフ・表情の UV 移動・\n乗算色に対応する。MToon 以外のマテリアルは色・map・emissive だけを固定ライトで描く簡易表示で、\nシーンのライト・影・PBR は使わない。GPU モードでない本体では作れない (例外)。"
+      },
+      "tr": {
+        "summary": "SDL_GPU renderer (for GPU mode, prototype)",
+        "description": "Draws VRM / glTF with SDL_GPU when the engine is in GPU mode (a build with the SDL_GPU Canvas).\nIt is called the same way as GLRenderer: call onBeginScene / render / onEndScene inside a GLCompositor.capture\ncallback (onBeginScene / onEndScene do nothing).\nThe renderer is aimed at VRM / glTF display and supports MToon (including outlines), skinning, morphs, expression UV offsets,\nand multiply colors. Materials other than MToon are drawn in a simplified way with only color, map, and emissive under a fixed light;\nscene lights, shadows, and PBR are not used. It cannot be created on an engine that is not in GPU mode (throws an exception)."
+      }
+    },
+    "krkrthreepp:Threepp.GPURenderer.render": {
+      "hash": "a441e79b6724",
+      "ja": {
+        "summary": "いま描画中の Canvas の描画先 (GLCompositor.capture のコールバック中など) へ描く",
+        "returns": "描けたら true"
+      },
+      "tr": {
+        "summary": "Draws to the render target of the Canvas currently drawing (for example, inside a GLCompositor.capture callback)",
+        "returns": "true if drawn"
+      }
+    },
+    "krkrthreepp:Threepp.GPURenderer.renderTo": {
+      "hash": "09228c8cbe52",
+      "ja": {
+        "summary": "Texture / Offscreen (描画先にできるもの) へ直接描く",
+        "returns": "描けたら true"
+      },
+      "tr": {
+        "summary": "Draws directly to a Texture / Offscreen (anything usable as a render target)",
+        "returns": "true if drawn"
+      }
+    },
+    "krkrthreepp:Threepp.GPURenderer.setClearColor": {
+      "hash": "80fb82a9cd51",
+      "ja": {
+        "summary": "クリアカラーを設定 (autoClear が true のとき、描く前にこの色で消す)",
+        "params": {
+          "color": "色 (0xRRGGBB)",
+          "alpha": "アルファ値"
+        }
+      },
+      "tr": {
+        "summary": "Sets the clear color (when autoClear is true, the target is cleared with this color before drawing)",
+        "params": {
+          "color": "Color (0xRRGGBB).",
+          "alpha": "Alpha value."
+        }
+      }
+    },
+    "krkrthreepp:Threepp.GPURenderer.autoClear": {
+      "hash": "70d77b92f3db",
+      "ja": {
+        "summary": "描く前に消すか (既定 true。false なら描画先の内容の上に描く)"
+      },
+      "tr": {
+        "summary": "Whether to clear before drawing (default true; when false, draws over the target's contents)"
+      }
+    },
+    "krkrthreepp:Threepp.GPURenderer.setSampleCount": {
+      "hash": "e49a4326e1ab",
+      "ja": {
+        "summary": "MSAA のサンプル数 (1 / 2 / 4 / 8。使えない数は下げる。既定 1)",
+        "description": "autoClear が false のときは使わない"
+      },
+      "tr": {
+        "summary": "MSAA sample count (1 / 2 / 4 / 8; unsupported counts are lowered; default 1)",
+        "description": "Not used when autoClear is false"
+      }
+    },
+    "krkrthreepp:Threepp.GPURenderer.sampleCount": {
+      "hash": "71fc4dd8d6e7",
+      "ja": {
+        "summary": "(読み取り専用) setSampleCount で指定した数"
+      },
+      "tr": {
+        "summary": "(read-only) The count specified with setSampleCount"
+      }
+    },
+    "krkrthreepp:Threepp.GPURenderer.onBeginScene": {
+      "hash": "4b69d902cf8f",
+      "ja": {
+        "summary": "GLRenderer との互換 (何もしない)"
+      },
+      "tr": {
+        "summary": "For compatibility with GLRenderer (does nothing)"
+      }
+    },
+    "krkrthreepp:Threepp.GPURenderer.onEndScene": {
+      "hash": "4b69d902cf8f",
+      "ja": {
+        "summary": "GLRenderer との互換 (何もしない)"
+      },
+      "tr": {
+        "summary": "For compatibility with GLRenderer (does nothing)"
+      }
+    },
+    "krkrthreepp:Threepp.GPURenderer.setSize": {
+      "hash": "b3bb8f8120e1",
+      "ja": {
+        "summary": "GLRenderer との互換 (何もしない。大きさは描画先から決まる)"
+      },
+      "tr": {
+        "summary": "For compatibility with GLRenderer (does nothing; the size comes from the render target)"
+      }
+    },
+    "krkrthreepp:Threepp.GPURenderer.dispose": {
+      "hash": "af5f6973fc1d",
+      "ja": {
+        "summary": "GPU のリソース (メッシュ・テクスチャ・パイプライン) を手放す"
+      },
+      "tr": {
+        "summary": "Releases GPU resources (meshes, textures, pipelines)"
+      }
+    },
+    "krkrthreepp:Threepp.GPURenderer.lastError": {
+      "hash": "07de58704140",
+      "ja": {
+        "summary": "(読み取り専用) 直前の render の失敗理由"
+      },
+      "tr": {
+        "summary": "(read-only) The reason the last render failed"
+      }
+    },
+    "krkrthreepp:Threepp.GPURenderer.drawCount": {
+      "hash": "efc5e4cf86a3",
+      "ja": {
+        "summary": "(読み取り専用) 直前の render の描画呼び出しの数 (輪郭線を含む)"
+      },
+      "tr": {
+        "summary": "(read-only) The number of draw calls in the last render (including outlines)"
+      }
+    },
+    "krkrthreepp:Threepp.GPURenderer.meshCount": {
+      "hash": "2a500bff3552",
+      "ja": {
+        "summary": "(読み取り専用) 直前の render で描いたメッシュの数"
+      },
+      "tr": {
+        "summary": "(read-only) The number of meshes drawn in the last render"
+      }
+    },
+    "krkrthreepp:Threepp.GPURenderer.statsText": {
+      "hash": "793c5499be44",
+      "ja": {
+        "summary": "(読み取り専用) 直前の render の CPU 時間と転送量 (確認用の文字列 \"prepare=.. upload=.. record=.. bytes=..\"。時間はミリ秒)"
+      },
+      "tr": {
+        "summary": "(read-only) CPU time and transfer size of the last render (a string for checking, \"prepare=.. upload=.. record=.. bytes=..\"; times in milliseconds)"
+      }
+    }
+  }
+}
