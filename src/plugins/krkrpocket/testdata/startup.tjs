@@ -1,0 +1,66 @@
+// krkrpocket 試作の動作確認 (表示・入力・TJS との受け渡し)
+Scripts.textEncoding = "UTF-8";
+Plugins.link("krkrpocket.dll");
+
+var shotPrefix = System.getArgument("-shot");
+if (shotPrefix === void) shotPrefix = System.exePath + "pocket_shot";
+var pkbName = System.getArgument("-pkb");
+if (pkbName === void) pkbName = "hello.pkb";
+
+class TestWindow extends Window {
+	var base, uiLayer, ui, frame = 0, received = [], tickTotal = 0;
+	function TestWindow() {
+		super.Window();
+		setInnerSize(640, 360);
+		base = new Layer(this, null);
+		base.setImageSize(640, 360);
+		base.setSizeToImageSize();
+		base.fillRect(0, 0, 640, 360, 0xff336633);
+		uiLayer = new Layer(this, base);
+		uiLayer.setImageSize(640, 360);
+		uiLayer.setSizeToImageSize();
+		uiLayer.type = ltAlpha;
+		uiLayer.visible = true;
+		ui = new PocketUI(uiLayer, pkbName, "");
+		Debug.message("OK : PocketUI created " + ui.width + "x" + ui.height);
+		visible = true;
+		System.addContinuousHandler(onTick);
+	}
+	function finalize() {
+		System.removeContinuousHandler(onTick);
+		invalidate ui;
+		super.finalize(...);
+	}
+	function onTick(tick) {
+		frame++;
+		if (frame == 5) ui.post('{"type":"state","value":{"title":"TJS から届いた状態: こんにちは"}}');
+		if (frame == 30) { uiLayer.saveLayerImage(shotPrefix + "_1.bmp", "bmp"); Debug.message("OK : shot 1"); }
+		// フォーカス移動 (十字キー下) と決定
+		if (frame == 40) ui.buttons = PocketUI.BUTTON_DOWN;
+		if (frame == 42) ui.buttons = 0;
+		if (frame == 50) ui.buttons = PocketUI.BUTTON_CIRCLE;
+		if (frame == 52) ui.buttons = 0;
+		if (frame == 70) { uiLayer.saveLayerImage(shotPrefix + "_2.bmp", "bmp"); Debug.message("OK : shot 2"); }
+		// マウスで Config を押す
+		if (frame == 72) ui.setPointer(320, 222, false);
+		if (frame == 74) ui.setPointer(320, 222, true);
+		if (frame == 76) ui.setPointer(320, 222, false);
+		var t0 = System.getTickCount();
+		if (!ui.tick()) { Debug.message("FAIL : tick"); System.exit(1); }
+		if (frame > 10) tickTotal += System.getTickCount() - t0;
+		var line;
+		while ((line = ui.receive()) !== void) { received.add(line); Debug.message("RECV : " + line); }
+		if (frame == 90) {
+			Debug.message((received.count >= 2 ? "OK" : "FAIL") + " : received " + received.count);
+			Debug.message("INFO : tick avg ms = " + (tickTotal / (frame - 10)));
+			System.exit(0);
+		}
+	}
+}
+
+try {
+	var win = new TestWindow();
+} catch (e) {
+	Debug.message("FAIL : exception " + e.message);
+	System.exit(2);
+}
