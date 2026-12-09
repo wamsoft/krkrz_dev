@@ -17,6 +17,7 @@ Elements と同じく「画面は UI 側のデータで完結し、吉里吉里�
   - 日本語の折り返しに対応 (漢字かなは文字単位、英単語は空白で区切る)
   - 簡易な禁則に対応 (句読点・閉じ括弧・小書き仮名を行頭に、開き括弧を行末に置かない)
   - カラー絵文字 (BGRA グリフ) も描ける
+- **GPU モード (SDL_GPU) の本体では、DrawList を 2D メッシュとして Canvas へ直接描ける** (下の «GPU 版の描画部»)
 
 ```tjs
 Plugins.link("krkrpocket.dll");
@@ -35,13 +36,14 @@ while ((line = ui.receive()) !== void) { /* UI からのコマンド (JSON) */ }
 | 場所 | 中身 |
 |---|---|
 | `main.cpp` | `PocketUI` クラス。ホストフック、表示出力、入力、TJS とのチャネル (service op 30/31/32)、自前レンダラー |
-| `PocketText.*` | 文字の計測・折り返し・描画 (glyphware 経由)。シェイピング結果とグリフ画像をキャッシュする |
+| `PocketText.*` | 文字の計測・折り返し・描画 (glyphware 経由)。シェイピング結果とグリフ画像をキャッシュする。配置 (`LayoutRun`) は CPU 版と GPU 版で共通 |
+| `PocketGpu.*` | GPU 版の描画部。DrawList を本体の 2D メッシュ描画 (`TVPGpuDrawMesh2D`) へ直す |
 | `pocket_text_provider.h` | PocketJS アーカイブに足した C 関数 `pocket_runtime_set_text_provider` の宣言 |
 | `pocketjs-patch/` | PocketJS 側への追加 (`engine/runtime` と `programs/sdk/archive`、計 116 行)。基点は upstream `bbe698f` |
 | `host/pocket.host.json` | 吉里吉里を PocketJS の「ホスト」として宣言する契約。`host/export/` はそこから生成した C ヘッダ |
 | `sample/hello`, `sample/nihongo` | UI のサンプル。`bun <pocketjs>/tools/pocket.ts compile` で `.pkb` を作る |
 | `external/quickjs-ng/` | QuickJS-NG 0.16.2 (MIT) |
-| `testdata/` | 起動確認用の `startup.tjs` (`-pkb=nihongo.pkb` でサンプルを切り替える) |
+| `testdata/` | 起動確認用の `startup.tjs` (`-pkb=nihongo.pkb` でサンプルを切り替える)。`-gpu=yes` で GPU 版の確認 `gpu.tjs` を読む |
 
 ### 描画の流れ
 
@@ -50,6 +52,50 @@ while ((line = ui.receive()) !== void) { /* UI からのコマンド (JSON) */ }
 3. 自前レンダラーが damage 矩形ごとに命令列を再生する。TEXT_RUN は glyphware で描き、
    それ以外 (矩形・角丸・グラデーション・画像) は SDK のソフトウェアラスタ (`pocket_raster_draw_op`) に任せる
 4. 書き換わった矩形だけをレイヤへ写して `Layer.update` する
+
+## GPU 版の描画部
+
+本体が GPU モード (`KRKRZ_CANVAS_GPU`、SDL_GPU) のとき、同じ DrawList を本体の 2D メッシュ描画
+(`TVPGpuDrawMesh2D`、`src/core/doc/CanvasGPU.md` の «2D メッシュの描画») で Canvas へ描ける。
+プラグインはシェーダーもパイプラインも持たず、SDL3 もリンクしない。GPU モードでない本体では何もしない
+(`drawGPU` は false) ので、同じ DLL がどちらの本体でも動く。
+
+```tjs
+var ui = new PocketUI(null, "nihongo.pkb", "");   // layer に null: CPU のラスタを動かさない (GPU モードの本体のみ)
+// DrawDevice (Window.GPUDrawDevice = OGLDrawDevice) の onDraw の中で
+function onDraw() {
+    canvas.renderTarget = void;
+    canvas.clear(0xff203040);
+    ui.drawGPU(x, y, 2.0);    // 論理 640x360 の UI を (x, y) に 2 倍で描く。Canvas の行列・クリップが効く
+}
+PocketUI.isGpuAvailable();    // GPU モードの本体か
+```
+
+- 仕組み: レンダラーの `Render` で DrawList の命令を複製して持ち、使われている画像をテクスチャに載せる
+  (DrawList と画像は `Render` の間しか借りられない)。`drawGPU` で命令を頂点にして 1 回の `TVPGpuDrawMesh2D` で描く。
+  命令列と倍率が前回と同じなら組み立て済みの頂点を使い回す
+- 命令の対応: RECT / GRAD_RECT / TRI は頂点色の三角形、TEX_QUAD / TEX_TRI は画像のテクスチャ (PSM の
+  5650 / 4444 / 8888 / T8 は載せるときに RGBA へ展開)、SCISSOR は各命令の clip を描画項目の矩形クリップに
+  する。同じテクスチャ・同じクリップの命令は 1 つの描画項目にまとめる (hello で 14 項目・368 頂点、日本語で 17 項目・996 頂点)
+- 文字: TEXT_RUN は glyphware で **描く倍率の大きさでラスタライズし直し**、2048x2048 のアトラス (棚詰め) に
+  載せて描く。2 倍で描いても文字はぼけない。TEXT_RUN_XF の変換 (回転・拡縮) も頂点に掛けて描く (CPU 版は無視している)
+- 描かないもの: GLYPH_RUN (core 内蔵のビットマップフォント。計測器を入れた構成では出てこない)。
+  `gpuSkipped` で数が分かる
+- 角丸は core が焼いた円のテクスチャ (TEX_QUAD) で来るので、拡大すると角だけ少しぼける
+  (論理解像度で焼いているため。core の `rasterDensity` を描く倍率に合わせれば直る見込み)
+
+確認 (Windows x64、GPU モードの本体、2026-12-10):
+
+| 項目 | 結果 |
+|---|---|
+| 等倍の画を CPU 版と比べる (`GLCompositor.capture` でレイヤへ読み戻し、3 場面 x 2 サンプル) | **画素単位で完全一致** (Vulkan・D3D12 とも) |
+| 2 倍の画を Vulkan と D3D12 で比べる | 完全一致 |
+| 画面への毎フレーム描画 (DrawDevice の onDraw、2 倍、400 フレーム) | 失敗 0 |
+| 1 tick の平均 (CPU のラスタを動かさない構成) | hello 0.16 ms / 日本語 0.18 ms (CPU 版は 0.65 / 0.86 ms) |
+| `drawGPU` の平均 (頂点の組み立て込み) | hello 0.08 ms / 日本語 0.21 ms |
+
+GPU 版の残り: 家庭用ゲーム機の GPU モードでの確認、透過 UI (背景の黒を描かない選択)、アトラスが溢れたときの扱い
+(今は空にして組み立て直すだけ)、core の `rasterDensity` を描く倍率に合わせて角丸・画像も高解像度にすること。
 
 ## ビルド
 
@@ -96,11 +142,11 @@ umbrella の `TVP_PLUGINS` にはまだ入れていない。
 ## 残っている課題
 
 - 透過 UI (ゲーム画面に重ねる): 今は消去色が不透明の黒。前乗算アルファの扱いを決める
-- TEXT_RUN_XF (回転・拡縮された文字) は変換を無視して描いている
+- TEXT_RUN_XF (回転・拡縮された文字) は CPU 版では変換を無視して描いている (GPU 版は変換して描く)
 - フォントスロット → サイズ対応は PocketJS 既定の 12/14/16/18/20/24/36px 固定。アプリ定義スロットは 16px 扱い
 - 行の高さ・ベースライン位置は焼き込みアトラスに合わせた近似 (`px × 1.25`)
 - サロゲートペアの文字 (例: 𠮷) は既定フォントに無いと代替表示になる。フォールバック連鎖の指定で対応する想定
 - PocketJS 側への追加 (`pocket_runtime_set_text_provider`) は upstream に無い。取り込みを提案するか、
   PocketJS を fork して持つかを決める
 - 入力: 文字入力 (IME)、スクロール、ゲームパッドのアナログ軸は未対応
-- 解像度: rasterDensity 1 固定。高 DPI では倍率を上げて描き直す必要がある
+- 解像度: rasterDensity 1 固定。CPU 版は高 DPI では倍率を上げて描き直す必要がある (GPU 版は文字だけ描く倍率で描く)

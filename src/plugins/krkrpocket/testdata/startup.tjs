@@ -1,6 +1,8 @@
 // krkrpocket 試作の動作確認 (表示・入力・TJS との受け渡し)
 Scripts.textEncoding = "UTF-8";
 Plugins.link("krkrpocket.dll");
+// -gpu=yes: GPU 版の描画部の確認 (GPU モードの本体で)
+var gpuTest = System.getArgument("-gpu") == "yes";
 
 var shotPrefix = System.getArgument("-shot");
 if (shotPrefix === void) shotPrefix = System.exePath + "pocket_shot";
@@ -58,9 +60,13 @@ class TestWindow extends Window {
 	}
 }
 
-try {
-	var win = new TestWindow();
-} catch (e) {
-	Debug.message("FAIL : exception " + e.message);
-	System.exit(2);
+if (gpuTest) {
+	Scripts.execStorage("gpu.tjs");
+} else {
+	try {
+		var win = new TestWindow();
+	} catch (e) {
+		Debug.message("FAIL : exception " + e.message);
+		System.exit(2);
+	}
 }

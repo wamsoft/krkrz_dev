@@ -56,7 +56,7 @@ endif ()
 krkrz_plugin(krkrpocket
 	NCBIND
 	SOURCES
-		main.cpp PocketText.cpp
+		main.cpp PocketText.cpp PocketGpu.cpp
 )
 target_include_directories(krkrpocket PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/host/export)
 target_link_libraries(krkrpocket PRIVATE krkrpocket_guest)

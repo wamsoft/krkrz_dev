@@ -111,11 +111,10 @@ void PocketText::ShapeUncached(const std::string &utf8line, int px, Line &out) {
 		out.glyphs.push_back(Glyph{ g.GlyphId, (int)g.FaceIndexInChain, g.X + g.XOffset, g.Y + g.YOffset, g.Advance, g.Cluster });
 }
 
-const PocketText::GlyphImage &PocketText::GetGlyph(int face, uint32_t gid, int px, bool bold) {
-	uint64_t key = ((uint64_t)(face & 0xff) << 56) | ((uint64_t)(bold ? 1 : 0) << 55) | ((uint64_t)(px & 0x7fff) << 40) | gid;
+const PocketText::GlyphImage &PocketText::GetGlyph(int face, uint32_t gid, int px, bool bold, uint64_t &key) {
+	key = ((uint64_t)(face & 0xff) << 56) | ((uint64_t)(bold ? 1 : 0) << 55) | ((uint64_t)(px & 0x7fff) << 40) | gid;
 	auto hit = glyphCache.find(key);
 	if (hit != glyphCache.end()) return hit->second;
-	if (glyphCache.size() > 8192) glyphCache.clear();
 	GlyphImage &img = glyphCache[key];
 	tTVPFontFaceHandle handle = TVPFontChainFaceAt(chain, face);
 	tTVPFontGlyphBitmap bmp;
@@ -202,33 +201,33 @@ void PocketText::Wrap(const std::string &utf8, uint32_t slot, float maxWidth, st
 	}
 }
 
-void PocketText::Paint(const pocket_draw_op *op, pocket_surface *surface, const int clip[4]) {
+bool PocketText::LayoutRun(const pocket_draw_op *op, float scale, std::vector<PlacedGlyph> &out, uint32_t &color) {
+	out.clear();
 	const uint32_t *w = op->words;
 	uint32_t code = w[0];
 	size_t header = code == POCKET_DRAW_OP_TEXT_RUN_XF ? 12 : 8;
-	if (op->word_count < header) return;
+	if (op->word_count < header) return false;
 	uint32_t slot = w[1] & 0xff;
 	uint32_t align = (w[1] >> 8) & 0xff;
 	float tracking = (float)(int16_t)(w[1] >> 16) / 256.0f;
 	float f[4];
 	memcpy(f, &w[2], sizeof(f));
 	float originX = f[0], originY = f[1], boxW = f[2], lineHeight = f[3];
-	uint32_t color = w[6];
+	color = w[6];
 	uint32_t byteLen = w[7];
-	if (op->word_count < header + (byteLen + 3) / 4) return;
+	if (op->word_count < header + (byteLen + 3) / 4) return false;
 	std::string text((const char *)&w[header], byteLen);
 
-	const float scale = (float)(op->scale ? op->scale : 1);
+	// 溢れたら全消し (out が指す画像を壊さないよう、配置を始める前にだけ消す)
+	if (glyphCache.size() > 8192) glyphCache.clear();
+
 	int px; bool bold;
 	SlotStyle(slot, px, bold);
 	int ppx = (int)std::floor(px * scale + 0.5f);
 	float lh = (std::isnan(lineHeight) ? DefaultLineHeight(px) : lineHeight) * scale;
-	uint32_t cr = color & 0xff, cg = (color >> 8) & 0xff, cb = (color >> 16) & 0xff, ca = color >> 24;
 
 	std::vector<std::string> lines;
 	SplitLines(text, lines);
-	uint8_t *pixels = surface->pixels;
-	size_t stride = surface->stride_bytes;
 	for (size_t li = 0; li < lines.size(); li++) {
 		Line shaped;
 		Shape(lines[li], ppx, shaped);
@@ -242,36 +241,52 @@ void PocketText::Paint(const pocket_draw_op *op, pocket_surface *surface, const 
 		float baseline = top + (lh - (shaped.ascent + shaped.descent)) * 0.5f + shaped.ascent;
 		size_t gi = 0;
 		for (const auto &g : shaped.glyphs) {
-			const GlyphImage &bmp = GetGlyph(g.face, g.gid, ppx, bold);
-			if (!bmp.valid) { gi++; continue; }
-			int bpp = bmp.format == TVP_FONT_BITMAP_BGRA ? 4 : 1;
-			int gx = (int)std::floor(x0 + g.x + tracking * scale * (float)gi + 0.5f) + bmp.left;
-			int gy = (int)std::floor(baseline - g.y + 0.5f) - bmp.top;
-			for (int r = 0; r < bmp.height; r++) {
-				int y = gy + r;
-				if (y < clip[1] || y >= clip[3]) continue;
-				const uint8_t *src = bmp.pixels.data() + (size_t)r * bmp.width * bpp;
-				uint8_t *row = pixels + (size_t)y * stride;
-				for (int c = 0; c < bmp.width; c++) {
-					int x = gx + c;
-					if (x < clip[0] || x >= clip[2]) continue;
-					uint8_t *d = row + (size_t)x * 4;
-					if (bmp.format == TVP_FONT_BITMAP_BGRA) {
-						// カラー絵文字 (前乗算 BGRA)。文字色のアルファだけ掛ける
-						const uint8_t *s = src + c * 4;
-						uint32_t a = s[3] * ca / 255;
-						if (!a) continue;
-						uint32_t ia = 255 - a;
-						d[0] = (uint8_t)((s[2] * ca / 255) + (d[0] * ia + 127) / 255);
-						d[1] = (uint8_t)((s[1] * ca / 255) + (d[1] * ia + 127) / 255);
-						d[2] = (uint8_t)((s[0] * ca / 255) + (d[2] * ia + 127) / 255);
-						d[3] = (uint8_t)(a + (d[3] * ia + 127) / 255);
-					} else {
-						BlendPixel(d, cr, cg, cb, src[c] * ca / 255);
-					}
-				}
+			uint64_t key;
+			const GlyphImage &bmp = GetGlyph(g.face, g.gid, ppx, bold, key);
+			if (bmp.valid && bmp.width > 0 && bmp.height > 0) {
+				int gx = (int)std::floor(x0 + g.x + tracking * scale * (float)gi + 0.5f) + bmp.left;
+				int gy = (int)std::floor(baseline - g.y + 0.5f) - bmp.top;
+				out.push_back(PlacedGlyph{ key, &bmp, gx, gy });
 			}
 			gi++;
+		}
+	}
+	return true;
+}
+
+void PocketText::Paint(const pocket_draw_op *op, pocket_surface *surface, const int clip[4]) {
+	std::vector<PlacedGlyph> placed;
+	uint32_t color;
+	if (!LayoutRun(op, (float)(op->scale ? op->scale : 1), placed, color)) return;
+	uint32_t cr = color & 0xff, cg = (color >> 8) & 0xff, cb = (color >> 16) & 0xff, ca = color >> 24;
+	uint8_t *pixels = surface->pixels;
+	size_t stride = surface->stride_bytes;
+	for (const auto &pg : placed) {
+		const GlyphImage &bmp = *pg.img;
+		int bpp = bmp.format == TVP_FONT_BITMAP_BGRA ? 4 : 1;
+		for (int r = 0; r < bmp.height; r++) {
+			int y = pg.y + r;
+			if (y < clip[1] || y >= clip[3]) continue;
+			const uint8_t *src = bmp.pixels.data() + (size_t)r * bmp.width * bpp;
+			uint8_t *row = pixels + (size_t)y * stride;
+			for (int c = 0; c < bmp.width; c++) {
+				int x = pg.x + c;
+				if (x < clip[0] || x >= clip[2]) continue;
+				uint8_t *d = row + (size_t)x * 4;
+				if (bmp.format == TVP_FONT_BITMAP_BGRA) {
+					// カラー絵文字 (前乗算 BGRA)。文字色のアルファだけ掛ける
+					const uint8_t *s = src + c * 4;
+					uint32_t a = s[3] * ca / 255;
+					if (!a) continue;
+					uint32_t ia = 255 - a;
+					d[0] = (uint8_t)((s[2] * ca / 255) + (d[0] * ia + 127) / 255);
+					d[1] = (uint8_t)((s[1] * ca / 255) + (d[1] * ia + 127) / 255);
+					d[2] = (uint8_t)((s[0] * ca / 255) + (d[2] * ia + 127) / 255);
+					d[3] = (uint8_t)(a + (d[3] * ia + 127) / 255);
+				} else {
+					BlendPixel(d, cr, cg, cb, src[c] * ca / 255);
+				}
+			}
 		}
 	}
 }

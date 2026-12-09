@@ -20,6 +20,11 @@
 //   ui.tick();                                    // 1 フレーム進めて描く (Continuous ハンドラなどから)
 //   var line = ui.receive();                      // UI から届いたコマンド 1 行 (無ければ void)
 //   invalidate ui;
+//
+// GPU モード (本体が KRKRZ_CANVAS_GPU のビルド。SDL_GPU) では、DrawList を 2D メッシュとして Canvas へ描ける:
+//   var ui = new PocketUI(null, "hello.pkb", "");  // layer に null を渡すと CPU のラスタは動かさない
+//   ui.drawGPU(x, y, scale);                       // Canvas の描画中 (DrawDevice の onDraw) に呼ぶ。scale 倍で描く
+//   PocketUI.isGpuAvailable()                      // GPU モードの本体か
 
 #include "ncbind.hpp"
 
@@ -27,6 +32,7 @@
 #include <pocket/pocket_guest_quickjs.h>
 #include "pocket_profile.h"
 #include "pocket_text_provider.h"
+#include "PocketGpu.h"
 #include "PocketText.h"
 #include "PocketUtf.h"
 
@@ -118,10 +124,11 @@ public:
 	};
 
 	PocketUI(tTJSVariant layer, ttstr storage, ttstr fontNames)
-		: layerObj(layer.AsObjectNoAddRef()), width(POCKET_PROFILE_WIDTH), height(POCKET_PROFILE_HEIGHT),
+		: layerObj(layer.Type() == tvtObject ? layer.AsObjectNoAddRef() : nullptr), width(POCKET_PROFILE_WIDTH), height(POCKET_PROFILE_HEIGHT),
 		  text(new PocketText(fontNames)) {
-		if (!layerObj) TVPThrowExceptionMessage(TJS_W("PocketUI: layer object required"));
-		layerObj->AddRef();
+		if (layerObj) layerObj->AddRef();
+		else if (!PocketGpu::Available()) TVPThrowExceptionMessage(TJS_W("PocketUI: layer object required (GPU mode not available)"));
+		if (PocketGpu::Available()) gpu.reset(new PocketGpu(text.get()));
 		pixels.assign((size_t)width * height * 4, 0);
 		LoadPackage(storage);
 		Boot();
@@ -130,6 +137,7 @@ public:
 	~PocketUI() {
 		if (runtime) pocket_runtime_destroy(runtime);
 		if (guest) pocket_guest_quickjs_destroy(guest);
+		gpu.reset();
 		if (layerObj) layerObj->Release();
 	}
 
@@ -155,6 +163,16 @@ public:
 		return true;
 	}
 
+	bool drawGPU(double x, double y, double scale) {
+		if (!gpu) return false;
+		return gpu->Draw((float)x, (float)y, (float)scale, width, height);
+	}
+	static bool isGpuAvailable() { return PocketGpu::Available(); }
+	// 直近の drawGPU の描画項目数・頂点数・描かなかった命令の数
+	tjs_int getGpuItems() const { return gpu ? (tjs_int)gpu->lastItems : 0; }
+	tjs_int getGpuVertices() const { return gpu ? (tjs_int)gpu->lastVertices : 0; }
+	tjs_int getGpuSkipped() const { return gpu ? (tjs_int)gpu->lastSkipped : 0; }
+
 	tjs_int getWidth() const { return (tjs_int)width; }
 	tjs_int getHeight() const { return (tjs_int)height; }
 
@@ -168,6 +186,7 @@ private:
 	uint64_t flushToken = 0;
 
 	std::unique_ptr<PocketText> text;
+	std::unique_ptr<PocketGpu> gpu;
 	pocket_runtime *runtime = nullptr;
 	pocket_guest_quickjs *guest = nullptr;
 
@@ -234,6 +253,7 @@ private:
 
 	// RGBA8888 → 吉里吉里のレイヤ (メモリ上 BGRA)。範囲外は切る
 	void CopyToLayer(const pocket_rect &r) {
+		if (!layerObj) return;
 		tTJSVariant v;
 		if (TJS_FAILED(layerObj->PropGet(0, TJS_W("imageWidth"), nullptr, &v, layerObj))) return;
 		tjs_int lw = v;
@@ -306,6 +326,9 @@ private:
 	static int32_t Render(void *self, const pocket_frame_input *frame, uint64_t *submission) {
 		PocketUI *ui = (PocketUI *)self;
 		*submission = 0;
+		// GPU 版の描画部へ命令を写す (描くのは drawGPU)
+		if (ui->gpu) ui->gpu->Record(frame);
+		if (!ui->layerObj) return POCKET_STATUS_OK;
 		if (frame->target->kind != POCKET_TARGET_CPU_VISIBLE || !frame->target->surface) return POCKET_STATUS_UNSUPPORTED;
 		pocket_surface *surface = frame->target->surface;
 		const pocket_rect *r = frame->target->region;
@@ -438,6 +461,11 @@ NCB_REGISTER_CLASS(PocketUI) {
 	NCB_METHOD(tick);
 	NCB_PROPERTY(buttons, getButtons, setButtons);
 	NCB_PROPERTY_RO(width, getWidth);
+	NCB_METHOD(drawGPU);
+	NCB_METHOD(isGpuAvailable);
+	NCB_PROPERTY_RO(gpuItems, getGpuItems);
+	NCB_PROPERTY_RO(gpuVertices, getGpuVertices);
+	NCB_PROPERTY_RO(gpuSkipped, getGpuSkipped);
 	NCB_PROPERTY_RO(height, getHeight);
 	Variant(TJS_W("BUTTON_SELECT"), (tjs_int)ClassT::BUTTON_SELECT);
 	Variant(TJS_W("BUTTON_START"), (tjs_int)ClassT::BUTTON_START);
