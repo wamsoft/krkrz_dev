@@ -5,7 +5,8 @@ QuickJS + Rust コアで動かす組み込み向け UI 実行系) を、吉里�
 Elements と同じく「画面は UI 側のデータで完結し、吉里吉里は表示とつなぎだけ」の方向性を検証する。
 
 **状態: 研究課題。製品に使える段階ではない。** PocketJS は v0.17 で ABI がまだ固まっておらず、
-文字まわりは PocketJS 本体への追加 (下記パッチ) が前提になっている。
+文字まわりは PocketJS 本体への追加が前提で、それを入れた fork [wamsoft/pocketjs](https://github.com/wamsoft/pocketjs) の
+`krkrz-text-provider` ブランチを使う。
 
 ## 何ができるか
 
@@ -39,7 +40,6 @@ while ((line = ui.receive()) !== void) { /* UI からのコマンド (JSON) */ }
 | `PocketText.*` | 文字の計測・折り返し・描画 (glyphware 経由)。シェイピング結果とグリフ画像をキャッシュする。配置 (`LayoutRun`) は CPU 版と GPU 版で共通 |
 | `PocketGpu.*` | GPU 版の描画部。DrawList を本体の 2D メッシュ描画 (`TVPGpuDrawMesh2D`) へ直す |
 | `pocket_text_provider.h` | PocketJS アーカイブに足した C 関数 `pocket_runtime_set_text_provider` の宣言 |
-| `pocketjs-patch/` | PocketJS 側への追加 (`engine/runtime` と `programs/sdk/archive`、計 116 行)。基点は upstream `bbe698f` |
 | `host/pocket.host.json` | 吉里吉里を PocketJS の「ホスト」として宣言する契約。`host/export/` はそこから生成した C ヘッダ |
 | `sample/hello`, `sample/nihongo` | UI のサンプル。`bun <pocketjs>/tools/pocket.ts compile` で `.pkb` を作る |
 | `external/quickjs-ng/` | QuickJS-NG 0.16.2 (MIT) |
@@ -99,11 +99,13 @@ GPU 版の残り: 家庭用ゲーム機の GPU モードでの確認、透過 UI
 
 ## ビルド
 
-PocketJS の C SDK が別途要る (PocketJS を `krkrz_dev` と同じ階層に置く前提)。
+PocketJS の C SDK が別途要る (PocketJS を `krkrz_dev` と同じ階層に置く前提)。PocketJS は文字計測の口
+(`pocket_runtime_set_text_provider`、`engine/runtime` と `programs/sdk/archive` に計 116 行) を足した
+fork を使う。基点は upstream `bbe698f`。
 
 ```bash
+git clone -b krkrz-text-provider https://github.com/wamsoft/pocketjs.git ../pocketjs
 cd ../pocketjs
-git apply ../krkrz_dev/src/plugins/krkrpocket/pocketjs-patch/0001-text-provider.patch
 bun install
 bun tools/pocket.ts sdk build --triple x86_64-pc-windows-msvc --toolchain 1.98.1 \
     --out .pocket-build/validation/sdk/win64-text
@@ -146,7 +148,8 @@ umbrella の `TVP_PLUGINS` にはまだ入れていない。
 - フォントスロット → サイズ対応は PocketJS 既定の 12/14/16/18/20/24/36px 固定。アプリ定義スロットは 16px 扱い
 - 行の高さ・ベースライン位置は焼き込みアトラスに合わせた近似 (`px × 1.25`)
 - サロゲートペアの文字 (例: 𠮷) は既定フォントに無いと代替表示になる。フォールバック連鎖の指定で対応する想定
-- PocketJS 側への追加 (`pocket_runtime_set_text_provider`) は upstream に無い。取り込みを提案するか、
-  PocketJS を fork して持つかを決める
+- PocketJS 側への追加 (`pocket_runtime_set_text_provider`) は upstream に無いので、当面は fork
+  ([wamsoft/pocketjs](https://github.com/wamsoft/pocketjs) の `krkrz-text-provider`) で持つ。upstream の更新を
+  取り込むときはこのブランチを rebase する。ABI が固まったら upstream への提案を検討する
 - 入力: 文字入力 (IME)、スクロール、ゲームパッドのアナログ軸は未対応
 - 解像度: rasterDensity 1 固定。CPU 版は高 DPI では倍率を上げて描き直す必要がある (GPU 版は文字だけ描く倍率で描く)
