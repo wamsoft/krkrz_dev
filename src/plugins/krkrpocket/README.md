@@ -34,24 +34,25 @@ while ((line = ui.receive()) !== void) { /* UI からのコマンド (JSON) */ }
 
 ## 構成
 
+PocketJS の組み込みのうちエンジンに依らない部分 (ランタイムの組み立て、ホストフック、CPU 版のラスタと文字の
+合成、入力、"pocket.overlay" サービス、GPU 版の描画部、QuickJS-NG の同梱) は、エンジン共通部
+**kzpocket** (`kzpocket::PocketView`、既定では `krkrz_dev` と同じ階層の `kzpocket`) に切り出してある (2026-12-10)。
+jsengine など他のエンジンも同じ kzpocket を使う。このプラグインが持つのは吉里吉里Z 固有の部分だけ。
+
 | 場所 | 中身 |
 |---|---|
-| `main.cpp` | `PocketUI` クラス。ホストフック、表示出力、入力、TJS とのチャネル (service op 30/31/32)、自前レンダラー |
-| `PocketText.*` | 文字の計測・折り返し・描画 (glyphware 経由)。シェイピング結果とグリフ画像をキャッシュする。配置 (`LayoutRun`) は CPU 版と GPU 版で共通 |
-| `PocketGpu.*` | GPU 版の描画部。DrawList を kzgpu の 2D メッシュ描画 (純 C の関数表 `kzgpu_host_api` の `drawMesh2D`) へ直す。吉里吉里に依存しない |
-| `PocketGlyphSource.h` | GPU 版の描画部が文字のグリフを受け取る口 (吉里吉里では `PocketText` が実装) |
-| `kzgpu_c/` | kzgpu の純 C ヘッダー (`kzgpu_host_api.h` / `kzgpu_mesh2d.h`) の写し。本体のビルドから `KRKRZ_KZGPU_DIR` が来ればそちらを使う |
-| `pocket_text_provider.h` | PocketJS アーカイブに足した C 関数 `pocket_runtime_set_text_provider` の宣言 |
+| `main.cpp` | `PocketUI` クラス (TJS)。`.pkb` をストレージから読む、flush された矩形をレイヤへ写す、ログ、GPU 版の関数表 (`TVPGpuGetHostApi`) |
+| `PocketText.*` | 文字の計測・折り返し・配置 (glyphware 経由)。kzpocket の `TextSource` を実装する。シェイピング結果とグリフ画像をキャッシュする |
+| `PocketUtf.h` | UTF-8 と `ttstr` の変換 (中身は kzpocket の `Utf.h`) |
 | `host/pocket.host.json` | 吉里吉里を PocketJS の「ホスト」として宣言する契約。`host/export/` はそこから生成した C ヘッダ |
 | `sample/hello`, `sample/nihongo` | UI のサンプル。`bun <pocketjs>/tools/pocket.ts compile` で `.pkb` を作る |
-| `external/quickjs-ng/` | QuickJS-NG 0.16.2 (MIT) |
 | `testdata/` | 起動確認用の `startup.tjs` (`-pkb=nihongo.pkb` でサンプルを切り替える)。`-gpu=yes` で GPU 版の確認 `gpu.tjs` を読む |
 
 ### 描画の流れ
 
 1. PocketJS の Rust コアがレイアウトし、描画命令列 (DrawList) を出す
 2. 文字は計測器を入れてあるので、焼き込みアトラスの GLYPH_RUN ではなく **TEXT_RUN** (UTF-8 の文字列そのもの) として出てくる
-3. 自前レンダラーが damage 矩形ごとに命令列を再生する。TEXT_RUN は glyphware で描き、
+3. kzpocket のレンダラーが damage 矩形ごとに命令列を再生する。TEXT_RUN は glyphware の配置で描き、
    それ以外 (矩形・角丸・グラデーション・画像) は SDK のソフトウェアラスタ (`pocket_raster_draw_op`) に任せる
 4. 書き換わった矩形だけをレイヤへ写して `Layer.update` する
 
@@ -60,9 +61,9 @@ while ((line = ui.receive()) !== void) { /* UI からのコマンド (JSON) */ }
 本体が GPU モード (`KRKRZ_CANVAS_GPU`、SDL_GPU) のとき、同じ DrawList を本体の 2D メッシュ描画
 (`src/core/doc/CanvasGPU.md` の «2D メッシュの描画») で Canvas へ描ける。
 
-描画部 (`PocketGpu`) は SDL_GPU 共通部 kzgpu の純 C 関数表 `kzgpu_host_api` だけを相手にする (2026-12-10 から)。
-吉里吉里では表を `TVPGpuGetHostApi()` で受け取り、文字は `PocketGlyphSource` を実装した `PocketText` (glyphware) で
-並べる。jsengine など kzgpu を使う他のエンジンでも、表とグリフの口を渡せば同じ描画部が動く (kzpocket として切り出す前提)。
+描画部 (kzpocket の `PocketGpu`) は SDL_GPU 共通部 kzgpu の純 C 関数表 `kzgpu_host_api` だけを相手にする。
+吉里吉里では表を `TVPGpuGetHostApi()` で受け取り、文字は `PocketText` (glyphware。kzpocket の `TextSource`) で
+並べる。jsengine など kzgpu を使う他のエンジンでも、表と文字の口を渡せば同じ描画部が動く。
 プラグインはシェーダーもパイプラインも持たず、SDL3 もリンクしない。GPU モードでない本体では何もしない
 (`drawGPU` は false) ので、同じ DLL がどちらの本体でも動く。
 
@@ -100,7 +101,7 @@ PocketUI.isGpuAvailable();    // GPU モードの本体か
 | 1 tick の平均 (CPU のラスタを動かさない構成) | hello 0.16 ms / 日本語 0.18 ms (CPU 版は 0.65 / 0.86 ms) |
 | `drawGPU` の平均 (頂点の組み立て込み) | hello 0.08 ms / 日本語 0.21 ms |
 
-関数表経由に替えたあと (2026-12-10) も、等倍の CPU 版との画素比較 (hello / 日本語 x 3 場面) と 2 倍の Vulkan・D3D12 比較は
+関数表経由に替えたあと、kzpocket へ切り出したあと (どちらも 2026-12-10) も、等倍の CPU 版との画素比較 (hello / 日本語 x 3 場面) と 2 倍の Vulkan・D3D12 比較は
 完全一致、毎フレーム描画は失敗 0。日本語サンプルの `received` は 1 件で FAIL と出るが、替える前のコードでも同じ (描画とは別の、
 試験のボタン押下位置の問題)。
 
@@ -123,7 +124,9 @@ bun tools/pocket.ts sdk build --triple x86_64-pc-windows-msvc --toolchain 1.98.1
     --out .pocket-build/validation/sdk/win64-text
 ```
 
-プラグイン本体は通常のプラグインと同じく `krkrz_plugin()` で作る (`KRKRPOCKET_SDK_DIR` で SDK の場所を変えられる)。
+プラグイン本体は通常のプラグインと同じく `krkrz_plugin()` で作る (`KRKRPOCKET_SDK_DIR` で SDK の場所、
+`KRKRPOCKET_KZPOCKET_DIR` で kzpocket の場所を変えられる)。kzpocket は `add_subdirectory` で取り込み、
+QuickJS-NG・PocketJS ゲスト・Rust アーカイブもそちらで作る。
 umbrella の `TVP_PLUGINS` にはまだ入れていない。
 
 ## 確認結果 (Windows x64 / SDL3 ビルド)
@@ -143,7 +146,7 @@ umbrella の `TVP_PLUGINS` にはまだ入れていない。
 - アーカイブは C ライブラリの名前 (`memcpy` / `strlen` / `wcslen` / `sin` など) を弱シンボルで持っている。
   本体へ静的に組み込むと本体全体がこちらを使ってしまい、特に `wcslen` は wchar_t = 4 byte 前提なので、
   wchar_t が 2 byte の機種では本体の文字列の長さがすべて狂う (PS5 でログが途中で切れ、起動時に例外になった)。
-  MSVC 以外では `CMakeLists.txt` が objcopy の `--localize-symbols` でこれらの名前をアーカイブの中に閉じ込める
+  MSVC 以外では kzpocket の `CMakeLists.txt` が objcopy の `--localize-symbols` でこれらの名前をアーカイブの中に閉じ込める
 - aarch64 (PIC) と x86_64 (ハードフロート、PIC) のカスタムターゲット JSON を用意し、nightly の
   `-Zbuild-std=core,alloc` でアーカイブを作れた。**文字拡張を入れたアーカイブもこの 2 種でビルドできた**
 - QuickJS-NG と C ゲストを含めた最小起動プログラム (60 tick 回す) が、各機種の SDK でリンクまで通った
@@ -154,7 +157,7 @@ umbrella の `TVP_PLUGINS` にはまだ入れていない。
 - **PS5 の実機で動作を確認** (2026-12-10、上の名前の閉じ込めを入れてから): 日本語サンプルを自動操作で動かし、
   TJS との往復を確認。1 tick 平均 1.1 ms
 - Switch 2 は未確認 (本体の OpenGL の初期化がこのプラグインと関係なく失敗したため。Vulkan 版で確認する予定)
-- GPU 版の描画部は、本体が 2D メッシュ描画 (`TVP_HAS_GPU_MESH2D_API`) を持たないときはビルドから外れる
+- GPU 版は、本体が 2D メッシュ描画 (`TVP_HAS_GPU_MESH2D_API`) を持たないときは使わない (描画部自体は kzpocket に入っている)
 - 気になる点:
   - 既製の `aarch64-unknown-none` の core は非 PIC なので使えない (build-std が要る = nightly 固定)
   - ポインタ認証 (PAC) を有効にする機種では C 側だけ有効で Rust 側は無効のまま (リンクは通る)

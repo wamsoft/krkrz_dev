@@ -3,7 +3,7 @@
 #pragma once
 
 #include "tp_stub.h"
-#include "PocketGlyphSource.h"
+#include <kzpocket/TextSource.h>
 #include <cstdint>
 #include <string>
 #include <unordered_map>
@@ -12,20 +12,16 @@
 struct pocket_surface;
 struct pocket_draw_op;
 
-class PocketText : public PocketGlyphSource {
+class PocketText : public kzpocket::TextSource {
 public:
 	explicit PocketText(const ttstr &fontNames);
 	~PocketText();
 
-	// PocketJS のフォントスロット → ピクセルサイズ・太字
-	static void SlotStyle(uint32_t slot, int &px, bool &bold);
 
 	// 文字列 (改行を含みうる) の最大行幅と全体の高さ
-	void Measure(const std::string &utf8, uint32_t slot, float tracking, float lineHeight, float &w, float &h);
+	void Measure(const std::string &utf8, uint32_t slot, float tracking, float lineHeight, float &w, float &h) override;
 	// 折り返し位置 (UTF-16 単位、昇順)
-	void Wrap(const std::string &utf8, uint32_t slot, float maxWidth, std::vector<uint32_t> &breaks);
-	// TEXT_RUN / TEXT_RUN_XF を RGBA8888 の面へ描く。clip は物理 px の矩形 [x0,y0,x1,y1)
-	void Paint(const pocket_draw_op *op, pocket_surface *surface, const int clip[4]);
+	void Wrap(const std::string &utf8, uint32_t slot, float maxWidth, std::vector<uint32_t> &breaks) override;
 
 	// グリフ画像 (GRAY = 1 byte/px のカバレッジ、BGRA = 前乗算のカラー)
 	struct GlyphImage { int format = 0, left = 0, top = 0, width = 0, height = 0; std::vector<uint8_t> pixels; bool valid = false; };
@@ -34,8 +30,8 @@ public:
 	// TEXT_RUN / TEXT_RUN_XF を、scale 倍の物理 px でグリフの並びにする (TEXT_RUN_XF の変形は無視)。
 	// color は文字色 (ABGR)。命令が壊れていれば false
 	bool LayoutRun(const pocket_draw_op *op, float scale, std::vector<PlacedGlyph> &out, uint32_t &color);
-	// GPU 版の描画部 (PocketGpu) 向け: LayoutRun の結果を PocketGlyphSource の形にする
-	bool LayoutGlyphs(const pocket_draw_op *op, float scale, std::vector<PocketGlyphSource::Glyph> &out, uint32_t &color) override;
+	// kzpocket (CPU 版・GPU 版の文字描画) 向け: LayoutRun の結果を TextSource の形にする
+	bool LayoutGlyphs(const pocket_draw_op *op, float scale, std::vector<kzpocket::TextSource::Glyph> &out, uint32_t &color) override;
 
 private:
 	struct Glyph { uint32_t gid; int face; float x, y, advance; uint32_t cluster; };
