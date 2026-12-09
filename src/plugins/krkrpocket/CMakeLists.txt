@@ -96,6 +96,13 @@ krkrz_plugin(krkrpocket
 		main.cpp PocketText.cpp PocketGpu.cpp
 )
 target_include_directories(krkrpocket PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/host/export)
+# kzgpu の純 C ヘッダー (関数表 kzgpu_host_api と 2D メッシュの構造体)。本体と同じ kzgpu があればそれを、
+# 無ければ写し (kzgpu_c/。kzgpu の include/kzgpu から写したもの。元が変わったら写し直す) を使う
+if (DEFINED KRKRZ_KZGPU_DIR AND EXISTS "${KRKRZ_KZGPU_DIR}/include/kzgpu/kzgpu_host_api.h")
+	target_include_directories(krkrpocket PRIVATE ${KRKRZ_KZGPU_DIR}/include/kzgpu)
+else ()
+	target_include_directories(krkrpocket PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/kzgpu_c)
+endif ()
 target_link_libraries(krkrpocket PRIVATE krkrpocket_guest)
 if (WIN32)
 	# Rust (no_std) アーカイブが参照する Windows のシステムライブラリ

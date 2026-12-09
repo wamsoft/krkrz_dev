@@ -3,6 +3,7 @@
 #pragma once
 
 #include "tp_stub.h"
+#include "PocketGlyphSource.h"
 #include <cstdint>
 #include <string>
 #include <unordered_map>
@@ -11,7 +12,7 @@
 struct pocket_surface;
 struct pocket_draw_op;
 
-class PocketText {
+class PocketText : public PocketGlyphSource {
 public:
 	explicit PocketText(const ttstr &fontNames);
 	~PocketText();
@@ -33,6 +34,8 @@ public:
 	// TEXT_RUN / TEXT_RUN_XF を、scale 倍の物理 px でグリフの並びにする (TEXT_RUN_XF の変形は無視)。
 	// color は文字色 (ABGR)。命令が壊れていれば false
 	bool LayoutRun(const pocket_draw_op *op, float scale, std::vector<PlacedGlyph> &out, uint32_t &color);
+	// GPU 版の描画部 (PocketGpu) 向け: LayoutRun の結果を PocketGlyphSource の形にする
+	bool LayoutGlyphs(const pocket_draw_op *op, float scale, std::vector<PocketGlyphSource::Glyph> &out, uint32_t &color) override;
 
 private:
 	struct Glyph { uint32_t gid; int face; float x, y, advance; uint32_t cluster; };
@@ -43,6 +46,7 @@ private:
 	std::unordered_map<std::string, Line> cache;
 	// グリフ画像のキャッシュ (キー = face 番号, gid, px, bold)。glyphware の Buffer は次の取得で無効になるので複製して持つ
 	std::unordered_map<uint64_t, GlyphImage> glyphCache;
+	std::vector<PlacedGlyph> placedTmp;   // LayoutGlyphs の作業用
 	const GlyphImage &GetGlyph(int face, uint32_t gid, int px, bool bold, uint64_t &key);
 
 	void Shape(const std::string &utf8line, int px, Line &out);

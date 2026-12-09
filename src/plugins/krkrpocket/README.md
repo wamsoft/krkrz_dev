@@ -38,7 +38,9 @@ while ((line = ui.receive()) !== void) { /* UI からのコマンド (JSON) */ }
 |---|---|
 | `main.cpp` | `PocketUI` クラス。ホストフック、表示出力、入力、TJS とのチャネル (service op 30/31/32)、自前レンダラー |
 | `PocketText.*` | 文字の計測・折り返し・描画 (glyphware 経由)。シェイピング結果とグリフ画像をキャッシュする。配置 (`LayoutRun`) は CPU 版と GPU 版で共通 |
-| `PocketGpu.*` | GPU 版の描画部。DrawList を本体の 2D メッシュ描画 (`TVPGpuDrawMesh2D`) へ直す |
+| `PocketGpu.*` | GPU 版の描画部。DrawList を kzgpu の 2D メッシュ描画 (純 C の関数表 `kzgpu_host_api` の `drawMesh2D`) へ直す。吉里吉里に依存しない |
+| `PocketGlyphSource.h` | GPU 版の描画部が文字のグリフを受け取る口 (吉里吉里では `PocketText` が実装) |
+| `kzgpu_c/` | kzgpu の純 C ヘッダー (`kzgpu_host_api.h` / `kzgpu_mesh2d.h`) の写し。本体のビルドから `KRKRZ_KZGPU_DIR` が来ればそちらを使う |
 | `pocket_text_provider.h` | PocketJS アーカイブに足した C 関数 `pocket_runtime_set_text_provider` の宣言 |
 | `host/pocket.host.json` | 吉里吉里を PocketJS の「ホスト」として宣言する契約。`host/export/` はそこから生成した C ヘッダ |
 | `sample/hello`, `sample/nihongo` | UI のサンプル。`bun <pocketjs>/tools/pocket.ts compile` で `.pkb` を作る |
@@ -56,7 +58,11 @@ while ((line = ui.receive()) !== void) { /* UI からのコマンド (JSON) */ }
 ## GPU 版の描画部
 
 本体が GPU モード (`KRKRZ_CANVAS_GPU`、SDL_GPU) のとき、同じ DrawList を本体の 2D メッシュ描画
-(`TVPGpuDrawMesh2D`、`src/core/doc/CanvasGPU.md` の «2D メッシュの描画») で Canvas へ描ける。
+(`src/core/doc/CanvasGPU.md` の «2D メッシュの描画») で Canvas へ描ける。
+
+描画部 (`PocketGpu`) は SDL_GPU 共通部 kzgpu の純 C 関数表 `kzgpu_host_api` だけを相手にする (2026-12-10 から)。
+吉里吉里では表を `TVPGpuGetHostApi()` で受け取り、文字は `PocketGlyphSource` を実装した `PocketText` (glyphware) で
+並べる。jsengine など kzgpu を使う他のエンジンでも、表とグリフの口を渡せば同じ描画部が動く (kzpocket として切り出す前提)。
 プラグインはシェーダーもパイプラインも持たず、SDL3 もリンクしない。GPU モードでない本体では何もしない
 (`drawGPU` は false) ので、同じ DLL がどちらの本体でも動く。
 
@@ -73,7 +79,7 @@ PocketUI.isGpuAvailable();    // GPU モードの本体か
 
 - 仕組み: レンダラーの `Render` で DrawList の命令を複製して持ち、使われている画像をテクスチャに載せる
   (DrawList と画像は `Render` の間しか借りられない)。`drawGPU` で命令を頂点にして 1 回の `TVPGpuDrawMesh2D` で描く。
-  命令列と倍率が前回と同じなら組み立て済みの頂点を使い回す
+  命令列と倍率が前回と同じなら組み立て済みの頂点を使い回す (描く呼び出しは表の `drawMesh2D` 1 回)
 - 命令の対応: RECT / GRAD_RECT / TRI は頂点色の三角形、TEX_QUAD / TEX_TRI は画像のテクスチャ (PSM の
   5650 / 4444 / 8888 / T8 は載せるときに RGBA へ展開)、SCISSOR は各命令の clip を描画項目の矩形クリップに
   する。同じテクスチャ・同じクリップの命令は 1 つの描画項目にまとめる (hello で 14 項目・368 頂点、日本語で 17 項目・996 頂点)
@@ -93,6 +99,10 @@ PocketUI.isGpuAvailable();    // GPU モードの本体か
 | 画面への毎フレーム描画 (DrawDevice の onDraw、2 倍、400 フレーム) | 失敗 0 |
 | 1 tick の平均 (CPU のラスタを動かさない構成) | hello 0.16 ms / 日本語 0.18 ms (CPU 版は 0.65 / 0.86 ms) |
 | `drawGPU` の平均 (頂点の組み立て込み) | hello 0.08 ms / 日本語 0.21 ms |
+
+関数表経由に替えたあと (2026-12-10) も、等倍の CPU 版との画素比較 (hello / 日本語 x 3 場面) と 2 倍の Vulkan・D3D12 比較は
+完全一致、毎フレーム描画は失敗 0。日本語サンプルの `received` は 1 件で FAIL と出るが、替える前のコードでも同じ (描画とは別の、
+試験のボタン押下位置の問題)。
 
 GPU 版は、layer に null を渡したときか `ui.gpuRecord = true` にしたときだけ動く (既定は CPU 版だけ)。
 

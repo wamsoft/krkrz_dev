@@ -1,7 +1,4 @@
 #include "PocketGpu.h"
-#include "PocketText.h"
-
-#ifdef TVP_HAS_GPU_MESH2D_API
 
 #include <pocket/runtime.h>
 #include <pocket/spec.h>
@@ -23,14 +20,16 @@ static inline int16_t XY_Y(uint32_t w) { return (int16_t)(w >> 16); }
 static inline uint16_t WH_W(uint32_t w) { return (uint16_t)(w & 0xffff); }
 static inline uint16_t WH_H(uint32_t w) { return (uint16_t)(w >> 16); }
 
-PocketGpu::PocketGpu(PocketText *t) : text(t) {}
+PocketGpu::PocketGpu(const kzgpu_host_api *a, PocketGlyphSource *g) : api(a), glyphs(g) {}
 
 PocketGpu::~PocketGpu() {
-	for (auto &kv : textures) if (kv.second.tex) TVPGpuReleaseMesh2DTexture(kv.second.tex);
-	if (atlas) TVPGpuReleaseMesh2DTexture(atlas);
+	for (auto &kv : textures) if (kv.second.tex) api->releaseMesh2DTexture(kv.second.tex);
+	if (atlas) api->releaseMesh2DTexture(atlas);
 }
 
-bool PocketGpu::Available() { return TVPGpuGetDevice() != nullptr; }
+bool PocketGpu::Usable(const kzgpu_host_api *a) {
+	return a && a->size >= sizeof(kzgpu_host_api) && a->version >= KZGPU_HOST_API_VERSION && a->getDevice() != nullptr;
+}
 
 // ---------------------------------------------------------------------------
 // 記録 (Render の中)
@@ -55,7 +54,6 @@ int32_t PocketGpu::RecordOp(void *context, const pocket_draw_op *op) {
 }
 
 void PocketGpu::Record(const pocket_frame_input *frame) {
-	if (!Available()) return;
 	words.clear();
 	ops.clear();
 	for (auto &kv : textures) kv.second.used = false;
@@ -64,7 +62,7 @@ void PocketGpu::Record(const pocket_frame_input *frame) {
 	// 使われなくなった画像を手放す (ハンドルは世代付きなので、再利用されても別のキーになる)
 	for (auto it = textures.begin(); it != textures.end();) {
 		if (!it->second.used) {
-			if (it->second.tex) TVPGpuReleaseMesh2DTexture(it->second.tex);
+			if (it->second.tex) api->releaseMesh2DTexture(it->second.tex);
 			it = textures.erase(it);
 		} else ++it;
 	}
@@ -114,10 +112,10 @@ void PocketGpu::SyncTexture(const pocket_render_resources *res, int32_t handle) 
 			break;
 		}
 	}
-	if (t.tex && (t.width != w || t.height != h)) { TVPGpuReleaseMesh2DTexture(t.tex); t.tex = nullptr; }
-	if (!t.tex) t.tex = TVPGpuCreateMesh2DTexture(w, h, 0);
+	if (t.tex && (t.width != w || t.height != h)) { api->releaseMesh2DTexture(t.tex); t.tex = nullptr; }
+	if (!t.tex) t.tex = api->createMesh2DTexture(w, h, 0);
 	if (!t.tex) return;
-	TVPGpuUpdateMesh2DTexture(t.tex, 0, 0, w, h, rgba.data(), (tjs_int)(w * 4), TVP_MESH2D_PIXEL_RGBA);
+	api->updateMesh2DTexture(t.tex, 0, 0, w, h, rgba.data(), (int32_t)(w * 4), KZGPU_MESH2D_PIXEL_RGBA);
 	t.width = w; t.height = h;
 	t.hasRevision = hasRev;
 	t.revision = hasRev ? rev : generation + 1;
@@ -132,12 +130,11 @@ void PocketGpu::AtlasReset() {
 	atlasFull = false;
 }
 
-const PocketGpu::AtlasEntry *PocketGpu::AtlasGet(uint64_t key, const void *glyphImage) {
-	auto hit = atlasMap.find(key);
+const PocketGpu::AtlasEntry *PocketGpu::AtlasGet(const PocketGlyphSource::Glyph &img) {
+	auto hit = atlasMap.find(img.key);
 	if (hit != atlasMap.end()) return &hit->second;
-	const PocketText::GlyphImage &img = *(const PocketText::GlyphImage *)glyphImage;
 	if (!atlas) {
-		atlas = TVPGpuCreateMesh2DTexture(ATLAS_SIZE, ATLAS_SIZE, 0);
+		atlas = api->createMesh2DTexture(ATLAS_SIZE, ATLAS_SIZE, 0);
 		if (!atlas) return nullptr;
 	}
 	// 1px の隙間を空けて棚に詰める (線形補間で隣のグリフを拾わないように)
@@ -152,7 +149,7 @@ const PocketGpu::AtlasEntry *PocketGpu::AtlasGet(uint64_t key, const void *glyph
 	std::vector<uint8_t> bgra((size_t)img.width * img.height * 4);
 	for (size_t i = 0, n = (size_t)img.width * img.height; i < n; i++) {
 		uint8_t *d = &bgra[i * 4];
-		if (img.format == TVP_FONT_BITMAP_BGRA) {
+		if (img.color) {
 			// カラー絵文字は α 掛け済みで来るので外す (2D メッシュは «そのままの α» で合成する)
 			const uint8_t *s = &img.pixels[i * 4];
 			uint32_t a = s[3];
@@ -164,8 +161,8 @@ const PocketGpu::AtlasEntry *PocketGpu::AtlasGet(uint64_t key, const void *glyph
 			d[3] = img.pixels[i];
 		}
 	}
-	TVPGpuUpdateMesh2DTexture(atlas, e.x, e.y, img.width, img.height, bgra.data(), img.width * 4, TVP_MESH2D_PIXEL_BGRA);
-	return &(atlasMap[key] = e);
+	api->updateMesh2DTexture(atlas, e.x, e.y, img.width, img.height, bgra.data(), img.width * 4, KZGPU_MESH2D_PIXEL_BGRA);
+	return &(atlasMap[img.key] = e);
 }
 
 // ---------------------------------------------------------------------------
@@ -173,15 +170,15 @@ const PocketGpu::AtlasEntry *PocketGpu::AtlasGet(uint64_t key, const void *glyph
 
 void PocketGpu::BeginItem(void *tex, const float clip[4]) {
 	if (!items.empty()) {
-		tTVPGpuMesh2DItem &last = items.back();
+		kzgpu_mesh2d_item &last = items.back();
 		if (last.texture == tex && !memcmp(last.clip, clip, sizeof(float) * 4)) return;
 	}
-	tTVPGpuMesh2DItem it{};
-	it.type = TVP_MESH2D_ITEM_DRAW;
-	it.flags = TVP_MESH2D_FLAG_CLIP;
+	kzgpu_mesh2d_item it{};
+	it.type = KZGPU_MESH2D_ITEM_DRAW;
+	it.flags = KZGPU_MESH2D_FLAG_CLIP;
 	it.texture = tex;
-	it.blend = TVP_MESH2D_BLEND_ALPHA;
-	it.stencil = TVP_MESH2D_STENCIL_NONE;
+	it.blend = KZGPU_MESH2D_BLEND_ALPHA;
+	it.stencil = KZGPU_MESH2D_STENCIL_NONE;
 	it.firstIndex = (uint32_t)indices.size();
 	it.colorScale = 1.0f;
 	it.alphaMul = 1.0f;
@@ -233,7 +230,7 @@ bool PocketGpu::Build(float s, uint32_t width, uint32_t height) {
 		Quad(p, zeroUV, c);
 	}
 
-	std::vector<PocketText::PlacedGlyph> placed;
+	std::vector<PocketGlyphSource::Glyph> placed;
 	for (const RecOp &r : ops) {
 		const uint32_t *w = &words[r.start];
 		const float clip[4] = { r.clip[0] * s, r.clip[1] * s, r.clip[2] * s, r.clip[3] * s };
@@ -300,13 +297,13 @@ bool PocketGpu::Build(float s, uint32_t width, uint32_t height) {
 		case POCKET_DRAW_OP_TEXT_RUN_XF: {
 			pocket_draw_op op{ sizeof(pocket_draw_op), w, r.count, nullptr, 1 };
 			uint32_t color;
-			if (!text->LayoutRun(&op, s, placed, color)) break;
+			if (!glyphs->LayoutGlyphs(&op, s, placed, color)) break;
 			bool xf = w[0] == POCKET_DRAW_OP_TEXT_RUN_XF && r.count >= 12;
 			float ox = F32(w[2]) * s, oy = F32(w[3]) * s;
 			float ma = 1, mb = 0, mc = 0, md = 1;
 			if (xf) { ma = F32(w[8]); mb = F32(w[9]); mc = F32(w[10]); md = F32(w[11]); }
 			for (const auto &g : placed) {
-				const AtlasEntry *e = AtlasGet(g.key, g.img);
+				const AtlasEntry *e = AtlasGet(g);
 				if (!e) { lastSkipped++; continue; }
 				BeginItem(atlas, clip);
 				float gx0 = (float)g.x, gy0 = (float)g.y, gx1 = gx0 + e->w, gy1 = gy0 + e->h;
@@ -322,7 +319,7 @@ bool PocketGpu::Build(float s, uint32_t width, uint32_t height) {
 				float u0 = e->x * inv, v0 = e->y * inv, u1 = (e->x + e->w) * inv, v1 = (e->y + e->h) * inv;
 				const float uv[8] = { u0, v0, u1, v0, u0, v1, u1, v1 };
 				// カラー絵文字は文字色の α だけ掛ける (CPU 版と同じ)
-				uint32_t c0 = g.img->format == TVP_FONT_BITMAP_BGRA ? (color | 0x00ffffff) : color;
+				uint32_t c0 = g.color ? (color | 0x00ffffff) : color;
 				const uint32_t c[4] = { c0, c0, c0, c0 };
 				Quad(p, uv, c);
 			}
@@ -338,7 +335,6 @@ bool PocketGpu::Build(float s, uint32_t width, uint32_t height) {
 }
 
 bool PocketGpu::Draw(float x, float y, float scale, uint32_t width, uint32_t height) {
-	if (!Available()) return false;
 	if (scale <= 0) scale = 1;
 	if (builtGeneration != generation || builtScale != scale) {
 		Build(scale, width, height);
@@ -354,22 +350,20 @@ bool PocketGpu::Draw(float x, float y, float scale, uint32_t width, uint32_t hei
 		builtScale = scale;
 	}
 
-	tTVPGpuMesh2DBatch batch{};
+	kzgpu_mesh2d_batch batch{};
 	batch.size = sizeof(batch);
-	batch.itemSize = sizeof(tTVPGpuMesh2DItem);
+	batch.itemSize = sizeof(kzgpu_mesh2d_item);
 	batch.matrix[0] = 1; batch.matrix[1] = 0; batch.matrix[2] = 0; batch.matrix[3] = 1; batch.matrix[4] = x; batch.matrix[5] = y;
 	batch.opacity = 1.0f;
 	batch.positions = positions.data();
 	batch.texCoords = texCoords.data();
 	batch.colors = colors.data();
-	batch.vertexCount = (tjs_uint32)(positions.size() / 2);
+	batch.vertexCount = (uint32_t)(positions.size() / 2);
 	batch.indices = indices.data();
-	batch.indexCount = (tjs_uint32)indices.size();
+	batch.indexCount = (uint32_t)indices.size();
 	batch.items = drawItems.data();
-	batch.itemCount = (tjs_uint32)drawItems.size();
+	batch.itemCount = (uint32_t)drawItems.size();
 	lastItems = batch.itemCount;
 	lastVertices = batch.vertexCount;
-	return TVPGpuDrawMesh2D(&batch);
+	return api->drawMesh2D(&batch) != 0;
 }
-
-#endif // TVP_HAS_GPU_MESH2D_API

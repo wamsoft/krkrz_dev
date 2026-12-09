@@ -36,6 +36,20 @@
 #include "pocket_profile.h"
 #include "pocket_text_provider.h"
 #include "PocketGpu.h"
+
+// 本体の GPU (kzgpu の純 C 関数表)。GPU モードでない本体、表の口が無い古い本体では nullptr
+static const kzgpu_host_api *PocketKrkrzGpuApi() {
+#ifdef TVP_HAS_GPU_MESH2D_API
+	try {
+		const kzgpu_host_api *api = (const kzgpu_host_api *)TVPGpuGetHostApi();
+		return PocketGpu::Usable(api) ? api : nullptr;
+	} catch (...) {
+		return nullptr;   // 古い本体 (TVPGpuGetHostApi が無い)
+	}
+#else
+	return nullptr;
+#endif
+}
 #include "PocketText.h"
 #include "PocketUtf.h"
 
@@ -130,8 +144,8 @@ public:
 		: layerObj(layer.Type() == tvtObject ? layer.AsObjectNoAddRef() : nullptr), width(POCKET_PROFILE_WIDTH), height(POCKET_PROFILE_HEIGHT),
 		  text(new PocketText(fontNames)) {
 		if (layerObj) layerObj->AddRef();
-		else if (!PocketGpu::Available()) TVPThrowExceptionMessage(TJS_W("PocketUI: layer object required (GPU mode not available)"));
-		else gpu.reset(new PocketGpu(text.get()));
+		else if (!(PocketKrkrzGpuApi() != nullptr)) TVPThrowExceptionMessage(TJS_W("PocketUI: layer object required (GPU mode not available)"));
+		else gpu.reset(new PocketGpu(PocketKrkrzGpuApi(), text.get()));
 		pixels.assign((size_t)width * height * 4, 0);
 		LoadPackage(storage);
 		Boot();
@@ -170,13 +184,13 @@ public:
 		if (!gpu) return false;
 		return gpu->Draw((float)x, (float)y, (float)scale, width, height);
 	}
-	static bool isGpuAvailable() { return PocketGpu::Available(); }
+	static bool isGpuAvailable() { return (PocketKrkrzGpuApi() != nullptr); }
 	// GPU 版へ命令を写すか (layer に null を渡したときは常に true)
 	bool getGpuRecord() const { return (bool)gpu; }
 	void setGpuRecord(bool on) {
 		if (on && !gpu) {
-			if (!PocketGpu::Available()) TVPThrowExceptionMessage(TJS_W("PocketUI: GPU mode not available"));
-			gpu.reset(new PocketGpu(text.get()));
+			if (!(PocketKrkrzGpuApi() != nullptr)) TVPThrowExceptionMessage(TJS_W("PocketUI: GPU mode not available"));
+			gpu.reset(new PocketGpu(PocketKrkrzGpuApi(), text.get()));
 		} else if (!on && gpu && layerObj) {
 			gpu.reset();
 		}

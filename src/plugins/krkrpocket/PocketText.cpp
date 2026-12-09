@@ -201,6 +201,16 @@ void PocketText::Wrap(const std::string &utf8, uint32_t slot, float maxWidth, st
 	}
 }
 
+bool PocketText::LayoutGlyphs(const pocket_draw_op *op, float scale, std::vector<PocketGlyphSource::Glyph> &out, uint32_t &color) {
+	out.clear();
+	if (!LayoutRun(op, scale, placedTmp, color)) return false;
+	out.reserve(placedTmp.size());
+	for (const PlacedGlyph &g : placedTmp) {
+		out.push_back(PocketGlyphSource::Glyph{ g.key, g.x, g.y, g.img->width, g.img->height, g.img->pixels.data(), g.img->format == TVP_FONT_BITMAP_BGRA });
+	}
+	return true;
+}
+
 bool PocketText::LayoutRun(const pocket_draw_op *op, float scale, std::vector<PlacedGlyph> &out, uint32_t &color) {
 	out.clear();
 	const uint32_t *w = op->words;
