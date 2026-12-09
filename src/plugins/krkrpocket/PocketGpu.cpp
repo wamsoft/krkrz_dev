@@ -1,6 +1,8 @@
 #include "PocketGpu.h"
 #include "PocketText.h"
 
+#ifdef TVP_HAS_GPU_MESH2D_API
+
 #include <pocket/runtime.h>
 #include <pocket/spec.h>
 
@@ -369,3 +371,5 @@ bool PocketGpu::Draw(float x, float y, float scale, uint32_t width, uint32_t hei
 	lastVertices = batch.vertexCount;
 	return TVPGpuDrawMesh2D(&batch);
 }
+
+#endif // TVP_HAS_GPU_MESH2D_API

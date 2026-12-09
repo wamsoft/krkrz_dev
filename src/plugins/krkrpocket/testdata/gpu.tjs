@@ -46,6 +46,7 @@ class GpuTestWindow extends Window {
 		cpuLayer.type = ltAlpha;
 		cpuLayer.visible = false;
 		ui = new PocketUI(gpuOnly ? null : cpuLayer, pkbName, "");
+		ui.gpuRecord = true;   // CPU 版 (layer) と並べて GPU 版も使う
 		Debug.message("OK : PocketUI created " + ui.width + "x" + ui.height);
 		gpuLayer = new Layer(this, base);
 		gpuLayer.setSize(ui.width, ui.height);

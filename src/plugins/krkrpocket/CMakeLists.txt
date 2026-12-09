@@ -48,6 +48,43 @@ add_library(krkrpocket_guest STATIC ${KRKRPOCKET_SDK_DIR}/src/guest-quickjs/gues
 target_include_directories(krkrpocket_guest PUBLIC
 	${KRKRPOCKET_SDK_DIR}/include ${KRKRPOCKET_SDK_DIR}/include/pocket ${KRKRPOCKET_SDK_DIR}/src/guest-quickjs)
 set_property(TARGET krkrpocket_guest PROPERTY C_STANDARD 11)
+# Rust の no_std アーカイブは compiler_builtins の C ライブラリ名 (memcpy / strlen / wcslen / sin など) を
+# 弱シンボルで持っている。本体へ静的にリンクすると共有ライブラリの libc より先にこちらが選ばれ、本体全体が
+# これを使ってしまう。特に wcslen は Rust 側が wchar_t = 4 byte 前提なので、wchar_t が 2 byte の機種では
+# 本体の文字列の長さがすべて狂う (PS5 で、ログが途中で切れ起動時に例外になった)。MSVC 以外では
+# これらの名前をアーカイブの中で局所化し、Rust 側も本体と同じシステムの libc を使うようにする
+if (NOT MSVC)
+	set(_POCKET_OBJCOPY "${CMAKE_OBJCOPY}")
+	if (NOT _POCKET_OBJCOPY)
+		get_filename_component(_CC_DIR "${CMAKE_C_COMPILER}" DIRECTORY)
+		find_program(_POCKET_OBJCOPY NAMES llvm-objcopy objcopy HINTS "${_CC_DIR}")
+	endif ()
+	if (_POCKET_OBJCOPY)
+		set(_POCKET_LIBC_NAMES
+			memcpy memmove memset memcmp bcmp strlen wcslen acos acosf acosh acoshf asin
+			asinf asinh asinhf atan atan2 atan2f atanf cbrt cbrtf ceil ceilf copysign
+			copysignf cos cosf cosh coshf erf erfc erfcf erff exp exp2 exp2f
+			expf expm1 expm1f fabs fabsf fdim fdimf floor floorf fma fmaf fmax
+			fmaxf fmin fminf fmod fmodf hypot hypotf ilogb ilogbf ldexp ldexpf log
+			log10 log10f log1p log1pf log2 log2f logf pow powf rint rintf round
+			roundf scalbn scalbnf sin sinf sinh sinhf sqrt sqrtf tan tanf tanh
+			tanhf tgamma tgammaf trunc truncf
+		)
+		set(_POCKET_LOCALIZE_FILE "${CMAKE_CURRENT_BINARY_DIR}/pocket_localize_symbols.txt")
+		string(REPLACE ";" "\n" _POCKET_LIBC_LINES "${_POCKET_LIBC_NAMES}")
+		file(WRITE "${_POCKET_LOCALIZE_FILE}" "${_POCKET_LIBC_LINES}\n")
+		set(_POCKET_LIB_LOCAL "${CMAKE_CURRENT_BINARY_DIR}/libpocket_runtime_local.a")
+		add_custom_command(OUTPUT "${_POCKET_LIB_LOCAL}"
+			COMMAND "${_POCKET_OBJCOPY}" "--localize-symbols=${_POCKET_LOCALIZE_FILE}" "${_POCKET_LIB}" "${_POCKET_LIB_LOCAL}"
+			DEPENDS "${_POCKET_LIB}" "${_POCKET_LOCALIZE_FILE}"
+			COMMENT "krkrpocket: localizing libc names in the PocketJS runtime archive")
+		add_custom_target(krkrpocket_runtime_local DEPENDS "${_POCKET_LIB_LOCAL}")
+		add_dependencies(krkrpocket_guest krkrpocket_runtime_local)
+		set(_POCKET_LIB "${_POCKET_LIB_LOCAL}")
+	else ()
+		message(WARNING "krkrpocket: objcopy not found; libc names in the PocketJS archive stay global")
+	endif ()
+endif ()
 target_link_libraries(krkrpocket_guest PUBLIC krkrpocket_quickjs ${_POCKET_LIB})
 if (MSVC)
 	target_compile_options(krkrpocket_guest PRIVATE /experimental:c11atomics)

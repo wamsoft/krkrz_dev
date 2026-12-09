@@ -94,6 +94,8 @@ PocketUI.isGpuAvailable();    // GPU モードの本体か
 | 1 tick の平均 (CPU のラスタを動かさない構成) | hello 0.16 ms / 日本語 0.18 ms (CPU 版は 0.65 / 0.86 ms) |
 | `drawGPU` の平均 (頂点の組み立て込み) | hello 0.08 ms / 日本語 0.21 ms |
 
+GPU 版は、layer に null を渡したときか `ui.gpuRecord = true` にしたときだけ動く (既定は CPU 版だけ)。
+
 GPU 版の残り: 家庭用ゲーム機の GPU モードでの確認、透過 UI (背景の黒を描かない選択)、アトラスが溢れたときの扱い
 (今は空にして組み立て直すだけ)、core の `rasterDensity` を描く倍率に合わせて角丸・画像も高解像度にすること。
 
@@ -127,15 +129,22 @@ umbrella の `TVP_PLUGINS` にはまだ入れていない。
 
 ## 家庭用ゲーム機向けビルドの見通し
 
-- PocketJS の Rust アーカイブは no_std / panic=abort で、外部に要求するのはホストフック 6 個だけ
-  (memcpy 等は弱シンボル)。OS への依存は無い
+- PocketJS の Rust アーカイブは no_std / panic=abort で、外部に要求するのはホストフック 6 個だけ。OS への依存は無い
+- アーカイブは C ライブラリの名前 (`memcpy` / `strlen` / `wcslen` / `sin` など) を弱シンボルで持っている。
+  本体へ静的に組み込むと本体全体がこちらを使ってしまい、特に `wcslen` は wchar_t = 4 byte 前提なので、
+  wchar_t が 2 byte の機種では本体の文字列の長さがすべて狂う (PS5 でログが途中で切れ、起動時に例外になった)。
+  MSVC 以外では `CMakeLists.txt` が objcopy の `--localize-symbols` でこれらの名前をアーカイブの中に閉じ込める
 - aarch64 (PIC) と x86_64 (ハードフロート、PIC) のカスタムターゲット JSON を用意し、nightly の
   `-Zbuild-std=core,alloc` でアーカイブを作れた。**文字拡張を入れたアーカイブもこの 2 種でビルドできた**
 - QuickJS-NG と C ゲストを含めた最小起動プログラム (60 tick 回す) が、各機種の SDK でリンクまで通った
 - プラグイン本体も家庭用ゲーム機の本体へ静的プラグインとして組み込めるようにしてある
   (メモリ確保は `aligned_alloc`、C++ 規格は親の指定に従う、QuickJS-NG の `cutils.h` に PS5 用の分岐を 1 か所追加)
 - **Switch の実機で動作を確認** (2026-12-10): 日本語の表示・折り返し・禁則、パッド操作、TJS との往復。
-  1 tick 平均 3.7 ms。PS5 / Switch 2 は本体ごとのビルド・リンクまで (実機実行は未確認)
+  1 tick 平均 3.7 ms
+- **PS5 の実機で動作を確認** (2026-12-10、上の名前の閉じ込めを入れてから): 日本語サンプルを自動操作で動かし、
+  TJS との往復を確認。1 tick 平均 1.1 ms
+- Switch 2 は未確認 (本体の OpenGL の初期化がこのプラグインと関係なく失敗したため。Vulkan 版で確認する予定)
+- GPU 版の描画部は、本体が 2D メッシュ描画 (`TVP_HAS_GPU_MESH2D_API`) を持たないときはビルドから外れる
 - 気になる点:
   - 既製の `aarch64-unknown-none` の core は非 PIC なので使えない (build-std が要る = nightly 固定)
   - ポインタ認証 (PAC) を有効にする機種では C 側だけ有効で Rust 側は無効のまま (リンクは通る)

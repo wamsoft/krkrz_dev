@@ -18,6 +18,7 @@ struct pocket_draw_op;
 struct pocket_render_resources;
 class PocketText;
 
+#ifdef TVP_HAS_GPU_MESH2D_API
 class PocketGpu {
 public:
 	explicit PocketGpu(PocketText *text);
@@ -69,3 +70,14 @@ private:
 	void Tri(const float p[6], const float uv[6], const uint32_t c[3]);
 	bool Build(float scale, uint32_t width, uint32_t height);
 };
+#else
+// 2D メッシュ描画 (TVPGpuDrawMesh2D) を持たない本体向け。GPU 版は使えないので常に何もしない
+class PocketGpu {
+public:
+	explicit PocketGpu(PocketText *) {}
+	static bool Available() { return false; }
+	void Record(const pocket_frame_input *) {}
+	bool Draw(float, float, float, uint32_t, uint32_t) { return false; }
+	uint32_t lastItems = 0, lastVertices = 0, lastSkipped = 0;
+};
+#endif

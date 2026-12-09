@@ -22,9 +22,12 @@
 //   invalidate ui;
 //
 // GPU モード (本体が KRKRZ_CANVAS_GPU のビルド。SDL_GPU) では、DrawList を 2D メッシュとして Canvas へ描ける:
-//   var ui = new PocketUI(null, "hello.pkb", "");  // layer に null を渡すと CPU のラスタは動かさない
+//   var ui = new PocketUI(null, "hello.pkb", "");  // layer に null を渡すと CPU のラスタは動かさず GPU 版だけで描く
+//   ui.gpuRecord = true;                           // layer を渡したうえで GPU 版も使うとき (作った直後、最初の tick より前に)
 //   ui.drawGPU(x, y, scale);                       // Canvas の描画中 (DrawDevice の onDraw) に呼ぶ。scale 倍で描く
 //   PocketUI.isGpuAvailable()                      // GPU モードの本体か
+// GPU 版は本体の 2D メッシュ描画 (TVPGpuDrawMesh2D) を使うので、それを持たない本体では使えない。
+// そのため GPU 版は明示したときだけ動かす (既定は CPU 版だけ)
 
 #include "ncbind.hpp"
 
@@ -128,7 +131,7 @@ public:
 		  text(new PocketText(fontNames)) {
 		if (layerObj) layerObj->AddRef();
 		else if (!PocketGpu::Available()) TVPThrowExceptionMessage(TJS_W("PocketUI: layer object required (GPU mode not available)"));
-		if (PocketGpu::Available()) gpu.reset(new PocketGpu(text.get()));
+		else gpu.reset(new PocketGpu(text.get()));
 		pixels.assign((size_t)width * height * 4, 0);
 		LoadPackage(storage);
 		Boot();
@@ -168,6 +171,16 @@ public:
 		return gpu->Draw((float)x, (float)y, (float)scale, width, height);
 	}
 	static bool isGpuAvailable() { return PocketGpu::Available(); }
+	// GPU 版へ命令を写すか (layer に null を渡したときは常に true)
+	bool getGpuRecord() const { return (bool)gpu; }
+	void setGpuRecord(bool on) {
+		if (on && !gpu) {
+			if (!PocketGpu::Available()) TVPThrowExceptionMessage(TJS_W("PocketUI: GPU mode not available"));
+			gpu.reset(new PocketGpu(text.get()));
+		} else if (!on && gpu && layerObj) {
+			gpu.reset();
+		}
+	}
 	// 直近の drawGPU の描画項目数・頂点数・描かなかった命令の数
 	tjs_int getGpuItems() const { return gpu ? (tjs_int)gpu->lastItems : 0; }
 	tjs_int getGpuVertices() const { return gpu ? (tjs_int)gpu->lastVertices : 0; }
@@ -245,7 +258,11 @@ private:
 	}
 	static int32_t Flush(void *self, const pocket_rect *regions, size_t count, uint64_t *token) {
 		PocketUI *ui = (PocketUI *)self;
-		for (size_t i = 0; i < count; i++) ui->CopyToLayer(regions[i]);
+		try {
+			for (size_t i = 0; i < count; i++) ui->CopyToLayer(regions[i]);
+		} catch (...) {
+			return POCKET_STATUS_FAILED; // Rust 側から呼ばれるので例外を外へ出さない
+		}
 		*token = ++ui->flushToken;
 		return POCKET_STATUS_OK;
 	}
@@ -280,12 +297,20 @@ private:
 
 	// ---- 文字の計測・折り返し (core のレイアウトから呼ばれる)
 	static int32_t TextMeasure(void *self, const uint8_t *utf8, size_t length, uint32_t slot, float tracking, float lineHeight, float *out) {
-		((PocketUI *)self)->text->Measure(std::string((const char *)utf8, length), slot, tracking, lineHeight, out[0], out[1]);
+		try {
+			((PocketUI *)self)->text->Measure(std::string((const char *)utf8, length), slot, tracking, lineHeight, out[0], out[1]);
+		} catch (...) {
+			return POCKET_STATUS_FAILED;
+		}
 		return POCKET_STATUS_OK;
 	}
 	static int32_t TextWrap(void *self, const uint8_t *utf8, size_t length, uint32_t slot, float maxWidth, uint32_t *breaks, size_t capacity, size_t *count) {
 		std::vector<uint32_t> list;
-		((PocketUI *)self)->text->Wrap(std::string((const char *)utf8, length), slot, maxWidth, list);
+		try {
+			((PocketUI *)self)->text->Wrap(std::string((const char *)utf8, length), slot, maxWidth, list);
+		} catch (...) {
+			return POCKET_STATUS_FAILED;
+		}
 		*count = list.size();
 		if (list.size() <= capacity && !list.empty()) memcpy(breaks, list.data(), list.size() * sizeof(uint32_t));
 		return POCKET_STATUS_OK;
@@ -326,8 +351,16 @@ private:
 	static int32_t Render(void *self, const pocket_frame_input *frame, uint64_t *submission) {
 		PocketUI *ui = (PocketUI *)self;
 		*submission = 0;
-		// GPU 版の描画部へ命令を写す (描くのは drawGPU)
-		if (ui->gpu) ui->gpu->Record(frame);
+		// GPU 版の描画部へ命令を写す (描くのは drawGPU)。この関数は Rust 側から呼ばれるので、
+		// 例外を外へ出さない (出すと Rust のフレームを越えてしまう)。失敗したら GPU 版を止める
+		if (ui->gpu) {
+			try {
+				ui->gpu->Record(frame);
+			} catch (...) {
+				TVPAddImportantLog(TJS_W("krkrpocket: GPU recording failed; GPU drawing disabled"));
+				ui->gpu.reset();
+			}
+		}
 		if (!ui->layerObj) return POCKET_STATUS_OK;
 		if (frame->target->kind != POCKET_TARGET_CPU_VISIBLE || !frame->target->surface) return POCKET_STATUS_UNSUPPORTED;
 		pocket_surface *surface = frame->target->surface;
@@ -463,6 +496,7 @@ NCB_REGISTER_CLASS(PocketUI) {
 	NCB_PROPERTY_RO(width, getWidth);
 	NCB_METHOD(drawGPU);
 	NCB_METHOD(isGpuAvailable);
+	NCB_PROPERTY(gpuRecord, getGpuRecord, setGpuRecord);
 	NCB_PROPERTY_RO(gpuItems, getGpuItems);
 	NCB_PROPERTY_RO(gpuVertices, getGpuVertices);
 	NCB_PROPERTY_RO(gpuSkipped, getGpuSkipped);
