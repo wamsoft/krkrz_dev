@@ -84,6 +84,8 @@ umbrella の `TVP_PLUGINS` にはまだ入れていない。
 - aarch64 (PIC) と x86_64 (ハードフロート、PIC) のカスタムターゲット JSON を用意し、nightly の
   `-Zbuild-std=core,alloc` でアーカイブを作れた。**文字拡張を入れたアーカイブもこの 2 種でビルドできた**
 - QuickJS-NG と C ゲストを含めた最小起動プログラム (60 tick 回す) が、各機種の SDK でリンクまで通った
+- プラグイン本体も家庭用ゲーム機の本体へ静的プラグインとして組み込めるようにしてある
+  (メモリ確保は `aligned_alloc`、C++ 規格は親の指定に従う、QuickJS-NG の `cutils.h` に PS5 用の分岐を 1 か所追加)
 - **実機での実行は未確認**。開発機がネットワークにつながった状態で再確認する
 - 気になる点:
   - 既製の `aarch64-unknown-none` の core は非 PIC なので使えない (build-std が要る = nightly 固定)

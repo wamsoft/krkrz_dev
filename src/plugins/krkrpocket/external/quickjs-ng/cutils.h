@@ -54,6 +54,12 @@ extern "C" {
 #include <malloc/malloc.h>
 #elif defined(__linux__) || defined(__ANDROID__) || defined(__CYGWIN__) || defined(__GLIBC__) || defined(__wasi__)
 #include <malloc.h>
+#elif defined(__PROSPERO__)
+/* krkrpocket: PS5 は __FreeBSD__ を定義するが malloc_np.h も tm_gmtoff も無い */
+#include <stdlib.h>
+#ifndef NO_TM_GMTOFF
+#define NO_TM_GMTOFF
+#endif
 #elif defined(__FreeBSD__)
 #include <malloc_np.h>
 #elif defined(_WIN32)
