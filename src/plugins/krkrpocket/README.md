@@ -42,7 +42,7 @@ jsengine など他のエンジンも同じ kzpocket を使う。このプラグ�
 | 場所 | 中身 |
 |---|---|
 | `main.cpp` | `PocketUI` クラス (TJS)。`.pkb` をストレージから読む、flush された矩形をレイヤへ写す、ログ、GPU 版の関数表 (`TVPGpuGetHostApi`) |
-| `PocketText.*` | 文字の計測・折り返し・配置 (glyphware 経由)。kzpocket の `TextSource` を実装する。シェイピング結果とグリフ画像をキャッシュする |
+| `PocketText.*` | 文字の口。kzpocket の `ShapedTextSource` の派生で、1 行のシェイピングと 1 グリフの画像だけを吉里吉里のフォント (glyphware) で返す。計測・折り返し・禁則・キャッシュは kzpocket 側 |
 | `PocketUtf.h` | UTF-8 と `ttstr` の変換 (中身は kzpocket の `Utf.h`) |
 | `host/pocket.host.json` | 吉里吉里を PocketJS の「ホスト」として宣言する契約。`host/export/` はそこから生成した C ヘッダ |
 | `sample/hello`, `sample/nihongo` | UI のサンプル。`bun <pocketjs>/tools/pocket.ts compile` で `.pkb` を作る |
@@ -62,7 +62,7 @@ jsengine など他のエンジンも同じ kzpocket を使う。このプラグ�
 (`src/core/doc/CanvasGPU.md` の «2D メッシュの描画») で Canvas へ描ける。
 
 描画部 (kzpocket の `PocketGpu`) は SDL_GPU 共通部 kzgpu の純 C 関数表 `kzgpu_host_api` だけを相手にする。
-吉里吉里では表を `TVPGpuGetHostApi()` で受け取り、文字は `PocketText` (glyphware。kzpocket の `TextSource`) で
+吉里吉里では表を `TVPGpuGetHostApi()` で受け取り、文字は `PocketText` (glyphware。kzpocket の `ShapedTextSource`) で
 並べる。jsengine など kzgpu を使う他のエンジンでも、表と文字の口を渡せば同じ描画部が動く。
 プラグインはシェーダーもパイプラインも持たず、SDL3 もリンクしない。GPU モードでない本体では何もしない
 (`drawGPU` は false) ので、同じ DLL がどちらの本体でも動く。
