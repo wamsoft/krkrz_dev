@@ -8,6 +8,8 @@ var shotPrefix = System.getArgument("-shot");
 if (shotPrefix === void) shotPrefix = System.exePath + "pocket_shot";
 var pkbName = System.getArgument("-pkb");
 if (pkbName === void) pkbName = "hello.pkb";
+// -transparent=yes: 背景を塗らずに下のレイヤへ重ねる (overlay.pkb で確認する)
+var transparentTest = System.getArgument("-transparent") == "yes";
 
 class TestWindow extends Window {
 	var base, uiLayer, ui, frame = 0, received = [], tickTotal = 0;
@@ -18,12 +20,15 @@ class TestWindow extends Window {
 		base.setImageSize(640, 360);
 		base.setSizeToImageSize();
 		base.fillRect(0, 0, 640, 360, 0xff336633);
+		// 透過の確認用に市松模様を敷く
+		if (transparentTest) for (var yy = 0; yy < 360; yy += 40) for (var xx = 0; xx < 640; xx += 40) if (((xx + yy) / 40) % 2) base.fillRect(xx, yy, 40, 40, 0xffcc8833);
 		uiLayer = new Layer(this, base);
 		uiLayer.setImageSize(640, 360);
 		uiLayer.setSizeToImageSize();
 		uiLayer.type = ltAlpha;
 		uiLayer.visible = true;
 		ui = new PocketUI(uiLayer, pkbName, "");
+		if (transparentTest) { ui.transparent = true; Debug.message("OK : transparent " + ui.transparent + " layer.type=" + uiLayer.type + " (ltAddAlpha=" + ltAddAlpha + ")"); }
 		Debug.message("OK : PocketUI created " + ui.width + "x" + ui.height);
 		visible = true;
 		System.addContinuousHandler(onTick);
@@ -33,10 +38,18 @@ class TestWindow extends Window {
 		invalidate ui;
 		super.finalize(...);
 	}
+	// 下のレイヤと重ねた見た目を保存する
+	function saveComposite(name) {
+		var cap = new Layer(this, base);
+		cap.setImageSize(640, 360);
+		cap.piledCopy(0, 0, base, 0, 0, 640, 360);
+		cap.saveLayerImage(name, "bmp");
+		invalidate cap;
+	}
 	function onTick(tick) {
 		frame++;
 		if (frame == 5) ui.post('{"type":"state","value":{"title":"TJS から届いた状態: こんにちは"}}');
-		if (frame == 30) { uiLayer.saveLayerImage(shotPrefix + "_1.bmp", "bmp"); Debug.message("OK : shot 1"); }
+		if (frame == 30) { uiLayer.saveLayerImage(shotPrefix + "_1.bmp", "bmp"); Debug.message("OK : shot 1"); saveComposite(shotPrefix + "_1c.bmp"); }
 		// フォーカス移動 (十字キー下) と決定
 		if (frame == 40) ui.buttons = PocketUI.BUTTON_DOWN;
 		if (frame == 42) ui.buttons = 0;

@@ -106,7 +106,25 @@ public:
 		return tTJSVariant(PocketUtf8ToTtstr(line));
 	}
 
-	bool tick() { return view->Tick(); }
+	bool tick() { ticked = true; return view->Tick(); }
+
+	// 透過 (背景を塗らずにゲーム画面へ重ねる)。最初の tick より前に決める。
+	// レイヤを渡しているときは、そのレイヤの type を ltAddAlpha (前乗算アルファ) にする
+	bool getTransparent() const { return view->Transparent(); }
+	void setTransparent(bool on) {
+		if (on == view->Transparent()) return;
+		if (ticked) TVPThrowExceptionMessage(TJS_W("PocketUI: transparent must be set before the first tick"));
+		view->SetTransparent(on);
+		if (layerObj && on) {
+			tTJSVariant lt;
+			iTJSDispatch2 *global = TVPGetScriptDispatch();
+			if (global) {
+				if (TJS_SUCCEEDED(global->PropGet(0, TJS_W("ltAddAlpha"), nullptr, &lt, global)))
+					layerObj->PropSet(0, TJS_W("type"), nullptr, &lt, layerObj);
+				global->Release();
+			}
+		}
+	}
 
 	bool drawGPU(double x, double y, double scale) { return view->DrawGpu((float)x, (float)y, (float)scale); }
 	static bool isGpuAvailable() { return (PocketKrkrzGpuApi() != nullptr); }
@@ -129,6 +147,7 @@ public:
 
 private:
 	iTJSDispatch2 *layerObj = nullptr;
+	bool ticked = false;
 	std::unique_ptr<PocketText> text;
 	std::unique_ptr<kzpocket::PocketView> view;
 
@@ -148,7 +167,7 @@ private:
 		return package;
 	}
 
-	// RGBA8888 → 吉里吉里のレイヤ (メモリ上 BGRA)。レイヤの外は切る
+	// RGBA8888 → 吉里吉里のレイヤ (メモリ上 BGRA)。レイヤの外は切る。透過なら画素は前乗算アルファ (レイヤは ltAddAlpha)
 	void CopyToLayer(int x, int y, int w, int h, const uint8_t *pixels, size_t stride) {
 		tTJSVariant v;
 		if (TJS_FAILED(layerObj->PropGet(0, TJS_W("imageWidth"), nullptr, &v, layerObj))) return;
@@ -186,6 +205,7 @@ NCB_REGISTER_CLASS(PocketUI) {
 	NCB_METHOD(drawGPU);
 	NCB_METHOD(isGpuAvailable);
 	NCB_PROPERTY(gpuRecord, getGpuRecord, setGpuRecord);
+	NCB_PROPERTY(transparent, getTransparent, setTransparent);
 	NCB_PROPERTY_RO(gpuItems, getGpuItems);
 	NCB_PROPERTY_RO(gpuVertices, getGpuVertices);
 	NCB_PROPERTY_RO(gpuSkipped, getGpuSkipped);

@@ -32,6 +32,28 @@ var line;
 while ((line = ui.receive()) !== void) { /* UI からのコマンド (JSON) */ }
 ```
 
+## 透過 (ゲーム画面に重ねる)
+
+`ui.transparent = true` にすると背景を塗らず、UI が塗っていないところは下が透けて見える
+(最初の `tick` より前に設定する。あとから変えると例外)。半透明 (`opacity-70` など) もそのまま重なる。
+
+```tjs
+var ui = new PocketUI(uiLayer, "overlay.pkb", "");
+ui.transparent = true;   // uiLayer.type は自動で ltAddAlpha (前乗算アルファ) になる
+```
+
+- CPU 版: レイヤへ写す画素は前乗算アルファ。レイヤを渡していれば、その `type` を `ltAddAlpha` にする
+- GPU 版: 背景の黒を描かず、描画先 (Canvas) へそのまま重ねて描く
+- 仕組み (CPU 版): PocketJS のソフトウェアラスタは書き込み先を不透明として扱うので、kzpocket が
+  damage 矩形を黒と白の背景に 1 回ずつ描き、その差からアルファを求める (重ねる処理は背景について一次式なので、
+  黒の背景の結果がそのまま前乗算の色になる)。PocketJS 本体の変更は要らない。ラスタの手間はおよそ 2 倍
+  (overlay サンプルで 1 tick 平均 1.9 ms)
+- 確認 (Windows x64、2026-12-10、`sample/overlay` = 外側は塗らず、不透明度 0.7 のパネルと不透明のボタン):
+  CPU 版を下のレイヤと重ねた色が計算どおり。GPU 版 (背景色の上へ描いて読み戻し) と CPU 版 (同じ背景色と合成) の差は
+  丸めの最大 2.2、差が 2 を超える画素は 23 万画素中 24〜28。透過にしないときの出力は前と画素単位で同じ
+- 確認用: `testdata/startup.tjs` に `-transparent=yes -pkb=overlay.pkb`
+  (下に市松模様を敷き、重ねた見た目を `<shot>_1c.bmp` に保存)、GPU 版は `-gpu=yes -transparent=yes`
+
 ## 構成
 
 PocketJS の組み込みのうちエンジンに依らない部分 (ランタイムの組み立て、ホストフック、CPU 版のラスタと文字の
@@ -45,7 +67,7 @@ PocketJS の組み込みのうちエンジンに依らない部分 (ランタイ
 | `PocketText.*` | 文字の口。kzpocket の `ShapedTextSource` の派生で、1 行のシェイピングと 1 グリフの画像だけを吉里吉里のフォント (glyphware) で返す。計測・折り返し・禁則・キャッシュは kzpocket 側 |
 | `PocketUtf.h` | UTF-8 と `ttstr` の変換 (中身は kzpocket の `Utf.h`) |
 | `host/pocket.host.json` | 吉里吉里を PocketJS の「ホスト」として宣言する契約。`host/export/` はそこから生成した C ヘッダ |
-| `sample/hello`, `sample/nihongo` | UI のサンプル。`bun <pocketjs>/tools/pocket.ts compile` で `.pkb` を作る |
+| `sample/hello`, `sample/nihongo`, `sample/overlay` | UI のサンプル (overlay は透過の確認用)。`bun <pocketjs>/tools/pocket.ts compile` で `.pkb` を作る |
 | `testdata/` | 起動確認用の `startup.tjs` (`-pkb=nihongo.pkb` でサンプルを切り替える)。`-gpu=yes` で GPU 版の確認 `gpu.tjs` を読む |
 
 ### 描画の流れ
@@ -107,7 +129,7 @@ PocketUI.isGpuAvailable();    // GPU モードの本体か
 
 GPU 版は、layer に null を渡したときか `ui.gpuRecord = true` にしたときだけ動く (既定は CPU 版だけ)。
 
-GPU 版の残り: 家庭用ゲーム機の GPU モードでの確認、透過 UI (背景の黒を描かない選択)、アトラスが溢れたときの扱い
+GPU 版の残り: 家庭用ゲーム機の GPU モードでの確認、アトラスが溢れたときの扱い
 (今は空にして組み立て直すだけ)、core の `rasterDensity` を描く倍率に合わせて角丸・画像も高解像度にすること。
 
 ## ビルド
@@ -152,11 +174,11 @@ umbrella の `TVP_PLUGINS` にはまだ入れていない。
 - QuickJS-NG と C ゲストを含めた最小起動プログラム (60 tick 回す) が、各機種の SDK でリンクまで通った
 - プラグイン本体も家庭用ゲーム機の本体へ静的プラグインとして組み込めるようにしてある
   (メモリ確保は `aligned_alloc`、C++ 規格は親の指定に従う、QuickJS-NG の `cutils.h` に PS5 用の分岐を 1 か所追加)
-- **Switch の実機で動作を確認** (2026-12-10): 日本語の表示・折り返し・禁則、パッド操作、TJS との往復。
+- **家庭用ゲーム機 (PS5 以外の 1 機種) の実機で動作を確認** (2026-12-10): 日本語の表示・折り返し・禁則、パッド操作、TJS との往復。
   1 tick 平均 3.7 ms
 - **PS5 の実機で動作を確認** (2026-12-10、上の名前の閉じ込めを入れてから): 日本語サンプルを自動操作で動かし、
   TJS との往復を確認。1 tick 平均 1.1 ms
-- Switch 2 は未確認 (本体の OpenGL の初期化がこのプラグインと関係なく失敗したため。Vulkan 版で確認する予定)
+- さらにもう 1 機種は未確認 (本体の OpenGL の初期化がこのプラグインと関係なく失敗したため。Vulkan 版の本体で確認する予定)
 - GPU 版は、本体が 2D メッシュ描画 (`TVP_HAS_GPU_MESH2D_API`) を持たないときは使わない (描画部自体は kzpocket に入っている)
 - 気になる点:
   - 既製の `aarch64-unknown-none` の core は非 PIC なので使えない (build-std が要る = nightly 固定)
@@ -165,7 +187,6 @@ umbrella の `TVP_PLUGINS` にはまだ入れていない。
 
 ## 残っている課題
 
-- 透過 UI (ゲーム画面に重ねる): 今は消去色が不透明の黒。前乗算アルファの扱いを決める
 - TEXT_RUN_XF (回転・拡縮された文字) は CPU 版では変換を無視して描いている (GPU 版は変換して描く)
 - フォントスロット → サイズ対応は PocketJS 既定の 12/14/16/18/20/24/36px 固定。アプリ定義スロットは 16px 扱い
 - 行の高さ・ベースライン位置は焼き込みアトラスに合わせた近似 (`px × 1.25`)

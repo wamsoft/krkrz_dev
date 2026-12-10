@@ -10,6 +10,9 @@ if (shotPrefix === void) shotPrefix = System.exePath + "pocket_shot";
 var pkbName = System.getArgument("-pkb");
 if (pkbName === void) pkbName = "hello.pkb";
 var gpuOnly = System.getArgument("-gpuonly") == "yes";
+// -transparent=yes: 透過。GPU 版は背景色 0xff336633 の上へ描いて保存し、CPU 版は前乗算アルファのまま png で保存する
+var transparentTest = System.getArgument("-transparent") == "yes";
+var captureClear = transparentTest ? 0xff336633 : 0xff000000;
 
 if (!PocketUI.isGpuAvailable()) {
 	Debug.message("FAIL : GPU mode not available");
@@ -47,6 +50,7 @@ class GpuTestWindow extends Window {
 		cpuLayer.visible = false;
 		ui = new PocketUI(gpuOnly ? null : cpuLayer, pkbName, "");
 		ui.gpuRecord = true;   // CPU 版 (layer) と並べて GPU 版も使う
+		if (transparentTest) ui.transparent = true;
 		Debug.message("OK : PocketUI created " + ui.width + "x" + ui.height);
 		gpuLayer = new Layer(this, base);
 		gpuLayer.setSize(ui.width, ui.height);
@@ -64,11 +68,12 @@ class GpuTestWindow extends Window {
 		super.finalize(...);
 	}
 	function shot(n) {
-		cpuLayer.saveLayerImage(shotPrefix + "_cpu_" + n + ".bmp", "bmp");
-		comp.capture(gpuLayer, function(w, h, p) { global.gpuResult = global.pocketUi.drawGPU(0, 0, 1); }, void, 0xff000000);
+		if (transparentTest) cpuLayer.saveLayerImage(shotPrefix + "_cpu_" + n + ".png", "png");
+		else cpuLayer.saveLayerImage(shotPrefix + "_cpu_" + n + ".bmp", "bmp");
+		comp.capture(gpuLayer, function(w, h, p) { global.gpuResult = global.pocketUi.drawGPU(0, 0, 1); }, void, captureClear);
 		if (!global.gpuResult) Debug.message("FAIL : drawGPU (1x) returned false");
 		gpuLayer.saveLayerImage(shotPrefix + "_gpu_" + n + ".bmp", "bmp");
-		comp.capture(gpu2Layer, function(w, h, p) { global.gpuResult = global.pocketUi.drawGPU(0, 0, 2); }, void, 0xff000000);
+		comp.capture(gpu2Layer, function(w, h, p) { global.gpuResult = global.pocketUi.drawGPU(0, 0, 2); }, void, captureClear);
 		if (!global.gpuResult) Debug.message("FAIL : drawGPU (2x) returned false");
 		gpu2Layer.saveLayerImage(shotPrefix + "_gpu2x_" + n + ".bmp", "bmp");
 		Debug.message("OK : shot " + n + " items=" + ui.gpuItems + " vertices=" + ui.gpuVertices + " skipped=" + ui.gpuSkipped);
