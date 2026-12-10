@@ -1,0 +1,8 @@
+{
+  "name": "krkrpocket-samples",
+  "private": true,
+  "dependencies": {
+    "@pocketjs/framework": "link:../../../../../pocketjs",
+    "solid-js": "1.9.14"
+  }
+}

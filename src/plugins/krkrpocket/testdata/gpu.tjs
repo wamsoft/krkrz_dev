@@ -1,0 +1,128 @@
+// krkrpocket GPU 版の描画部の確認 (GPU モードの本体で、startup.tjs から -gpu で読む)
+//
+// 1. CPU 版 (レイヤ) と GPU 版 (GLCompositor.capture で同じ大きさのレイヤへ読み戻す) を同じ場面で保存し、
+//    外で画素を比べる (<shot>_cpu_N.bmp / <shot>_gpu_N.bmp)。2 倍で描いた GPU 版も保存する (<shot>_gpu2x_N.bmp)
+// 2. そのあと、DrawDevice の onDraw で毎フレーム GPU 版を 2 倍で描き、drawGPU の時間を測る
+// -gpuonly=yes: レイヤを渡さず (CPU のラスタを動かさず) 最初から 2 を行う
+
+var shotPrefix = System.getArgument("-shot");
+if (shotPrefix === void) shotPrefix = System.exePath + "pocket_shot";
+var pkbName = System.getArgument("-pkb");
+if (pkbName === void) pkbName = "hello.pkb";
+var gpuOnly = System.getArgument("-gpuonly") == "yes";
+// -transparent=yes: 透過。GPU 版は背景色 0xff336633 の上へ描いて保存し、CPU 版は前乗算アルファのまま png で保存する
+var transparentTest = System.getArgument("-transparent") == "yes";
+var captureClear = transparentTest ? 0xff336633 : 0xff000000;
+
+if (!PocketUI.isGpuAvailable()) {
+	Debug.message("FAIL : GPU mode not available");
+	System.exit(1);
+}
+
+class PocketGpuDevice extends global.Window.OGLDrawDevice
+{
+	var owner;
+	function PocketGpuDevice(o) { super.OGLDrawDevice(); owner = o; }
+	function onInit() { createCanvas(); }
+	function onDraw()
+	{
+		canvas.renderTarget = void;
+		canvas.clear(0xff203040);
+		if (owner.drawLive) owner.drawLive();
+	}
+}
+
+class GpuTestWindow extends Window {
+	var base, cpuLayer, gpuLayer, gpu2Layer, comp, ui, frame = 0, received = [];
+	var live = false, drawTotal = 0, drawCount = 0, tickTotal = 0, tickCount = 0, drawFail = 0;
+	function GpuTestWindow() {
+		super.Window();
+		setInnerSize(1280, 720);
+		base = new Layer(this, null);
+		base.setImageSize(1280, 720);
+		base.setSizeToImageSize();
+		base.type = ltAlpha;
+		base.fillRect(0, 0, 1280, 720, 0);
+		cpuLayer = new Layer(this, base);
+		cpuLayer.setImageSize(640, 360);
+		cpuLayer.setSizeToImageSize();
+		cpuLayer.type = ltAlpha;
+		cpuLayer.visible = false;
+		ui = new PocketUI(gpuOnly ? null : cpuLayer, pkbName, "");
+		ui.gpuRecord = true;   // CPU 版 (layer) と並べて GPU 版も使う
+		if (transparentTest) ui.transparent = true;
+		Debug.message("OK : PocketUI created " + ui.width + "x" + ui.height);
+		gpuLayer = new Layer(this, base);
+		gpuLayer.setSize(ui.width, ui.height);
+		gpu2Layer = new Layer(this, base);
+		gpu2Layer.setSize(ui.width * 2, ui.height * 2);
+		comp = new GLCompositor(this);
+		comp.setScreenSize(1280, 720);
+		global.pocketUi = ui;
+		visible = true;
+		System.addContinuousHandler(onTick);
+	}
+	function finalize() {
+		System.removeContinuousHandler(onTick);
+		invalidate ui;
+		super.finalize(...);
+	}
+	function shot(n) {
+		if (transparentTest) cpuLayer.saveLayerImage(shotPrefix + "_cpu_" + n + ".png", "png");
+		else cpuLayer.saveLayerImage(shotPrefix + "_cpu_" + n + ".bmp", "bmp");
+		comp.capture(gpuLayer, function(w, h, p) { global.gpuResult = global.pocketUi.drawGPU(0, 0, 1); }, void, captureClear);
+		if (!global.gpuResult) Debug.message("FAIL : drawGPU (1x) returned false");
+		gpuLayer.saveLayerImage(shotPrefix + "_gpu_" + n + ".bmp", "bmp");
+		comp.capture(gpu2Layer, function(w, h, p) { global.gpuResult = global.pocketUi.drawGPU(0, 0, 2); }, void, captureClear);
+		if (!global.gpuResult) Debug.message("FAIL : drawGPU (2x) returned false");
+		gpu2Layer.saveLayerImage(shotPrefix + "_gpu2x_" + n + ".bmp", "bmp");
+		Debug.message("OK : shot " + n + " items=" + ui.gpuItems + " vertices=" + ui.gpuVertices + " skipped=" + ui.gpuSkipped);
+	}
+	function drawLive() {
+		var t0 = System.getTickCount();
+		if (!ui.drawGPU(0, 0, 2)) drawFail++;
+		drawTotal += System.getTickCount() - t0;
+		drawCount++;
+	}
+	function onTick(tick) {
+		frame++;
+		if (frame == 5) ui.post('{"type":"state","value":{"title":"TJS から届いた状態: こんにちは"}}');
+		if (gpuOnly && frame == 1) { drawDevice = new PocketGpuDevice(this); live = true; }
+		if (frame == 30 && !gpuOnly) shot(1);
+		if (frame == 40) ui.buttons = PocketUI.BUTTON_DOWN;
+		if (frame == 42) ui.buttons = 0;
+		if (frame == 50) ui.buttons = PocketUI.BUTTON_CIRCLE;
+		if (frame == 52) ui.buttons = 0;
+		if (frame == 70 && !gpuOnly) shot(2);
+		if (frame == 72) ui.setPointer(320, 222, false);
+		if (frame == 74) ui.setPointer(320, 222, true);
+		if (frame == 76) ui.setPointer(320, 222, false);
+		if (frame == 88 && !gpuOnly) shot(3);
+		if (frame == 300 && gpuOnly) System.captureScreen(shotPrefix + "_live.png");
+		if (frame == 90 && !gpuOnly) {
+			// 画面への毎フレーム描画へ切り替える
+			drawDevice = new PocketGpuDevice(this);
+			live = true;
+		}
+		var t0 = System.getTickCount();
+		if (!ui.tick()) { Debug.message("FAIL : tick"); System.exit(1); }
+		if (live) { tickTotal += System.getTickCount() - t0; tickCount++; }
+		var line;
+		while ((line = ui.receive()) !== void) { received.add(line); Debug.message("RECV : " + line); }
+		if (frame % 20 == 0) update();
+		if (frame == 400) {
+			Debug.message((received.count >= 2 ? "OK" : "FAIL") + " : received " + received.count);
+			Debug.message("INFO : live frames draw=" + drawCount + " fail=" + drawFail
+				+ " drawGPU avg ms=" + (drawCount ? drawTotal / drawCount : 0)
+				+ " tick avg ms=" + (tickCount ? tickTotal / tickCount : 0));
+			System.exit(0);
+		}
+	}
+}
+
+try {
+	var win = new GpuTestWindow();
+} catch (e) {
+	Debug.message("FAIL : exception " + e.message);
+	System.exit(2);
+}

@@ -194,3 +194,7 @@
 	path = src/plugins/motion
 	url = https://github.com/wamsoft/motion.git
 	branch = master
+[submodule "src/plugins/krkrpocket/external/kzpocket"]
+	path = src/plugins/krkrpocket/external/kzpocket
+	url = https://github.com/wamsoft/kzpocket.git
+	branch = main
