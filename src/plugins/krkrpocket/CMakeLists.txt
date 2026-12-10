@@ -5,7 +5,7 @@ cmake_minimum_required(VERSION 3.19)
 # 必要なもの:
 #   KRKRPOCKET_SDK_DIR  … `bun tools/pocket.ts sdk build --triple <triple>` で作った PocketJS C SDK
 #                          (include/pocket, lib/<triple>/, src/guest-quickjs/)
-#   KRKRPOCKET_KZPOCKET_DIR … エンジン共通部 kzpocket (既定は krkrz_dev と同じ階層の kzpocket)
+#   KRKRPOCKET_KZPOCKET_DIR … エンジン共通部 kzpocket (既定は submodule external/kzpocket = wamsoft/kzpocket)
 #   host/export/        … `pocket host export` で出したホスト契約 (pocket_profile.h)
 
 add_compile_options("$<$<AND:$<C_COMPILER_ID:MSVC>,$<COMPILE_LANGUAGE:C>>:/utf-8>")
@@ -23,12 +23,12 @@ include(${TPSTUB_DIR}/krkrz.cmake)
 
 set(KRKRPOCKET_SDK_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../pocketjs/.pocket-build/validation/sdk/win64-text"
 	CACHE PATH "PocketJS C SDK directory")
-set(KRKRPOCKET_KZPOCKET_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../kzpocket"
+set(KRKRPOCKET_KZPOCKET_DIR "${CMAKE_CURRENT_SOURCE_DIR}/external/kzpocket"
 	CACHE PATH "kzpocket (PocketJS embedding common part) directory")
 
 # --- PocketJS の組み込み (エンジン共通部 kzpocket。QuickJS-NG / PocketJS ゲスト / Rust アーカイブもそちらで作る)
 if (NOT EXISTS "${KRKRPOCKET_KZPOCKET_DIR}/CMakeLists.txt")
-	message(FATAL_ERROR "krkrpocket: kzpocket not found in ${KRKRPOCKET_KZPOCKET_DIR} (set KRKRPOCKET_KZPOCKET_DIR)")
+	message(FATAL_ERROR "krkrpocket: kzpocket not found in ${KRKRPOCKET_KZPOCKET_DIR} (run \"git submodule update --init src/plugins/krkrpocket/external/kzpocket\" or set KRKRPOCKET_KZPOCKET_DIR)")
 endif ()
 set(KZPOCKET_SDK_DIR "${KRKRPOCKET_SDK_DIR}" CACHE PATH "PocketJS C SDK directory" FORCE)
 # 本体と同じ kzgpu があればその純 C ヘッダーを使う (無ければ kzpocket の写し)

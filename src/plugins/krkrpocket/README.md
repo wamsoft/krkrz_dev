@@ -36,8 +36,8 @@ while ((line = ui.receive()) !== void) { /* UI からのコマンド (JSON) */ }
 
 PocketJS の組み込みのうちエンジンに依らない部分 (ランタイムの組み立て、ホストフック、CPU 版のラスタと文字の
 合成、入力、"pocket.overlay" サービス、GPU 版の描画部、QuickJS-NG の同梱) は、エンジン共通部
-**kzpocket** (`kzpocket::PocketView`、既定では `krkrz_dev` と同じ階層の `kzpocket`) に切り出してある (2026-12-10)。
-jsengine など他のエンジンも同じ kzpocket を使う。このプラグインが持つのは吉里吉里Z 固有の部分だけ。
+**kzpocket** (`kzpocket::PocketView`、submodule `external/kzpocket` = wamsoft/kzpocket。場所は `KRKRPOCKET_KZPOCKET_DIR` で変えられる) に切り出してある (2026-12-10)。
+ほかのエンジンも同じ kzpocket を使う。このプラグインが持つのは吉里吉里Z 固有の部分だけ。
 
 | 場所 | 中身 |
 |---|---|
@@ -63,7 +63,7 @@ jsengine など他のエンジンも同じ kzpocket を使う。このプラグ�
 
 描画部 (kzpocket の `PocketGpu`) は SDL_GPU 共通部 kzgpu の純 C 関数表 `kzgpu_host_api` だけを相手にする。
 吉里吉里では表を `TVPGpuGetHostApi()` で受け取り、文字は `PocketText` (glyphware。kzpocket の `ShapedTextSource`) で
-並べる。jsengine など kzgpu を使う他のエンジンでも、表と文字の口を渡せば同じ描画部が動く。
+並べる。kzgpu を使うほかのエンジンでも、表と文字の口を渡せば同じ描画部が動く。
 プラグインはシェーダーもパイプラインも持たず、SDL3 もリンクしない。GPU モードでない本体では何もしない
 (`drawGPU` は false) ので、同じ DLL がどちらの本体でも動く。
 
