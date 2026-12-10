@@ -18,7 +18,7 @@ Elements と同じく「画面は UI 側のデータで完結し、吉里吉里�
   - 日本語の折り返しに対応 (漢字かなは文字単位、英単語は空白で区切る)
   - 簡易な禁則に対応 (句読点・閉じ括弧・小書き仮名を行頭に、開き括弧を行末に置かない)
   - カラー絵文字 (BGRA グリフ) も描ける
-- **GPU モード (SDL_GPU) の本体では、DrawList を 2D メッシュとして Canvas へ直接描ける** (下の «GPU 版の描画部»)
+- **GPU モード (SDL_GPU) と OpenGL ES 版の本体では、DrawList を 2D メッシュとして Canvas へ直接描ける** (下の «GPU 版の描画部»)
 
 ```tjs
 Plugins.link("krkrpocket.dll");
@@ -80,24 +80,25 @@ PocketJS の組み込みのうちエンジンに依らない部分 (ランタイ
 
 ## GPU 版の描画部
 
-本体が GPU モード (`KRKRZ_CANVAS_GPU`、SDL_GPU) のとき、同じ DrawList を本体の 2D メッシュ描画
-(`src/core/doc/CanvasGPU.md` の «2D メッシュの描画») で Canvas へ描ける。
+本体が GPU モード (`KRKRZ_CANVAS_GPU`、SDL_GPU) か OpenGL ES 版 (`KRKRZ_USE_OPENGL`。本体 2026-12-10 以降) のとき、
+同じ DrawList を本体の 2D メッシュ描画 (`src/core/doc/CanvasGPU.md` の «2D メッシュの描画» / «OpenGL ES 版の本体での
+2D メッシュの描画») で Canvas へ描ける。
 
 描画部 (kzpocket の `PocketGpu`) は SDL_GPU 共通部 kzgpu の純 C 関数表 `kzgpu_host_api` だけを相手にする。
 吉里吉里では表を `TVPGpuGetHostApi()` で受け取り、文字は `PocketText` (glyphware。kzpocket の `ShapedTextSource`) で
 並べる。kzgpu を使うほかのエンジンでも、表と文字の口を渡せば同じ描画部が動く。
-プラグインはシェーダーもパイプラインも持たず、SDL3 もリンクしない。GPU モードでない本体では何もしない
-(`drawGPU` は false) ので、同じ DLL がどちらの本体でも動く。
+プラグインはシェーダーもパイプラインも持たず、SDL3 もリンクしない。2D メッシュ描画を持たない本体では何もしない
+(`drawGPU` は false) ので、同じ DLL がどの本体でも動く。
 
 ```tjs
-var ui = new PocketUI(null, "nihongo.pkb", "");   // layer に null: CPU のラスタを動かさない (GPU モードの本体のみ)
+var ui = new PocketUI(null, "nihongo.pkb", "");   // layer に null: CPU のラスタを動かさない (2D メッシュ描画を持つ本体のみ)
 // DrawDevice (Window.GPUDrawDevice = OGLDrawDevice) の onDraw の中で
 function onDraw() {
     canvas.renderTarget = void;
     canvas.clear(0xff203040);
     ui.drawGPU(x, y, 2.0);    // 論理 640x360 の UI を (x, y) に 2 倍で描く。Canvas の行列・クリップが効く
 }
-PocketUI.isGpuAvailable();    // GPU モードの本体か
+PocketUI.isGpuAvailable();    // 2D メッシュ描画を持つ本体か (GPU モード / OpenGL ES 版)
 ```
 
 - 仕組み: レンダラーの `Render` で DrawList の命令を複製して持ち、使われている画像をテクスチャに載せる
@@ -127,9 +128,12 @@ PocketUI.isGpuAvailable();    // GPU モードの本体か
 完全一致、毎フレーム描画は失敗 0。日本語サンプルの `received` は 1 件で FAIL と出るが、替える前のコードでも同じ (描画とは別の、
 試験のボタン押下位置の問題)。
 
+OpenGL ES 版の本体 (Windows x64 の SDL 版、2026-12-10): 同じ DLL・同じ `gpu.tjs` で、等倍の画が CPU 版と
+**画素単位で完全一致** (日本語 x 3 場面)、毎フレーム描画 (2 倍、312 フレーム) は失敗 0。
+
 GPU 版は、layer に null を渡したときか `ui.gpuRecord = true` にしたときだけ動く (既定は CPU 版だけ)。
 
-GPU 版の残り: 家庭用ゲーム機の GPU モードでの確認、アトラスが溢れたときの扱い
+GPU 版の残り: 家庭用ゲーム機の GPU モード・wasm / Android / iOS の OpenGL ES 版での確認、アトラスが溢れたときの扱い
 (今は空にして組み立て直すだけ)、core の `rasterDensity` を描く倍率に合わせて角丸・画像も高解像度にすること。
 
 ## ビルド
