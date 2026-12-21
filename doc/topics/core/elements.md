@@ -49,8 +49,8 @@ API は [ElementsDialog クラスリファレンス](../../reference/ElementsDia
 ## データの流れ
 
 **描画**: ゲームのフレーム末尾で `DrawDevice::Show()` から `PaintOverlay` が呼ばれ、
-① が部品を描きます。図形と画像は elements の自前の CPU 描画、文字は ③ が渡す glyphware の
-グリフ画像です ( ThorVG は使いません )。出し方は DrawDevice で 2 通りあります。
+① が部品を描きます。図形と画像は elements の CPU ラスタ、文字は ③ が渡す glyphware の
+グリフ画像です。出し方は DrawDevice で 2 通りあります。
 
 - **GPU で描く** ( GPU モードと OpenGL ES の DrawDevice の既定 ): ① の描画命令を ③ が受け取り、
   ダイアログごとのテクスチャへ 2D メッシュとして GPU で描きます。描けない形だけ CPU で画像に
@@ -107,7 +107,7 @@ API は [ElementsDialog クラスリファレンス](../../reference/ElementsDia
 | [ダイアログ ( ガイド )](../../guide/ElementsDialog.md) | ③④ | 表示モード、フロー、一覧、変数、入力バインドの使い方 |
 | [ElementsDialog クラスリファレンス](../../reference/ElementsDialog.md) | ③ | TJS API の全メンバー |
 | [ElementsDialog.md](https://github.com/wamsoft/krkrz_develop/blob/master/doc/ElementsDialog.md) | ③ | **本体側の実装 SSOT**。DrawDevice 接続、入力ルーティング、複数インスタンス、部分再描画、計測 |
-| [ElementsVectorRendering.md](https://github.com/wamsoft/krkrz_develop/blob/master/doc/ElementsVectorRendering.md) | ①③ | **描画の SSOT**。CPU / GPU の描き方、描画デバイスごとの経路、ThorVG から移した経緯と計測 |
+| [ElementsVectorRendering.md](https://github.com/wamsoft/krkrz_develop/blob/master/doc/ElementsVectorRendering.md) | ①③ | **描画の SSOT**。CPU / GPU の描き方、描画デバイスごとの経路、確認状況 |
 | [elements_modal README](https://github.com/wamsoft/elements/blob/develop/external/elements_modal/README.md) | ② | **画面 JSON 仕様の SSOT**。ウィジェット一覧、変数連動、テーマ、アトラス、遷移、演出 |
 | [elements リポジトリ](https://github.com/wamsoft/elements) | ① | ライブラリ本体 ( 派生元は cycfi/elements ) |
 | [ゲームパッド入力](gamepad.md) | ③ | パッドのキー変換 ( ダイアログのパッド操作もこの上に乗る ) |

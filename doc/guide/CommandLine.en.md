@@ -620,7 +620,7 @@ A mechanism that **adds gain (volume) in dB** when decoding compressed audio. It
   
   The value is **'yes' (default, draw on the GPU)** or **'no' (draw on the CPU)**.
   
-  Effective with the GPU mode's [GPUDrawDevice](../reference/GPUDrawDevice.md) and the OpenGL ES draw devices ( [SDLOGLDrawDevice](../reference/SDLOGLDrawDevice.md) / [OGLDrawDevice](../reference/OGLDrawDevice.md) ). With 'yes', text, shapes and images are drawn on the GPU into a texture per dialog, and only what cannot be drawn that way ( concave shapes, radial gradients, etc. ) is rendered on the CPU and pasted as an image. With 'no', everything is drawn on the CPU and then sent to the screen, as before. Use it to compare the output, or to work around environments where the GPU path renders incorrectly. Shape edges may differ by about one pixel between the two.
+  Effective with the GPU mode's [GPUDrawDevice](../reference/GPUDrawDevice.md) and the OpenGL ES draw devices ( [SDLOGLDrawDevice](../reference/SDLOGLDrawDevice.md) / [OGLDrawDevice](../reference/OGLDrawDevice.md) ). With 'yes', text, shapes and images are drawn on the GPU into a texture per dialog, and only what cannot be drawn that way ( concave shapes, radial gradients, etc. ) is rendered on the CPU and pasted as an image. With 'no', everything is drawn on the CPU and then sent to the screen. Use it to compare the output, or to work around environments where the GPU path renders incorrectly. Shape edges may differ by about one pixel between the two.
   
   The WINVER default draw device ( D3D11's BasicDrawDevice ) and [SDLDrawDevice](../reference/SDLDrawDevice.md) always draw on the CPU regardless of this option.
 - **-**dpiscaling** (follow the OS display scaling)**

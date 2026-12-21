@@ -63,8 +63,8 @@ When in doubt, ask: "**Is this feature meaningful even without Kirikiri Z?**" If
 ## Data flow
 
 **Rendering**: At the end of each game frame, `DrawDevice::Show()` calls `PaintOverlay` and ① draws
-the widgets. Shapes and images use elements' own CPU rasterizer and text uses glyph images from glyphware
-supplied by ③ (ThorVG is not used). Depending on the DrawDevice, the result reaches the screen in one of
+the widgets. Shapes and images use elements' CPU rasterizer and text uses glyph images from glyphware
+supplied by ③. Depending on the DrawDevice, the result reaches the screen in one of
 two ways:
 
 - **Drawn on the GPU** (default on the GPU mode and the OpenGL ES DrawDevices): ③ receives ①'s drawing
@@ -121,7 +121,7 @@ and atlas replacement is [setAtlasImage](../../reference/ElementsDialog.md#setat
 | [Dialog (guide)](../../guide/ElementsDialog.md) | ③④ | How to use display modes, flows, lists, variables and input bindings |
 | [ElementsDialog class reference](../../reference/ElementsDialog.md) | ③ | All members of the TJS API |
 | [ElementsDialog.md](https://github.com/wamsoft/krkrz_develop/blob/master/doc/ElementsDialog.md) | ③ | **SSOT for the engine-side implementation**. DrawDevice connection, input routing, multiple instances, partial redraw, measurement |
-| [ElementsVectorRendering.md](https://github.com/wamsoft/krkrz_develop/blob/master/doc/ElementsVectorRendering.md) | ①③ | **SSOT for rendering**. How dialogs are drawn on the CPU / GPU, the path per DrawDevice, and the history and measurements of the move away from ThorVG |
+| [ElementsVectorRendering.md](https://github.com/wamsoft/krkrz_develop/blob/master/doc/ElementsVectorRendering.md) | ①③ | **SSOT for rendering**. How dialogs are drawn on the CPU / GPU, the path per DrawDevice, and and the verification status |
 | [elements_modal README](https://github.com/wamsoft/elements/blob/develop/external/elements_modal/README.md) | ② | **SSOT for the screen JSON specification**. Widget list, variable binding, themes, atlases, transitions, effects |
 | [elements repository](https://github.com/wamsoft/elements) | ① | The library itself (derived from cycfi/elements) |
 | [Gamepad input](gamepad.md) | ③ | Pad-to-key conversion (dialog pad navigation is built on top of this) |

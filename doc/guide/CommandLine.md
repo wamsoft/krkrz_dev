@@ -616,7 +616,7 @@ tool.exe -replfile=D:/ch -datapath=D:/ch/sd -- -batch a.mmo
   
   設定可能な値は **'yes' (既定, GPU で描く)** または **'no' (CPU で描く)** です。
   
-  GPU モードの [GPUDrawDevice](../reference/GPUDrawDevice.md) と、OpenGL ES の描画デバイス ( [SDLOGLDrawDevice](../reference/SDLOGLDrawDevice.md) / [OGLDrawDevice](../reference/OGLDrawDevice.md) ) で働きます。'yes' では文字・図形・画像をダイアログごとのテクスチャへ GPU で描き、描けないもの ( 凹んだ形・放射グラデーションなど ) だけ CPU で画像にして貼ります。'no' では従来どおり全部を CPU で描いてから画面へ送ります。表示を見比べるときや、GPU 側で表示が乱れる環境の回避に使います。図形の縁は両者で 1 画素ほど違うことがあります。
+  GPU モードの [GPUDrawDevice](../reference/GPUDrawDevice.md) と、OpenGL ES の描画デバイス ( [SDLOGLDrawDevice](../reference/SDLOGLDrawDevice.md) / [OGLDrawDevice](../reference/OGLDrawDevice.md) ) で働きます。'yes' では文字・図形・画像をダイアログごとのテクスチャへ GPU で描き、描けないもの ( 凹んだ形・放射グラデーションなど ) だけ CPU で画像にして貼ります。'no' では全部を CPU で描いてから画面へ送ります。表示を見比べるときや、GPU 側で表示が乱れる環境の回避に使います。図形の縁は両者で 1 画素ほど違うことがあります。
   
   WINVER の既定の描画デバイス ( D3D11 の BasicDrawDevice ) と [SDLDrawDevice](../reference/SDLDrawDevice.md) は、この指定によらず CPU で描きます。
 - **-**dpiscaling** (OS の拡大率に合わせた表示)**
