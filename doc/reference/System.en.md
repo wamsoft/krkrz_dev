@@ -2217,7 +2217,7 @@ Sets drawing statistics logging
 
 In builds with `KRKRZ_DRAW_STATS=ON`, while MemoryOverlay is shown, toggles a mode that writes
 `DrawThreadPool` usage statistics to the log every 500 ms.
-Use it on target hardware (game consoles, etc.) when the real-time display scrolls too fast to read.
+Use it on actual hardware when the real-time display scrolls too fast to read.
 Calling it in OFF builds or while MemoryOverlay is hidden does no harm,
 but nothing is logged.
 

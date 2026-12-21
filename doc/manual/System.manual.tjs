@@ -1413,7 +1413,7 @@ class System {
 	 *
 	 * `KRKRZ_DRAW_STATS=ON` ビルドかつ MemoryOverlay 表示中、500ms ごとに
 	 * `DrawThreadPool` 利用統計をログに書き出すモードを切り替えます。
-	 * 実機 ( Switch 等 ) でリアルタイム表示が速く流れて読めない場合に
+	 * 実機でリアルタイム表示が速く流れて読めない場合に
 	 * 利用します。OFF ビルドや MemoryOverlay 非表示時に呼んでも実害は
 	 * ありませんが、ログは出力されません。
 	 * @param enable 真でログ出力、偽で停止。引数を省略 ( または void ) すると

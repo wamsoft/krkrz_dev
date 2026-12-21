@@ -1,5 +1,5 @@
 ---
-source_hash: e55e8ab4560a
+source_hash: adda442727c9
 ---
 
 # Observing Gamepad State (PadOverlay)
@@ -7,7 +7,7 @@ source_hash: e55e8ab4560a
 The SDL3 build of the engine includes a debug overlay that shows the gamepad
 state ( on/off for 16 buttons and analog values for 6 axes ) in real time in
 the upper-left corner of the screen. It is useful when checking controller
-behavior on actual hardware ( for example, the Switch ).
+behavior on actual hardware.
 
 For the detailed display specification and internals, see the guides in src/core:
 
