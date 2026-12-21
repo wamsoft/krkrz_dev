@@ -434,18 +434,21 @@ Property \ Access: `r/w`
 Focus ring display
 
 Controls display of the generic ring ( blue rounded rectangle ) Elements draws around the focused element
-( it acts like a static property for the whole class ). The default is true.
+( it acts like a static property for the whole class ). The default is false ( screens are expected to draw focus themselves ).
 
 ```tjs
-global.ElementsDialog.focusRing = false;    // アプリ全体で消す
+global.ElementsDialog.focusRing = true;     // アプリ全体で出す
 ```
 
-The rings on button / slider / dial / thumbwheel all disappear together. Turn it off for image UIs that have
+The rings on button / slider / dial / thumbwheel all appear together. Use it on screens built from plain widgets
+to show where the focus is. Leave it at the default false for image UIs that have
 per-state artwork ( normal / over / pressed / disabled ) as assets, where the generic ring overlaps the
 artwork and gets in the way. **Focus itself remains active**, so
 key/pad navigation and switching to the hilite frame keep working as before.
 
-This is an application-wide setting, not per screen ( a global theme flag ).
+This is an application-wide setting, not per screen ( a global theme flag ). A screen that changes it
+temporarily reads it on entry and writes it back on exit ( reading returns the effective value even
+before the first screen is shown ).
 
 When accessing it from inside a class, write `global.ElementsDialog.focusRing`. Inside a method of a class
 that inherits ElementsDialog, a bare `ElementsDialog` refers to the parent class, and assigning to the static property
