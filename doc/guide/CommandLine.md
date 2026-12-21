@@ -611,6 +611,14 @@ tool.exe -replfile=D:/ch -datapath=D:/ch/sd -- -batch a.mmo
   コンテキストの要求バージョンは ES 3.2 で、作れない場合は 3.1 → 3.0 → 2.0 と自動的に下げて再試行します ( ANGLE の D3D11 バックエンドは ES 3.0/3.1 までのため、EGL 経由ではこの再試行で成立します )。実際に得られたバージョンは起動ログの `Loaded GLES x.y` で確認できます。
   
   WINVER ビルドの OpenGL は常に EGL ( ANGLE ) 経由のため、このオプションは SDL3 ビルドでのみ意味を持ちます。
+- **-**elementsgpu** (Elements のダイアログを GPU で描く)**  
+  Elements のダイアログ ( [ElementsDialog](../reference/ElementsDialog.md) ) を、描画命令のまま GPU で描くかどうかを指定します。
+  
+  設定可能な値は **'yes' (既定, GPU で描く)** または **'no' (CPU で描く)** です。
+  
+  GPU モードの [GPUDrawDevice](../reference/GPUDrawDevice.md) と、OpenGL ES の描画デバイス ( [SDLOGLDrawDevice](../reference/SDLOGLDrawDevice.md) / [OGLDrawDevice](../reference/OGLDrawDevice.md) ) で働きます。'yes' では文字・図形・画像をダイアログごとのテクスチャへ GPU で描き、描けないもの ( 凹んだ形・放射グラデーションなど ) だけ CPU で画像にして貼ります。'no' では従来どおり全部を CPU で描いてから画面へ送ります。表示を見比べるときや、GPU 側で表示が乱れる環境の回避に使います。図形の縁は両者で 1 画素ほど違うことがあります。
+  
+  WINVER の既定の描画デバイス ( D3D11 の BasicDrawDevice ) と [SDLDrawDevice](../reference/SDLDrawDevice.md) は、この指定によらず CPU で描きます。
 - **-**dpiscaling** (OS の拡大率に合わせた表示)**
   OS のディスプレイ拡大率 ( Windows の「拡大/縮小」、macOS の Retina 等 ) に合わせて、ウィンドウを拡大するかどうかを指定します。
 

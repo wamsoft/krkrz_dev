@@ -22,7 +22,7 @@
       ▼               ▼               ▼
   Layer.drawText   Layer.draw     Elements UI /
   (ラスタライザ     GlyphwareText  layerExVector
-   3種切替)        (シェイピング)   (ThorVG 内)
+   3種切替)        (シェイピング)   (ThorVG は layerExVector のみ)
 ```
 
 - フォントのバイトデータは **`FontStream` 共有バッファに 1 フォント 1 部**だけ

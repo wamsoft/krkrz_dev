@@ -27,7 +27,7 @@ It covers everything from preparing fonts and registering them to choosing betwe
       ▼               ▼               ▼
   Layer.drawText   Layer.draw     Elements UI /
   (3 switchable    GlyphwareText  layerExVector
-   rasterizers)    (shaping)       (via ThorVG)
+   rasterizers)    (shaping)       (ThorVG only in layerExVector)
 ```
 
 - Font byte data is loaded **only once per font into a shared `FontStream`
