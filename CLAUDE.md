@@ -54,6 +54,10 @@ When you need to modify plugin code itself, remember each `src/plugins/<name>/` 
 
 `TODO.md` at the repo root is the index of open issues across the whole project (priority + one-liner + link to the detailed SSOT). Detailed lists live in their own files — `TODO-elements.md` (Elements layout/dialog bugs), `data/ROADMAP.md` (demos), `src/core/doc/*.md` (engine subsystems) — so keep `TODO.md` thin and link rather than duplicate. When an item is finished, mark it ✅ with the commit hash instead of deleting it.
 
+## Class reference is generated
+
+`doc/reference/<Class>.md` and `<Class>.en.md` are **generated** by `tools/docgen/tjsdoc.py` — never edit them directly; the next regeneration silently drops the edit. Write the Japanese text in `doc/manual/<Class>.manual.tjs` (plugins: `src/plugins/<name>/manual.tjs`) and the English in the catalog `doc/i18n/en/reference/<Class>.json`, then regenerate (`tjsdoc.py --in doc/manual --in src/plugins`, `--extract en`, `refi18n.py merge`, `--lang en`; see `tools/docgen/README.md`).
+
 ## Claude Code skills and their distribution
 
 `.claude/skills/` (`krkrz` / `tjs2` / `elements` / `krkrz-repl` / `krkrz-webui`) is the SSOT; the skills point at docs in this tree (`doc/reference`, `doc/guide`, `doc/topics`, `doc/tjs2`, `src/core/doc/{ElementsDialog,Gamepad,REPL}.md`). They are published as a Claude Code plugin in the **public** repo [wamsoft/krkrz-skills](https://github.com/wamsoft/krkrz-skills), which is a generated copy — never edit it directly. It is **not** updated automatically: after a change to the skills or the docs they bundle, commit here first, then run `bash tools/skills/install.sh --dist ../krkrz-skills --force`, grep the output for private repo / client names, and commit + push that repo. `bash tools/skills/pack_chatgpt.sh --zip` builds the Codex / ChatGPT pack. Details: `tools/skills/README.md`.

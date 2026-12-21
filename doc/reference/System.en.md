@@ -1258,7 +1258,7 @@ is running. To check right at startup, also use `System.getArgument("-replfile")
 
 ### backKeyAsEscape
 
-Property \ Access: `rw`
+Property \ Access: `r/w`
 
 **Type**: `Boolean`
 

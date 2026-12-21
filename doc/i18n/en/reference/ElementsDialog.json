@@ -282,7 +282,7 @@
       }
     },
     "ElementsDialog.registerFont": {
-      "hash": "0c709574bfbe",
+      "hash": "a716be3e0e29",
       "ja": {
         "summary": "Elements 用フォントの登録",
         "description": "Elements ダイアログで使用するフォントを krkrz Storages 経由で登録\nします。glyphware がファイルから読み取った embedded family 名 ( 取れな\nかった場合は空文字 ) を戻り値として返します。スクリプトはこの戻り値\nを見て theme への組込みやログ表示に利用できます。\n\nweight / slant / stretch は font_constants の整数値です ( 詳細は\n`StoragesResourceLoader.h` を参照 )。",
@@ -968,7 +968,7 @@
       }
     },
     "ElementsDialog.focusRing": {
-      "hash": "a5e2ce7c6372",
+      "hash": "4872db6701f9",
       "ja": {
         "summary": "フォーカス枠の表示",
         "description": "フォーカス中の要素に Elements が描く汎用の枠 ( 青い角丸 ) の表示です\n( クラス全体に効く static 相当 )。既定は false ( 画面側が自前でフォーカスを描く前提 )。\n\n```tjs\nglobal.ElementsDialog.focusRing = true;     // アプリ全体で出す\n```\n\nbutton / slider / dial / thumbwheel の枠がまとめて付きます。部品をそのまま並べた\n画面で、どこにフォーカスがあるかを見せたいときに使います。状態別の絵\n( 通常 / オーバー / 押し下げ / 無効 ) を素材として持つ画像 UI では、汎用の枠が\n絵に重なって邪魔になるので既定の false のままにします。**フォーカス自体は生きている**ので、\nキー/パッドのナビゲーションと hilite フレームへの切替は従来どおり動きます。\n\n画面単位ではなくアプリ全体の設定です ( グローバルテーマのフラグ )。一時的に変える\n画面は、入るときに読んで出るときに書き戻します ( 読み出しは最初の画面を出す前でも\n実際に効く値を返します )。\n\nクラス内から触るときは `global.ElementsDialog.focusRing` と書きます。ElementsDialog を継承した\nクラスのメソッド内で素の `ElementsDialog` と書くと親クラス参照になり、static プロパティへの\n代入が「メンバが見つかりません」になります。"

@@ -1621,6 +1621,17 @@
         "description": "true if the REPL (`-repl` / `-replfile` / `-replweb`) is enabled. Read-only.\nUse it to change behavior only while driven by an agent (for example, using the modal response channel of\n[System.choice](System.md#choice) instead of a confirmation dialog).\nIn builds without the REPL (MASTER, etc.) it is always false.\n\nIn the WINVER build the REPL becomes active after the startup script, so it is still false while `startup.tjs`\nis running. To check right at startup, also use `System.getArgument(\"-replfile\")` or similar."
       }
     },
+    "System.backKeyAsEscape": {
+      "hash": "bc098cd8473d",
+      "ja": {
+        "summary": "端末の「戻る」キー ( Android の戻るボタン / 戻るジェスチャ ) をどのキーコードで渡すか",
+        "description": "真 ( 既定 ) なら `VK_ESCAPE` として、偽なら `VK_BROWSER_BACK` として [Window.onKeyDown](Window.md#onkeydown) 等に渡します。\n既定のままなら、 ESC で画面を閉じる作りのスクリプトは戻るキーでもそのまま閉じます。\nタイトルでは終了確認を出す等、戻るキーだけ別の挙動にしたい場合は偽にして `VK_BROWSER_BACK` を受け取ってください。\n\n起動オプション `-backkey=escape` / `-backkey=back` でも指定できます ( プロパティへの代入が優先 )。\n戻るキーの無い機種では値を持つだけです。\n\nAndroid のタッチ操作では、 2 本指タップも ESC として渡ります ( iOS と同じ )。"
+      },
+      "tr": {
+        "summary": "Which key code the device \"back\" key (Android back button / back gesture) is delivered as",
+        "description": "If true (default) it is delivered to [Window.onKeyDown](Window.md#onkeydown) etc. as `VK_ESCAPE`; if false, as `VK_BROWSER_BACK`.\nWith the default, scripts that close screens with ESC also close them with the back key.\nTo give the back key its own behavior (for example, an exit confirmation on the title screen), set it to false and handle `VK_BROWSER_BACK`.\n\nIt can also be set with the startup option `-backkey=escape` / `-backkey=back` (assigning the property takes precedence).\nOn platforms without a back key it only holds the value.\n\nWith Android touch input, a two-finger tap is also delivered as ESC (same as iOS)."
+      }
+    },
     "process:System.commandExecute": {
       "hash": "ba279303a269",
       "ja": {

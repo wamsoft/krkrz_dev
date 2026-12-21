@@ -1262,7 +1262,7 @@ WINVER ビルドでは REPL が起動スクリプトの後に有効になるた�
 
 ### backKeyAsEscape
 
-プロパティ \ アクセス: `rw`
+プロパティ \ アクセス: `r/w`
 
 **型**: `Boolean`
 
