@@ -1049,14 +1049,14 @@ Method
 
 **Return value**
 
-The family name actually registered ( the ThorVG embedded name takes precedence ).
+The family name actually registered ( the embedded name takes precedence ).
 
 **Description**
 
 Registers a font for Elements
 
 Registers a font used by Elements dialogs through krkrz Storages.
-Returns the embedded family name ThorVG read from the file ( an empty string if it
+Returns the embedded family name glyphware read from the file ( an empty string if it
 could not be read ). Scripts can use this return value
 to incorporate the font into a theme or for logging.
 

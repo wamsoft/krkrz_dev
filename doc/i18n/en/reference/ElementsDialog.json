@@ -285,8 +285,8 @@
       "hash": "0c709574bfbe",
       "ja": {
         "summary": "Elements 用フォントの登録",
-        "description": "Elements ダイアログで使用するフォントを krkrz Storages 経由で登録\nします。ThorVG がファイルから読み取った embedded family 名 ( 取れな\nかった場合は空文字 ) を戻り値として返します。スクリプトはこの戻り値\nを見て theme への組込みやログ表示に利用できます。\n\nweight / slant / stretch は font_constants の整数値です ( 詳細は\n`StoragesResourceLoader.h` を参照 )。",
-        "returns": "実際に登録された family 名 ( ThorVG embedded 優先 )。",
+        "description": "Elements ダイアログで使用するフォントを krkrz Storages 経由で登録\nします。glyphware がファイルから読み取った embedded family 名 ( 取れな\nかった場合は空文字 ) を戻り値として返します。スクリプトはこの戻り値\nを見て theme への組込みやログ表示に利用できます。\n\nweight / slant / stretch は font_constants の整数値です ( 詳細は\n`StoragesResourceLoader.h` を参照 )。",
+        "returns": "実際に登録された family 名 ( embedded 優先 )。",
         "params": {
           "family": "登録時に使うファミリ名を指定します。",
           "path": "フォントファイル ( .ttf / .otf ) の Storages パスを指定します。",
@@ -297,8 +297,8 @@
       },
       "tr": {
         "summary": "Registers a font for Elements",
-        "description": "Registers a font used by Elements dialogs through krkrz Storages.\nReturns the embedded family name ThorVG read from the file ( an empty string if it\ncould not be read ). Scripts can use this return value\nto incorporate the font into a theme or for logging.\n\nweight / slant / stretch are integer values from font_constants ( see\n`StoragesResourceLoader.h` for details ).",
-        "returns": "The family name actually registered ( the ThorVG embedded name takes precedence ).",
+        "description": "Registers a font used by Elements dialogs through krkrz Storages.\nReturns the embedded family name glyphware read from the file ( an empty string if it\ncould not be read ). Scripts can use this return value\nto incorporate the font into a theme or for logging.\n\nweight / slant / stretch are integer values from font_constants ( see\n`StoragesResourceLoader.h` for details ).",
+        "returns": "The family name actually registered ( the embedded name takes precedence ).",
         "params": {
           "family": "Family name to register under.",
           "path": "Storages path of the font file ( .ttf / .otf ).",

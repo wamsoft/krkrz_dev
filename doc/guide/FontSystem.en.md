@@ -1,5 +1,5 @@
 ---
-source_hash: 99c457dfb9a2
+source_hash: e58e0dc5bda1
 ---
 
 # Font System
@@ -25,9 +25,9 @@ It covers everything from preparing fonts and registering them to choosing betwe
   │  FreeType + HarfBuzz + BiDi / registry, search)   │
   └───┬───────────────┬───────────────┬──────────────┘
       ▼               ▼               ▼
-  Layer.drawText   Layer.draw     ThorVG text
-  (3 switchable    GlyphwareText  (Elements UI /
-   rasterizers)    (shaping)       layerExVector)
+  Layer.drawText   Layer.draw     Elements UI /
+  (3 switchable    GlyphwareText  layerExVector
+   rasterizers)    (shaping)       (via ThorVG)
 ```
 
 - Font byte data is loaded **only once per font into a shared `FontStream`

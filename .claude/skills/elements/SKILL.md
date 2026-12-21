@@ -7,7 +7,7 @@ description: 吉里吉里Z 上の Elements ベース汎用ダイアログ/画面
 
 # Elements ベース ダイアログ / 画面 UI (krkrz)
 
-吉里吉里Z に埋め込んだ [Elements](https://github.com/wamsoft/elements) (ThorVG/cycfi ベースの C++ GUI) で、**JSON / TJS Dictionary 定義のダイアログや画面**を出す仕組み。`ElementsDialog` クラス経由で使う。全デスクトップ変種 (SDL3 / WINVER / OGL) で動作する。
+吉里吉里Z に埋め込んだ [Elements](https://github.com/wamsoft/elements) (cycfi ベースの C++ GUI) で、**JSON / TJS Dictionary 定義のダイアログや画面**を出す仕組み。`ElementsDialog` クラス経由で使う。全デスクトップ変種 (SDL3 / WINVER / OGL) で動作する。
 
 > **Win32 の `WIN32Dialog`(win32dialog プラグイン)とは別物**。あちらは Win32 ネイティブダイアログ。こちらは全 PF 共通の Elements UI。
 

@@ -1,5 +1,5 @@
 ---
-source_hash: f21ded550dcf
+source_hash: 352c229320c4
 ---
 
 # Dialogs
@@ -8,7 +8,7 @@ source_hash: f21ded550dcf
 
 Kirikiri Z has a built-in mechanism for showing dialogs, containing buttons, check boxes, text input, and so on, from a layout written in JSON / Dictionary. From TJS it is used through the [ElementsDialog](../reference/ElementsDialog.md) class (formerly `Dialog`; it was renamed because that generic name tended to clash with class names in game scripts).
 
-These dialogs are implemented by embedding [Elements](https://github.com/wamsoft/elements) (a ThorVG-based C++ GUI library). Unlike platform-specific native dialogs (such as WIN32Dialog on Win32), the same JSON definition produces the same-looking dialog in both the SDL3 build and the native Windows (D3D11) build. You just pass a layout written in JSON / JSONC (JSON with comments), and the engine handles layout calculation, drawing, and input processing.
+These dialogs are implemented by embedding [Elements](https://github.com/wamsoft/elements) (a C++ GUI library). Unlike platform-specific native dialogs (such as WIN32Dialog on Win32), the same JSON definition produces the same-looking dialog in both the SDL3 build and the native Windows (D3D11) build. You just pass a layout written in JSON / JSONC (JSON with comments), and the engine handles layout calculation, drawing, and input processing.
 
 Because the mechanism aims at a cross-platform UI that does not depend on the standard Windows GUI, it was designed primarily for the SDL3 build, but it works the same way in the WINVER (native Windows) build.
 

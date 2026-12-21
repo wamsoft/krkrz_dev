@@ -1059,14 +1059,14 @@ TJS 側で処理する場合は、`"close_on_click"` を指定しない button �
 
 **戻り値**
 
-実際に登録された family 名 ( ThorVG embedded 優先 )。
+実際に登録された family 名 ( embedded 優先 )。
 
 **解説**
 
 Elements 用フォントの登録
 
 Elements ダイアログで使用するフォントを krkrz Storages 経由で登録
-します。ThorVG がファイルから読み取った embedded family 名 ( 取れな
+します。glyphware がファイルから読み取った embedded family 名 ( 取れな
 かった場合は空文字 ) を戻り値として返します。スクリプトはこの戻り値
 を見て theme への組込みやログ表示に利用できます。
 

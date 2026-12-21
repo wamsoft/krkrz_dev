@@ -20,9 +20,9 @@
   │  FreeType + HarfBuzz + BiDi / レジストリ・検索) │
   └───┬───────────────┬───────────────┬───────────┘
       ▼               ▼               ▼
-  Layer.drawText   Layer.draw     ThorVG テキスト
-  (ラスタライザ     GlyphwareText  (Elements UI /
-   3種切替)        (シェイピング)   layerExVector)
+  Layer.drawText   Layer.draw     Elements UI /
+  (ラスタライザ     GlyphwareText  layerExVector
+   3種切替)        (シェイピング)   (ThorVG 内)
 ```
 
 - フォントのバイトデータは **`FontStream` 共有バッファに 1 フォント 1 部**だけ

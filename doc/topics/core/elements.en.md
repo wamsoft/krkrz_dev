@@ -1,5 +1,5 @@
 ---
-source_hash: bb70fa85cceb
+source_hash: dd29e9fbf609
 ---
 
 # Overview of the Elements UI System
@@ -28,7 +28,7 @@ for the API, see the [ElementsDialog class reference](../../reference/ElementsDi
 │    ※ 吉里吉里に依存しない。単体アプリからも同じ JSON が動く      │
 ├─────────────────────────────────────────────────────────────┤
 │ ① elements ( cycfi/elements の派生 )                          │
-│    ウィジェットの土台、レイアウト計算、フォーカス、ThorVG 描画    │
+│    ウィジェットの土台、レイアウト計算、フォーカス、描画           │
 └─────────────────────────────────────────────────────────────┘
 ```
 
@@ -40,7 +40,7 @@ for the API, see the [ElementsDialog class reference](../../reference/ElementsDi
 - **② elements_modal** (`external/elements/external/elements_modal`) — the screen JSON specification and
   construction, the variable store, named actions, screen transitions, and `overlay_session` (an interface that
   only receives a target buffer and input). It does not depend on Kirikiri; the same JSON also runs in a standalone app.
-- **① elements** (derived from cycfi/elements) — widget foundations, layout computation, focus, ThorVG rendering.
+- **① elements** (derived from cycfi/elements) — widget foundations, layout computation, focus, rendering.
 
 **Layers ① and ② work independently of Kirikiri Z.** A screen JSON can be displayed and operated the same way in a
 standalone host application; layer ③'s job is to place it over the game screen and connect it to the game's input and resources.

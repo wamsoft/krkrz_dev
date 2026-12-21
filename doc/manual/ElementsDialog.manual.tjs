@@ -324,7 +324,7 @@ class ElementsDialog {
 	 * Elements 用フォントの登録
 	 *
 	 * Elements ダイアログで使用するフォントを krkrz Storages 経由で登録
-	 * します。ThorVG がファイルから読み取った embedded family 名 ( 取れな
+	 * します。glyphware がファイルから読み取った embedded family 名 ( 取れな
 	 * かった場合は空文字 ) を戻り値として返します。スクリプトはこの戻り値
 	 * を見て theme への組込みやログ表示に利用できます。
 	 *
@@ -335,7 +335,7 @@ class ElementsDialog {
 	 * @param weight weight 値を指定します ( 既定値 40 = normal )。
 	 * @param slant slant 値を指定します ( 既定値 0 = normal )。
 	 * @param stretch stretch 値を指定します ( 既定値 50 = normal )。
-	 * @return 実際に登録された family 名 ( ThorVG embedded 優先 )。
+	 * @return 実際に登録された family 名 ( embedded 優先 )。
 	 * @see ElementsDialog.registerFontDir
 	 */
 	function registerFont(family, path, weight = 40, slant = 0, stretch = 50);
