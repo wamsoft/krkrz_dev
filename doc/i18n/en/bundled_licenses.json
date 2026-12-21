@@ -2,6 +2,7 @@
   ".clip の解析/書き出しを行う吉里吉里非依存ライブラリ": "A Kirikiri-independent library that parses and writes .clip files",
   "Android 由来の行分割": "Line breaking, derived from Android",
   "BSD-3-Clause 相当": "Equivalent to BSD-3-Clause",
+  "Elements の描画に ThorVG を使う構成 (KRKRZ_ELEMENTS_THORVG=ON) のみ": "Only in builds where Elements renders with ThorVG (KRKRZ_ELEMENTS_THORVG=ON)",
   "FTL / GPLv2 (デュアル)": "FTL / GPLv2 (dual)",
   "FTL 側を選ぶ場合は成果物への使用明記が条件": "If you choose the FTL, you must state its use in your product",
   "Font Awesome / Entypo / Elusive / Iconic の 4 セット": "Four sets: Font Awesome / Entypo / Elusive / Iconic",
