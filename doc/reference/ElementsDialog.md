@@ -1647,6 +1647,12 @@ pad_icon ( Kenney input prompts ) のベースディレクトリを設定しま�
 パス ( XP3 内でも可 )。配下に xbox/ps/switch/keyboard の各ディレクトリ + vector/*.svg がある
 構成を想定します。未設定のままだと pad_icon は灰色プレースホルダになります。
 
+本体は SVG を描く部品を持ちません。SVG のアイコンは、SVG を描けるプラグイン
+( layerExVector など ) が読み込まれているときだけ描かれます。プラグインが無いときは、
+画面 JSON の pad_icon は `use_font` を省略するとフォント版 ( 各ディレクトリの Kenney の
+フォント ) で出ます。SVG 版を明示 ( `"use_font": false` ) した pad_icon はプレース
+ホルダになります。
+
 ---
 
 ### setPadTheme

@@ -1628,6 +1628,11 @@ Sets the base directory for pad_icon ( Kenney input prompts ). dir is a unified 
 path ( may be inside an XP3 ). It expects xbox/ps/switch/keyboard directories, each with vector/*.svg,
 under it. If left unset, pad_icon shows a gray placeholder.
 
+The engine itself cannot draw SVG. SVG icons are drawn only while a plugin that can draw SVG
+( such as layerExVector ) is loaded. Without one, a pad_icon in screen JSON that omits `use_font`
+is shown with the font version ( the Kenney font in each directory ). A pad_icon that asks for the
+SVG version explicitly ( `"use_font": false` ) shows the placeholder.
+
 ---
 
 ### setPadTheme
