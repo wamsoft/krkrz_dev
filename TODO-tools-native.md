@@ -4,8 +4,9 @@
 SDL3 + PocketJS ([kzpocket](https://github.com/wamsoft/kzpocket) の `kzpocket_sdl`) へ入れ替える計画。
 ツール自体の仕様と進捗は [TODO-tools.md](TODO-tools.md)、索引は [TODO.md](TODO.md)。
 
-**状態 (2026-12-22): 段階 0〜3 を実装済み、段階 4 は macOS (Intel) と Linux の実機確認、配布の設定、krkrz_dev の submodule の版上げまで (Windows、krkrz_tools のブランチ `feat/native-ui`。段階 2 まで `0714ccc`、段階 3 は `d1b37c9`、段階 4 のここまでは `2788690`)。
-残りは macOS の配布の形、submodule の版上げ、段階 5。**
+**状態 (2026-12-22): 段階 0〜3 と 5 は完了。段階 4 は、Windows・macOS (Intel)・Linux の実機確認、配布の設定、krkrz_dev の
+submodule の版上げまで。残りは macOS の配布の形 (`.app` 化と署名) だけ。**
+krkrz_tools のコミット: 段階 2 まで `0714ccc`、段階 3 は `d1b37c9`、段階 4 は `2788690`、段階 5 は `4986d9e`。
 
 ## 1. 変えるもの・変えないもの
 
@@ -46,7 +47,6 @@ tools/<名前>/     main.cpp (CLI と起動) + <名前>Screen (画面の状態�
 libs/app          CLI の枠、Progress、JobRunner、JSON、オプション解析 (appserve に依存しない)
 libs/gui          窓・入力・メインループ・ダイアログ・配置・UI の層 (SDL3 と kzpocket_sdl を知るのはここだけ)
 libs/gui/ui/      UI (TSX)。全ツールで 1 つ
-libs/web          ブラウザの画面の枠 (appserve)。移していないツールだけが使い、段階 5 で消す
 ```
 
 - **UI は全ツールで 1 つにする**。C++ が «見出し・欄・選択・チェック・表・ボタン・進捗» の並びとして画面を
@@ -120,12 +120,12 @@ x86 / arm64 の Windows では作れない。x86 のプリセットは現在も�
 | ✅ Windows | 2. 欄の多いツール | `krkrsign` → `krkrxp3` → `krkraudio` → `krkrimg` → `krkrrelease` | 旧画面と同じ設定で同じファイルができる |
 | ✅ Windows | 3. `krkrloop` | 再生の C++ 化 → 波形 → 編集 | §3.5 の一致、実際の曲での聴感確認 |
 | 途中 | 4. 3 OS と配布 | Linux (sniper コンテナに bun と Rust を足す)、macOS、krkrz_windows で破損チェックツールを配るときの `KRT_GUI=ON`、使用許諾の同梱 | 各 OS で起動・IME・ダイアログ・倍率を人が確認 |
-| | 5. 片付け | appserve の submodule と `web/` を外す、ガイド (日英)・README・CLAUDE.md を更新 | `krkrz_tools` に appserve への参照が無い |
+| ✅ | 5. 片付け | appserve の submodule と `web/` を外す、ガイド (日英)・README・CLAUDE.md を更新 | `krkrz_tools` に appserve への参照が無い |
 
-- ツールは exe が別なので、**1 本ずつ切り替えられる**。途中は旧画面のツールと混在してよい。appserve は最後まで残す。
+- ツールは exe が別なので、**1 本ずつ切り替えられる**。途中は旧画面のツールと混在してよい。
 - 段階 1 で `krkrcheck` を選ぶ理由: 画面が最小で、しかも配布の条件 (exe 1 本・改名・エンドユーザの環境) が一番厳しい。
   ここが通らなければ §3.2 を見直す。
-- krkrz_dev の submodule は `2788690` (krkrz_tools の `main` に取り込み済み) に上げ、公開マニュアル (`doc/guide/` の標準ツール 8 ページ、日英) も新しい画面に合わせた。
+- krkrz_dev の submodule は `2788690` 以降 (krkrz_tools の `main` に取り込み済み) に上げ、公開マニュアル (`doc/guide/` の標準ツール 8 ページ、日英) も新しい画面に合わせた。
 - kzpocket は `83fe600` のまま。`fa800e6` に入った 1 行の文字の欄は使わない。欄の型 (`TextField.h`) は画面の無い
   ビルドでも使うので、置き換えると CLI だけの exe にも kzpocket が要るようになる。`.pkb` をメモリから渡す口も、今の
   `UiLayer` で足りている。元に戻す・単語単位の移動が欲しくなったら考え直す。
@@ -200,6 +200,14 @@ x86 / arm64 の Windows では作れない。x86 のプリセットは現在も�
   改名した exe と `.ini` の組で正常・破損を正しく判定する。`licenses/krkrz_tools_licenses.txt` も入る。
   本体経由で作った 7 本の CLI は、基準の 78 項目とすべて一致。
 - **未確認**: macOS の窓の見た目の目視、Apple Silicon。
+
+### 段階 5 の結果 (2026-12-22)
+
+- `external/appserve`・`libs/web`・`web/common`・`krt_add_tool` の `WEB_DIR`・使用許諾の appserve の項を外した。
+  `tests/baseline.py` からも HTTP の API の記録を外した。
+- `krt::Json` (appserve から持ってきた実装) は、`--json` の書式を保つため残す。
+- Windows x64 (画面つき)・x86 (CLI だけ)・Linux (sniper) でビルドし、CLI は Windows の 2 つとも基準の 78 項目と一致。
+  画面は 7 本とも表示を確認。macOS は未確認。
 
 ### 段階 2 の確認結果 (2026-12-22、Windows x64)
 
