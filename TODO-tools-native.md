@@ -4,8 +4,8 @@
 SDL3 + PocketJS ([kzpocket](https://github.com/wamsoft/kzpocket) の `kzpocket_sdl`) へ入れ替える計画。
 ツール自体の仕様と進捗は [TODO-tools.md](TODO-tools.md)、索引は [TODO.md](TODO.md)。
 
-**状態 (2026-12-22): 段階 0〜3 を実装済み、段階 4 は Linux のビルドと配布の設定まで (Windows、krkrz_tools のブランチ `feat/native-ui`。段階 2 まで `0714ccc`、段階 3 は `d1b37c9`、段階 4 のここまでは `69e1ff9`)。
-残りは macOS、Linux 実機での確認、submodule の版上げ、段階 5。**
+**状態 (2026-12-22): 段階 0〜3 を実装済み、段階 4 は macOS (Intel) の確認と、Linux のビルド、配布の設定まで (Windows、krkrz_tools のブランチ `feat/native-ui`。段階 2 まで `0714ccc`、段階 3 は `d1b37c9`、段階 4 のここまでは `12006b4`)。
+残りは Linux 実機での確認、macOS の配布の形、submodule の版上げ、段階 5。**
 
 ## 1. 変えるもの・変えないもの
 
@@ -181,7 +181,14 @@ x86 / arm64 の Windows では作れない。x86 のプリセットは現在も�
 - **ビルドの設定**: 本体側は `KRKRZ_TOOLS_GUI` (`AUTO` 既定)。krkrz_windows は `checkTool.enabled` のときだけ `ON`
   (同梱しないタイトルにまで bun と Rust を求めない)。本体経由で作った 7 本も確認。あわせて、単一構成のジェネレータで
   ツールが最適化なしになっていたのを直した。
-- **未確認**: macOS (ビルドも)、Linux 実機での表示・IME・ダイアログ・倍率、Wayland、krkrz_windows の通しのビルド
+- **macOS** (Intel、15.8): 6 本とも画面つきでビルドでき、CLI、窓の開閉 (閉じるボタン・Cmd+Q)、日本語入力、
+  ファイル選択、ドラッグ＆ドロップ、`krkrloop` の音を実機で確認。待機中の CPU はほぼ 0。依存は OS のものだけ。
+- 確認で見つけて直したもの: Release の exe に Debug 版の libtomcrypt / libtommath / libopusenc / libebur128 が入っていた
+  (全 OS。`krt_find_library` で構成ごとに選ぶ)。macOS の最低の版を指定しておらず、ビルドした Mac より古い版で起動しなかった
+  (11.0 に指定)。直したあと、CLI の結果は Windows 78 項目・macOS 69 項目とも修正前と一致。
+- macOS の残り: `.app` でないため、ダイアログとメニューが英語になり、Finder から開くと Terminal も開く。未署名。
+  libtomcrypt だけは最低の版の指定が効かない (libc しか使わないので害は無い見込み。古い macOS での起動は未確認)。
+- **未確認**: macOS の窓の見た目の目視、Apple Silicon、Linux 実機での表示・IME・ダイアログ・倍率、Wayland、krkrz_windows の通しのビルド
   (submodule を上げてから)。
 
 ### 段階 2 の確認結果 (2026-12-22、Windows x64)
