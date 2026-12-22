@@ -1,5 +1,5 @@
 ---
-source_hash: 352c229320c4
+source_hash: 2517a1a8d2a3
 ---
 
 # Dialogs
@@ -247,7 +247,7 @@ Values go in and out as strings. Only values "written as a change" go to the sha
 
 ## Showing multiple non-modal dialogs and focus
 
-The placement of non-modal (overlay) panels is specified with the top-level `"align"` / `"margin"` in the screen JSON, and the reference area for placement and scaling is chosen with the top-level `"base"` — `"window"` (default; relative to the whole window) / `"content"` (relative to the area where the game image is shown; for UI that should follow the game image, such as a subtitle window). Scaling follows the ratio of the window (or display area) to the game's base surface, so in full screen and similar modes the UI is enlarged at the same rate as the game. For titles whose UI is authored at a different resolution from the game screen (game screen 640x400 / UI 1920x1080, etc.), setting [ElementsDialog.baseSize](../reference/ElementsDialog.md#basesize) to the size of the authoring base surface makes that the scaling denominator, so the UI is not affected by changes to the game-side base surface size.
+The placement of non-modal (overlay) panels is specified with the top-level `"align"` / `"margin"` in the screen JSON, and the reference area for placement and scaling is chosen with the top-level `"base"` — `"window"` (default; relative to the whole window) / `"content"` (relative to the area where the game image is shown; for UI that should follow the game image, such as a subtitle window). When a `"window"` panel would touch an edge hidden by a device cutout or the like, only its position is moved inward; its size does not change. Scaling follows the ratio of the window (or display area) to the game's base surface, so in full screen and similar modes the UI is enlarged at the same rate as the game. For titles whose UI is authored at a different resolution from the game screen (game screen 640x400 / UI 1920x1080, etc.), setting [ElementsDialog.baseSize](../reference/ElementsDialog.md#basesize) to the size of the authoring base surface makes that the scaling denominator, so the UI is not affected by changes to the game-side base surface size.
 
 Non-modal dialogs ([showJson](../reference/ElementsDialog.md#showjson) / the [startFlow](../reference/ElementsDialog.md#startflow) family) are managed as an instance list with z-order, and several can be shown at once. The mouse is hit-tested from the frontmost instance, and keyboard / gamepad input goes to the instance that holds focus (the end of the z-order takes precedence). When a modal dialog is stacked on top, the instances below keep drawing but their input is blocked.
 
