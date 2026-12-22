@@ -8,6 +8,7 @@
 
 - **デスクトップ一式 (Windows / macOS / Linux) で動き、全ツールがコマンドラインでも動く**こと。
   GUI はブラウザを画面に使う (ローカル HTTP + ブラウザのアプリモード窓)。
+  → ネイティブの画面 (SDL3 + PocketJS) へ入れ替える計画: [TODO-tools-native.md](TODO-tools-native.md) (2026-12-22、`krkrloop` 以外の 6 本を実装 (`0714ccc`))。
 - GUI と CLI は**同じ処理を呼ぶ** (GUI 専用の処理を作らない)。CI やビルドスクリプトから
   そのまま使えること。
 - 旧ツールのファイル形式 (`.sli` / `.sig` / 公開鍵 PEM / xp3 / tlg / `.cf`) は**互換を保つ**。
