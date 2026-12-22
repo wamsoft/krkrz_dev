@@ -1,5 +1,5 @@
 ---
-source_hash: 5551c6826b96
+source_hash: 3f939a6e76fc
 ---
 
 # Memory Observation and Leak Investigation
@@ -9,9 +9,9 @@ and per-allocator breakdowns in real time. This page is a guide to the
 **entry points**. For design details and rationale, see the developer
 documentation in src/core.
 
-- Detailed guide: [doc/MemoryGuide.md](https://github.com/wamsoft/krkrz_develop/blob/master/doc/MemoryGuide.md)
-- Design and implementation rationale: [doc/MemoryDesign.md](https://github.com/wamsoft/krkrz_develop/blob/master/doc/MemoryDesign.md)
-- Leak audit workflow: [doc/LeakAudit.md](https://github.com/wamsoft/krkrz_develop/blob/master/doc/LeakAudit.md)
+- Detailed guide: [doc/MemoryGuide.md](https://github.com/wamsoft/krkrz/blob/master/doc/MemoryGuide.md)
+- Design and implementation rationale: [doc/MemoryDesign.md](https://github.com/wamsoft/krkrz/blob/master/doc/MemoryDesign.md)
+- Leak audit workflow: [doc/LeakAudit.md](https://github.com/wamsoft/krkrz/blob/master/doc/LeakAudit.md)
 
 ---
 

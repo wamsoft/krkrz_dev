@@ -16,7 +16,7 @@ krkrz_tools のコミット: 段階 2 まで `0714ccc`、段階 3 は `d1b37c9`�
 | 画面とのやりとり (`/api/*` の HTTP → 状態と操作の JSON) | コマンドライン (`--cli`、オプション、出力、終了コード) |
 | 共通の枠 `libs/app` の GUI 側 | exe の名前と «1 ツール = exe 1 本» |
 
-対象外: 本体の `-userconf` (appserve) と `-replweb` / `-webui`。ツールではなく本体の機能なので、この計画では触らない。
+対象外: 本体の `-userconf` ([TODO-userconf-native.md](TODO-userconf-native.md) で別に入れ替え済み) と `-replweb` / `-webui`。ツールではなく本体の機能なので、この計画では触らない。
 
 ## 2. 現状 (2026-12-22、krkrz_tools `703b0c8`)
 
@@ -131,7 +131,7 @@ x86 / arm64 の Windows では作れない。x86 のプリセットは現在も�
   `UiLayer` で足りている。元に戻す・単語単位の移動が欲しくなったら考え直す。
 - kzpocket の `e222a28` 以降は、PocketJS SDK を自前で作るか作成済みを取るかを選べ (`KZPOCKET_SDK_SOURCE`)、Windows x86 の
   SDK も作れる (詳細は [TODO-userconf-native.md](TODO-userconf-native.md) §3)。上げるときは、`cmake/KrtGui.cmake` が独自に
-  している bun / cargo と SDK の場所の判定を kzpocket 側に任せる形へ直す。作成済みの SDK の公開後に、上げるか決める。
+  している bun / cargo と SDK の場所の判定を kzpocket 側に任せる形へ直す。作成済みの SDK は公開済み。版を上げるかは次のリリースの後に決める。
 
 ### 確かめ方
 
@@ -241,7 +241,7 @@ kzpocket とほかのデスクトップアプリは別のセッションで並�
 | UI (TSX) の共通部品の読み込み方 | 1 | 未決定 | kzpocket (文字の欄と一緒に決める)。それまではこちらの `ui/` に置く |
 | 列のある表 (見えている行だけ・列の揃え) | 1〜2 | 候補に «長い一覧» がある。列は無い | こちらで作り、使えたら kzpocket へ。スクロール量は C++ が持ち、見えている行と端数だけを送る形が下地の候補 |
 | JobRunner・メインループ | 1 | 候補。アプリごとに自前 | こちらの `libs/gui` に作り、使えたら kzpocket へ。JobRunner は、1 スレッドで 1 つずつ・終了後の処理はメインスレッドの `poll()`・同期で回す切り替え (snapshot 用) の形に揃える |
-| 作成済み SDK の配布 (Windows x64 / Linux / macOS) | 4 | 無い (各自が bun + Rust で作る) | 未定 (kzpocket 側でもユーザーと相談する項目) |
+| 作成済み SDK の配布 (Windows x64 / Linux / macOS) | 4 | 公開済み (kzpocket の Releases) | 標準ツールの固定している版にはまだ取り込んでいない |
 
 - kzpocket はこの作業のためにここから直接書き換えない。要るものは担当セッションへ頼み、取り込みは版の固定を上げて行う。
 - 公開リポジトリなので、並行して作っている非公開のアプリの名前は書かない。

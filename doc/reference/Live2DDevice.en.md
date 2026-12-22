@@ -22,7 +22,7 @@ Constructor
 
 | Arguments | Default | Description |
 | --- | --- | --- |
-| `oglbase` | `&nbsp;` | Object that holds GetProcAddress.<br>One of the following can be specified:<br>- The OpenGL context object provided by the krkrgles plugin<br>- The OGLDrawDevice of newer Kirikiri Z versions (the engine's built-in OpenGL draw device)<br>The device is initialized for the current OpenGL context. |
+| `oglbase` | `&nbsp;` | Object that holds GLGetProcAddress.<br>One of the following can be specified:<br>- The OpenGL context object provided by the krkrgles plugin<br>- Window (when the engine's built-in OpenGL drawing, OGLDrawDevice, is used)<br>The device is initialized for the current OpenGL context. |
 
 ---
 

@@ -1,5 +1,5 @@
 ---
-source_hash: 9f68a6340c87
+source_hash: 4355deaaf35f
 ---
 
 # Anti-Cracking Measures Specific to Kirikiri Z
@@ -16,7 +16,7 @@ However, this becomes meaningless once someone produces a decrypted archive, so 
 Continuous development is needed so that previously cracked executables can no longer be used.
 
 ## Suppressing Auto-Loaded Plugins
-The engine automatically loads DLLs with the tpm extension. An auto-loaded plugin can replace built-in APIs and so on, so this must be prevented.  
+The Windows-native (WINVER) build automatically loads DLLs with the tpm extension. An auto-loaded plugin can replace built-in APIs and so on, so this must be prevented.  
 Note, however, that with this countermeasure in place, encryption that relies on such a built-in plugin can no longer be used.
 
 ## Suppressing Auto-Loaded Scripts
@@ -33,8 +33,7 @@ To prevent this, DLL tampering must be detected,
 for example by checking the hash of each loaded DLL or verifying its digital signature.  
 However, a slow check affects execution, so the check must be fast.  
 If you build the plugins into the engine and disable plugins altogether, you do not need to worry about any of this.  
-The [Extension](http://www.kaede-software.com/2014/01/extension.html) feature makes it possible to add functionality, but this currently cannot be done without modifying the plugin's source code.  
-The goal is to make plugins embeddable in the engine without source changes, by changing only the build process to produce a static library and link it with the engine.
+Plugins listed in the CMake variable `TVP_PLUGINS_STATIC` can be linked statically into the engine ( only plugins that support static linking ).
 
 ## Suppressing the Controller, Script Editor, Watch Expressions, and Console via Hotkeys
 In Kirikiri Z, the controller, script editor, and watch expressions were removed, and the console became a command line.  
@@ -58,5 +57,5 @@ It is even stronger if built-in functions can be obfuscated at the same time.
 No obfuscation tool for TJS2 bytecode is currently provided.
 
 ## Archive Encryption
-xp3 archives can be encrypted by passing an encryption DLL to the Releaser.  
+The standard tools do not support encrypting xp3 archives, so create them with your own tool.  
 Decryption is done by having the engine load a tpm plugin.  

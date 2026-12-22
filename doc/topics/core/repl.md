@@ -10,7 +10,7 @@ icline は上流リポジトリが消失したため、v1.2.0 を src/core の
 詳細な仕様 ( コマンド一覧・編集機能・トラブルシューティング ) は
 src/core 側のガイドを参照:
 
-- [doc/REPL.md](https://github.com/wamsoft/krkrz_develop/blob/master/doc/REPL.md)
+- [doc/REPL.md](https://github.com/wamsoft/krkrz/blob/master/doc/REPL.md)
 
 ---
 
@@ -65,10 +65,10 @@ REPL 関連のオプションはここに集約します ( 詳細は各節、書
 | `.mem` | アロケータ + プロセスメモリの 1 行サマリ |
 | `.memdump` | 詳細メモリ統計をログへダンプ |
 | `.memsites [N] [関数名]` | 生存確保を呼び出し元別に上位 N 件ログへダンプ ( 診断ビルド + `-memstatsite` 起動時。関数名を渡すとその関数を含む呼び出し連鎖だけ ) |
-| `.memoverlay [on\|off]` | 画面オーバレイの切替 ( SDL3 ビルド ) |
+| `.memoverlay [on\|off]` | 画面オーバレイの切替 ( SDL3 ビルド、または OGLDrawDevice ) |
 | `.mempeakclear` | peak 計測値を current_used に揃え直す |
 | `.sysalloc` | システムアロケータ情報 ( 空き / 確保可能 / RSS ) を 1 行表示 |
-| `.padoverlay [on\|off]` | パッドオーバレイの切替 ( SDL3 ビルド ) |
+| `.padoverlay [on\|off]` | パッドオーバレイの切替 ( SDL3 ビルド、または OGLDrawDevice ) |
 | `.filecache` | StorageCache ( file 層 ) 全エントリをログへダンプ |
 | `.imagecache` | TVPGraphicCache ( decode 層 ) 全エントリをログへダンプ |
 | `.cap [path]` | 次フレームの実画面 ( overlay 込み ) を PNG 保存 |
@@ -270,7 +270,7 @@ abstract namespace の Unix ドメインソケットを listen するコマン�
 ## エージェント駆動用 Agent クラス ( SDL3 ビルド )
 
 `KRKRZ_REPL` ビルドの SDL3 版には、外部エージェント / 自動テストから
-krkrz を駆動するための [Agent](https://github.com/wamsoft/krkrz_develop/blob/master/doc/REPL.md)
+krkrz を駆動するための [Agent](https://github.com/wamsoft/krkrz/blob/master/doc/REPL.md)
 TJS クラスが組み込まれています。`System` クラスと同じくクラスメソッド
 として呼び出します ( インスタンス化不要 )。
 
@@ -288,5 +288,5 @@ TJS クラスが組み込まれています。`System` クラスと同じくク�
 
 クラスは `KRKRZ_REPL=ON` の SDL3 ビルドでのみ登録されます。仕様の詳細
 ( ボタン定数、shift マスク、ファイルチャネルのプロトコル等 ) は
-[doc/REPL.md](https://github.com/wamsoft/krkrz_develop/blob/master/doc/REPL.md)
+[doc/REPL.md](https://github.com/wamsoft/krkrz/blob/master/doc/REPL.md)
 を参照してください。

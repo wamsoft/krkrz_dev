@@ -1,16 +1,12 @@
 ---
-source_hash: 7b464500faf4
+source_hash: cada6ea3ee6f
 ---
 
 # Command-Line Options
 
 ## Command-Line Options
 
-In addition to specifying Kirikiri's command-line options on the command line, you can save them to a configuration file with
-
-( krkrrel.exe ) or
-
-( -userconf ).
+In addition to specifying Kirikiri's command-line options on the command line, you can write them in a .cf file, embed them in the executable with the [Releaser](Releaser.md) (krkrrelease), or save them from the [engine configuration](Configure.md) (-userconf).
 
 Options are read in the following order:
 
@@ -74,7 +70,7 @@ lowpri
 
 A command-line option basically consists of a '-' (hyphen) followed by the option name, then '=' and the option value.
 
-For example, if the value of the -cdvol option is direct, specify -cdvol=direct.
+For example, to set the value of the -contfreq option to 60, specify -contfreq=60.
 
 
 
@@ -131,7 +127,7 @@ The following options invoke only specific features of Kirikiri.
   Opens the "Version, copyright, and environment information" window, and exits when it is closed. The game does not start. The list of licenses of the bundled components is also shown (the full text can be retrieved with -license=<name>). The environment information can be copied with a button.
 
   In the SDL build, where the window cannot be shown, the same content is printed to standard error and the engine exits. Even if started without a project, the folder selection dialog is not shown.
-- **-**sel** (show the "Select folder/archive" dialog)**  
+- **-**sel** (show the "Select folder/archive" dialog / Windows-native (WINVER) build only)**  
   Shows the "Select folder/archive" dialog. Data such as data.xp3 is not detected automatically.
   
   If you specify a folder as a command-line parameter (without a leading hyphen), the "Select folder/archive" dialog opens with that folder initially selected.
@@ -220,7 +216,7 @@ The following options invoke only specific features of Kirikiri.
   
   
   Settings made with "Engine Configuration" are created in the folder specified as this data storage location. Various logs are also created in this folder by default.
-- **-**contfreq** (processing wait)**  
+- **-**contfreq** (processing wait / Windows-native (WINVER) build only)**  
   Sets whether to reduce CPU usage by calling processing such as transitions at a specified frequency with waits in between.
   
   The value is **'0' (no wait)** or a positive integer; if this option is not specified, '0' is assumed. A positive integer specifies the frequency in Hz.
@@ -231,7 +227,7 @@ The following options invoke only specific features of Kirikiri.
   
   With a number, processing runs at that frequency, and the CPU rests for the remaining time. This reduces the impact on other applications, CPU temperature rise, and the computer's power consumption. The lower the number, the stronger this effect. However, a low number may make transitions and the like less smooth.
   
-  When vertical sync waiting is enabled with the waitvsync option, Continuous handlers are driven in step with vertical sync, and the contfreq setting is ignored.
+  When [Window.waitVSync](../reference/Window.md#waitvsync) is true, Continuous handlers are driven in step with vertical sync, and the contfreq setting is ignored.
   
   This option can be changed dynamically, but the change takes effect the next time transitions or Continuous handlers stop running.
 - **-**eventexceptionlimit** (limit on consecutive exceptions from per-frame events)**  
@@ -285,6 +281,13 @@ The following options invoke only specific features of Kirikiri.
   The value is **'yes'** or **'true'** (use); any other value, or no specification, means it is not used.
   
   Enables LFH (Low Fragmentation Heap), which reduces memory fragmentation. Since Windows Vista, the OS enables it by default, so you normally do not need to specify this.
+
+- **-**ghcompact** (compact the heaps when memory is reclaimed / native Windows (WINVER) build only)**  
+  The value is **'yes'** (compact) or **'no'** (default, do not compact).
+  
+  With 'yes', the process and CRT heaps are also compacted each time memory is reclaimed. This may help when out-of-memory errors occur often, but the compaction takes a little time.
+- **-**ignorefileprop** (disable file properties)**  
+  The value is **'yes'** (disable) or **'no'** (default). With 'yes', files with the extension prop are not treated specially but as ordinary files.
 
 ### Memory Pool Sizes
 
@@ -371,6 +374,9 @@ Settings for placing data on a server as individual files, without packing it in
   
   Choosing "no" may work around problems such as being unable to enter text in languages like Japanese that are entered through an IME.
 
+- **-**backkey** (how the device's Back key is delivered)**  
+  Specifies which key the Android back button / back gesture is delivered to scripts as. The value is **'escape' (default, delivered as `VK_ESCAPE`)** or **'back' (delivered as `VK_BROWSER_BACK`)**. Scripts can switch it with [System.backKeyAsEscape](../reference/System.md#backkeyasescape) (an assigned value takes precedence).
+
 ## Sound Options
 
 - **-**wsfreq** (sound output frequency)**  
@@ -454,6 +460,9 @@ A mechanism that **adds gain (volume) in dB** when decoding compressed audio. It
   '0' disables caching.
   
   If swapping occurs frequently while Kirikiri is running, specifying a smaller value or '0' may help.
+- **-**fullscreen** (show the first window in full screen / SDL3 build only)**  
+  With **'yes'**, the first window shown becomes full screen. Use it on devices with a fixed screen, such as handhelds, to fill the screen with a game that has no full-screen setting of its own. The second and later windows are not affected.
+
 - **-**fsres** (screen resolution in fullscreen)**  
   Sets the screen resolution in fullscreen.
   
@@ -491,7 +500,7 @@ A mechanism that **adds gain (volume) in dB** when decoding compressed audio. It
   
   The value is one of **'yes' (split)**, **'int' (interlaced splitting)**, **'bidi' (bidirectional splitting)**, or **'no' (do not split)**. On the WINVER build, 'yes' is assumed if not specified, but on the SDL3 build, 'no' is assumed (the CPU cache locality optimization from the single-threaded GDI era is outweighed by driver synchronization / dispatch overhead in SDL3 / OpenGL environments, which makes it much slower, especially for full-screen movie playback).
   
-  To use the CPU's memory cache effectively, Kirikiri performs operations while splitting images into small regions when drawing. In some environments this seems to cause screen flicker. In such environments, specifying 'no' may reduce flicker, but drawing performance may drop. When double buffering is enabled, there is little point in not splitting, so we recommend enabling splitting.
+  To use the CPU's memory cache effectively, Kirikiri performs operations while splitting images into small regions when drawing. In some environments this seems to cause screen flicker. In such environments, specifying 'no' may reduce flicker, but drawing performance may drop.
   
   'int' processes every other unit of the image operation, but stripes may be visible when the screen is updated. 'bidi' alternates the order of image operations between top → bottom and bottom → top ('yes' is always top → bottom).
 - **-**smoothzoom** (smoothing when scaling the display)**  
@@ -544,10 +553,10 @@ A mechanism that **adds gain (volume) in dB** when decoding compressed audio. It
   Good results may be obtained when applied to operations that draw large areas, heavy affine operations, and computationally heavy layer compositing.
   
   Even if multithreading is enabled, processing may not run multithreaded if the system judges that the drawing load is light and multithreading would not help.
-- **-**bitmapallocator** (bitmap memory allocation method, Ver 1.1 or later)**  
+- **-**bitmapallocator** (bitmap memory allocation method / Windows-native (WINVER) build only)**  
   Specifies how memory for bitmaps is allocated.
   
-  The value is one of **'globalalloc' (allocate with GlobalAlloc)**, **'separateheap' (use a separate heap)**,  or **'malloc' (use malloc)**; if this option is not specified, 'globalalloc' is assumed.
+  The value is one of **'processheap' (allocate from the process heap)**, **'globalalloc' (allocate with GlobalAlloc)**, **'separateheap' (use a separate heap)**,  or **'malloc' (use malloc)**; if this option is not specified, 'processheap' is assumed.
   
   Using separateheap reduces memory fragmentation and may avoid out-of-memory errors.
 - **-**bitmapheapsize** (initial separate heap size, Ver 1.1 or later)**  
@@ -562,16 +571,16 @@ A mechanism that **adds gain (volume) in dB** when decoding compressed audio. It
   SDL3 build:
   
     - **'sdl'**: [SDLDrawDevice](../reference/SDLDrawDevice.md) via SDL_Renderer ( backend selected automatically )
-    - **'sdlogl'**: direct OpenGL ES version ( via PBO, a pure version without Canvas support ) ( only with `TVP_USE_OPENGL=ON` )
-    - **'ogl'**: full-featured [OGLDrawDevice](../reference/OGLDrawDevice.md) with OpenGL ES + Canvas / Texture / Shader / Offscreen ( only with `TVP_USE_OPENGL=ON` )
+    - **'sdlogl'**: direct OpenGL ES version ( via PBO, a pure version without Canvas support ) ( only with `KRKRZ_USE_OPENGL=ON` )
+    - **'ogl'**: full-featured [OGLDrawDevice](../reference/OGLDrawDevice.md) with OpenGL ES + Canvas / Texture / Shader / Offscreen ( only with `KRKRZ_USE_OPENGL=ON` )
     - **'gpu'**: [GPUDrawDevice](../reference/GPUDrawDevice.md) with SDL_GPU + Canvas / Texture / Shader / Offscreen ( only in `KRKRZ_CANVAS_GPU=ON` builds, which run Canvas on SDL_GPU. In this build it is also available under the name `Window.OGLDrawDevice` )
   
-  If not specified, `sdlogl` is selected in `TVP_USE_OPENGL=ON` builds, `gpu` in `KRKRZ_CANVAS_GPU=ON` builds, and `sdl` otherwise.
+  If not specified, `sdlogl` is selected in `KRKRZ_USE_OPENGL=ON` builds, `gpu` in `KRKRZ_CANVAS_GPU=ON` builds, and `sdl` otherwise.
   
   Native Windows (WINVER) build:
   
     - **'basic'**: Direct3D 11 [BasicDrawDevice](../reference/Window.BasicDrawDevice.md) ( default )
-    - **'ogl'**: [OGLDrawDevice](../reference/OGLDrawDevice.md) ( only with `TVP_USE_OPENGL=ON` )
+    - **'ogl'**: [OGLDrawDevice](../reference/OGLDrawDevice.md) ( only with `KRKRZ_USE_OPENGL=ON` )
     - **'null'**: NullDrawDevice, which does not draw ( for verification )
   
   If not specified, `basic` is used. In either build, an unknown value produces a warning and falls back to the default.
@@ -667,6 +676,8 @@ If a CPU detection problem occurs, setting 'no' stops using that feature.
 
 In addition, specifying **'no'** for -**cpusimd** disables all detected SIMD features and runs with the C implementations only (only 'no' can be specified for this option). Use it to isolate differences between the SIMD and C implementations.
 
+-**cpucorelimit** specifies whether to limit the number of logical CPU cores that threads are assigned to (native Windows (WINVER) build only; the value is 'yes' (default) or 'no'). With 'yes', only on machines with more than 63 logical cores (64-bit build) or 31 (32-bit build), the engine is limited to that number.
+
 The Kirikiri engine detects MMX / SSE to SSE4.2 / AVX / AVX2 / FMA3 (x86) and NEON / ASIMD (ARM) at run time and uses them selectively for image operations and the like, so each corresponding option has an effect. The OggVorbis / opus decoders are now built into the engine, so settings for external decoders such as the old wuvorbis.dll are no longer needed. Some other (third-party) plugins may also be affected by the CPU feature settings.
 
 - -**cpummx** (MMX)
@@ -707,7 +718,7 @@ The Kirikiri engine detects MMX / SSE to SSE4.2 / AVX / AVX2 / FMA3 (x86) and NE
 - **-**loglevel** (log output level)**  
   Overrides the log output level at startup.
   
-  The value is one of **'debug'**, **'info'**, **'warning'**, **'error'**, or **'off'** (case-insensitive). Only logs at or above the specified level are output.
+  The value is one of **'verbose'**, **'debug'**, **'info'**, **'warning'**, or **'error'** (case-insensitive). Only logs at or above the specified level are output. It takes effect only when given directly on the command line ( not from a .cf file or embedded options ) and is ignored in `MASTER` builds. Logs at the 'verbose' level are not included in default builds.
   
   If not specified, the default is `warning` for `MASTER` builds, `info` for other Release builds, and `debug` for Debug builds. Use it to temporarily collect detailed logs from a distributed binary.
 - **-**repl** (enable the interactive TJS shell / for `KRKRZ_REPL` builds)**  

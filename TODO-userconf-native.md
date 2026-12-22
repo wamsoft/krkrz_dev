@@ -71,10 +71,10 @@ kzpocket 本体と QuickJS-NG は C / C++ なので、どちらの場合も利�
   環境の定義 (`KZPOCKET_SDK_TRIPLE` に triple か `.json`)・`_TOOLCHAIN`・`_CARGO_ARGS`・`_RUSTFLAGS`・`_ENV` を外から渡せる
 - [x] Windows x86 と arm64 の判定
 - [x] `AUTO` / `BUILD` / `PREBUILT` の切り替え、版の照合、共通の置き場
-- [ ] Releases への SDK の公開、SHA-256 の一覧、使用許諾の同梱。**一覧が空なので、今の `PREBUILT` は必ず止まる**。本体の公式リリースまでに要る
+- [x] Releases への SDK の公開、SHA-256 の一覧、使用許諾の同梱
 - [ ] SDL を使わない組み込みでも使える 1 行の文字の欄 (`LineEdit` に IME の口)。急がない
 
-使う版は kzpocket `e222a28` 以降。x86 の QuickJS が起動に失敗する不具合の修正を含むので、これより前は使わない。
+使う版は kzpocket `46faa5d` (2.7.0 はこの版で固定)。x86 の QuickJS が起動に失敗する不具合の修正が入った `e222a28` より前は使わない。
 
 確かめたこと:
 

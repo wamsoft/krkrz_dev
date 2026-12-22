@@ -66,6 +66,20 @@ Windows 標準の GUI に依存しないクロスプラットフォーム UI を
 
 要素の `"animate"` に `"on": "exit"` を付けると、画面が閉じる / 遷移するときに退場演出を再生してから遷移します。close_on_click / Esc などの画面内トリガに加えて、TJS からの [close](../reference/ElementsDialog.md#close) でも発火します ( 演出完了後に閉じ、フロー実行中は transitions を解決せずフローごと終了します )。
 
+`"actions"` ( 文字列か配列 ) を書き足すと、その action で閉じたときだけ再生します ( Esc や `close()` は空文字 )。メニューを切り替えるボタンでだけボタン群を流して消し、ゲーム開始ではすぐ閉じる、といった出し分けに使います。
+
+```
+"animate": [ { "on": "exit", "actions": ["go_config", "go_extra"], ... } ]
+```
+
+#### 行き先を変数で変える ( target_var )
+
+`transitions` の object 形式に `"target_var"` を書くと、遷移のたびにその変数の値を行き先に使います。値の書き方は `target` と同じで、空か未設定なら `target` に従います。
+
+```
+"go_title": { "target": "title", "target_var": "title_target" }
+```
+
 GPU ( OpenGL 描画 ) 側で同等のトランジションを行いたい場合は、[3D グラフィックシステム](Graphic3DSystem.md) の Canvas トランジション描画を参照してください。
 
 ## レイアウト密度の指定 ( gap / style )
@@ -226,9 +240,9 @@ class ListDialog extends ElementsDialog {
 ```tjs
 // セーブ
 var cfg = ElementsDialog.getSharedVars();   // %[ "cfg_bgm" => "70", ... ]
-// ロード
+// ロード ( Scripts.foreach は scriptsEx プラグイン )
 ElementsDialog.clearSharedVars();
-foreach_dict_of(cfg, function(k, v) { ElementsDialog.setSharedVar(k, v); });
+Scripts.foreach(cfg, function(k, v) { ElementsDialog.setSharedVar(k, v); });
 ```
 
 値は文字列で出入りします。共有側へ行くのは「変化として書かれた」値だけで、ウィジェットの初期値 ( `"initial"` / `"value"` ) は出ません — 誰も触っていない項目が最初に開いた画面の既定で固定されるのを避けるためです。
@@ -237,6 +251,8 @@ foreach_dict_of(cfg, function(k, v) { ElementsDialog.setSharedVar(k, v); });
 
 - **2 値トグル** ( `checkbox` / `toggle_button` / `slide_switch` ) は `"value_var"` で変数 store と双方向になります ( `""` / `"0"` / `"false"` = off )。クリックで書き戻り、[setVar](../reference/ElementsDialog.md#setvar) で状態が追従します ( 追従では `onAction` は発火しません )。設定画面の ON/OFF をホストのコールバック無しで扱えます。
 - **スライダー** ( `slider` / `slider_with_range` / `atlas_slider` ) は `"snap": true` で値を **1 目盛単位**に制約できます。つまみはドラッグ中も目盛から目盛へ飛び、キー・ホイール・パッド・読み上げの増減も 1 目盛ずつになります。1 目盛は `"step"` ( 0..1 ) か、`"display"` の `step / (max - min)` で決まります ( 例: `"display": { "min": 0, "max": 100, "step": 10 }` なら 10 段階 )。
+- **スライダーの値の表示** ( `"display"` ) の前後に付ける文字は `"prefix"` / `"suffix"` です。「4.00秒」の「秒」のように言語で変わるものは、`"prefix_id"` / `"suffix_id"` に画面の `"strings"` の id を書くと、表示中の言語の文字になります。
+- **ラベルの縁取り**は `"outline_width"` / `"outline_color"`、atlas 系の部品に重ねる文字は `"text_outline_width"` / `"text_outline_color"` です。
 - **`image` ウィジェット**は `"image_var"` で絵そのものを差し替えられます。変数の値がそのまま画像パス ( `"resources/x.png"` / `"mem://thumb_3"` / 空 = 無描画 ) になるので、セーブ一覧のページ送りでサムネイルが変わる、CG ビュワーの絵を送る、といった画面が**再構築なしで**書けます。
 - **アトラスごと**入れ替えたい場合は、画面 JSON で `"atlases": { "cg": { "path": ..., "swappable": true } }` と宣言し、[setAtlasImage](../reference/ElementsDialog.md#setatlasimage) で差し替えます。ウィジェットは作り直さないのでレイアウトもフォーカスも保たれます。**差し替え先は同じ矩形割りであること** ( frames / rect は変わらないので、絵の位置がずれると別の絵が出ます )。差し替えられるアトラス名は [swappableAtlases](../reference/ElementsDialog.md#swappableatlases) で確認できます。
 - **アトラスは画面を閉じても解放されません。** デコード済みの絵は「パス + 倍率」をキーにキャッシュされ、画面を切り替えても抱えたままになります ( 長時間プレイでヒープが断片化したあと大きな連続領域が取れずデコードに失敗し、絵の無い画面が組まれるのを避けるため )。抱え込み量は [atlasCacheStats](../reference/ElementsDialog.md#atlascachestats) で読め、場面の切れ目 ( タイトル → 本編など ) で [trimAtlasCache](../reference/ElementsDialog.md#trimatlascache) を呼べば落とせます。⚠ **表示中の画面が使っているアトラスは参照が残るので落ちません** — 画面を閉じた後に呼んでください。予算そのものを変えるなら [atlasCacheBudget](../reference/ElementsDialog.md#atlascachebudget) です。

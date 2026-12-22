@@ -30,7 +30,7 @@
  "exe": "krkrz64.exe",
  "output": "release/game.exe",
  "setOptions": true,
- "options": "; 起動オプション\ndebugwin=no\n",
+ "options": "; 起動オプション\ncontfreq=60\n",
  "icon": "game.ico",
  "version": {
   "FileDescription": "ゲームの名前",
@@ -65,7 +65,7 @@
   セキュリティ設定のうち、変える項目だけを書きます。
   
   - `forcedataxp3`: 1 にすると、プロジェクトを xp3 アーカイブ (data.xp3・data.exe・実行可能ファイルに結合したもの) からだけ読み込み、data フォルダなどは使わなくなります
-  - `acceptfilenameargument`: 0 にすると、コマンドラインの引数をプロジェクトのフォルダとして扱いません
+  - `acceptfilenameargument`: 0 (既定) では、コマンドラインの引数をプロジェクトのフォルダとして扱います。1 / 2 にすると扱わず、ファイル引数としてスクリプトへ渡します ([コマンドラインオプション](CommandLine.md))
   - `disablemsgmap`、`disableapplock` (WINVER 版は `disabled3d9` も) も変えられます
 - **dataMode / data**  
   プロジェクトの扱いです。`data` には xp3 ファイルか、プロジェクトのフォルダを指定します (フォルダならリリーサが xp3 を作ります)。

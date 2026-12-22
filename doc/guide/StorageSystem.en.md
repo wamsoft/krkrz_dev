@@ -1,5 +1,5 @@
 ---
-source_hash: 09444b2646ee
+source_hash: 1db82b653bbd
 ---
 
 # Storage System
@@ -64,12 +64,10 @@ If you specify everything with paths relative to the project folder, you do not 
 
 ## Data Save Location
 
-The data save location is the folder specified by the -datapath option of
-
-. You can get it with the [System.dataPath](../reference/System.md#datapath) property.
+The data save location is the folder specified by the -datapath option of the [command-line options](CommandLine.md). You can get it with the [System.dataPath](../reference/System.md#datapath) property.
 
 The various logs and per-user configuration files that Kirikiri outputs are written here.
 
-If -datapath is not specified, it is `savedata` next to the executable on Windows, and **`~/.local/share/<orgname>/<appname>/` on the Linux build** ( since 2026-10 ). For details, see -datapath in [Command-Line Options](CommandLine.md).
+If -datapath is not specified, it is `savedata` next to the executable on Windows, and **`~/.local/share/<orgname>/<appname>/` on the Linux build**, and `~/Library/Application Support/<orgname>/<appname>/` on the macOS build. For details, see -datapath in [Command-Line Options](CommandLine.md).
 
 When users create games or tools, saving data here is also recommended.

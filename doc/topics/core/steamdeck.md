@@ -8,7 +8,7 @@ Steam 配布を想定した Linux ネイティブビルドと、Steam Deck 実�
 krkrz のビルド・資材構築・起動の定義です。
 
 - ビルド環境の中身と**バイナリの合格基準**は
-  [LinuxBuild.md](https://github.com/wamsoft/krkrz_develop/blob/master/doc/LinuxBuild.md)
+  [LinuxBuild.md](https://github.com/wamsoft/krkrz/blob/master/doc/LinuxBuild.md)
   ( engine 側 SSOT )
 - steamdev 側の詳細は `docs/WORKFLOW.md` / `docs/DECKPROJECT.md` /
   `deckbuild/README.md`
@@ -214,7 +214,7 @@ Proton の初回起動は prefix 生成で数十秒かかるのが正常です�
 ## 関連
 
 - [REPL ( 対話型 TJS シェル )](repl.md) — `-replweb` の HTTP API とブラウザ UI
-- [LinuxBuild.md](https://github.com/wamsoft/krkrz_develop/blob/master/doc/LinuxBuild.md)
+- [LinuxBuild.md](https://github.com/wamsoft/krkrz/blob/master/doc/LinuxBuild.md)
   — sniper ビルド環境の中身と合格基準 ( engine 側 SSOT )
 - [Linux 版の配布パッケージ ( krkrz_linux )](linux_package.md) — 作品を配布用にまとめる
 - umbrella ルートの `deckproject.toml` — ビルド / 資材 / 起動の定義

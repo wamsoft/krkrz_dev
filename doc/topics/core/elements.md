@@ -60,7 +60,7 @@ API は [ElementsDialog クラスリファレンス](../../reference/ElementsDia
 
 どちらも、再描画が不要なフレームは前回のテクスチャをそのまま提示し、変化した矩形だけを
 描き直します。仕組みの SSOT は
-[ElementsVectorRendering.md](https://github.com/wamsoft/krkrz_develop/blob/master/doc/ElementsVectorRendering.md)。
+[ElementsVectorRendering.md](https://github.com/wamsoft/krkrz/blob/master/doc/ElementsVectorRendering.md)。
 
 **入力**: ウィンドウのマウス / キー / パッド入力を③が横取りし、表示中のダイアログへ
 渡します。②が処理しなかった入力だけがゲーム ( レイヤ ) へ流れます ( 非モーダル時 )。
@@ -106,12 +106,12 @@ API は [ElementsDialog クラスリファレンス](../../reference/ElementsDia
 |---|---|---|
 | [ダイアログ ( ガイド )](../../guide/ElementsDialog.md) | ③④ | 表示モード、フロー、一覧、変数、入力バインドの使い方 |
 | [ElementsDialog クラスリファレンス](../../reference/ElementsDialog.md) | ③ | TJS API の全メンバー |
-| [ElementsDialog.md](https://github.com/wamsoft/krkrz_develop/blob/master/doc/ElementsDialog.md) | ③ | **本体側の実装 SSOT**。DrawDevice 接続、入力ルーティング、複数インスタンス、部分再描画、計測 |
-| [ElementsVectorRendering.md](https://github.com/wamsoft/krkrz_develop/blob/master/doc/ElementsVectorRendering.md) | ①③ | **描画の SSOT**。CPU / GPU の描き方、描画デバイスごとの経路、確認状況 |
+| [ElementsDialog.md](https://github.com/wamsoft/krkrz/blob/master/doc/ElementsDialog.md) | ③ | **本体側の実装 SSOT**。DrawDevice 接続、入力ルーティング、複数インスタンス、部分再描画、計測 |
+| [ElementsVectorRendering.md](https://github.com/wamsoft/krkrz/blob/master/doc/ElementsVectorRendering.md) | ①③ | **描画の SSOT**。CPU / GPU の描き方、描画デバイスごとの経路、確認状況 |
 | [elements_modal README](https://github.com/wamsoft/elements/blob/develop/external/elements_modal/README.md) | ② | **画面 JSON 仕様の SSOT**。ウィジェット一覧、変数連動、テーマ、アトラス、遷移、演出 |
 | [elements リポジトリ](https://github.com/wamsoft/elements) | ① | ライブラリ本体 ( 派生元は cycfi/elements ) |
 | [ゲームパッド入力](gamepad.md) | ③ | パッドのキー変換 ( ダイアログのパッド操作もこの上に乗る ) |
-| [仮想カーソル位置](https://github.com/wamsoft/krkrz_develop/blob/master/doc/VirtualCursor.md) | ③ | hover 判定とカーソル参照の基準。キー / パッドのナビは実 OS カーソルを動かさない |
+| [仮想カーソル位置](https://github.com/wamsoft/krkrz/blob/master/doc/VirtualCursor.md) | ③ | hover 判定とカーソル参照の基準。キー / パッドのナビは実 OS カーソルを動かさない |
 
 ## 用語
 

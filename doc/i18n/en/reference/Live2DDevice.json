@@ -2,15 +2,15 @@
   "class": "Live2DDevice",
   "entries": {
     "krkrlive2d:Live2DDevice.Live2DDevice": {
-      "hash": "f958522b12c7",
+      "hash": "034cc9411bf8",
       "ja": {
         "params": {
-          "oglbase": "GetProcAddress を保持してるオブジェクト\n以下のいずれかを指定できる:\n- krkrgles プラグインが提供する OpenGL コンテキストオブジェクト\n- 新しい吉里吉里Z の OGLDrawDevice (本体組み込みの OpenGL 描画デバイス)\n現在の OGLコンテキストに対して初期化されます"
+          "oglbase": "GLGetProcAddress を保持してるオブジェクト\n以下のいずれかを指定できる:\n- krkrgles プラグインが提供する OpenGL コンテキストオブジェクト\n- Window (本体組み込みの OpenGL 描画 = OGLDrawDevice を使う構成の場合)\n現在の OGLコンテキストに対して初期化されます"
         }
       },
       "tr": {
         "params": {
-          "oglbase": "Object that holds GetProcAddress.\nOne of the following can be specified:\n- The OpenGL context object provided by the krkrgles plugin\n- The OGLDrawDevice of newer Kirikiri Z versions (the engine's built-in OpenGL draw device)\nThe device is initialized for the current OpenGL context."
+          "oglbase": "Object that holds GLGetProcAddress.\nOne of the following can be specified:\n- The OpenGL context object provided by the krkrgles plugin\n- Window (when the engine's built-in OpenGL drawing, OGLDrawDevice, is used)\nThe device is initialized for the current OpenGL context."
         }
       }
     },

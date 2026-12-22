@@ -1,5 +1,5 @@
 ---
-source_hash: 8b33bbb1446f
+source_hash: 6895b5230230
 ---
 
 # Releaser
@@ -34,7 +34,7 @@ Relative paths in the settings file are resolved against the folder containing t
  "exe": "krkrz64.exe",
  "output": "release/game.exe",
  "setOptions": true,
- "options": "; 起動オプション\ndebugwin=no\n",
+ "options": "; 起動オプション\ncontfreq=60\n",
  "icon": "game.ico",
  "version": {
   "FileDescription": "ゲームの名前",
@@ -69,7 +69,7 @@ Relative paths in the settings file are resolved against the folder containing t
   List only the security settings you want to change.
   
   - `forcedataxp3`: when set to 1, the project is loaded only from xp3 archives (data.xp3, data.exe, or one bound to the executable), and the data folder and the like are no longer used
-  - `acceptfilenameargument`: when set to 0, command-line arguments are not treated as the project folder
+  - `acceptfilenameargument`: with 0 (default), a command-line argument is treated as the project folder. With 1 / 2 it is not, and is passed to the script as a file argument ([Command-Line Options](CommandLine.md))
   - `disablemsgmap` and `disableapplock` (plus `disabled3d9` for the WINVER build) can also be changed
 - **dataMode / data**  
   How the project is handled. In `data`, specify an xp3 file or the project folder (for a folder, the Releaser creates the xp3).

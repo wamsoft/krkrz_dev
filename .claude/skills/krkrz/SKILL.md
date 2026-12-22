@@ -69,9 +69,9 @@ description: 吉里吉里Z (kirikiri Z) 本体クラス API のリファレン�
 ### DrawDevice ( ウィンドウ → 画面への描画器 )
 
 - [Window.drawDevice](doc/reference/Window.md#drawdevice) プロパティで切替可能
-- 4 種: [BasicDrawDevice](doc/reference/Window.BasicDrawDevice.md) (WINVER 既定、Direct3D), [SDLDrawDevice](doc/reference/SDLDrawDevice.md) (SDL3 既定、SDL_Renderer), [OGLDrawDevice](doc/reference/OGLDrawDevice.md) (OpenGL ES、Canvas/Shader/Texture/Offscreen が有効), [NullDrawDevice](doc/reference/NullDrawDevice.md) (描画しない)。Canvas を SDL_GPU で動かすビルド (`KRKRZ_CANVAS_GPU`、開発中) では [GPUDrawDevice](doc/reference/GPUDrawDevice.md) が既定で、`OGLDrawDevice` の名前でも使える (シェーダーは事前変換したパックから引く)
+- 主なもの: [BasicDrawDevice](doc/reference/Window.BasicDrawDevice.md) (WINVER 既定、Direct3D), [SDLOGLDrawDevice](doc/reference/SDLOGLDrawDevice.md) (SDL3 既定、OpenGL ES で画面転送だけ), [SDLDrawDevice](doc/reference/SDLDrawDevice.md) (SDL_Renderer。OpenGL なしのビルドの既定), [OGLDrawDevice](doc/reference/OGLDrawDevice.md) (OpenGL ES、Canvas/Shader/Texture/Offscreen が有効), [NullDrawDevice](doc/reference/NullDrawDevice.md) (描画しない)。Canvas を SDL_GPU で動かすビルド (`KRKRZ_CANVAS_GPU`、開発中) では [GPUDrawDevice](doc/reference/GPUDrawDevice.md) が既定で、`OGLDrawDevice` の名前でも使える (シェーダーは事前変換したパックから引く)
 - **OGLDrawDevice は lazy 初期化**: TJS から差し替えた瞬間に GL コンテキスト生成、それまでは Canvas/Texture/Shader 等は使えない
-- 起動時 default は `-drawdevice` オプションで上書き可 ( `sdl` / `sdlogl` / `ogl` )
+- 起動時 default は `-drawdevice` オプションで上書き可 ( SDL3: `sdlogl` / `sdl` / `ogl` / `gpu` = GPU ビルドのみ、WINVER: `basic` / `ogl` / `null` )
 
 ### OpenGL 系 ( OGLDrawDevice 配下のみ有効 )
 
@@ -118,7 +118,7 @@ description: 吉里吉里Z (kirikiri Z) 本体クラス API のリファレン�
 | クラス | プラットフォーム |
 |---|---|
 | [BasicDrawDevice](doc/reference/Window.BasicDrawDevice.md) | WINVER 既定 (Direct3D) |
-| [SDLDrawDevice](doc/reference/SDLDrawDevice.md) | SDL3 既定 (SDL_Renderer) |
+| [SDLDrawDevice](doc/reference/SDLDrawDevice.md) | SDL_Renderer 経由 (OpenGL なしのビルドの既定) |
 | [OGLDrawDevice](doc/reference/OGLDrawDevice.md) | OpenGL ES、Canvas/Shader が有効化される |
 | [GPUDrawDevice](doc/reference/GPUDrawDevice.md) | SDL_GPU 版の Canvas (KRKRZ_CANVAS_GPU ビルド、開発中) |
 | [NullDrawDevice](doc/reference/NullDrawDevice.md) | 描画なし (ヘッドレス / 検証用) |

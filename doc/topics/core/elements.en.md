@@ -1,5 +1,5 @@
 ---
-source_hash: dd29e9fbf609
+source_hash: d523913cbdaa
 ---
 
 # Overview of the Elements UI System
@@ -75,7 +75,7 @@ two ways:
 
 Either way, frames that need no redraw present the previous texture as-is, and only changed rectangles are
 redrawn. The SSOT for the mechanism is
-[ElementsVectorRendering.md](https://github.com/wamsoft/krkrz_develop/blob/master/doc/ElementsVectorRendering.md).
+[ElementsVectorRendering.md](https://github.com/wamsoft/krkrz/blob/master/doc/ElementsVectorRendering.md).
 
 **Input**: ③ intercepts the window's mouse / key / pad input and passes it to the visible dialog.
 Only input that ② did not handle flows on to the game (layers) (when non-modal).
@@ -120,12 +120,12 @@ and atlas replacement is [setAtlasImage](../../reference/ElementsDialog.md#setat
 |---|---|---|
 | [Dialog (guide)](../../guide/ElementsDialog.md) | ③④ | How to use display modes, flows, lists, variables and input bindings |
 | [ElementsDialog class reference](../../reference/ElementsDialog.md) | ③ | All members of the TJS API |
-| [ElementsDialog.md](https://github.com/wamsoft/krkrz_develop/blob/master/doc/ElementsDialog.md) | ③ | **SSOT for the engine-side implementation**. DrawDevice connection, input routing, multiple instances, partial redraw, measurement |
-| [ElementsVectorRendering.md](https://github.com/wamsoft/krkrz_develop/blob/master/doc/ElementsVectorRendering.md) | ①③ | **SSOT for rendering**. How dialogs are drawn on the CPU / GPU, the path per DrawDevice, and and the verification status |
+| [ElementsDialog.md](https://github.com/wamsoft/krkrz/blob/master/doc/ElementsDialog.md) | ③ | **SSOT for the engine-side implementation**. DrawDevice connection, input routing, multiple instances, partial redraw, measurement |
+| [ElementsVectorRendering.md](https://github.com/wamsoft/krkrz/blob/master/doc/ElementsVectorRendering.md) | ①③ | **SSOT for rendering**. How dialogs are drawn on the CPU / GPU, the path per DrawDevice, and the verification status |
 | [elements_modal README](https://github.com/wamsoft/elements/blob/develop/external/elements_modal/README.md) | ② | **SSOT for the screen JSON specification**. Widget list, variable binding, themes, atlases, transitions, effects |
 | [elements repository](https://github.com/wamsoft/elements) | ① | The library itself (derived from cycfi/elements) |
 | [Gamepad input](gamepad.md) | ③ | Pad-to-key conversion (dialog pad navigation is built on top of this) |
-| [Virtual cursor position](https://github.com/wamsoft/krkrz_develop/blob/master/doc/VirtualCursor.md) | ③ | The basis for hover detection and cursor queries. Key / pad navigation does not move the real OS cursor |
+| [Virtual cursor position](https://github.com/wamsoft/krkrz/blob/master/doc/VirtualCursor.md) | ③ | The basis for hover detection and cursor queries. Key / pad navigation does not move the real OS cursor |
 
 ## Terminology
 

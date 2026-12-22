@@ -1,5 +1,5 @@
 ---
-source_hash: e58e0dc5bda1
+source_hash: 6c444d24a211
 ---
 
 # Font System
@@ -12,7 +12,7 @@ It covers everything from preparing fonts and registering them to choosing betwe
 ```
   Font files (.ttf/.otf/.ttc)
     │  (1) Embedded in exe (resource/)   (2) External in data + fonts.json (declared, lazy)
-    │  (3) Runtime registration          (4) System fonts (Windows GDI)
+    │  (3) Runtime registration          (4) Fonts of the OS
     │      (Font.addFont, etc.)
     ▼
   ┌──────────────────────────────────────────────────┐
@@ -130,7 +130,7 @@ Bundled example: in addition to Noto Color Emoji, the core demo's
 `src/core/data/fonts` includes **Noto Sans Arabic / Noto Sans Hebrew** for RTL
 (Arabic/Hebrew look the same on all platforms, including the SDL build). If you
 get fonts for other scripts from the Noto family (https://notofonts.github.io/),
-they will match the look of the embedded Noto Sans JP / Roboto
+they will match the look of Noto Sans JP / Roboto
 (candidates: Noto Sans Thai / Devanagari / KR / SC / TC, etc. For details, see
 `src/core/data/fonts/README.md`).
 
@@ -205,8 +205,8 @@ an alias, so usually either form works.
 selects how emoji glyphs are handled.
 
 - The color emoji font (default "Noto Color Emoji") is expected to be declared
-  externally in fonts.json. If it is not present, it automatically falls back to
-  the bundled monochrome emoji (Noto Emoji) (no tofu boxes).
+  externally in fonts.json. If it is not present, the monochrome emoji font
+  (Noto Emoji) is used when available (it is not embedded by default, so declare it in fonts.json).
 - The default font names can be changed with `Font.emojiFaceName` / `Font.colorEmojiFaceName`.
 - The default WINVER rasterizer (GDI) has no emoji glyphs, so use it with
   `Font.rasterizer = 0` (FreeType) or `= 2` (glyphware).

@@ -5,7 +5,7 @@
 
 詳細な仕様と設計は src/core 側のガイドを参照:
 
-- [doc/Logging.md](https://github.com/wamsoft/krkrz_develop/blob/master/doc/Logging.md)
+- [doc/Logging.md](https://github.com/wamsoft/krkrz/blob/master/doc/Logging.md)
 
 ---
 
@@ -17,7 +17,7 @@
 - `warning` — 警告 ( `TVPAddImportantLog` )
 - `info` — 通常ログ ( `TVPAddLog` )
 - `debug` — デバッグ情報
-- `off` — 全て抑止
+- `verbose` — さらに細かい情報 ( 既定のビルドには含まれない )
 
 ビルド時の既定値は次のとおり:
 
@@ -29,7 +29,7 @@
 
 実行時に上書きしたい場合は起動オプション
 [`-loglevel=<level>`](../../guide/CommandLine.md) を使います。
-配布バイナリで一時的に詳細ログを採取したいときに便利です。
+`MASTER` 以外の配布バイナリで一時的に詳細ログを採取したいときに便利です。
 
 ```
 krkrz64 -loglevel=debug data/

@@ -1,5 +1,5 @@
 ---
-source_hash: c833111d89e0
+source_hash: c27bea12e6ed
 ---
 
 # Adding/Editing Engine Settings
@@ -46,7 +46,7 @@ and it is loaded. If it is absent, the plugin is simply treated as having no set
 ### JSON format
 
 The top level is an **array of categories**, and each category has an array of option definitions in `options`.
-For the real thing, see the engine's `src/core/resource/optiondesc.json` ( 7 categories / 66 options ).
+For the real thing, see the engine's `src/core/resource/optiondesc.json` ( 7 categories ).
 
 ```json
 [

@@ -1,5 +1,5 @@
 ---
-source_hash: 0f397dcc6468
+source_hash: 3565bc50d605
 ---
 
 # Accessibility (Screen Reader) Support Design: Kirikiri Z Integration
@@ -140,7 +140,7 @@ Verified: on both the SDL3 and WINVER builds, we opened `data/elements_gallery` 
 
 (In the diagram: slot 0 is the game source (`tTVPGameA11ySource`: scene name and Layer focus chain); slots 1..N are each `overlay_session` of `ElementsDialogManager` (in z-order, tied to modality).)
 
-- `KRKRZ_USE_A11Y` (default: same as `KRKRZ_USE_ELEMENTS`) is linked to Elements' `ELEMENTS_A11Y_ACCESSKIT`. OFF for the LIB variant, NX and similar.
+- `KRKRZ_USE_A11Y` (default: same as `KRKRZ_USE_ELEMENTS`) is linked to Elements' `ELEMENTS_A11Y_ACCESSKIT`. OFF for the LIB variant, consoles and similar.
 - Even when OFF, `Agent.a11yTree()` alone works with Elements L0–L2 (so it can be tested without AccessKit).
 
 ## 3. Attaching to the window

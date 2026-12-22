@@ -6,12 +6,12 @@
 atomic カウンタで採取し、画面オーバレイとログから観察できます。
 
 主な用途は **「メイン CPU だけ詰まって他コアが空いている」現象の原因
-特定**。Switch 等の組み込み環境で典型的に起こるこの状況を、外から
+特定**。家庭用機などの環境で典型的に起こるこの状況を、外から
 見ているだけで切り分けるための装備です。
 
 詳細な使い方・読み方は src/core 側のガイドにまとまっています:
 
-- [doc/DrawStats.md](https://github.com/wamsoft/krkrz_develop/blob/master/doc/DrawStats.md)
+- [doc/DrawStats.md](https://github.com/wamsoft/krkrz/blob/master/doc/DrawStats.md)
 
 ---
 
@@ -36,8 +36,8 @@ OFF 時は計測マクロが空展開され、atomic 操作が一切生成され
 cmake --preset x64-windows -DKRKRZ_THREAD_PIXEL_SCALE=500
 ```
 
-- **デフォルト 100** ( Switch 実機での比較から決定 )
-- 500 (旧仕様) では Switch で 1T 利用率が支配的になり、ワーカが活用されません
+- **デフォルト 100** ( 家庭用機の実機での比較から決定 )
+- 500 (旧仕様) では家庭用機で 1T 利用率が支配的になり、ワーカが活用されません
 
 ---
 

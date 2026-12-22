@@ -1,5 +1,5 @@
 ---
-source_hash: 8b7e1b6ebbe1
+source_hash: d10ac9d35ab3
 ---
 
 # Supported File Formats
@@ -12,11 +12,12 @@ source_hash: 8b7e1b6ebbe1
 
 ## Sound
 * WAVE
-* Ogg vorbis(wuvorbis.dll)
-* opus(kropus.dll)
+* Ogg Vorbis (built in)
+* Opus (built in)
 
 ## Movies
-* MPEG I
-* WMV
-* H.264 (Windows 7 or later)
-* Theora
+* WebM (VP8 / VP9)
+* MPEG-1
+* MP4 / WMV (Windows-native (WINVER) build only)
+
+For details, see [supported file formats](../../specification/fileformat.md).

@@ -1,5 +1,5 @@
 ---
-source_hash: 2517a1a8d2a3
+source_hash: dfc9c9d817b1
 ---
 
 # Dialogs
@@ -69,6 +69,20 @@ Writing a `transitions` entry in the screen JSON in object form declares a trans
 #### Coordinating with exit animations
 
 Adding `"on": "exit"` to an element's `"animate"` plays an exit animation before the screen closes / transitions. Besides in-screen triggers such as close_on_click / Esc, it is also triggered by [close](../reference/ElementsDialog.md#close) from TJS (the dialog closes after the animation finishes; while a flow is running, transitions are not resolved and the whole flow ends).
+
+With `"actions"` (a string or an array), the animation plays only when the screen was closed by one of those actions (Esc and `close()` count as an empty string). Use it, for example, to slide the buttons out only for buttons that switch menus, and close immediately when starting the game.
+
+```
+"animate": [ { "on": "exit", "actions": ["go_config", "go_extra"], ... } ]
+```
+
+#### Changing the destination with a variable ( target_var )
+
+With `"target_var"` in the object form of `transitions`, the value of that variable is used as the destination each time a transition happens. The value is written the same way as `target`; if it is empty or not set, `target` applies.
+
+```
+"go_title": { "target": "title", "target_var": "title_target" }
+```
 
 For equivalent transitions on the GPU (OpenGL drawing) side, see Canvas transition drawing in [3D Graphic System](Graphic3DSystem.md).
 
@@ -232,7 +246,7 @@ Saving to the game's save data and feeding values back after loading is the host
 var cfg = ElementsDialog.getSharedVars();   // %[ "cfg_bgm" => "70", ... ]
 // ロード
 ElementsDialog.clearSharedVars();
-foreach_dict_of(cfg, function(k, v) { ElementsDialog.setSharedVar(k, v); });
+Scripts.foreach(cfg, function(k, v) { ElementsDialog.setSharedVar(k, v); });
 ```
 
 Values go in and out as strings. Only values "written as a change" go to the shared store; widget initial values (`"initial"` / `"value"`) do not — this avoids untouched items being fixed to the defaults of whichever screen was opened first.
@@ -241,6 +255,8 @@ Values go in and out as strings. Only values "written as a change" go to the sha
 
 - **Two-state toggles** (`checkbox` / `toggle_button` / `slide_switch`) become two-way with the variable store through `"value_var"` (`""` / `"0"` / `"false"` = off). A click writes back, and the state follows [setVar](../reference/ElementsDialog.md#setvar) (following does not fire `onAction`). ON/OFF items on a settings screen can be handled without host callbacks.
 - **Sliders** (`slider` / `slider_with_range` / `atlas_slider`) can be constrained to **one tick at a time** with `"snap": true`. The thumb jumps from tick to tick even while dragging, and key, wheel, pad, and screen reader increments also move one tick. One tick is determined by `"step"` (0..1) or by `step / (max - min)` of `"display"` (for example, `"display": { "min": 0, "max": 100, "step": 10 }` gives 10 steps).
+- **The value display of a slider** ( `"display"` ) takes the text before and after the value from `"prefix"` / `"suffix"`. For text that depends on the language, such as a unit, write an id of the screen's `"strings"` in `"prefix_id"` / `"suffix_id"` to get the text in the current language.
+- **Outlined labels** use `"outline_width"` / `"outline_color"`; text drawn over atlas widgets uses `"text_outline_width"` / `"text_outline_color"`.
 - **The `image` widget** can swap the picture itself through `"image_var"`. The variable's value is used directly as the image path (`"resources/x.png"` / `"mem://thumb_3"` / empty = draw nothing), so screens such as a save list whose thumbnails change as you page, or a CG viewer that steps through pictures, can be written **without rebuilding**.
 - To swap **a whole atlas**, declare `"atlases": { "cg": { "path": ..., "swappable": true } }` in the screen JSON and swap it with [setAtlasImage](../reference/ElementsDialog.md#setatlasimage). Widgets are not recreated, so layout and focus are kept. **The replacement must have the same rectangle layout** (frames / rect do not change, so if picture positions differ, the wrong picture appears). [swappableAtlases](../reference/ElementsDialog.md#swappableatlases) tells you which atlas names can be swapped.
 - **Atlases are not released when a screen closes.** Decoded pictures are cached keyed by "path + scale" and kept across screen switches (to avoid failing to decode because a large contiguous block cannot be obtained after the heap fragments during long play, which would build a screen with no pictures). The amount held can be read with [atlasCacheStats](../reference/ElementsDialog.md#atlascachestats), and dropped by calling [trimAtlasCache](../reference/ElementsDialog.md#trimatlascache) at scene boundaries (title → main game, etc.). ⚠ **Atlases used by the screen currently shown are still referenced and are not dropped** — call it after closing the screen. To change the budget itself, use [atlasCacheBudget](../reference/ElementsDialog.md#atlascachebudget).

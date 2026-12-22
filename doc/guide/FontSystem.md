@@ -8,7 +8,7 @@
 ```
   フォントファイル (.ttf/.otf/.ttc)
     │  ①exe 埋め込み (resource/)      ②data 外だし + fonts.json (宣言・遅延)
-    │  ③実行時登録 (Font.addFont 等)  ④システムフォント (Windows GDI)
+    │  ③実行時登録 (Font.addFont 等)  ④OS のフォント
     ▼
   ┌───────────────────────────────────────────────┐
   │ FontSystem (名前→ストレージ対応・遅延ロード)  │←─ fonts.json
@@ -121,7 +121,7 @@ python tools/fontgen/gen_fonts_json.py \
 RTL 用の **Noto Sans Arabic / Noto Sans Hebrew** を同梱しています
 (SDL 版含む全プラットフォームでアラビア語/ヘブライ語が同一表示)。他の
 スクリプトも Noto ファミリ (https://notofonts.github.io/) から取得すると
-埋め込みの Noto Sans JP / Roboto と見た目が揃います
+Noto Sans JP / Roboto と見た目が揃います
 (候補: Noto Sans Thai / Devanagari / KR / SC / TC など。詳細は
 `src/core/data/fonts/README.md`)。
 
@@ -193,8 +193,8 @@ Regular") である点に注意してください。fonts.json 生成器が連�
 で絵文字グリフの扱いを選びます。
 
 - カラー絵文字フォント (既定 "Noto Color Emoji") は fonts.json の外だし宣言が
-  前提です。未配置の場合は同梱モノクロ絵文字 (Noto Emoji) へ自動フォール
-  バックします (豆腐にはなりません)。
+  前提です。未配置の場合は、モノクロ絵文字 (Noto Emoji) が使えるときはそちらで
+  描きます (既定では埋め込まれないので fonts.json で宣言してください)。
 - 既定フォント名は `Font.emojiFaceName` / `Font.colorEmojiFaceName` で変更可能。
 - WINVER の既定ラスタライザ (GDI) は絵文字グリフを持たないため、
   `Font.rasterizer = 0` (FreeType) または `= 2` (glyphware) にして使います。
