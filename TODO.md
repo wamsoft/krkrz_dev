@@ -49,6 +49,8 @@ krkrz_dev 全体の未対応課題をここに集約する。**詳細な SSOT �
 
 - **Elements の `scroller` のホイール**: 1 目盛り (`scroll_up` / `scroll_down` も同じ) で動く量を約 1px から 40px にした。
   `scroll_page_up` / `scroll_page_down` は 8px から 320px。独自にホイールを何度も送って補っていた場合は外すこと
+- **`-userconf` / `-about` の画面**: ブラウザではなく本体の窓に出す。`-userconfbrowser` は廃止。
+  CMake の `KRKRZ_USERCONF_WEB` は `KRKRZ_USERCONF` に変更。画面を出せないときの `-about` の内容は標準出力ではなく標準エラー出力へ
 
 2.6.5 (2026-10-19) までの分は krkrz.git のサマリ `9ee5c6a8` と タグ `v2.6.5` の「■ 移行メモ」へ載せた
 (SDL 版 / CS 版の文字の縦位置を GDI と揃えた / Texture を渡した drawTextureAtlas・draw9Patch の上下逆)。

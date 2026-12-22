@@ -127,12 +127,10 @@ The following options invoke only specific features of Kirikiri.
 
 - **-**userconf** (launch the end-user configuration tool)**  
   Launches the end-user configuration tool built into the engine ( [Kirikiri Configuration](Configure.md) ). The game does not start; the configuration screen opens instead (Windows / Linux / macOS; shared by the native Windows (WINVER) build and the SDL build). Text is drawn with the fonts of the OS, so on a Linux system without a Japanese font, Japanese text cannot be displayed.
-- **-**userconfbrowser** (how to open the configuration screen)**  
-  When given, the -userconf configuration screen opens in a browser (without it, a window of its own is used). It also selects how the version information page of -about is opened in the SDL build. The value is one of **'app' (default; Edge / Chrome app window, or the default browser if neither is available)**, **'default' (the default browser)**, or **'none' (do not open)**. With 'none', the URL of the configuration screen is written to the log; open it in a browser.
 - **-**about** (show the copyright information dialog)**  
   Opens the "Version, copyright, and environment information" window, and exits when it is closed. The game does not start. The list of licenses of the bundled components is also shown (the full text can be retrieved with -license=<name>). The environment information can be copied with a button.
 
-  In the SDL build, adding -userconfbrowser opens it in a browser instead. In environments where the window cannot be shown, the same content is printed to standard output and the engine exits. Even if started without a project, the folder selection dialog is not shown.
+  In the SDL build, where the window cannot be shown, the same content is printed to standard error and the engine exits. Even if started without a project, the folder selection dialog is not shown.
 - **-**sel** (show the "Select folder/archive" dialog)**  
   Shows the "Select folder/archive" dialog. Data such as data.xp3 is not detected automatically.
   

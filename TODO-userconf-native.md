@@ -5,7 +5,7 @@
 今の作りは [src/core/doc/UserConfig.md](src/core/doc/UserConfig.md)、標準ツール側の同じ作業は
 [TODO-tools-native.md](TODO-tools-native.md)、索引は [TODO.md](TODO.md)。
 
-**状態 (2026-12-22): 段階 1 まで済み。段階 0 は自前ビルドと切り替えの仕組みまで (§3。作成済みライブラリの公開が残り)。次は段階 2。**
+**状態 (2026-12-22): 段階 5 まで済み。残りは macOS の確認と、段階 6 (家庭用機)。**
 
 ## 1. 目標
 
@@ -123,7 +123,7 @@ common/base/PocketScreen        PocketView の持ち主。状態の JSON を送�
 | 🔶 2. SDL 版 (Windows x64 / x86 は完了。Linux は sniper でビルドし、Steam Deck で窓の表示、コンテナで保存まで確認。macOS は未確認) | 画面 (TSX)、`PocketScreen`、SDL の窓。Windows・Linux・macOS | マウスだけ・キーだけ・パッドだけで変更して保存できる。`.cfu` が段階 1 と一致。4 言語と表示倍率 100 / 150 / 200% で崩れない |
 | ✅ 3. WINVER (x64 / x86) | Win32 の窓。x64 と x86 | 段階 2 と同じ画面・同じ `.cfu` |
 | 🔶 4. `-about` (Windows x64 / x86 は両変種とも完了。Linux は Steam Deck で表示を確認。macOS は未確認) | バージョン情報を同じ見た目の画面へ (`AboutScreen`)。WINVER もそろえる | 版・ライセンス・環境情報が今と同じ。コピーできる |
-| 5. 片付け | appserve の submodule、`userconf_web/`、使われていない `IDD_CONFIG_DIALOG` を外す。文書 (日英) とライセンスの一覧を直す | 本体に appserve への参照が無い |
+| ✅ 5. 片付け | appserve の submodule、`userconf_web/`、使われていない `IDD_CONFIG_DIALOG` を外す。文書 (日英) とライセンスの一覧を直す | 本体に appserve への参照が無い |
 | 6. 家庭用機 | §6 の «開き方» を決めてから | 実機でパッドだけで変更・保存し、次の起動で効く |
 
 段階 2・3 の作りと確認した範囲は core の `doc/UserConfig.md`。確認の状況:
@@ -132,16 +132,20 @@ common/base/PocketScreen        PocketView の持ち主。状態の JSON を送�
 - [x] Windows x86、Linux のビルド
 - [x] bun / cargo が無い環境で、作成済みの SDK を取ってビルドできる (kzpocket `594062d`、Linux のコンテナで確認)
 - [ ] macOS のビルドと画面
-- [ ] ブラウザ版は代わりとしても残さない (2026-12-22 決定)。kzpocket を入れないビルドも通す: `-userconf` は無し、
-      `-about` は簡易版 (WINVER = Win32 のダイアログ、SDL = 標準エラー出力)
+- [x] ブラウザ版は代わりとしても残さない (2026-12-22 決定)
+- [x] Steam Deck のゲームモードで、本体のパッドだけで変更して保存できる
+- [x] kzpocket を入れないビルド: `-userconf` は無し、`-about` は簡易版 (WINVER = Win32 のダイアログ、SDL = 標準エラー出力)
 - [ ] WINVER の実際のパッド、タッチ、文字の入力欄
 
-段階 5 までで一度区切れる。各段階で前の画面が残っているので、途中で release を出しても困らない。
+段階 5 までで一度区切れる。
 
 ## 6. 決めること
 
 - [x] release との順番: **この入れ替えが終わってから release を出す** (標準ツールとそろえるため。2026-12-22 決定)
-- [ ] 家庭用機・モバイルでの開き方。起動オプションを付けられない製品版では、スクリプトから開く口 (例: `System` のメソッド) が要る
+- [x] Android / iOS / Web: **`-userconf` の画面は入れない。`-about` 相当は外枠のメニューか、ゲーム側のシステム画面で出す** (2026-12-22 の方針)。
+      中身は `System.getAboutString()` / `System.getLicenseList()` / `System.getLicenseText()` で取れる。
+      Android は krkrz_android のサイドメニューに設定とライセンス表示がすでにある。iOS / Web の外枠にはメニューが無い
+- [ ] 家庭用機での開き方。起動オプションを付けられない製品版では、スクリプトから開く口 (例: `System` のメソッド) が要る
 - [ ] 家庭用機で見せる項目。描画方式などデスクトップ向けの項目は隠す必要がある
 - [ ] 読み上げ。ブラウザでは読めるが、PocketJS には今その口が無い。無くしてよいか
 - [x] WINVER の `-about` も**そろえる** (2026-12-22 決定)
