@@ -120,9 +120,9 @@ common/base/PocketScreen        PocketView の持ち主。状態の JSON を送�
 |---|---|---|
 | 0. ライブラリの両対応 (kzpocket) | §3 の «進み具合» (文字の欄を除く) | 同じ版の SDK を `BUILD` と `PREBUILT` の両方で用意でき、Windows x64 / x86 と Linux でビルドが通る。`PREBUILT` は bun と Rust の無い環境で通る。家庭用機は外から定義を渡して作れる |
 | ✅ 1. 切り出し (core `02952dbb`) | `UserConfigModel` を分ける。画面はブラウザのまま | 同じ操作で `.cfu` がバイト単位で一致 |
-| 🔶 2. SDL 版 (Windows x64 は完了。Linux・macOS は未確認) | 画面 (TSX)、`PocketScreen`、SDL の窓。Windows・Linux・macOS | マウスだけ・キーだけ・パッドだけで変更して保存できる。`.cfu` が段階 1 と一致。4 言語と表示倍率 100 / 150 / 200% で崩れない |
-| 🔶 3. WINVER (x64 は完了。x86 は未確認) | Win32 の窓。x64 と x86 | 段階 2 と同じ画面・同じ `.cfu` |
-| 🔶 4. `-about` (Windows x64 は両変種とも完了) | バージョン情報を同じ見た目の画面へ (`AboutScreen`)。WINVER もそろえる | 版・ライセンス・環境情報が今と同じ。コピーできる |
+| 🔶 2. SDL 版 (Windows x64 / x86 は完了。Linux は sniper でビルドし、描画と保存まで確認、実際の窓は未確認。macOS は未確認) | 画面 (TSX)、`PocketScreen`、SDL の窓。Windows・Linux・macOS | マウスだけ・キーだけ・パッドだけで変更して保存できる。`.cfu` が段階 1 と一致。4 言語と表示倍率 100 / 150 / 200% で崩れない |
+| ✅ 3. WINVER (x64 / x86) | Win32 の窓。x64 と x86 | 段階 2 と同じ画面・同じ `.cfu` |
+| 🔶 4. `-about` (Windows x64 / x86 は両変種とも完了。Linux は描画まで、macOS は未確認) | バージョン情報を同じ見た目の画面へ (`AboutScreen`)。WINVER もそろえる | 版・ライセンス・環境情報が今と同じ。コピーできる |
 | 5. 片付け | appserve の submodule、`userconf_web/`、使われていない `IDD_CONFIG_DIALOG` を外す。文書 (日英) とライセンスの一覧を直す | 本体に appserve への参照が無い |
 | 6. 家庭用機 | §6 の «開き方» を決めてから | 実機でパッドだけで変更・保存し、次の起動で効く |
 
