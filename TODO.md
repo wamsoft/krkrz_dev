@@ -47,26 +47,11 @@ krkrz_dev 全体の未対応課題をここに集約する。**詳細な SSOT �
 
 [Versioning.md](src/core/doc/Versioning.md) の「移行メモ」= サマリとタグメッセージの冒頭に置く一覧。 リリース枝へ反映するときに拾う。
 
-- **Elements の `scroller` のホイール**: 1 目盛り (`scroll_up` / `scroll_down` も同じ) で動く量を約 1px から 40px にした。
-  `scroll_page_up` / `scroll_page_down` は 8px から 320px。独自にホイールを何度も送って補っていた場合は外すこと
-- **`-userconf` / `-about` の画面**: ブラウザではなく本体の窓に出す。`-userconfbrowser` は廃止。
-  CMake の `KRKRZ_USERCONF_WEB` は `KRKRZ_USERCONF` に変更。画面を出せないときの `-about` の内容は標準出力ではなく標準エラー出力へ
-- **macOS で OS のフォントを名前で使える**: 既定のフォントの候補にも入るので、フォントを宣言していないプロジェクトの日本語が
-  ヒラギノで表示される。OS のフォントに左右されたくないときは `-systemfont=no`
-- **Elements の SVG**: 本体は SVG を描く部品を持たなくなった。画面で SVG の画像を使うときは `layerExVector` プラグインを読み込む
-  (読み込んでいないと SVG の画像は描かれずログに 1 回出る。パッドのアイコンはフォント版になる)
-- **Elements の描画**: ThorVG を使わなくなり、GL / GPU の描画デバイスでは GPU で描く。文字の縦位置や図形の縁が 1 画素ほど変わる
-  ことがある。`-elementsgpu=no` で CPU 描画に戻せる。無効にしたボタンの薄さ (`disabled_opacity` の二重掛け) と hover の光り残りも直した
-- **Elements の `"base":"window"` のパネル**: 切り欠きのある画面で、安全な範囲の内側へ位置を寄せる
-- **SDL 版の `-drawdevice=sdl`**: 窓を GL 無しで作る。起動後に GL の描画デバイスへは切り替えられない
-- **Android の「戻る」**: `VK_ESCAPE` として届く (以前はキーコード 0)。`System.backKeyAsEscape = false` で `VK_BROWSER_BACK`。
-  2 本指タップ = ESC、2 本指スワイプ = ホイールも有効になった
-- **iOS / Android の読み上げ (VoiceOver / TalkBack)**: 既定で有効
-- **`Layer.cursor`**: Elements の画面の表示中も、その位置のレイヤに指定したカーソルを出す (以前は矢印になっていた)
-- **Opus / `position` の修正**: Opus の末尾の余分な数 ms を出さなくなり、64KB を超えるファイルのシーク位置のずれを直した。
-  同じバッファの 2 回目以降の再生で `position` が先へずれるのも直した。ずれに合わせて補正していた場合は外すこと
-- **ビルドする人向け**: プラグインの DLL はビルド時に exe の隣の `plugin64/` へ出る。exe の隣に古い同名の DLL があるとそちらが
-  読まれるので消すこと。Linux / macOS の共有プラグインが公開するシンボルは `V2Link` / `V2Unlink` だけになった
+(まだありません)
+
+2.7.0 (2026-12-23) までの分は krkrz.git のサマリ `d54e9bb1` と タグ `v2.7.0` の「■ 移行メモ」へ載せた
+(Elements のスクロール量・GPU 描画・SVG の扱い / `-userconf`・`-about` の画面 / macOS の OS フォント / SDL 版の `-drawdevice=sdl` /
+Android の「戻る」/ 読み上げの既定 / Opus の `position` / プラグイン DLL の出力先)。
 
 2.6.5 (2026-10-19) までの分は krkrz.git のサマリ `9ee5c6a8` と タグ `v2.6.5` の「■ 移行メモ」へ載せた
 (SDL 版 / CS 版の文字の縦位置を GDI と揃えた / Texture を渡した drawTextureAtlas・draw9Patch の上下逆)。
