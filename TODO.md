@@ -14,7 +14,7 @@ krkrz_dev 全体の未対応課題をここに集約する。**詳細な SSOT �
 | デモ整備 | [data/ROADMAP.md](data/ROADMAP.md) |
 | 多言語化 (デモの i18n / 公開ドキュメントの英語版) | [TODO-i18n.md](TODO-i18n.md) |
 | 標準ツールの改定 (リリーサ / 署名 / 破損チェック / ループチューナ / 画像・音声コンバータ) | [TODO-tools.md](TODO-tools.md) |
-| 標準ツールの画面をブラウザからネイティブ (SDL3 + PocketJS) へ入れ替え | [TODO-tools-native.md](TODO-tools-native.md) (2026-12-22 段階 3 まで実装。残りは `krkrloop` の聴感確認と 3 OS・配布、見つかった本体の再生の不具合 2 件 (looping の無限ループ・Smooth の未初期化メモリ)) |
+| 標準ツールの画面をブラウザからネイティブ (SDL3 + PocketJS) へ入れ替え | [TODO-tools-native.md](TODO-tools-native.md) (2026-12-22 段階 3 まで完了、段階 4 は Linux のビルドと配布の設定まで。残りは macOS・実機確認・submodule の版上げ・片付け。見つかった本体の再生の不具合 2 件 (looping の無限ループ・Smooth の未初期化メモリ) は修正済み・未コミット) |
 | Windows 版の配布パッケージ外枠 (krkrz_windows) | [TODO-windows-package.md](TODO-windows-package.md) (P1〜P5 済み。公開済み = https://github.com/wamsoft/krkrz_windows) |
 | ✅ README の整理と英語版 (krkrz_dev / 外枠リポジトリ / 標準ツール / エンジン) | [TODO-readme.md](TODO-readme.md) (**2026-10-20 に全 8 本完了**。共通構成 + ですます + `README_en.md`、鮮度は `tools/docgen/check_readme_en.py`。README の外の小さな残りは同ファイル «状況» に記載) |
 | 読み上げ (スクリーンリーダー対応) | [doc/specification/accessibility.md](doc/specification/accessibility.md) (Elements 側は `src/core/external/elements/docs/accessibility.md`) |

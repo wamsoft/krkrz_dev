@@ -143,6 +143,8 @@ steamdev の `deckbuild/` で作る Docker のビルド環境 (Valve の Steam L
 
 - ツールは exe 1 本で配れるよう静的リンク (`x64-windows-static` など) で作るので、本体とは別のビルドです
   (`build/<preset>/krkrz_tools`、常に Release。`cmake/KrkrzTools.cmake`)
+- ツールの画面を作るには [bun](https://bun.sh/) と Rust (`cargo`) が要ります。無ければ警告を出し、
+  コマンドラインだけのツールを作ります (`KRKRZ_TOOLS_GUI` = `AUTO` / `ON` / `OFF`。x86 / arm64 の Windows は画面なし)
 - 最初は、ツール用の vcpkg のライブラリ (静的版) のビルドに時間がかかります
 - デスクトップ (Windows / Linux / macOS) では既定で有効です。`CMAKEOPT='-DKRKRZ_BUILD_TOOLS=OFF'` で外せます
 
