@@ -130,9 +130,9 @@ The following options invoke only specific features of Kirikiri.
 - **-**userconfbrowser** (how to open the configuration screen)**  
   When given, the -userconf configuration screen opens in a browser (without it, a window of its own is used). It also selects how the version information page of -about is opened in the SDL build. The value is one of **'app' (default; Edge / Chrome app window, or the default browser if neither is available)**, **'default' (the default browser)**, or **'none' (do not open)**. With 'none', the URL of the configuration screen is written to the log; open it in a browser.
 - **-**about** (show the copyright information dialog)**  
-  Shows the "Version, copyright, and environment information" dialog. It also shows the list of licenses of the bundled components (the full text can be retrieved with -license=<name>).
+  Opens the "Version, copyright, and environment information" window, and exits when it is closed. The game does not start. The list of licenses of the bundled components is also shown (the full text can be retrieved with -license=<name>). The environment information can be copied with a button.
 
-  In the SDL build, instead of a dialog, the version information page is opened in a browser (app window), the same way as -userconf, and the engine exits when it is closed. The environment information can be copied with a button. Choose how it is opened with -userconfbrowser. In environments where a browser cannot be opened (such as Steam Deck game mode (gamescope)), the same content is printed to standard output and the engine exits. Even if started without a project, the folder selection dialog is not shown.
+  In the SDL build, adding -userconfbrowser opens it in a browser instead. In environments where the window cannot be shown, the same content is printed to standard output and the engine exits. Even if started without a project, the folder selection dialog is not shown.
 - **-**sel** (show the "Select folder/archive" dialog)**  
   Shows the "Select folder/archive" dialog. Data such as data.xp3 is not detected automatically.
   

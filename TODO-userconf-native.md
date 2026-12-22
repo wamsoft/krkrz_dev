@@ -122,7 +122,7 @@ common/base/PocketScreen        PocketView の持ち主。状態の JSON を送�
 | ✅ 1. 切り出し (core `02952dbb`) | `UserConfigModel` を分ける。画面はブラウザのまま | 同じ操作で `.cfu` がバイト単位で一致 |
 | 🔶 2. SDL 版 (Windows x64 は完了。Linux・macOS は未確認) | 画面 (TSX)、`PocketScreen`、SDL の窓。Windows・Linux・macOS | マウスだけ・キーだけ・パッドだけで変更して保存できる。`.cfu` が段階 1 と一致。4 言語と表示倍率 100 / 150 / 200% で崩れない |
 | 🔶 3. WINVER (x64 は完了。x86 は未確認) | Win32 の窓。x64 と x86 | 段階 2 と同じ画面・同じ `.cfu` |
-| 4. `-about` | SDL 版のバージョン情報を同じ画面へ | 版・ライセンス・環境情報が今と同じ。コピーできる |
+| 🔶 4. `-about` (Windows x64 は両変種とも完了) | バージョン情報を同じ見た目の画面へ (`AboutScreen`)。WINVER もそろえる | 版・ライセンス・環境情報が今と同じ。コピーできる |
 | 5. 片付け | appserve の submodule、`userconf_web/`、使われていない `IDD_CONFIG_DIALOG` を外す。文書 (日英) とライセンスの一覧を直す | 本体に appserve への参照が無い |
 | 6. 家庭用機 | §6 の «開き方» を決めてから | 実機でパッドだけで変更・保存し、次の起動で効く |
 
@@ -143,7 +143,7 @@ common/base/PocketScreen        PocketView の持ち主。状態の JSON を送�
 - [ ] 家庭用機・モバイルでの開き方。起動オプションを付けられない製品版では、スクリプトから開く口 (例: `System` のメソッド) が要る
 - [ ] 家庭用機で見せる項目。描画方式などデスクトップ向けの項目は隠す必要がある
 - [ ] 読み上げ。ブラウザでは読めるが、PocketJS には今その口が無い。無くしてよいか
-- [ ] WINVER の `-about` (今は Win32 のダイアログ) もそろえるか
+- [x] WINVER の `-about` も**そろえる** (2026-12-22 決定)
 
 ## 7. 心配な点
 
