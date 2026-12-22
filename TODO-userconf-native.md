@@ -5,7 +5,7 @@
 今の作りは [src/core/doc/UserConfig.md](src/core/doc/UserConfig.md)、標準ツール側の同じ作業は
 [TODO-tools-native.md](TODO-tools-native.md)、索引は [TODO.md](TODO.md)。
 
-**状態 (2026-12-22): 段階 0 のうち自前ビルドと切り替えの仕組みは kzpocket に入った (§3)。作成済みライブラリの公開と、本体側 (段階 1 以降) は未着手。**
+**状態 (2026-12-22): 段階 1 まで済み。段階 0 は自前ビルドと切り替えの仕組みまで (§3。作成済みライブラリの公開が残り)。次は段階 2。**
 
 ## 1. 目標
 
@@ -106,8 +106,11 @@ common/base/PocketScreen        PocketView の持ち主。状態の JSON を送�
 - 描画は **CPU 版だけ**を使う。設定画面には十分で、`-userconf` はゲームの描画デバイスを作る前に動くため
 - 操作はマウス・タッチ・キーボード・パッド。**パッドだけで最後まで操作できること**
 - kzpocket は `external/` の submodule。krkrpocket プラグインや静的リンクの構成と、CMake のターゲットが二重にならないようにする
-- 文字: 設定画面は `TVPSystemInit()` より前に動く。**この時点で glyphware とフォントが使えるかを最初に確かめる**。
-  特に WINVER は OS のフォントの登録が無い (`TVPRegisterSystemFontsLazily` が空) ので、日本語のフォントを探す処理が要る
+- 文字: 設定画面は `TVPSystemInit()` より前に動くが、**この時点でも本体のフォント機構を使える** (SDL / WINVER の x64 で確認)。
+  `TVPInializeFontRasterizers()` を呼んでから `TVPFontAcquireFace("Yu Gothic UI")` のように名前で字体を取れる。
+  WINVER も GDI 経由で取れるので、フォントを探す処理を足す必要は無い。用意にかかる時間は SDL 約 0.3 秒、WINVER はほぼ 0
+- SDL 版 (Windows) は `.ttc` の何番目の書体かを持たないので、`Yu Gothic UI` で `Yu Gothic`、`Meiryo UI` で `Meiryo` が開く
+  (`generic/environ/SystemFontList.cpp`)。設定画面の表示には困らないが、本体の不具合として別に直す
 - `KRKRZ_USERCONF_WEB` を `KRKRZ_USERCONF` に替える。`-userconfbrowser` は無くなるので、移行メモに書く
 - 確認用に、窓を出さずに画像を書き出す `-userconfsnapshot=<path>` を用意する (今の `-userconfbrowser=none` + API の代わり)
 
@@ -116,7 +119,7 @@ common/base/PocketScreen        PocketView の持ち主。状態の JSON を送�
 | 段階 | 内容 | 終わりの条件 |
 |---|---|---|
 | 0. ライブラリの両対応 (kzpocket) | §3 の «進み具合» (文字の欄を除く) | 同じ版の SDK を `BUILD` と `PREBUILT` の両方で用意でき、Windows x64 / x86 と Linux でビルドが通る。`PREBUILT` は bun と Rust の無い環境で通る。家庭用機は外から定義を渡して作れる |
-| 1. 切り出し | `UserConfigModel` を分ける。画面はブラウザのまま | 同じ操作で `.cfu` がバイト単位で一致 |
+| ✅ 1. 切り出し (core `02952dbb`) | `UserConfigModel` を分ける。画面はブラウザのまま | 同じ操作で `.cfu` がバイト単位で一致 |
 | 2. SDL 版 | 画面 (TSX)、`PocketScreen`、SDL の窓。Windows・Linux・macOS | マウスだけ・キーだけ・パッドだけで変更して保存できる。`.cfu` が段階 1 と一致。4 言語と表示倍率 100 / 150 / 200% で崩れない |
 | 3. WINVER | Win32 の窓。x64 と x86 | 段階 2 と同じ画面・同じ `.cfu` |
 | 4. `-about` | SDL 版のバージョン情報を同じ画面へ | 版・ライセンス・環境情報が今と同じ。コピーできる |
@@ -127,7 +130,7 @@ common/base/PocketScreen        PocketView の持ち主。状態の JSON を送�
 
 ## 6. 決めること
 
-- [ ] **release との順番**。段階 0 が別リポジトリの作業なので、待たずに release を出し、この作業は次の版に入れるのが安全
+- [x] release との順番: **この入れ替えが終わってから release を出す** (標準ツールとそろえるため。2026-12-22 決定)
 - [ ] 家庭用機・モバイルでの開き方。起動オプションを付けられない製品版では、スクリプトから開く口 (例: `System` のメソッド) が要る
 - [ ] 家庭用機で見せる項目。描画方式などデスクトップ向けの項目は隠す必要がある
 - [ ] 読み上げ。ブラウザでは読めるが、PocketJS には今その口が無い。無くしてよいか
