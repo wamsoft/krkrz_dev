@@ -5,7 +5,7 @@
 今の作りは [src/core/doc/UserConfig.md](src/core/doc/UserConfig.md)、標準ツール側の同じ作業は
 [TODO-tools-native.md](TODO-tools-native.md)、索引は [TODO.md](TODO.md)。
 
-**状態 (2026-12-22): 計画のみ。未着手。** 最初に kzpocket 側で «ライブラリの自前ビルドと作成済みの両対応» (段階 0) を行い、本体側はその後。
+**状態 (2026-12-22): 段階 0 のうち自前ビルドと切り替えの仕組みは kzpocket に入った (§3)。作成済みライブラリの公開と、本体側 (段階 1 以降) は未着手。**
 
 ## 1. 目標
 
@@ -19,14 +19,14 @@
 
 | 項目 | 結果 |
 |---|---|
-| Windows x86 | **動く**。PocketJS の C SDK を `i686-pc-windows-msvc` で作り、kzpocket の `PocketView` でサンプル 3 画面を 180 tick 動かした。描画は x64 と画素単位で一致し、ボタン操作と JSON の受け渡しも同じ (文字は仮の計測で、描画なし)。今 x86 で使えないのは `kzpocket/cmake/PocketSdk.cmake` が 64bit だけを通すため |
+| Windows x86 | **動く**。PocketJS の C SDK を `i686-pc-windows-msvc` で作り、kzpocket の `PocketView` でサンプル 3 画面を 180 tick 動かした。描画は x64 と画素単位で一致し、ボタン操作と JSON の受け渡しも同じ (文字は仮の計測で、描画なし)。|
 | Windows arm64 | 未確認 |
 | 家庭用機 | krkrpocket の試作が 2 機種の実機で動作済み。1 機種はビルドまで |
 | ライブラリの大きさ | Rust のアーカイブは 1 環境 3.7〜9 MB (no_std) |
 | exe の増加 | 約 2 MB + `.pkb` の見込み。上の確認用 exe (QuickJS-NG・kzpocket 込み、CRT は DLL) が x64 1.95 MB / x86 1.55 MB。本体は SDL と glyphware をもう持っている |
 | 設定項目 | 本体の `user: true` は 47 項目で、**すべて選択式**。文字の入力欄が要るのは、プラグインが文字列の項目を足した場合だけ |
 
-x86 の確認は nightly の `-Zbuild-std` で作ったライブラリによる。配布用は固定した版の Rust で作り直して確かめる。
+x86 のこの確認は nightly の `-Zbuild-std` で作ったライブラリによる。その後の結果は §3。
 
 ## 3. ライブラリの用意のしかた (kzpocket 側)
 
@@ -41,7 +41,7 @@ kzpocket 本体と QuickJS-NG は C / C++ なので、どちらの場合も利�
 | 公式リリースのビルド、bun / Rust の無い環境 | **作成済み**。kzpocket の GitHub Releases から取り、SHA-256 で照合する |
 
 - **作り方は 1 つ**。Releases に置くものも自前のものも、同じスクリプトで作る。出来上がりのフォルダ構成も同じで、使う側は区別しない
-- 切り替えは CMake の変数 1 つ (仮称 `KZPOCKET_SDK_SOURCE`)
+- 切り替えは CMake の変数 `KZPOCKET_SDK_SOURCE`
 
 | 値 | 動き |
 |---|---|
@@ -50,9 +50,9 @@ kzpocket 本体と QuickJS-NG は C / C++ なので、どちらの場合も利�
 | `PREBUILT` | 必ず作成済み。取れない・照合が合わなければ止める。公式リリースはこれに固定し、ビルドした PC によって中身が変わらないようにする |
 
 - `KZPOCKET_SDK_DIR` を渡したときは、どの値でもそれを優先する (ネットワークの無い環境、移植側が作ったもの)
-- SDK に «PocketJS の版・環境・Rust の版» を書いたファイルを入れ、kzpocket が求める版と違えば作り直すか止める。
+- SDK の `sdk-manifest.json` にある PocketJS の版と環境を、kzpocket が求めるものと照合する。違えば作り直すか止める。
   自前と作成済みで版がずれるのを防ぐ
-- 自前で作った SDK は、版と環境ごとに共通の置き場へ残して使い回す。プリセットごとに作り直さない
+- 自前で作った SDK は、版・環境・Rust の版・引数ごとに共通の置き場 (`~/.cache/kzpocket/sdk`、`KZPOCKET_SDK_CACHE_DIR` で変更) へ残して使い回す。プリセットごとに作り直さない
 - 作成済みの一覧 (環境 → URL と SHA-256) は kzpocket に置く。kzpocket の版を決めれば SDK の版も決まる。SDK そのものはコミットしない
 
 | 環境 | 自前ビルド | 作成済み (Releases) |
@@ -65,17 +65,32 @@ kzpocket 本体と QuickJS-NG は C / C++ なので、どちらの場合も利�
 
 `.pkb` と `pocket_profile.h` は使う側のリポジトリへコミットする。画面を直さない限り、作り直す必要は無い。
 
-### kzpocket 側へ頼むこと
+### kzpocket 側の進み具合
 
-1. SDK を作る処理を `PocketSdk.cmake` から独立したスクリプトにし、CMake・手作業・Releases の作成で共用する。
-   kzpocket が知らない環境も、triple (またはターゲット定義のファイル) と追加の引数・環境変数を外から渡して作れるようにする
-2. `PocketSdk.cmake` の判定に Windows x86 と arm64 を足す
-3. `AUTO` / `BUILD` / `PREBUILT` の切り替え、版の照合、共通の置き場
-4. Releases への SDK の作成と公開、SHA-256 の一覧、環境ごとの使用許諾の一覧 (`rust_licenses.py` の出力) の同梱
-5. SDL を使わない組み込みでも使える 1 行の文字の欄 (`LineEdit` は窓に依らないので、IME の口だけ)。急がない
+- [x] SDK を作る処理を独立したスクリプトに (`tools/build_sdk.cmake`)。CMake からも手作業からも同じ作り方。
+  環境の定義 (`KZPOCKET_SDK_TRIPLE` に triple か `.json`)・`_TOOLCHAIN`・`_CARGO_ARGS`・`_RUSTFLAGS`・`_ENV` を外から渡せる
+- [x] Windows x86 と arm64 の判定
+- [x] `AUTO` / `BUILD` / `PREBUILT` の切り替え、版の照合、共通の置き場
+- [ ] Releases への SDK の公開、SHA-256 の一覧、使用許諾の同梱。**一覧が空なので、今の `PREBUILT` は必ず止まる**。本体の公式リリースまでに要る
+- [ ] SDL を使わない組み込みでも使える 1 行の文字の欄 (`LineEdit` に IME の口)。急がない
 
-1〜3 があれば本体側の作業を始められる。4 は本体の公式リリースに間に合えばよい。
-標準ツールも同じ仕組みを使える (x86 版も画面付きにできる)。
+使う版は kzpocket `e222a28` 以降。x86 の QuickJS が起動に失敗する不具合の修正を含むので、これより前は使わない。
+
+確かめたこと:
+
+| 環境 | 結果 |
+|---|---|
+| Windows x64 / x86、Linux x64 | 動かして画面が一致 (kzpocket 側の確認) |
+| Windows x86 | 固定した版の Rust で SDK を作れる (nightly は要らない) |
+| Windows arm64 | コンパイルまで (kzpocket 側の確認) |
+| 家庭用機向けの 2 つの定義 (`.json` + nightly + `-Zbuild-std`) | 新しいスクリプトで SDK を作れた (各 約 30 秒、3.8 MB)。この SDK でのリンクと実機は未確認 |
+| macOS、Linux 上での SDK のビルド、x86 の GPU 版描画 | 未確認 |
+
+使う側に残ること:
+
+- 標準ツール: `cmake/KrtGui.cmake` が bun / cargo と SDK の場所を独自に確かめている。kzpocket の版を上げるときに外さないと、
+  `PREBUILT` と共通の置き場が使えない
+- 移植側: nightly は日付つきの版で固定する
 
 ## 4. 本体側の作り
 
@@ -100,7 +115,7 @@ common/base/PocketScreen        PocketView の持ち主。状態の JSON を送�
 
 | 段階 | 内容 | 終わりの条件 |
 |---|---|---|
-| 0. ライブラリの両対応 (kzpocket) | §3 の 1〜4 | 同じ版の SDK を `BUILD` と `PREBUILT` の両方で用意でき、Windows x64 / x86 と Linux でビルドが通る。`PREBUILT` は bun と Rust の無い環境で通る。家庭用機は外から定義を渡して作れる |
+| 0. ライブラリの両対応 (kzpocket) | §3 の «進み具合» (文字の欄を除く) | 同じ版の SDK を `BUILD` と `PREBUILT` の両方で用意でき、Windows x64 / x86 と Linux でビルドが通る。`PREBUILT` は bun と Rust の無い環境で通る。家庭用機は外から定義を渡して作れる |
 | 1. 切り出し | `UserConfigModel` を分ける。画面はブラウザのまま | 同じ操作で `.cfu` がバイト単位で一致 |
 | 2. SDL 版 | 画面 (TSX)、`PocketScreen`、SDL の窓。Windows・Linux・macOS | マウスだけ・キーだけ・パッドだけで変更して保存できる。`.cfu` が段階 1 と一致。4 言語と表示倍率 100 / 150 / 200% で崩れない |
 | 3. WINVER | Win32 の窓。x64 と x86 | 段階 2 と同じ画面・同じ `.cfu` |
