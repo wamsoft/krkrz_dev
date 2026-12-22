@@ -46,7 +46,8 @@ krkrz_dev 全体の未対応課題をここに集約する。**詳細な SSOT �
 
 [Versioning.md](src/core/doc/Versioning.md) の「移行メモ」= サマリとタグメッセージの冒頭に置く一覧。 リリース枝へ反映するときに拾う。
 
-(なし)
+- **Elements の `scroller` のホイール**: 1 目盛り (`scroll_up` / `scroll_down` も同じ) で動く量を約 1px から 40px にした。
+  `scroll_page_up` / `scroll_page_down` は 8px から 320px。独自にホイールを何度も送って補っていた場合は外すこと
 
 2.6.5 (2026-10-19) までの分は krkrz.git のサマリ `9ee5c6a8` と タグ `v2.6.5` の「■ 移行メモ」へ載せた
 (SDL 版 / CS 版の文字の縦位置を GDI と揃えた / Texture を渡した drawTextureAtlas・draw9Patch の上下逆)。
