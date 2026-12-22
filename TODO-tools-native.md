@@ -4,7 +4,7 @@
 SDL3 + PocketJS ([kzpocket](https://github.com/wamsoft/kzpocket) の `kzpocket_sdl`) へ入れ替える計画。
 ツール自体の仕様と進捗は [TODO-tools.md](TODO-tools.md)、索引は [TODO.md](TODO.md)。
 
-**状態 (2026-12-22): 段階 0〜3 を実装済み、段階 4 は macOS (Intel) と Linux の実機確認、配布の設定まで (Windows、krkrz_tools のブランチ `feat/native-ui`。段階 2 まで `0714ccc`、段階 3 は `d1b37c9`、段階 4 のここまでは `2788690`)。
+**状態 (2026-12-22): 段階 0〜3 を実装済み、段階 4 は macOS (Intel) と Linux の実機確認、配布の設定、krkrz_dev の submodule の版上げまで (Windows、krkrz_tools のブランチ `feat/native-ui`。段階 2 まで `0714ccc`、段階 3 は `d1b37c9`、段階 4 のここまでは `2788690`)。
 残りは macOS の配布の形、submodule の版上げ、段階 5。**
 
 ## 1. 変えるもの・変えないもの
@@ -125,8 +125,7 @@ x86 / arm64 の Windows では作れない。x86 のプリセットは現在も�
 - ツールは exe が別なので、**1 本ずつ切り替えられる**。途中は旧画面のツールと混在してよい。appserve は最後まで残す。
 - 段階 1 で `krkrcheck` を選ぶ理由: 画面が最小で、しかも配布の条件 (exe 1 本・改名・エンドユーザの環境) が一番厳しい。
   ここが通らなければ §3.2 を見直す。
-- krkrz_dev の submodule を上げるときは、公開マニュアル `doc/guide/{FileChkTool,Tools}{,.en}.md` の «ブラウザのウィンドウで
-  画面が開く» と共通オプションの説明も同じコミットで直す (いま指している版はまだ旧画面なので直していない)。
+- krkrz_dev の submodule は `2788690` (krkrz_tools の `main` に取り込み済み) に上げ、公開マニュアル (`doc/guide/` の標準ツール 8 ページ、日英) も新しい画面に合わせた。
 - kzpocket は `83fe600` のまま。`fa800e6` に入った 1 行の文字の欄は使わない。欄の型 (`TextField.h`) は画面の無い
   ビルドでも使うので、置き換えると CLI だけの exe にも kzpocket が要るようになる。`.pkb` をメモリから渡す口も、今の
   `UiLayer` で足りている。元に戻す・単語単位の移動が欲しくなったら考え直す。
@@ -197,8 +196,10 @@ x86 / arm64 の Windows では作れない。x86 のプリセットは現在も�
   窓枠も無かった。vcpkg の標準の SDL3 がこれらを切っているため。`ports/sdl3` に替えて組み込んだ (exe の依存は glibc だけの
   まま)。直した版で、暗い配色・窓枠・PipeWire の音の出口が動き、CLI は 69 項目が一致。
   日本語入力 (Wayland / X11)、ファイル選択、ドラッグ＆ドロップ、音、倍率の変更は、人が操作して問題なし。
-- **未確認**: macOS の窓の見た目の目視、Apple Silicon、krkrz_windows の通しのビルド
-  (submodule を上げてから)。
+- **krkrz_windows の通し** (`checkTool.enabled: true`、submodule の版): ビルドから zip まで完走。破損チェックツールは画面つきで、
+  改名した exe と `.ini` の組で正常・破損を正しく判定する。`licenses/krkrz_tools_licenses.txt` も入る。
+  本体経由で作った 7 本の CLI は、基準の 78 項目とすべて一致。
+- **未確認**: macOS の窓の見た目の目視、Apple Silicon。
 
 ### 段階 2 の確認結果 (2026-12-22、Windows x64)
 

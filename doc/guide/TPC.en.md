@@ -1,5 +1,5 @@
 ---
-source_hash: b04e9e09eb14
+source_hash: 3eeda4f38744
 ---
 
 # Image Format Converter
@@ -9,7 +9,7 @@ source_hash: b04e9e09eb14
 The image format converter ( `krkrimg` ) converts images used in Kirikiri between formats.
 It succeeds the Kirikiri 2 image format converter ( krkrtpc.exe ), and its conversion rules (separate formats for opaque images and images with transparent areas, handling of the color in fully transparent areas, conversion to ltAddAlpha, and tag information) are the same as the old version.
 
-Like the other [standard tools](Tools.md), it opens its GUI in a browser window when launched. It can also be used on the command line without opening the GUI (see "Using the command line" below).
+Like the other [standard tools](Tools.md), it opens its window when launched. It can also be used on the command line without opening the GUI (see "Using the command line" below).
 
 Input file formats are BMP, PNG, JPEG, TLG5, TLG6, PSD, and CLIP STUDIO (.clip); the output file format can be BMP, PNG, TLG5, TLG6, or JPEG.
 
@@ -290,10 +290,10 @@ width / height are the size of the whole document. The fields of each layer are 
 
 ## Using the GUI
 
-Launching `krkrimg` shows the GUI in a browser window. If you pass files as arguments at launch, they are opened as conversion targets.
+Launching `krkrimg` opens its window. If you pass files as arguments at launch, they are opened as conversion targets.
 
 - **「ファイル」 (Files)**  
-  Choose files to convert with 「追加…」 (Add...) (multiple files can be selected). 「クリア」 (Clear) empties the list.
+  Choose files to convert with 「追加…」 (Add...) (multiple files can be selected). You can also drag and drop files onto the window. 「クリア」 (Clear) empties the list.
   
   The list shows each file's format, width and height, whether it has transparent areas, and notes (the mask image of the separate main/mask format, the number of layers in a PSD / CLIP, the mode tag of a TLG, and so on). Files that will be read as another file's mask image are marked as such.
 - **「不透明な画像」 (Opaque images)**  

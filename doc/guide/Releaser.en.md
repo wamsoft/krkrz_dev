@@ -1,5 +1,5 @@
 ---
-source_hash: fd233c30d20b
+source_hash: 8b33bbb1446f
 ---
 
 # Releaser
@@ -90,6 +90,7 @@ Relative paths in the settings file are resolved against the folder containing t
 Launching `krkrrelease` opens the release settings screen (if you pass a settings file as an argument, it opens with that file loaded).
 
 - «開く…» (Open...) / «保存» (Save) read and write the settings file
+- You can also drag and drop the settings file (.json), the base exe, or an icon (.ico) onto the window
 - When you choose «元にする exe» (Base exe) (or press «調べる» (Inspect)), the screen shows the kind of executable (WINVER build / SDL build), its current security settings, and its embedded options, and lists that executable's items in the security settings section
 - Fill in each field and press «作成する» (Create) to make the release. The steps performed and the list of created files are shown
 
