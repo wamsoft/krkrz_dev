@@ -4,8 +4,8 @@
 SDL3 + PocketJS ([kzpocket](https://github.com/wamsoft/kzpocket) の `kzpocket_sdl`) へ入れ替える計画。
 ツール自体の仕様と進捗は [TODO-tools.md](TODO-tools.md)、索引は [TODO.md](TODO.md)。
 
-**状態 (2026-12-22): 段階 0〜3 を実装済み、段階 4 は macOS (Intel) の確認と、Linux のビルド、配布の設定まで (Windows、krkrz_tools のブランチ `feat/native-ui`。段階 2 まで `0714ccc`、段階 3 は `d1b37c9`、段階 4 のここまでは `12006b4`)。
-残りは Linux 実機での確認、macOS の配布の形、submodule の版上げ、段階 5。**
+**状態 (2026-12-22): 段階 0〜3 を実装済み、段階 4 は macOS (Intel) と Linux の実機確認、配布の設定まで (Windows、krkrz_tools のブランチ `feat/native-ui`。段階 2 まで `0714ccc`、段階 3 は `d1b37c9`、段階 4 のここまでは `2788690`)。
+残りは macOS の配布の形、submodule の版上げ、段階 5。**
 
 ## 1. 変えるもの・変えないもの
 
@@ -130,6 +130,9 @@ x86 / arm64 の Windows では作れない。x86 のプリセットは現在も�
 - kzpocket は `83fe600` のまま。`fa800e6` に入った 1 行の文字の欄は使わない。欄の型 (`TextField.h`) は画面の無い
   ビルドでも使うので、置き換えると CLI だけの exe にも kzpocket が要るようになる。`.pkb` をメモリから渡す口も、今の
   `UiLayer` で足りている。元に戻す・単語単位の移動が欲しくなったら考え直す。
+- kzpocket の `e222a28` 以降は、PocketJS SDK を自前で作るか作成済みを取るかを選べ (`KZPOCKET_SDK_SOURCE`)、Windows x86 の
+  SDK も作れる (詳細は [TODO-userconf-native.md](TODO-userconf-native.md) §3)。上げるときは、`cmake/KrtGui.cmake` が独自に
+  している bun / cargo と SDK の場所の判定を kzpocket 側に任せる形へ直す。作成済みの SDK の公開後に、上げるか決める。
 
 ### 確かめ方
 
@@ -188,7 +191,13 @@ x86 / arm64 の Windows では作れない。x86 のプリセットは現在も�
   (11.0 に指定)。直したあと、CLI の結果は Windows 78 項目・macOS 69 項目とも修正前と一致。
 - macOS の残り: `.app` でないため、ダイアログとメニューが英語になり、Finder から開くと Terminal も開く。未署名。
   libtomcrypt だけは最低の版の指定が効かない (libc しか使わないので害は無い見込み。古い macOS での起動は未確認)。
-- **未確認**: macOS の窓の見た目の目視、Apple Silicon、Linux 実機での表示・IME・ダイアログ・倍率、Wayland、krkrz_windows の通しのビルド
+- **Linux 実機**: Steam Deck (ゲームモード) と OneXPlayer (Ubuntu 26.04 の GNOME、倍率 150%、Wayland と X11) で、6 本とも
+  表示・大きさ・待機中の CPU・終了が正常。
+- 実機で見つけて直したもの: Linux で `krkrloop` の音が出ず、暗い配色への追従・IBus・標準のファイル選択・GNOME (Wayland) の
+  窓枠も無かった。vcpkg の標準の SDL3 がこれらを切っているため。`ports/sdl3` に替えて組み込んだ (exe の依存は glibc だけの
+  まま)。直した版で、暗い配色・窓枠・PipeWire の音の出口が動き、CLI は 69 項目が一致。
+  日本語入力 (Wayland / X11)、ファイル選択、ドラッグ＆ドロップ、音、倍率の変更は、人が操作して問題なし。
+- **未確認**: macOS の窓の見た目の目視、Apple Silicon、krkrz_windows の通しのビルド
   (submodule を上げてから)。
 
 ### 段階 2 の確認結果 (2026-12-22、Windows x64)
