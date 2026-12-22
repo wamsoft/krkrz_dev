@@ -509,7 +509,7 @@ tool.exe -replfile=D:/ch -datapath=D:/ch/sd -- -batch a.mmo
 - **-**systemfont** (OS のフォントを使う)**  
   **'yes' (使う)** (既定) または **'no' (使わない)** を指定します。SDL 版ほか (WINVER 以外) のビルドで、OS にインストールされたフォントを名前で使えるようにするかどうかの設定です。
   
-  'yes' のときは起動時に OS のフォント一覧 (Windows は DirectWrite、Linux は fontconfig) から名前とファイルの対応だけを登録し、実ファイルはそのフォントを初めて使ったときに読みます。`Font.face` に "Meiryo" や "Noto Sans CJK JP" などの OS のフォント名を書けるようになり、既定フォントの候補にも OS の日本語フォントが入ります。macOS / Android は未対応です (登録されません)。
+  'yes' のときは起動時に OS のフォント一覧 (Windows は DirectWrite、Linux は fontconfig、macOS は CoreText) から名前とファイルの対応だけを登録し、実ファイルはそのフォントを初めて使ったときに読みます。`Font.face` に "Meiryo" や "Noto Sans CJK JP" などの OS のフォント名を書けるようになり、既定フォントの候補にも OS の日本語フォントが入ります。iOS / Android は未対応です (登録されません)。
   
   配布物の見た目を実行環境のフォントに左右させたくないときは 'no' を指定します。WINVER ビルドは GDI が OS のフォントを直接扱うので、このオプションの影響を受けません。
 - **-**aamethod** (アンチエイリアス文字描画方式)**  

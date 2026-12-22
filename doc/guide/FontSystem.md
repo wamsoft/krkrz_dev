@@ -148,8 +148,8 @@ OS にインストール済みのフォントを**フォント名だけで**使�
   プラグインで登録した埋め込みフォントも同様に名前で使えます。
 - **SDL 版ほか** は起動時に OS のフォント一覧から**名前とファイルの対応だけ**を
   登録し、実ファイルは初めて使ったときに読みます (fonts.json と同じ遅延ロード)。
-  一覧の取得元は Windows が DirectWrite、Linux が fontconfig です
-  (macOS / Android は未対応)。同じ名前が fonts.json や実行時登録にあれば
+  一覧の取得元は Windows が DirectWrite、Linux が fontconfig、macOS が CoreText です
+  (iOS / Android は未対応)。同じ名前が fonts.json や実行時登録にあれば
   そちらが優先されます。配布物の見た目を実行環境に左右させたくない場合は
   起動オプション `-systemfont=no` で無効にできます。
 
@@ -391,7 +391,7 @@ tp_stub にフォントサービス API (`TVPCreateFontStream` / `TVPFontAcquire
 
 - **文字が � (U+FFFD) で出る** — その文字を持つフォントがどこにもありません。
   日本語なら fonts.json で日本語フォントを宣言するか、OS のフォントを使って
-  ください (`-systemfont=no` を付けていないか、SDL 版の macOS / Android では
+  ください (`-systemfont=no` を付けていないか、iOS / Android では
   OS のフォントが使えない点にも注意)。
 - **フォント名を指定したのに既定フォントで描かれる** — 名前が未登録です。
   `Font.getFontInfo(名前)` が void を返すか確認し、fonts.json の宣言名 /

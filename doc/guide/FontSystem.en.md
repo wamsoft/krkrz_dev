@@ -158,8 +158,8 @@ You can use fonts installed in the OS **by font name alone**.
   fonts registered with the `addFont` plugin can likewise be used by name.
 - **The SDL build and others** register **only the name-to-file mapping** from the
   OS font list at startup, and read the actual file on first use (the same lazy
-  loading as fonts.json). The list comes from DirectWrite on Windows and
-  fontconfig on Linux (macOS / Android are not supported). If the same name exists
+  loading as fonts.json). The list comes from DirectWrite on Windows,
+  fontconfig on Linux, and CoreText on macOS (iOS / Android are not supported). If the same name exists
   in fonts.json or in a runtime registration, that one takes precedence. If you do
   not want the look of your distribution to depend on the runtime environment,
   disable this with the command-line option `-systemfont=no`.
@@ -422,8 +422,8 @@ repository.
 
 - **Characters appear as � (U+FFFD)** — No font has that character. For Japanese,
   declare a Japanese font in fonts.json or use OS fonts (check that you have not
-  passed `-systemfont=no`, and note that OS fonts are not available in the SDL
-  build on macOS / Android).
+  passed `-systemfont=no`, and note that OS fonts are not available on
+  iOS / Android).
 - **A font name is specified but the default font is used** — The name is not
   registered. Check whether `Font.getFontInfo(name)` returns void, and use a name or
   alias declared in fonts.json, or a face name returned by `Font.addFont`.

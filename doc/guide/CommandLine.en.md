@@ -513,7 +513,7 @@ A mechanism that **adds gain (volume) in dB** when decoding compressed audio. It
 - **-**systemfont** (use OS fonts)**  
   Specify **'yes' (use)** (default) or **'no' (do not use)**. On SDL and other non-WINVER builds, sets whether fonts installed in the OS can be used by name.
   
-  With 'yes', at startup only the mapping from names to files is registered from the OS font list (DirectWrite on Windows, fontconfig on Linux), and the actual file is read when that font is first used. You can write OS font names such as "Meiryo" or "Noto Sans CJK JP" in `Font.face`, and OS Japanese fonts are also included among the default font candidates. macOS / Android are not supported (nothing is registered).
+  With 'yes', at startup only the mapping from names to files is registered from the OS font list (DirectWrite on Windows, fontconfig on Linux, CoreText on macOS), and the actual file is read when that font is first used. You can write OS font names such as "Meiryo" or "Noto Sans CJK JP" in `Font.face`, and OS Japanese fonts are also included among the default font candidates. iOS / Android are not supported (nothing is registered).
   
   Specify 'no' if you do not want the appearance of your product to depend on the fonts of the runtime environment. On the WINVER build, GDI handles OS fonts directly, so this option has no effect.
 - **-**aamethod** (antialiased text drawing method)**  
