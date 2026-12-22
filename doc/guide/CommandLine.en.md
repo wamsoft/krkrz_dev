@@ -126,9 +126,9 @@ tool.exe -replfile=D:/ch -datapath=D:/ch/sd -- -batch a.mmo
 The following options invoke only specific features of Kirikiri.
 
 - **-**userconf** (launch the end-user configuration tool)**  
-  Launches the end-user configuration tool built into the engine ( [Kirikiri Configuration](Configure.md) ). The game does not start; the configuration screen opens in a browser (Windows / Linux / macOS; shared by the native Windows (WINVER) build and the SDL build).
+  Launches the end-user configuration tool built into the engine ( [Kirikiri Configuration](Configure.md) ). The game does not start; the configuration screen opens instead (Windows / Linux / macOS; shared by the native Windows (WINVER) build and the SDL build).
 - **-**userconfbrowser** (how to open the configuration screen)**  
-  Specifies how the -userconf configuration screen, and the version information page of -about in the SDL build, are opened. The value is one of **'app' (default; Edge / Chrome app window, or the default browser if neither is available)**, **'default' (the default browser)**, or **'none' (do not open)**. With 'none', the URL of the configuration screen is written to the log; open it in a browser.
+  When given, the -userconf configuration screen opens in a browser (without it, a window of its own is used). It also selects how the version information page of -about is opened in the SDL build. The value is one of **'app' (default; Edge / Chrome app window, or the default browser if neither is available)**, **'default' (the default browser)**, or **'none' (do not open)**. With 'none', the URL of the configuration screen is written to the log; open it in a browser.
 - **-**about** (show the copyright information dialog)**  
   Shows the "Version, copyright, and environment information" dialog. It also shows the list of licenses of the bundled components (the full text can be retrieved with -license=<name>).
 

@@ -10,12 +10,11 @@ source_hash: 26be485b9462
 
 It exists so that end users (secondary users) can do a certain amount of troubleshooting and performance tuning on their own.
 
-To open the engine configuration, start the Kirikiri executable with -userconf. The game does not start; instead, the configuration screen opens in a browser (an Edge / Chrome window without an address bar, or the default browser if neither is available). The screen is the same on the native Windows (WINVER) build and the SDL build.
+To open the engine configuration, start the Kirikiri executable with -userconf. The game does not start; instead, the configuration window opens. It can be operated with the mouse, the keyboard, or a gamepad. The screen is the same on the native Windows (WINVER) build and the SDL build.
 
 - Select an item from the list on the left and choose its value on the right. The item's description and default value are also shown on the right
-- "Save and close" saves the settings to the configuration file (.cfu) and exits. "Close without saving", or closing the window, exits without saving
+- "Save and close" saves the settings to the configuration file (.cfu) and exits. "Close without saving", or closing the window, exits without saving (you are asked to confirm if there are changes)
 - Only the items you changed on the screen and the items already in the .cfu are saved. Unchanged items are not written, so the settings in the .cf shipped with the game stay in effect
-- The configuration screen is served by a server that the game executable itself runs locally (127.0.0.1). It cannot be reached from outside, and no Internet connection is required
 
 The option names, the values that can be set, and the option descriptions come from information built into the Kirikiri engine. The descriptions follow the OS language setting (ja / en / chs / cht), and you can also specify the language explicitly with the command-line option [-language](CommandLine.md).
 
