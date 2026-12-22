@@ -18,6 +18,7 @@
 | [SDLOGLDrawDevice](../reference/SDLOGLDrawDevice.md) | OpenGL ES 直接描画 | SDL3 ビルドの既定 (OpenGL 有効ビルド時) |
 | [SDLDrawDevice](../reference/SDLDrawDevice.md) | SDL_Renderer による標準描画 | SDL3 ビルド。OpenGL 無効ビルドの既定 |
 | [OGLDrawDevice](../reference/OGLDrawDevice.md) | OpenGL ES + [Canvas](../reference/Canvas.md) 等の GL クラス群を含むフル機能版 | 両ビルドで利用可 |
+| [GPUDrawDevice](../reference/GPUDrawDevice.md) | SDL_GPU による描画 (Canvas 等も使える) | `KRKRZ_CANVAS_GPU=ON` の SDL3 ビルドの既定 |
 | [NullDrawDevice](../reference/NullDrawDevice.md) | 描画を行わない | 検証用 |
 
 OpenGL 系のデバイスを使うには OpenGL ES が利用できる環境が必要です。また SDL3 ビルドを `-drawdevice=sdl` で起動した場合、実行中に OpenGL 系へ切り替えることはできません。
@@ -45,7 +46,7 @@ OpenGL 系のデバイスを使うには OpenGL ES が利用できる環境が�
   
   メイン/マスク画像の形式が異なっていてもかまいません。
 
-その他、Susie Plug-in を使って読み込み可能な画像形式を増やすことができます。Susie plug-in は [Plugins.link](../reference/Plugins.md#link) メソッドで読み込むことができます。
+その他、Windows ネイティブ (WINVER) 版では Susie Plug-in を使って読み込み可能な画像形式を増やすことができます。Susie plug-in は [Plugins.link](../reference/Plugins.md#link) メソッドで読み込むことができます。
 
 Susie Plug-in から 32bpp のビットマップが渡された場合は、アルファチャネル付きビットマップと見なされます。
 

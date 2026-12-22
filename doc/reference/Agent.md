@@ -3,7 +3,7 @@
 !!! warning "実験中 ( 安定保証の対象外 )"
     この API はまだ形が固まっていません。**予告なく変更・削除される
     ことがあります** ( 非互換変更でもメジャー番号は上がりません )。
-    版の上げ方は [バージョン運用](https://github.com/wamsoft/krkrz_develop/blob/master/doc/Versioning.md)
+    版の上げ方は [バージョン運用](https://github.com/wamsoft/krkrz/blob/master/doc/Versioning.md)
     を参照してください。
 
     開発・検証用の API です。REPL / デバッグ窓の整備にあわせて変わります。
@@ -12,9 +12,9 @@ Agent クラスはエージェント駆動 (テスト/自動化) のための AP
 
 このクラスは、入力イベント ( マウス / キー / ホイール ) の注入、実画面のキャプチャ、Elements ダイアログの観測・操作を行うための機能を提供します。外部エージェントから吉里吉里を駆動して動作を検証する用途を想定しています。
 
-このクラスは REPL 機能が有効なとき ( コマンドラインオプションの `-repl` / `-replfile` / `-replweb` のいずれか ) かつ Elements を有効にしたビルドでのみ利用できます ( REPL 駆動については REPL.md を参照 )。
+このクラスは REPL 機能が有効なとき ( コマンドラインオプションの `-repl` / `-replfile` / `-replweb` のいずれか ) に利用できます ( REPL 駆動については REPL.md を参照 )。Elements を外したビルド ( `KRKRZ_USE_ELEMENTS=OFF` ) でも利用でき、入力注入・`ignoreRealMouse`・`text`・`imeStatus`・`captureScreen`・`lastCapture` が使えます。
 
-座標はすべて論理座標で指定します。`shift` 引数はシフト状態のビットフラグで、既定値は 0 です。`button` 引数は 0 = 左ボタン / 1 = 右ボタン / 2 = 中ボタンです。`vk` 引数は仮想キーコードの数値です。ダイアログ系のメソッド ( `dialogs` / `dialogTree` / `closeDialog` / `closeAllDialogs` / `dialogClick` / `dialogFocus` / `text` ) は Elements を有効にしたビルドでのみ動作します。
+座標はすべて論理座標で指定します。`shift` 引数はシフト状態のビットフラグで、既定値は 0 です。`button` 引数は 0 = 左ボタン / 1 = 右ボタン / 2 = 中ボタンです。`vk` 引数は仮想キーコードの数値です。ダイアログ系・読み上げ系のメソッド ( `dialogs` / `dialogTree` / `closeDialog` / `closeAllDialogs` / `dialogClick` / `dialogFocus` / `a11yTree` / `a11yLog` / `a11yAction` ) は Elements を有効にしたビルドにだけあり、Elements を外したビルドではメンバーそのものがありません。
 
 ## メンバー一覧
 

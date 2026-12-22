@@ -1,5 +1,5 @@
 ---
-source_hash: 2aaa6c7a0159
+source_hash: 7117595a0ca4
 ---
 
 # Standard Tools
@@ -39,6 +39,9 @@ make install          # bin/<プリセット>/Release/tools/ にツールが入�
 
 - Each tool runs as a single executable (no DLLs or other files need to be placed alongside it)
 - To skip building the tools, run `make prebuild` with `CMAKEOPT='-DKRKRZ_BUILD_TOOLS=OFF'`
+- Building the tools' windows requires [bun](https://bun.sh/) and Rust (`cargo`). Without them, a warning is shown and
+  command-line-only tools are built (with `CMAKEOPT='-DKRKRZ_TOOLS_GUI=ON'`, the build stops instead). On x86 / arm64 Windows,
+  the tools have no window
 - krkrz_tools can also be built on its own (see the krkrz_tools README for the steps)
 
 > **Note:**
@@ -47,11 +50,13 @@ make install          # bin/<プリセット>/Release/tools/ にツールが入�
 ## Using the GUI
 
 When you launch a tool's executable (with no arguments, or with files or folders as arguments),
-its GUI opens in a browser window. The GUI is embedded in the executable,
-so no internet connection is needed. Closing the GUI also exits the tool.
+the tool's window opens. Closing the window also exits the tool.
 
-- The GUI is served by a server the tool itself runs locally (127.0.0.1). It cannot be reached from outside
-- Choose files and folders with the «参照…» (Browse...) button in the GUI
+- Choose files and folders with the «参照…» (Browse...) button, or drag and drop them onto the window
+- The colors (light / dark) follow the OS setting
+- Text is drawn with the OS's Japanese font. On Linux, characters are missing if no Japanese font is installed,
+  so install one such as Noto Sans CJK
+- On macOS, the file dialogs and the menu are shown in English
 
 ## Using the command line
 
@@ -68,12 +73,16 @@ krkrloop --cli check bgm/*.ogg
 - `--help` shows the list of options
 - When you want to process the results by machine, many commands support `--json`
 - Progress is shown on standard error (only on a terminal; not when piped or redirected). `--quiet` turns it off
+- `--licenses` shows the licenses of the software used in the tool. `krkrz_tools_licenses.txt`, placed by `make install`,
+  has the same content. When you distribute a tool, include this file
 - For every tool, the exit code is «0 = success, anything else = problems found or failure». See each tool's page for details
 
 ## Developer options
 
-These options are for modifying a tool's GUI. They are not normally needed.
+These options are for checking a tool's GUI. They are not normally needed.
 
-- `--web-root=folder`: uses the GUI in the specified folder instead of the embedded one
-- `--no-embedded`: does not use the embedded GUI; looks for `web/` and similar in the current folder instead
-- `--browser=none --port=N`: runs only the GUI server on the specified port, without opening a browser
+- `--snapshot=file`: writes the GUI to a BMP file without showing a window, then exits
+- `--step=operation`: an operation to perform before `--snapshot` (can be given more than once)
+- `--view=WIDTHxHEIGHT`: specifies the size of the GUI
+
+How to write the operations is described in [docs/gui.md](https://github.com/wamsoft/krkrz_tools/blob/main/docs/gui.md) of krkrz_tools.

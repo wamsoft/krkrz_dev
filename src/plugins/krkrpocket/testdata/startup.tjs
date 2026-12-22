@@ -1,0 +1,85 @@
+// krkrpocket 試作の動作確認 (表示・入力・TJS との受け渡し)
+Scripts.textEncoding = "UTF-8";
+Plugins.link("krkrpocket.dll");
+// -gpu=yes: GPU 版の描画部の確認 (GPU モードの本体で)
+var gpuTest = System.getArgument("-gpu") == "yes";
+
+var shotPrefix = System.getArgument("-shot");
+if (shotPrefix === void) shotPrefix = System.exePath + "pocket_shot";
+var pkbName = System.getArgument("-pkb");
+if (pkbName === void) pkbName = "hello.pkb";
+// -transparent=yes: 背景を塗らずに下のレイヤへ重ねる (overlay.pkb で確認する)
+var transparentTest = System.getArgument("-transparent") == "yes";
+
+class TestWindow extends Window {
+	var base, uiLayer, ui, frame = 0, received = [], tickTotal = 0;
+	function TestWindow() {
+		super.Window();
+		setInnerSize(640, 360);
+		base = new Layer(this, null);
+		base.setImageSize(640, 360);
+		base.setSizeToImageSize();
+		base.fillRect(0, 0, 640, 360, 0xff336633);
+		// 透過の確認用に市松模様を敷く
+		if (transparentTest) for (var yy = 0; yy < 360; yy += 40) for (var xx = 0; xx < 640; xx += 40) if (((xx + yy) / 40) % 2) base.fillRect(xx, yy, 40, 40, 0xffcc8833);
+		uiLayer = new Layer(this, base);
+		uiLayer.setImageSize(640, 360);
+		uiLayer.setSizeToImageSize();
+		uiLayer.type = ltAlpha;
+		uiLayer.visible = true;
+		ui = new PocketUI(uiLayer, pkbName, "");
+		if (transparentTest) { ui.transparent = true; Debug.message("OK : transparent " + ui.transparent + " layer.type=" + uiLayer.type + " (ltAddAlpha=" + ltAddAlpha + ")"); }
+		Debug.message("OK : PocketUI created " + ui.width + "x" + ui.height);
+		visible = true;
+		System.addContinuousHandler(onTick);
+	}
+	function finalize() {
+		System.removeContinuousHandler(onTick);
+		invalidate ui;
+		super.finalize(...);
+	}
+	// 下のレイヤと重ねた見た目を保存する
+	function saveComposite(name) {
+		var cap = new Layer(this, base);
+		cap.setImageSize(640, 360);
+		cap.piledCopy(0, 0, base, 0, 0, 640, 360);
+		cap.saveLayerImage(name, "bmp");
+		invalidate cap;
+	}
+	function onTick(tick) {
+		frame++;
+		if (frame == 5) ui.post('{"type":"state","value":{"title":"TJS から届いた状態: こんにちは"}}');
+		if (frame == 30) { uiLayer.saveLayerImage(shotPrefix + "_1.bmp", "bmp"); Debug.message("OK : shot 1"); saveComposite(shotPrefix + "_1c.bmp"); }
+		// フォーカス移動 (十字キー下) と決定
+		if (frame == 40) ui.buttons = PocketUI.BUTTON_DOWN;
+		if (frame == 42) ui.buttons = 0;
+		if (frame == 50) ui.buttons = PocketUI.BUTTON_CIRCLE;
+		if (frame == 52) ui.buttons = 0;
+		if (frame == 70) { uiLayer.saveLayerImage(shotPrefix + "_2.bmp", "bmp"); Debug.message("OK : shot 2"); }
+		// マウスで Config を押す
+		if (frame == 72) ui.setPointer(320, 222, false);
+		if (frame == 74) ui.setPointer(320, 222, true);
+		if (frame == 76) ui.setPointer(320, 222, false);
+		var t0 = System.getTickCount();
+		if (!ui.tick()) { Debug.message("FAIL : tick"); System.exit(1); }
+		if (frame > 10) tickTotal += System.getTickCount() - t0;
+		var line;
+		while ((line = ui.receive()) !== void) { received.add(line); Debug.message("RECV : " + line); }
+		if (frame == 90) {
+			Debug.message((received.count >= 2 ? "OK" : "FAIL") + " : received " + received.count);
+			Debug.message("INFO : tick avg ms = " + (tickTotal / (frame - 10)));
+			System.exit(0);
+		}
+	}
+}
+
+if (gpuTest) {
+	Scripts.execStorage("gpu.tjs");
+} else {
+	try {
+		var win = new TestWindow();
+	} catch (e) {
+		Debug.message("FAIL : exception " + e.message);
+		System.exit(2);
+	}
+}

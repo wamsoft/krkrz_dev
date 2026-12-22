@@ -1,4 +1,4 @@
-<!-- source_hash: 4130d201b41a -->
+<!-- source_hash: d0d44e7d6a99 -->
 # krkrz_dev — Kirikiri Z integrated development repository
 
 [日本語](README.md) | English
@@ -38,6 +38,7 @@ repository. The list of open issues is in [TODO.md](TODO.md) (in Japanese).
 | [krkrz_android](https://github.com/wamsoft/krkrz_android) | Android (Gradle + NDK) | `app-config.json` |
 | [krkrz_ios](https://github.com/wamsoft/krkrz_ios) | iOS / iPadOS (CMake's Xcode generator) | `ios-config.json` |
 | [krkrz_linux](https://github.com/wamsoft/krkrz_linux) | Linux distribution packages (built in the Steam Linux Runtime SDK container) | `linux-config.json` |
+| [krkrz_windows](https://github.com/wamsoft/krkrz_windows) | Windows distribution packages (folder / zip / Inno Setup installer, signing) | `windows-config.json` |
 | [krkrz_gdk](https://github.com/wamsoft/krkrz_gdk) | Microsoft GDK (PC / Xbox) | `gdk-config.json` |
 
 - Clone each one into the same folder as this repository and set the environment variable
@@ -147,6 +148,8 @@ tuner, releaser) are built along with the engine and placed in `<install folder>
 
 - The tools are linked statically (`x64-windows-static` and so on) so each can ship as a single exe,
   so they are a separate build from the engine (`build/<preset>/krkrz_tools`, always Release; `cmake/KrkrzTools.cmake`)
+- The windows of the tools need [bun](https://bun.sh/) and Rust (`cargo`) to build. Without them, a warning is shown and
+  the tools are built for the command line only (`KRKRZ_TOOLS_GUI` = `AUTO` / `ON` / `OFF`; no windows on x86 / arm64 Windows)
 - The first time, building the static vcpkg libraries for the tools takes a while
 - Enabled by default on the desktop (Windows / Linux / macOS). `CMAKEOPT='-DKRKRZ_BUILD_TOOLS=OFF'` leaves them out
 

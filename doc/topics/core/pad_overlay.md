@@ -1,14 +1,14 @@
 # ゲームパッド状態の観察 (PadOverlay)
 
-SDL3 ビルドのエンジンには、画面左上にゲームパッドの状態 ( 16 ボタンの
+エンジンには、画面左上にゲームパッドの状態 ( 16 ボタンの
 ON/OFF と 6 軸のアナログ値 ) をリアルタイム表示するデバッグ用オーバレイ
-が組み込まれています。実機 ( 例えば Switch ) でコントローラ周りの動作
+が組み込まれています。実機でコントローラ周りの動作
 確認をするときに使えます。
 
 詳細な表示仕様と内部構造は src/core 側のガイドを参照:
 
-- [doc/PadOverlay.md](https://github.com/wamsoft/krkrz_develop/blob/master/doc/PadOverlay.md)
-- [doc/Gamepad.md](https://github.com/wamsoft/krkrz_develop/blob/master/doc/Gamepad.md)
+- [doc/PadOverlay.md](https://github.com/wamsoft/krkrz/blob/master/doc/PadOverlay.md)
+- [doc/Gamepad.md](https://github.com/wamsoft/krkrz/blob/master/doc/Gamepad.md)
 
 ---
 
@@ -31,8 +31,8 @@ ON/OFF と 6 軸のアナログ値 ) をリアルタイム表示するデバッ�
 - セル: 押下中は緑、未押下は暗灰
 - 軸: スティック軸は `-1.00 〜 +1.00`、トリガ軸は `0.00 〜 +1.00`
 
-WINVER ビルドではパッド抽象 API を持たないため、OGLDrawDevice 経路で出した
-場合は全 OFF・全軸 +0.00 の表示になります。
+WINVER ビルドでは、描画デバイスを OGLDrawDevice に切り替えると表示されます
+( パッドの状態は XInput から取ります )。
 
 ---
 

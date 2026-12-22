@@ -1,5 +1,5 @@
 ---
-source_hash: 8a34e23b3251
+source_hash: 139e7e24068e
 ---
 
 # Gamepad
@@ -116,13 +116,13 @@ one pad is connected, and `"keyboard"` if none are.
 
 ### Relationship with Elements dialogs
 
-When a [Dialog](../../reference/ElementsDialog.md) panel has keyboard focus,
+When a [ElementsDialog](../../reference/ElementsDialog.md) panel has keyboard focus,
 `VK_PAD*` is consumed by widget operation in the panel (D-pad = focus navigation /
 A = confirm / B = cancel). If you want "this pad button to always reach the game",
 register it with
 [ElementsDialog.registerHotKey](../../reference/ElementsDialog.md#registerhotkey); it
 then bypasses the dialog and goes straight to `Window.onKeyDown` (see the
-[Dialog guide](../../guide/ElementsDialog.md) for input delivery priority). Conversely,
+[ElementsDialog guide](../../guide/ElementsDialog.md) for input delivery priority). Conversely,
 to declare from the screen JSON side that "this input belongs to the game", specify
 `"action": "passthrough"` in `"bindings"` (the panel passes it through without
 consuming it; `"none"` differs in that it consumes the input and does nothing).

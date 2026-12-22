@@ -1,7 +1,7 @@
 # 動画の再生方法
 
 吉里吉里Z TJS2 のサンプルスクリプト。
-mixer(VMR9)モードで動画を再生する。
+オーバーレイモードで動画を再生する。
 最前面で動画を再生する時はこの方法が標準の方法。
 
 
@@ -11,7 +11,7 @@ class MainWindow extends Window {
 	function MainWindow( width, height ) {
 		super.Window();
 		video = new VideoOverlay(this);
-		video.mode = vomMixer;
+		video.mode = vomOverlay;
 		video.open("test.mpg");
 		setInnerSize( video.originalWidth, video.originalHeight );
 		video.play();

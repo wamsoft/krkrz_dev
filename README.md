@@ -36,6 +36,7 @@ Windows / Linux / macOS のデスクトップ版はこのリポジトリでビ�
 | [krkrz_android](https://github.com/wamsoft/krkrz_android) | Android (Gradle + NDK) | `app-config.json` |
 | [krkrz_ios](https://github.com/wamsoft/krkrz_ios) | iOS / iPadOS (CMake の Xcode ジェネレータ) | `ios-config.json` |
 | [krkrz_linux](https://github.com/wamsoft/krkrz_linux) | Linux の配布パッケージ (Steam Linux Runtime の SDK コンテナでビルド) | `linux-config.json` |
+| [krkrz_windows](https://github.com/wamsoft/krkrz_windows) | Windows の配布パッケージ (フォルダ / zip / Inno Setup のインストーラ、署名) | `windows-config.json` |
 | [krkrz_gdk](https://github.com/wamsoft/krkrz_gdk) | Microsoft GDK (PC / Xbox) | `gdk-config.json` |
 
 - どれもこのリポジトリと同じフォルダに clone し、環境変数 `KRKRZ_BASE` にその親フォルダを指定します
@@ -142,6 +143,8 @@ steamdev の `deckbuild/` で作る Docker のビルド環境 (Valve の Steam L
 
 - ツールは exe 1 本で配れるよう静的リンク (`x64-windows-static` など) で作るので、本体とは別のビルドです
   (`build/<preset>/krkrz_tools`、常に Release。`cmake/KrkrzTools.cmake`)
+- ツールの画面を作るには [bun](https://bun.sh/) と Rust (`cargo`) が要ります。無ければ警告を出し、
+  コマンドラインだけのツールを作ります (`KRKRZ_TOOLS_GUI` = `AUTO` / `ON` / `OFF`。x86 / arm64 の Windows は画面なし)
 - 最初は、ツール用の vcpkg のライブラリ (静的版) のビルドに時間がかかります
 - デスクトップ (Windows / Linux / macOS) では既定で有効です。`CMAKEOPT='-DKRKRZ_BUILD_TOOLS=OFF'` で外せます
 
@@ -185,9 +188,17 @@ make install
 | `krkrz-repl` | `-repl` / `-replfile` でのエージェントからの操作、Agent API、画面のキャプチャ |
 | `krkrz-webui` | `-replweb` の HTTP + SSE サーバにブラウザの UI を載せる方法 |
 
-正本は `.claude/skills/` にあり、**このリポジトリで作業している間はそのまま有効**です。他のリポジトリで
-使う場合のインストール (`bash tools/skills/install.sh --user` など) と更新・編集の注意は
-[tools/skills/README.md](tools/skills/README.md) にあります。
+正本は `.claude/skills/` にあり、**このリポジトリで作業している間はそのまま有効**です。krkrz_dev を
+持っていなくても、配布リポジトリ [wamsoft/krkrz-skills](https://github.com/wamsoft/krkrz-skills) から
+プラグインとして入れられます。
+
+```
+/plugin marketplace add wamsoft/krkrz-skills
+/plugin install krkrz-skills@krkrz-skills
+```
+
+手元のチェックアウトからのインストール (`bash tools/skills/install.sh --user` など)、Codex / ChatGPT 用の
+パックの作り方、更新・編集の注意は [tools/skills/README.md](tools/skills/README.md) にあります。
 
 ## ライセンス
 

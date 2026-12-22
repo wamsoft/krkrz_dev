@@ -2,11 +2,7 @@
 
 ## コマンドラインオプション
 
-吉里吉里のコマンドラインオプションは通常のコマンドラインから指定するほかに、
-
-( krkrrel.exe ) または
-
-( -userconf ) で設定ファイルに保存することができます。
+吉里吉里のコマンドラインオプションは通常のコマンドラインから指定するほかに、.cf ファイルに書く、[リリーサ](Releaser.md) (krkrrelease) で実行ファイルに埋め込む、[エンジン設定](Configure.md) (-userconf) で保存する、という方法でも指定できます。
 
 オプションが読み込まれる順序は
 
@@ -70,7 +66,7 @@ lowpri
 
 コマンドラインのオプションは基本的に '-' (ハイフン) に引き続き、オプションの名前が来ます。そのあとそれに引き続き '=' を書き、オプションの値を書きます。
 
-たとえば -cdvol というオプションの値が direct ならば、-cdvol=direct と指定します。
+たとえば -contfreq というオプションの値を 60 にするなら、-contfreq=60 と指定します。
 
 
 
@@ -122,12 +118,12 @@ tool.exe -replfile=D:/ch -datapath=D:/ch/sd -- -batch a.mmo
 吉里吉里の特定の機能のみを呼び出して使うために以下のオプションがあります。
 
 - **-**userconf** (エンドユーザ向け設定ツールの起動)**  
-  本体に内蔵されているエンドユーザ向け設定ツール ( [吉里吉里設定](Configure.md) ) を起動します。ゲームは起動せず、設定画面をブラウザで開きます ( Windows / Linux / macOS。Windows ネイティブ ( WINVER ) 版と SDL 版で共通 )。
-- **-**userconfbrowser** (設定画面の開き方)**  
-  -userconf の設定画面をどう開くかを指定します。設定可能な値は **'app' ( 既定。Edge / Chrome のアプリ表示。使えなければ既定のブラウザ )**, **'default' ( 既定のブラウザ )**, **'none' ( 開かない )** のいずれかです。'none' の場合は、設定画面の URL がログに出るので、それをブラウザで開きます。
+  本体に内蔵されているエンドユーザ向け設定ツール ( [吉里吉里設定](Configure.md) ) を起動します。ゲームは起動せず、設定画面を開きます ( Windows / Linux / macOS。Windows ネイティブ ( WINVER ) 版と SDL 版で共通 )。文字は OS のフォントで表示するので、日本語フォントの入っていない Linux では日本語が表示できません。
 - **-**about** (著作権情報ダイアログボックスの表示)**  
-  「バージョン・著作権・環境情報」のダイアログボックスを表示します。同梱コンポーネントのライセンス一覧も併せて表示されます ( 全文は -license=<名前> で取り出せます )。
-- **-**sel** (「フォルダ/アーカイブの選択」ダイアログボックスの表示)**  
+  「バージョン・著作権・環境情報」の画面を開き、閉じると終了します。ゲームは起動しません。同梱コンポーネントのライセンス一覧も併せて表示されます ( 全文は -license=<名前> で取り出せます )。環境情報はボタンでコピーできます。
+
+  SDL 版で画面を出せない環境では、同じ内容を標準エラー出力へ出して終了します。プロジェクトを指定せずに起動した場合でも、フォルダ選択ダイアログは表示されません。
+- **-**sel** (「フォルダ/アーカイブの選択」ダイアログボックスの表示 / Windows ネイティブ (WINVER) ビルド限定)**  
   「フォルダ/アーカイブの選択」ダイアログボックスを表示します。data.xp3 などのデータは自動検出されません。
   
   コマンドラインパラメータとして(先頭にハイフンをつけずに)フォルダを指定すると、そのフォルダが初期状態で選択された状態で「フォルダ/アーカイブの選択」ダイアログボックスを開くことができます。
@@ -141,6 +137,8 @@ tool.exe -replfile=D:/ch -datapath=D:/ch/sd -- -batch a.mmo
   データ保存場所のうち、$(exepath) などの特殊な文字列は、置き換えられた後の状態で出力されます。
   
   吉里吉里本体は GUI アプリケーションのため、コマンドプロンプトから単に吉里吉里実行可能ファイルに -printdatapath オプションを指定して起動しても何も表示されません。出力内容を取り込むにはパイプやリダイレクトを用いてください。
+
+  WINVER 版・SDL 版の両方で使えます。データ保存場所のフォルダは作成しません。プロジェクトを指定せずに起動した場合でも、フォルダ選択ダイアログは表示されません。SDL 版では起動時の情報ログも同じ標準出力に先に出るため、データ保存場所は出力の最終行から取り出してください。
 - **-**license** (同梱ライセンスの出力)**  
   本体・プラグイン・プロジェクトデータが持つライセンス情報を標準出力に出力し、終了します。
 
@@ -214,7 +212,7 @@ tool.exe -replfile=D:/ch -datapath=D:/ch/sd -- -batch a.mmo
   
   
   「エンジン設定」で行った設定は、このデータ保存場所で指定したフォルダの中に作成されます。そのほか、各種ログも、標準ではこのフォルダの中に作成されます。
-- **-**contfreq** (処理ウェイト)**  
+- **-**contfreq** (処理ウェイト / Windows ネイティブ (WINVER) ビルド限定)**  
   トランジション時などの処理をウェイトをかけながら指定の周期で呼び出すことにより、CPU使用率を低減させるかどうかの設定です。
   
   設定可能な値は **'0' (ウェイトをかけない)** あるいは正の整数で、このオプションを指定しないと '0' が指定されたものと見なされます。正の整数を指定した場合は Hz 単位の周期を指定することができます。
@@ -225,7 +223,7 @@ tool.exe -replfile=D:/ch -datapath=D:/ch/sd -- -batch a.mmo
   
   数値を指定すると、その周期で処理を行うようになり、余った時間はCPUを休ませることになります。これにより、他のアプリケーションへの影響や、CPU温度の上昇、コンピュータの消費電力を抑えることができます。低い数値を指定すればするほどこの効果は高まります。ただし、低い数値を指定するとトランジションなどがなめらかでなくなる可能性があります。
   
-  waitvsync オプションで垂直同期待ちを行うと、Continuous ハンドラが垂直同期のタイミングに合わせて駆動されるようになり、contfreq オプションの設定内容は無視されます。
+  [Window.waitVSync](../reference/Window.md#waitvsync) を真にすると、Continuous ハンドラが垂直同期のタイミングに合わせて駆動されるようになり、contfreq オプションの設定内容は無視されます。
   
   このオプションは動的に変更することが可能ですが、変更が反映されるのは次にトランジションや Continuous ハンドラの動作がとぎれた時です。
 - **-**eventexceptionlimit** (毎フレーム系イベントの連続例外上限)**  
@@ -279,6 +277,13 @@ tool.exe -replfile=D:/ch -datapath=D:/ch/sd -- -batch a.mmo
   設定可能な値は **'yes'**, **'true'** ( 使用する ) で、それ以外を指定した場合と指定しない場合は使用しません。
   
   メモリの断片化を抑止する LFH ( Low Fragmentation Heap ) を有効化します。Windows Vista 以降は OS 側で既定で有効になるため、通常は指定する必要はありません。
+
+- **-**ghcompact** (メモリ回収時にヒープを詰める / Windows ネイティブ (WINVER) ビルド限定)**  
+  設定可能な値は **'yes'** ( 詰める ) または **'no'** ( 既定、詰めない ) です。
+  
+  'yes' のときは、メモリの回収が行われるたびにプロセスと CRT のヒープも詰めます。メモリ不足のエラーが頻発するときに改善することがありますが、その処理に少し時間がかかります。
+- **-**ignorefileprop** (ファイルプロパティの無効化)**  
+  設定可能な値は **'yes'** ( 無効にする ) または **'no'** ( 既定 ) です。'yes' のときは、拡張子 prop のファイルを特別扱いせず、普通のファイルとして扱います。
 
 ### メモリプールのサイズ
 
@@ -365,6 +370,9 @@ tool.exe -replfile=D:/ch -datapath=D:/ch/sd -- -batch a.mmo
   
   「行わない」を選択すると、「IMEを通じて入力を行う日本語などの言語の入力ができない」といった不具合を回避できる可能性があります。
 
+- **-**backkey** (端末の「戻る」キーの渡し方)**  
+  Android の戻るボタン / 戻るジェスチャを、スクリプトへどのキーとして渡すかを指定します。設定可能な値は **'escape' (既定, `VK_ESCAPE` として渡す)** または **'back' (`VK_BROWSER_BACK` として渡す)** です。スクリプトからは [System.backKeyAsEscape](../reference/System.md#backkeyasescape) で切り替えられます ( 代入した値が優先されます )。
+
 ## サウンド関連のオプション
 
 - **-**wsfreq** (サウンド出力周波数)**  
@@ -448,6 +456,9 @@ tool.exe -replfile=D:/ch -datapath=D:/ch/sd -- -batch a.mmo
   '0' を指定するとキャッシュは行いません。
   
   吉里吉里実行中にスワップが頻繁に発生するようであれば、この値を小さく指定するか、'0' を指定すると改善される可能性があります。
+- **-**fullscreen** (最初のウィンドウを全画面で出す / SDL3 ビルド限定)**  
+  **'yes'** を指定すると、最初に表示するウィンドウを全画面にします。携帯機など画面が固定の環境で、全画面の設定を持たないゲームを画面いっぱいに出すときに使います。2 枚目以降のウィンドウには影響しません。
+
 - **-**fsres** (フルスクリーン時の画面解像度)**  
   フルスクリーン時の画面解像度の設定です。
   
@@ -485,7 +496,7 @@ tool.exe -replfile=D:/ch -datapath=D:/ch/sd -- -batch a.mmo
   
   設定可能な値は **'yes' (行う)**, **'int' (インターレース分割)**, **'bidi' (双方向分割)**, **'no' (行わない)** のいずれかです。WINVER ビルドでは指定しないと 'yes' が指定されたものと見なされますが、SDL3 ビルドでは指定しないと 'no' が指定されたものと見なされます ( GDI 単一スレッド時代の CPU キャッシュ局所性最適化が SDL3 / OpenGL 環境ではドライバ同期 / dispatch オーバーヘッドの方が支配的になり、特に全面動画再生で大幅に低速化するため )。
   
-  吉里吉里は CPU のメモリキャッシュを有効的に使用するために、画像を描画するときに細かい領域に分割しながら演算を行います。環境によってはこれが画面のちらつきにつながるようです。そのような環境では 'no' を指定することによりちらつきを抑えることができる可能性がありますが、描画のパフォーマンスが低下する可能性もあります。ダブルバッファリングを有効にした場合は、分割処理を行わないことの意味が薄いため、分割処理を行う設定にすることをお勧めします。
+  吉里吉里は CPU のメモリキャッシュを有効的に使用するために、画像を描画するときに細かい領域に分割しながら演算を行います。環境によってはこれが画面のちらつきにつながるようです。そのような環境では 'no' を指定することによりちらつきを抑えることができる可能性がありますが、描画のパフォーマンスが低下する可能性もあります。
   
   'int' を指定すると画像の演算の単位を一つおきに処理しますが、画面更新時に縞模様が見える事があります。'bidi' を選択すると画像の演算の順番において、上→下、下→上 を繰り返すようになります ( 'yes' の場合はつねに上→下 )。
 - **-**smoothzoom** (拡大表示時のスムージング)**  
@@ -507,7 +518,7 @@ tool.exe -replfile=D:/ch -datapath=D:/ch/sd -- -batch a.mmo
 - **-**systemfont** (OS のフォントを使う)**  
   **'yes' (使う)** (既定) または **'no' (使わない)** を指定します。SDL 版ほか (WINVER 以外) のビルドで、OS にインストールされたフォントを名前で使えるようにするかどうかの設定です。
   
-  'yes' のときは起動時に OS のフォント一覧 (Windows は DirectWrite、Linux は fontconfig) から名前とファイルの対応だけを登録し、実ファイルはそのフォントを初めて使ったときに読みます。`Font.face` に "Meiryo" や "Noto Sans CJK JP" などの OS のフォント名を書けるようになり、既定フォントの候補にも OS の日本語フォントが入ります。macOS / Android は未対応です (登録されません)。
+  'yes' のときは起動時に OS のフォント一覧 (Windows は DirectWrite、Linux は fontconfig、macOS は CoreText) から名前とファイルの対応だけを登録し、実ファイルはそのフォントを初めて使ったときに読みます。`Font.face` に "Meiryo" や "Noto Sans CJK JP" などの OS のフォント名を書けるようになり、既定フォントの候補にも OS の日本語フォントが入ります。iOS / Android は未対応です (登録されません)。
   
   配布物の見た目を実行環境のフォントに左右させたくないときは 'no' を指定します。WINVER ビルドは GDI が OS のフォントを直接扱うので、このオプションの影響を受けません。
 - **-**aamethod** (アンチエイリアス文字描画方式)**  
@@ -538,10 +549,10 @@ tool.exe -replfile=D:/ch -datapath=D:/ch/sd -- -batch a.mmo
   描画面積が大きい処理、Affine系の高負荷な処理、演算の重いレイヤ合成処理などに適用することで、良好な結果を得られる可能性があります。
   
   マルチスレッドを使用するように設定しても、描画処理の負荷が軽くマルチスレッド化の効果が得られないとシステムが判断した場合は、マルチスレッドで実行されない場合があります。
-- **-**bitmapallocator** (ビットマップメモリ確保方式 Ver 1.1 以降)**  
+- **-**bitmapallocator** (ビットマップメモリ確保方式 / Windows ネイティブ (WINVER) ビルド限定)**  
   ビットマップ用のメモリをどのようにして確保するかを指定します。
   
-  設定可能な値は **'globalalloc' (GlobalAllocで確保)**, **'separateheap' (分割ヒープを使用)**,  **'malloc' (mallocを使用)**のいずれかで、このオプションを指定しないと 'globalalloc' が指定されたものと見なされます。
+  設定可能な値は **'processheap' (プロセスヒープから確保)**, **'globalalloc' (GlobalAllocで確保)**, **'separateheap' (分割ヒープを使用)**,  **'malloc' (mallocを使用)**のいずれかで、このオプションを指定しないと 'processheap' が指定されたものと見なされます。
   
   separateheap を使用することでメモリのフラグメンテーションを軽減し、メモリ不足エラーの問題を回避できる可能性があります。
 - **-**bitmapheapsize** (初期分割ヒープサイズ Ver 1.1 以降)**  
@@ -556,21 +567,23 @@ tool.exe -replfile=D:/ch -datapath=D:/ch/sd -- -batch a.mmo
   SDL3 ビルド:
   
     - **'sdl'**: SDL_Renderer 経由の [SDLDrawDevice](../reference/SDLDrawDevice.md) ( backend 自動選択 )
-    - **'sdlogl'**: OpenGL ES 直接版 ( PBO 経由・Canvas 非対応の純粋版 ) ( `TVP_USE_OPENGL=ON` 時のみ )
-    - **'ogl'**: OpenGL ES + Canvas / Texture / Shader / Offscreen を含むフル機能版 [OGLDrawDevice](../reference/OGLDrawDevice.md) ( `TVP_USE_OPENGL=ON` 時のみ )
+    - **'sdlogl'**: OpenGL ES 直接版 ( PBO 経由・Canvas 非対応の純粋版 ) ( `KRKRZ_USE_OPENGL=ON` 時のみ )
+    - **'ogl'**: OpenGL ES + Canvas / Texture / Shader / Offscreen を含むフル機能版 [OGLDrawDevice](../reference/OGLDrawDevice.md) ( `KRKRZ_USE_OPENGL=ON` 時のみ )
     - **'gpu'**: SDL_GPU + Canvas / Texture / Shader / Offscreen の [GPUDrawDevice](../reference/GPUDrawDevice.md) ( Canvas を SDL_GPU で動かす `KRKRZ_CANVAS_GPU=ON` ビルドのみ。このビルドでは `Window.OGLDrawDevice` の名前でも使えます )
   
-  指定しなかった場合、`TVP_USE_OPENGL=ON` ビルドでは `sdlogl`、`KRKRZ_CANVAS_GPU=ON` ビルドでは `gpu`、それ以外では `sdl` が選択されます。
+  指定しなかった場合、`KRKRZ_USE_OPENGL=ON` ビルドでは `sdlogl`、`KRKRZ_CANVAS_GPU=ON` ビルドでは `gpu`、それ以外では `sdl` が選択されます。
   
   Windows ネイティブ ( WINVER ) ビルド:
   
     - **'basic'**: Direct3D 11 の [BasicDrawDevice](../reference/Window.BasicDrawDevice.md) ( 既定 )
-    - **'ogl'**: [OGLDrawDevice](../reference/OGLDrawDevice.md) ( `TVP_USE_OPENGL=ON` 時のみ )
+    - **'ogl'**: [OGLDrawDevice](../reference/OGLDrawDevice.md) ( `KRKRZ_USE_OPENGL=ON` 時のみ )
     - **'null'**: 描画を行わない NullDrawDevice ( 検証用 )
   
   指定しなかった場合は `basic` です。どちらのビルドでも、未知の値を指定すると警告を出して既定値へフォールバックします。
   
   これは**起動時の既定**の指定で、実行中に [Window.drawDevice](../reference/Window.md#drawdevice) へ代入して切り替えるのは従来どおり可能です。ただし **SDL3 ビルドを 'sdl' で起動した場合、実行中に OpenGL 系 ( sdlogl / ogl ) へ切り替えることはできません** ( OpenGL の初期化が通りません )。OpenGL 機能 ( Canvas 等 ) を使う場合は最初から 'sdlogl' / 'ogl' で起動してください。
+  
+  SDL3 ビルドを 'sdl' で起動すると、ゲームのウィンドウを OpenGL 用にせずに作ります ( `-renderer=opengl` / `opengles` / `opengles2` を併せて指定した場合を除く )。OpenGL 用のウィンドウはその場で OpenGL / OpenGL ES のライブラリを読み込むため、OpenGL を初期化できない環境 ( D3D/GL をフックする常駐オーバーレイが入っている等 ) でも 'sdl' なら起動できます。OpenGL 系で起動した場合も、OpenGL 用のウィンドウが作れなければ OpenGL 無しで作り直してウィンドウだけは出します ( その後の OpenGL の初期化はエラーになります )。
   
   OpenGL 系の DrawDevice を使うには OpenGL ES が利用できる環境が必要です。WINVER は常に EGL ( ANGLE の libEGL.dll / libGLESv2.dll ) 経由なので DLL の同梱が必須、SDL3 の Windows では OS の OpenGL ドライバの ES プロファイルが優先され、使えない場合に同じ ANGLE DLL へフォールバックします ( 下記 -forceegl も参照 )。
 - **-**renderer** (SDL3 backend の明示指定 / SDL3 ビルド限定)**  
@@ -579,7 +592,22 @@ tool.exe -replfile=D:/ch -datapath=D:/ch/sd -- -batch a.mmo
   
   指定しなかった場合は SDL3 の自動選択に任されます。
   
+  指定した backend ( または自動選択 ) で renderer を作れなかったり、作れても描画が通らなかったりした場合は、自動選択 → `direct3d12` → `direct3d11` → `opengl` → `vulkan` → `direct3d` → `software` の順に試し、使えたものを採用します ( 既定以外になったときは WARNING でログに残ります )。どれも使えなかった場合はエラー `E-RENDER-01` を表示して終了します ( 下記 -boottest 参照 )。起動ログの `[renderer] init:` の行に、ビデオドライバ・使える backend の一覧・検出した常駐オーバーレイが出ます。
+  
   SDL3 ビルド + SDLDrawDevice ( = `-drawdevice=sdl` 指定時 ) 使用時のみ意味を持ちます。
+- **-**boottest** (起動失敗の表示の確認 / SDL3 ビルド限定)**  
+  起動時の各段を人工的に失敗させて、利用者に出るエラー表示を確かめるためのオプションです。通常の環境ではまず失敗しないので、実際に起きたときに何が出るかの確認に使います。
+  
+  SDL3 ビルドは、起動時に SDL の初期化やゲームのウィンドウの生成に失敗すると、問い合わせ用のコードを添えたエラーを画面 ( Windows では SDL に頼らない Win32 のメッセージボックス ) とログの両方に出して終了します。
+  
+  画面に出す文言 ( 表題・定型文・回避策の案内 ) はエンジンのメッセージ資材から引くので、ほかのメッセージと同じく OS の言語 ( または `-language` ) に従います。SDL の初期化の失敗はメッセージ資材を読む前に起きるため、そのときだけその場で資材を読んでから表示します。資材が読めない場合は日本語と英語を並べた組み込みの文で出します。何が起きたかの 1 行と診断情報は、問い合わせで照合しやすいよう言語によらず英語のままです。
+  
+    - **'sdlinit'**: SDL の初期化の失敗 ( `E-SDLINIT-01` )
+    - **'window'**: ゲームのウィンドウの生成の失敗 ( `E-WINDOW-01` )
+    - **'renderer'**: 使える renderer が一つも無い ( `E-RENDER-01` )
+    - **'windowgl'**: OpenGL 用のウィンドウの生成だけを失敗させる ( OpenGL 無しで作り直す経路の確認。ウィンドウは出て起動は続きます )
+  
+  SDL の初期化より前に効く必要があるため、コマンドラインでのみ指定できます ( `.cf` ファイルからは読みません )。
 - **-**forceegl** (OpenGL ES コンテキストの EGL 強制 / SDL3 ビルド限定)**  
   OpenGL ES コンテキストを、最初から EGL ( Windows では ANGLE の libEGL.dll / libGLESv2.dll ) で作成させます。
   
@@ -590,6 +618,14 @@ tool.exe -replfile=D:/ch -datapath=D:/ch/sd -- -batch a.mmo
   コンテキストの要求バージョンは ES 3.2 で、作れない場合は 3.1 → 3.0 → 2.0 と自動的に下げて再試行します ( ANGLE の D3D11 バックエンドは ES 3.0/3.1 までのため、EGL 経由ではこの再試行で成立します )。実際に得られたバージョンは起動ログの `Loaded GLES x.y` で確認できます。
   
   WINVER ビルドの OpenGL は常に EGL ( ANGLE ) 経由のため、このオプションは SDL3 ビルドでのみ意味を持ちます。
+- **-**elementsgpu** (Elements のダイアログを GPU で描く)**  
+  Elements のダイアログ ( [ElementsDialog](../reference/ElementsDialog.md) ) を、描画命令のまま GPU で描くかどうかを指定します。
+  
+  設定可能な値は **'yes' (既定, GPU で描く)** または **'no' (CPU で描く)** です。
+  
+  GPU モードの [GPUDrawDevice](../reference/GPUDrawDevice.md) と、OpenGL ES の描画デバイス ( [SDLOGLDrawDevice](../reference/SDLOGLDrawDevice.md) / [OGLDrawDevice](../reference/OGLDrawDevice.md) ) で働きます。'yes' では文字・図形・画像をダイアログごとのテクスチャへ GPU で描き、描けないもの ( 凹んだ形・放射グラデーションなど ) だけ CPU で画像にして貼ります。'no' では全部を CPU で描いてから画面へ送ります。表示を見比べるときや、GPU 側で表示が乱れる環境の回避に使います。図形の縁は両者で 1 画素ほど違うことがあります。
+  
+  WINVER の既定の描画デバイス ( D3D11 の BasicDrawDevice ) と [SDLDrawDevice](../reference/SDLDrawDevice.md) は、この指定によらず CPU で描きます。
 - **-**dpiscaling** (OS の拡大率に合わせた表示)**
   OS のディスプレイ拡大率 ( Windows の「拡大/縮小」、macOS の Retina 等 ) に合わせて、ウィンドウを拡大するかどうかを指定します。
 
@@ -636,6 +672,8 @@ CPU の認識トラブルが起こった場合に 'no' に設定するとその�
 
 このほか -**cpusimd** に **'no'** を指定すると、検出済みの SIMD 機能をすべて無効化し、C 実装のみで動作します ( このオプションで指定できるのは 'no' だけです )。SIMD 実装と C 実装の差分を切り分けるときに使います。
 
+-**cpucorelimit** は、スレッドを割り当てる CPU の論理コア数を制限するかどうかの指定です ( Windows ネイティブ (WINVER) ビルド限定。値は 'yes' ( 既定 ) か 'no' )。'yes' のときは、論理コアが 64 ビット版で 63、32 ビット版で 31 を超える環境だけ、その数までに制限します。
+
 吉里吉里本体は画像演算などで MMX / SSE 〜 SSE4.2 / AVX / AVX2 / FMA3 ( x86 系 ) と NEON / ASIMD ( ARM 系 ) を実行時に判定して使い分けるため、対応するオプションがそれぞれ影響します。OggVorbis / opus のデコーダは本体内蔵になったため、旧 wuvorbis.dll のような外部デコーダ向けの指定は不要です。そのほかの(サードパーティーの)プラグインの中にも CPU 機能の設定の影響を受けるものがあるかも知れません。
 
 - -**cpummx** (MMX)
@@ -676,7 +714,7 @@ CPU の認識トラブルが起こった場合に 'no' に設定するとその�
 - **-**loglevel** (ログ出力レベル)**  
   起動時のログ出力レベルをオーバライドします。
   
-  設定可能な値は **'debug'**, **'info'**, **'warning'**, **'error'**, **'off'** のいずれかです ( 大文字小文字を区別しません )。指定したレベル以上のログのみが出力されます。
+  設定可能な値は **'verbose'**, **'debug'**, **'info'**, **'warning'**, **'error'** のいずれかです ( 大文字小文字を区別しません )。指定したレベル以上のログのみが出力されます。コマンドラインで直接指定したときだけ有効で ( .cf ファイルや埋め込みのオプションでは効きません )、`MASTER` ビルドでは無視されます。'verbose' のログは既定のビルドには含まれません。
   
   指定しない場合のデフォルトは、`MASTER` ビルドで `warning`、それ以外の Release ビルドで `info`、Debug ビルドで `debug` です。配布バイナリで一時的に詳細ログを採取したい場合に使用します。
 - **-**repl** (対話型 TJS シェルの有効化 / `KRKRZ_REPL` ビルド向け)**  

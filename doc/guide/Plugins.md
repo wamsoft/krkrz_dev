@@ -6,7 +6,7 @@
 
 現段階で、吉里吉里で使用可能なプラグインの種類には３つあり、
 
-- Susie Plug-in (画像読み込みとアーカイブアクセス)
+- Susie Plug-in (画像読み込みとアーカイブアクセス。Windows ネイティブ (WINVER) 版のみ)
 - WaveSoundBufferで再生可能な形式を拡張するためのプラグイン
 - そのほかの吉里吉里専用のプラグイン
 
@@ -32,7 +32,7 @@
 | Windows 32bit 版 | `plugin/` |
 | Linux / その他のデスクトップ (64bit を含む) | `plugin/` |
 | macOS | 実行ファイルと同じフォルダ (アプリバンドルの `Contents/MacOS`) |
-| Android | なし (プラグインは静的リンク) |
+| Android / iOS | なし (プラグインは静的リンク) |
 
 !!! warning "重要 (2026-10 の変更)"
     `plugin64/` を使うのは **Windows の 64bit 版だけ**です。Linux などでは 64bit 版でも `plugin/` を探します。これは CMake のインストール先 (`plugin/`) と同じ規則で、Linux の動作は以前から変わっていません。
@@ -41,23 +41,23 @@
     - 実際に探すフォルダは、起動ログの `pluginPath:` の行で確認できます (SDL 版)。
     - gcc / clang (MinGW 等) でビルドした **Windows 64bit の SDL 版**だけは、探索先が `plugin/` から `plugin64/` に変わりました (MSVC 版はもともと `plugin64/`)。
 
-自動検索パスが、アーカイブ内などローカルファイルとしてアクセスできない場所にあると、吉里吉里はプラグインを**吉里吉里本体と同じフォルダ**に展開しようとします。これが問題を起こすことがあるため、プラグインは「吉里吉里本体と同じフォルダ」か「吉里吉里本体以下と同じフォルダにある plugin フォルダ内」に置くことを**強く推奨します**。
+自動検索パスが、アーカイブ内などローカルファイルとしてアクセスできない場所にあると、吉里吉里はプラグインを**吉里吉里本体と同じフォルダ**に展開しようとします。これが問題を起こすことがあるため、プラグインは「吉里吉里本体と同じフォルダ」か「吉里吉里本体以下と同じフォルダにある plugin (64bit 版 Windows では plugin64) フォルダ内」に置くことを**強く推奨します**。
 
 
 Windows で 32bit版/64bit版のプラグインを読み分けるためにも plugin/plugin64 フォルダ内に置くことは重要です。
 
-また、吉里吉里の設定ツール ( Releaser や -userconf オプション ) は、プラグインごとの埋め込みオプションの情報を収集するためにプラグインを探しますが、以下の順序で探します。
+また、吉里吉里の設定画面 ( -userconf オプション ) は、プラグインごとの埋め込みオプションの情報を収集するためにプラグインを探しますが、以下の順序で探します。
 
 1. 吉里吉里本体と同じフォルダ
-2. 吉里吉里本体以下と同じフォルダにある plugin フォルダ内
+2. 吉里吉里本体以下と同じフォルダにある plugin (64bit 版 Windows では plugin64) フォルダ内
 
 SDL 版の -userconf は、プラグインに隣接する `<プラグイン名>.options.json` を「吉里吉里本体と同じフォルダ」と「プラグインフォルダ」から読みます。
 
-吉里吉里の設定ツールは自動検索パスまでは検索しないため、設定項目を含むプラグインは「吉里吉里本体と同じフォルダ」か「吉里吉里本体以下と同じフォルダにある plugin フォルダ内」に置かなければなりません。
+吉里吉里の設定ツールは自動検索パスまでは検索しないため、設定項目を含むプラグインは「吉里吉里本体と同じフォルダ」か「吉里吉里本体以下と同じフォルダにある plugin (64bit 版 Windows では plugin64) フォルダ内」に置かなければなりません。
 
 ## プラグインの自動読み込み
 
-吉里吉里はプラグインを自動的に検索して起動時に読み込む機能があります。自動的にプラグインを読み込ませたい場合は、プラグインの拡張子を dll から tpm に変更する必要があります。
+Windows ネイティブ (WINVER) 版には、プラグインを自動的に検索して起動時に読み込む機能があります (SDL3 版では [Plugins.link](../reference/Plugins.md#link) で読み込んでください)。自動的にプラグインを読み込ませたい場合は、プラグインの拡張子を dll から tpm に変更する必要があります。
 
 吉里吉里は起動時 (startup.tjsを実行する直前) に、以下のフォルダから拡張子 tpm のファイルを探し、プラグインとして自動的に読み込みます。
 
@@ -74,7 +74,7 @@ SDL 版の -userconf は、プラグインに隣接する `<プラグイン名>.
 
 ## Susie Plug-in について
 
-Takechin 氏作の画像ビューア「Susie32」用のプラグインを利用することができます。
+Takechin 氏作の画像ビューア「Susie32」用のプラグインを利用することができます (Windows ネイティブ (WINVER) 版のみ)。
 
 00IN 形式 (画像用プラグイン) と 00AM 形式 (アーカイブ用プラグイン) を使うことができますが、以下の制限、あるいは吉里吉里独自の仕様があります。
 
@@ -123,14 +123,15 @@ Takechin 氏作の画像ビューア「Susie32」用のプラグインを利用�
 | **shrinkCopy** | 高速な縮小コピーを [Layer](../reference/Layer.md) に追加します。 |
 | **sigcheck** | ファイル署名のバックグラウンド検証を [Window](../reference/Window.md) に追加します。 |
 
-#### OpenGL ES 描画系
+#### OpenGL ES / GPU 描画系
 
-GLES ( ANGLE/glad ) で描画するプラグイン群です。描画先の GL コンテキストは吉里吉里本体の `OGLDrawDevice` か、Windows では `krkrgles` の `GLESAdaptor` が供給します。
+GLES ( ANGLE/glad ) で描画するプラグイン群です。描画先の GL コンテキストは吉里吉里本体の `OGLDrawDevice` か、Windows では `krkrgles` の `GLESAdaptor` が供給します。`KRKRZ_CANVAS_GPU=ON` の本体では、krkreffekseer / krkrlive2d / krkrthreepp は同じ API のまま SDL_GPU で描きます ( krkrgles は OpenGL 版専用 )。
 
 | プラグイン | 説明 |
 |---|---|
 | **krkreffekseer** | [Effekseer](https://effekseer.github.io/) のエフェクト ( .efk / .efkefc / .efkzip ) をホスト供給の GL コンテキストへ描画する `EffekseerDevice` / `EffekseerEffect` / `EffekseerPlayer` クラスを追加します。 |
-| **krkrlive2d** | Live2D Cubism モデルを再生・描画する `Live2DDevice` / `Live2DModel` / `Live2DPlayer` / `Live2DMatrix` クラスを追加します。**Live2D Cubism Core が必要なため、環境変数 `CUBISM_SDK` が設定されているときのみビルドされます** ( ドライバ側 CMake が `$CUBISM_SDK/Core` を参照 )。 |
+| **krkrlive2d** | Live2D Cubism モデルを再生・描画する `Live2DDevice` / `Live2DModel` / `Live2DPlayer` / `Live2DMatrix` クラスを追加します。**Live2D Cubism Core が必要なため、環境変数 `CUBISM_SDK_CORE` ( Cubism SDK の `Core` フォルダ ) が設定されているときのみビルドされます**。 |
+| **krkrthreepp** | 3D シーンと VRM モデルを表示する threepp 名前空間のクラス群を追加します ( [リファレンス](../reference/threepp/index.md) )。 |
 | **krkrgles** | OpenGL ES ( ANGLE/EGL 経由 ) で描画した結果を [Layer](../reference/Layer.md) へ吸い上げる `GLESAdaptor` / `GLESTexture` クラスを追加します。GPU 上で完結するポストエフェクト機構を持ちます。**EGL/ANGLE コンテキストを `Window.HWND` から生成するため Windows 専用**です ( macOS / Linux では GL コンテキストは本体 `OGLDrawDevice` を利用してください )。 |
 
 ### Windows ( WINVER ビルド ) 専用

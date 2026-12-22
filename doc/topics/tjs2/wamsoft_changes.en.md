@@ -1,5 +1,5 @@
 ---
-source_hash: 1b13a00a0b63
+source_hash: 82b62fe2e2f3
 ---
 
 # Features Removed/Added in the Wamsoft Fork
@@ -42,7 +42,7 @@ These center on cross-platform support (SDL3) and extensions to GPU rendering, d
 
 | Added feature | Summary |
 | --- | --- |
-| SDL3 cross-platform build | Generic build supporting Windows / Linux / macOS / Android / Emscripten (web), plus the LIB build in static-library form |
+| SDL3 cross-platform build | Generic build supporting Windows / Linux / macOS / Android / iOS / Emscripten (web), plus the LIB build in static-library form |
 | OpenGL ES rendering path | The lazily initialized GPU draw device [OGLDrawDevice](../../reference/OGLDrawDevice.md) and GL classes such as [Canvas](../../reference/Canvas.md) / [Texture](../../reference/Texture.md) / [ShaderProgram](../../reference/ShaderProgram.md) / [Offscreen](../../reference/Offscreen.md) / VertexBuffer / Matrix32 / Matrix44 |
 | GLCompositor | A class that performs offscreen OpenGL ES compositing behind the scenes even under non-GL draw devices and writes the result back to a Layer ([GLCompositor](../../reference/GLCompositor.md)) |
 | Canvas transition drawing | GPU-based screen transition drawing with `Canvas.drawTransition` |

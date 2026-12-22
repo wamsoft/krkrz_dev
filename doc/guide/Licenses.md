@@ -45,7 +45,7 @@ for (var i = 0; i < list.count; i++) {
 | `font-engine` | フォントエンジン ( FreeType / HarfBuzz など ) |
 | `audio` | オーディオ ( libogg / libvorbis / Opus など ) |
 | `video` | 動画 ( libvpx / libyuv など ) |
-| `ui` | UI 描画 ( Elements / ThorVG ) |
+| `ui` | UI 描画 ( Elements。ThorVG は入れる構成のみ ) |
 | `platform` | プラットフォーム ( SDL3 / ANGLE など ) |
 | `font` | 同梱フォント |
 | `data` | プロジェクトの `licenses` フォルダに置いたぶん |

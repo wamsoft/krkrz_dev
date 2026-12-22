@@ -1,5 +1,5 @@
 ---
-source_hash: e7bac942c39e
+source_hash: b2d379c94e4f
 ---
 
 # REPL (Read-Eval-Print Loop)
@@ -14,7 +14,7 @@ fetched over the network at build time).
 For the full specification (command list, editing features, troubleshooting),
 see the guide in src/core:
 
-- [doc/REPL.md](https://github.com/wamsoft/krkrz_develop/blob/master/doc/REPL.md)
+- [doc/REPL.md](https://github.com/wamsoft/krkrz/blob/master/doc/REPL.md)
 
 ---
 
@@ -69,10 +69,10 @@ expressions and statements directly; history is saved to `.krkrz_history`.
 | `.mem` | One-line summary of allocator + process memory |
 | `.memdump` | Dump detailed memory statistics to the log |
 | `.memsites [N] [function]` | Dump the top N live allocations grouped by call site to the log (diagnostic build + launched with `-memstatsite`. Passing a function name limits output to call chains containing that function) |
-| `.memoverlay [on\|off]` | Toggle the on-screen overlay (SDL3 build) |
+| `.memoverlay [on\|off]` | Toggle the on-screen overlay (SDL3 build, or OGLDrawDevice) |
 | `.mempeakclear` | Reset the peak measurement to current_used |
 | `.sysalloc` | Show system allocator info (free / allocatable / RSS) on one line |
-| `.padoverlay [on\|off]` | Toggle the pad overlay (SDL3 build) |
+| `.padoverlay [on\|off]` | Toggle the pad overlay (SDL3 build, or OGLDrawDevice) |
 | `.filecache` | Dump all StorageCache (file layer) entries to the log |
 | `.imagecache` | Dump all TVPGraphicCache (decode layer) entries to the log |
 | `.cap [path]` | Save the actual screen of the next frame (including overlays) as PNG |
@@ -279,7 +279,7 @@ thread, and replies with one line of JSON. It can be started independently of
 ## Agent class for agent-driven use (SDL3 build)
 
 The SDL3 version of a `KRKRZ_REPL` build includes the
-[Agent](https://github.com/wamsoft/krkrz_develop/blob/master/doc/REPL.md)
+[Agent](https://github.com/wamsoft/krkrz/blob/master/doc/REPL.md)
 TJS class for driving krkrz from external agents and automated tests. Like the
 `System` class, it is called through class methods (no instantiation needed).
 
@@ -297,4 +297,4 @@ it is saved one frame later).
 
 The class is registered only in SDL3 builds with `KRKRZ_REPL=ON`. For specification
 details (button constants, shift mask, the file channel protocol, etc.) see
-[doc/REPL.md](https://github.com/wamsoft/krkrz_develop/blob/master/doc/REPL.md).
+[doc/REPL.md](https://github.com/wamsoft/krkrz/blob/master/doc/REPL.md).

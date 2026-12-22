@@ -980,7 +980,7 @@ park する」回避をしていた (動いてはいるので急がないが、 
 > - ついでに、 `data/elements_audit` を単独起動すると `Layer.drawText` の文字が全部記号になる件
 >   (既定書体 `Font.face = ""` が Elements のアイコンフォントで描かれていた) も修正
 
-報告: 2026-10-12、Xbox devkit でコアデモ「デバッグ支援」のパネルのボタンをパッドで
+報告: 2026-10-12、家庭用機の開発機でコアデモ「デバッグ支援」のパネルのボタンをパッドで
 押せなかった。2026-10-15 に Windows SDL 版で調査 (`-navlog` + REPL の `Agent` 注入。
 コンソールに近い条件は `ElementsDialog.virtualKeyboard = "always"` で再現)。
 

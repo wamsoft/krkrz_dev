@@ -1,5 +1,5 @@
 ---
-source_hash: 5eb8a20c6392
+source_hash: 399306d3cc00
 ---
 
 # Steam Deck hardware check (pre-release check)
@@ -13,7 +13,7 @@ control CLI + sniper cross-build environment). `deckproject.toml` at the umbrell
 root defines how krkrz is built, staged, and launched.
 
 - The build environment and the **pass criteria for binaries** are described in
-  [LinuxBuild.md](https://github.com/wamsoft/krkrz_develop/blob/master/doc/LinuxBuild.md)
+  [LinuxBuild.md](https://github.com/wamsoft/krkrz/blob/master/doc/LinuxBuild.md)
   (the engine-side SSOT)
 - For steamdev details, see `docs/WORKFLOW.md` / `docs/DECKPROJECT.md` /
   `deckbuild/README.md`
@@ -224,7 +224,7 @@ Re-verified on 2026-10-06 from a Linux host (no WSL) (SteamOS 3.8.16).
 ## Related
 
 - [REPL (interactive TJS shell)](repl.md) — the `-replweb` HTTP API and browser UI
-- [LinuxBuild.md](https://github.com/wamsoft/krkrz_develop/blob/master/doc/LinuxBuild.md)
+- [LinuxBuild.md](https://github.com/wamsoft/krkrz/blob/master/doc/LinuxBuild.md)
   — contents of the sniper build environment and pass criteria (engine-side SSOT)
 - [Linux distribution package (krkrz_linux)](linux_package.md) — packaging a title for distribution
 - `deckproject.toml` at the umbrella root — build / staging / launch definitions

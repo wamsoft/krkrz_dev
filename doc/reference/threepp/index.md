@@ -43,6 +43,7 @@ threepp (three.js 互換 C++ 3D エンジン) を吉里吉里Zから扱うプラ
 | [Fog](Threepp.Fog.md) | フォグ（線形） |
 | [FogExp2](Threepp.FogExp2.md) | フォグ（指数関数） |
 | [GLRenderer](Threepp.GLRenderer.md) | OpenGL レンダラー |
+| [GPURenderer](Threepp.GPURenderer.md) | SDL_GPU レンダラー (GPU モード用、試作) |
 | [GLTFLoader](Threepp.GLTFLoader.md) | 汎用 glTF/GLB ローダ |
 | [GLTFModel](Threepp.GLTFModel.md) | ロード済み glTF モデル (GLTFLoader の戻り値) |
 | [GridHelper](Threepp.GridHelper.md) | グリッドヘルパー |

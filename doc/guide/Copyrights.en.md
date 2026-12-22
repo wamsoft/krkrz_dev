@@ -1,5 +1,5 @@
 ---
-source_hash: ccdbfe02f48e
+source_hash: 543b3ee3a017
 ---
 
 # Copyrights
@@ -105,7 +105,7 @@ mey contributed patches enhancing the Pad features and implementations such as S
 
 
 
-The following is a list of programming libraries and support software used by Kirikiri (in no particular order, honorifics omitted). We thank everyone who publishes such useful libraries.
+The following is a list of programming libraries and support software used by Kirikiri 2 and early versions of Kirikiri Z (in no particular order, honorifics omitted). For what the current engine contains, see [Bundled Licenses](BundledLicenses.md). We thank everyone who publishes such useful libraries.
 
 - **IJG JPEG Library (Independent JPEG Group)**  
   [http://www.ijg.org/](http://www.ijg.org/)

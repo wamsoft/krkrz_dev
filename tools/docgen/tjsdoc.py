@@ -59,7 +59,7 @@ L = {
         "この API はまだ形が固まっていません。**予告なく変更・削除される",
         "ことがあります** ( 非互換変更でもメジャー番号は上がりません )。",
         "版の上げ方は [バージョン運用]"
-        "(https://github.com/wamsoft/krkrz_develop/blob/master/doc/Versioning.md)",
+        "(https://github.com/wamsoft/krkrz/blob/master/doc/Versioning.md)",
         "を参照してください。",
     ],
     "untranslated": "",

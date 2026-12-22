@@ -1,5 +1,5 @@
 ---
-source_hash: e60a5fb508b3
+source_hash: 7e138ca08bd6
 ---
 
 # File Corruption Check Tool
@@ -35,7 +35,7 @@ The file corruption check tool is one of the Kirikiri Z [standard tools](Tools.m
 - When you build the engine in krkrz_dev, it is built along with it, and `make install` places `krkrcheck` (`krkrcheck.exe` on Windows) in the `tools/` folder of the install destination
 - The source is in the [krkrz_tools](https://github.com/wamsoft/krkrz_tools) repository, and it can also be built on its own
 
-The tool runs as a single executable (Windows / Linux / macOS). When distributing it to end users, ship this executable together with the settings file (.ini) described below.
+The tool runs as a single executable (Windows / Linux / macOS). When distributing it to end users, ship this executable together with the settings file (.ini) described below and the licenses (`krkrz_tools_licenses.txt`).
 
 ## Settings file
 
@@ -81,12 +81,12 @@ V3WIF2zEufQ6SJ2LNbv3nXOy8zVOYG7fpS2PLmaCgXkZVX1AuB1RAgMBAAE=
 
 ## Usage
 
-Launching the tool's executable opens the check screen in a browser window (the screen is embedded in the executable, so no internet connection is needed).
+Launching the tool's executable opens the check screen.
 
 The screen heading shows the caption from the settings file, and the notice message appears below it.
 
 - **対象フォルダ (Target folder)**  
-  The folder to check. Initially it contains the executable's folder (or the folder specified at launch). You can choose a different folder with the 「参照…」 (Browse...) button.
+  The folder to check. Initially it contains the executable's folder (or the folder specified at launch). You can choose a different folder with the 「参照…」 (Browse...) button, or drag and drop a folder onto the window.
 - **チェック (Check)**  
   Starts the check. The tool searches the target folder and checks each signed file in turn.
   

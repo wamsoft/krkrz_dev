@@ -7,7 +7,7 @@
 ## 方針
 
 - **デスクトップ一式 (Windows / macOS / Linux) で動き、全ツールがコマンドラインでも動く**こと。
-  GUI はブラウザを画面に使う (ローカル HTTP + ブラウザのアプリモード窓)。
+  GUI はネイティブの画面 (SDL3 + PocketJS)。経緯と残りは [TODO-tools-native.md](TODO-tools-native.md)。
 - GUI と CLI は**同じ処理を呼ぶ** (GUI 専用の処理を作らない)。CI やビルドスクリプトから
   そのまま使えること。
 - 旧ツールのファイル形式 (`.sli` / `.sig` / 公開鍵 PEM / xp3 / tlg / `.cf`) は**互換を保つ**。
@@ -93,7 +93,7 @@ A 案の利点 (本体の挙動そのものでの試聴など) が必要な場�
   外枠 (krkrz_android / krkrz_linux / krkrz_ios) や CI からも使う。**TODO.md の「共通の xp3 作成 CLI」は
   これ**。旧 krkrrel と同じ書式で出力し、`.rpf` も読める。展開は展開プロテクト付きのものはしない。
 - **リリーサ** — xp3 の作成は上のライブラリを呼び、**本体 exe への結合**を受け持つ。
-  ⚠ **吉里吉里Z の本体 exe にはオプション領域・署名領域の目印 (`XOPT_EMBED_AREA_` 等) が無く、exe の末尾に付けた xp3 も読まない** (2026-10-09 確認)。結合には本体側の対応 (目印の埋め込みと、起動時に自分の末尾の xp3 / 埋め込みオプションを読む処理) が先に要る。それまでは吉里吉里2 の exe だけが結合・埋め込み署名の対象:
+  ⚠ **吉里吉里Z の本体 exe にはオプション領域・署名領域の目印 (`XOPT_EMBED_AREA_` 等) が無く、exe の末尾に付けた xp3 も読まない** (2026-10-09 確認)。結合には本体側の対応 (目印の埋め込みと、起動時に自分の末尾の xp3 / 埋め込みオプションを読む処理) が先に要る。(→ 本体側は対応済み。WINVER / SDL とも読む: `src/core/doc/ReleaseEmbedding.md`)。それまでは吉里吉里2 の exe だけが結合・埋め込み署名の対象:
   オプション埋め込み (`XOPT_EMBED_AREA_`)、`.cf` の設定、**アイコンの差し替え**、署名 (sig ライブラリ)。
   - 結合先は **Windows の exe** (PE)。アイコン差し替えも PE のリソースの書き換え。ただし処理は
     自前で PE を書き換えるので、**ツール自体は Windows 以外でも動かせる** (旧版も PE を直接書き換えていた)。
@@ -141,15 +141,15 @@ A 案の利点 (本体の挙動そのものでの試聴など) が必要な場�
 | ✅ (Windows) | 0. 基盤 | **2026-10-09 krkrz_tools (ローカル、`10d0c36`)**。appserve を submodule で取り込み、共通の枠 `libs/app` (ToolApp = `--cli` で CLI / 無ければ画面、JobRunner = 長い処理を別スレッド + SSE で進捗、Progress、UTF-8 ⇔ パス変換)、画面の共通部品 `web/common` (フォルダ / ファイル選択)、`krt_add_tool()` (exe + 画面の埋め込み)。リモート: https://github.com/wamsoft/krkrz_tools (public、2026-10-09)。krkrz_dev には `src/tools/krkrz_tools` (submodule) として入れ、ExternalProject でビルドして `make install` で `tools/` に置く (`cmake/KrkrzTools.cmake`、デスクトップで既定 ON)。Linux / macOS のビルド確認済み (2026-10-09: Linux = ホスト直接 + **sniper SDK コンテナで GLIBC 2.30 / GLIBCXX 依存なし**、macOS = Intel、どちらも 6 本の CLI と画面を確認)。**残り: 配布物の作り方 (CPack)、Apple Silicon での確認 (install 後の ad-hoc 再署名が要るか)** |
 | ✅ (Windows) | 1. 署名系 | **2026-10-09**。`krkrcheck` (破損チェック: 旧 sigchk と同じ対象規則、旧形式の Shift_JIS の ini をそのまま読める、TSV / JSON 出力) と `krkrsign` (keygen / sign / verify、exe 埋め込み署名)。確認済み: 旧ツールの鍵での署名と旧ツールの署名の検証、exe 埋め込み署名の改変検出 (オプション領域は対象外)、**本体の sigcheck プラグインでの判定の一致**。差異 1 点: 別の鍵の署名・壊れた署名は、ツールは «破損»、sigcheck は «エラー (-2)»。**残り: 欠落ファイルの検出 (署名付きファイル一覧)** |
 | ✅ (Windows) | 2. xp3 ツール / リリーサ | **リリーサ `krkrrelease` は 2026-10-09 済み (Windows 専用)**: 設定は JSON、CLI (run / info / template) + 画面。確認済み: WINVER / SDL とも作った exe が埋め込みオプション (日本語の値を含む) を読み、data.xp3 / 結合した xp3 から起動、SDL で本体の既定値が残る、版情報とアイコンが Windows に表示、forcedataxp3=1 で data フォルダから起動しない、署名を krkrsign で検証できる。**xp3 ツール `krkrxp3` は 2026-10-09 済み** (krkrz_tools `3b020ff`): CLI (pack / list / extract / verify) + 画面 (拡張子ごとの扱いを選んで作成、一覧・検証・展開)。旧 krkrrel と同じ書式 (クッション形式のヘッダ・zlib セグメント・重複排除・展開プロテクトと警告エントリ・インデックス圧縮)、`.rpf` の読み書き。確認済み: **本体 (krkrz64) で全ファイルを読めて中身が一致**、旧 krkrrel.exe の xp3 と exe 結合 xp3 を読める。旧版との差: 圧縮しても小さくならないファイルは圧縮しない。**残り: 暗号化 (`xp3enc.dll` 互換)、Ogg Vorbis のコードブック共有 (リリーサの処理: リソース書き換え (オプション `TEXT`/139・SDL は `BINARY`/`CONFIG.CF`、アイコン、版情報) + セキュリティ設定の文字列 + data.xp3 別置き (結合は選択肢) + `.sig` 別置き。SSOT=`src/core/doc/ReleaseEmbedding.md`。本体側の結合 xp3 の探索高速化・SDL 対応は src/core `45cbe177` で済み)** |
-| 一部 ✅ (Windows) | 3. ループチューナ | **`krkrloop` 2026-10-09** (krkrz_tools `bb16525`): 画面は素の JS で作り直し (試作の Svelte は使わない)。波形 (全体表示・拡大縮小・サンプル単位)、リンク / ラベルの追加・ドラッグ移動 (ゼロクロス吸着)・編集・削除、元に戻す / やり直し、フラグ 16 個。**再生は AudioWorklet に本体 `WaveLoopManager::Decode` を移植** (サンプル単位で正確。条件・同じ From の優先順・Smooth の 50ms クロスフェード・«:» ラベルのフラグ式も本体と同じ)、リンク試聴。保存時は本体と同じ規則で読み直して確認。CLI は info / check。確認済み: Node 上でのリンクのたどり方、画面の表示・再生・拡大、保存と読み直し。**残り: 実際の曲での聴感確認、旧 LoopTuner2 にあった WAV 書き出し** |
-| 一部 ✅ (Windows) | 4. 画像コンバータ | **`krkrimg` 2026-10-09** (krkrz_tools `8e8fdc9`): 入力 BMP / PNG / JPEG / TLG5 / TLG6 / PSD / CLIP、旧 krkrtpc と同じ規則 (不透明 / 透過で別形式、メイン/マスク分離の読み書き、完全透明部分の色の除去・合成、ltAddAlpha、mode / offs / vpag / reso タグ)。PSD・CLIP は psdparse / clipparse でレイヤから合成 (ブレンド・効果・調整レイヤ込み)、`layers` でレイヤ単位の書き出し (位置・文書サイズのタグ + `layers.json`)。TLG は本体コードを単体ライブラリ `libs/tlg` へ移植。確認済み: **エンコード結果が本体と 114 件すべてバイト一致**、本体が出した TLG を読める、本体で変換結果を読めて画素とタグが一致、完全透明部分の合成が旧版の計算と一致。**残り: CLIP は中身のある実データで未確認 (空のサンプルのみ)、画面は API のみ確認 (ブラウザでの表示は未確認)、非 ASCII のタグ値の扱いは本体と未照合** |
+| 一部 ✅ (Windows) | 3. ループチューナ | **`krkrloop` 2026-10-09** (krkrz_tools `bb16525`): 画面は素の JS で作り直し (試作の Svelte は使わない)。波形 (全体表示・拡大縮小・サンプル単位)、リンク / ラベルの追加・ドラッグ移動 (ゼロクロス吸着)・編集・削除、元に戻す / やり直し、フラグ 16 個。**再生は AudioWorklet に本体 `WaveLoopManager::Decode` を移植** (サンプル単位で正確。条件・同じ From の優先順・Smooth の 50ms クロスフェード・«:» ラベルのフラグ式も本体と同じ)、リンク試聴。保存時は本体と同じ規則で読み直して確認。CLI は info / check。確認済み: Node 上でのリンクのたどり方、画面の表示・再生・拡大、保存と読み直し。WAV 書き出しも実装済み (画面と `--cli render`)。実際の曲での聴感は 2026-12-22 に確認済み。画面は同日にネイティブへ入れ替えた ([TODO-tools-native.md](TODO-tools-native.md)) |
+| 一部 ✅ (Windows) | 4. 画像コンバータ | **`krkrimg` 2026-10-09** (krkrz_tools `8e8fdc9`): 入力 BMP / PNG / JPEG / TLG5 / TLG6 / PSD / CLIP、旧 krkrtpc と同じ規則 (不透明 / 透過で別形式、メイン/マスク分離の読み書き、完全透明部分の色の除去・合成、ltAddAlpha、mode / offs / vpag / reso タグ)。PSD・CLIP は psdparse / clipparse でレイヤから合成 (ブレンド・効果・調整レイヤ込み)、`layers` でレイヤ単位の書き出し (位置・文書サイズのタグ + `layers.json`)。TLG は本体コードを単体ライブラリ `libs/tlg` へ移植。確認済み: **エンコード結果が本体と 114 件すべてバイト一致**、本体が出した TLG を読める、本体で変換結果を読めて画素とタグが一致、完全透明部分の合成が旧版の計算と一致。**残り: CLIP は中身のある実データで未確認 (空のサンプルのみ)、非 ASCII のタグ値の扱いは本体と未照合** |
 | 一部 ✅ (Windows) | 5. 音声コンバータ | **`krkraudio` 2026-10-09** (krkrz_tools `f2375cf`): WAV / Ogg Vorbis / Ogg Opus の相互変換 (品質・ビットレート・ビット数)、`.sli` の引き継ぎ (Opus の 48kHz へは位置を換算)、音量 (`--gain` = Opus はヘッダゲイン / ほかは焼き込み、`--normalize=LUFS`、Vorbis の ReplayGain タグ)、EBU R128 ラウドネス測定、口パク用の音量 (RMS / ピーク、JSON / CSV、**形式は暫定**)。確認済み: 本体で変換結果と `.sli` を開ける、長さがサンプル単位で保たれる、**先頭位置もずれない** (0.5 秒の位置のクリックが Vorbis 22050 / Opus 24000 サンプル目に戻る)。**残り: 母音の推定 (本体 `getVowel` と同じ処理)、Live2D 向けパラメータ出力、口パク出力形式の確定** |
 | | 6. 追加候補 | 吉里吉里設定 / xp3 閲覧 ほか |
-| ✅ | 7. ドキュメント | **2026-10-09**: «標準ツール» 欄を新設 (`guide/Tools.md` = 概要・入手・画面/CLI の共通事項)。旧ツールのページを新ツールの説明に置き換え (FileChkTool / SignTool / TPC / LoopTuner。概念の説明は残す)、新規 `Xp3Tool.md` / `AudioConverter.md`、`Releaser.md` は «xp3 は krkrxp3、リリーサは準備中、それまでの手順と xp3 結合» に、`topics/tools/releaser.md` も更新。使われなくなった旧画面の画像を削除。mkdocs --strict 通過。**残り: リリーサができたら Releaser.md を書き直す、画面のスクリーンショット (未掲載)** |
+| ✅ | 7. ドキュメント | **2026-10-09**: «標準ツール» 欄を新設 (`guide/Tools.md` = 概要・入手・画面/CLI の共通事項)。旧ツールのページを新ツールの説明に置き換え (FileChkTool / SignTool / TPC / LoopTuner。概念の説明は残す)、新規 `Xp3Tool.md` / `AudioConverter.md`、`Releaser.md` は «xp3 は krkrxp3、リリーサは準備中、それまでの手順と xp3 結合» に、`topics/tools/releaser.md` も更新。使われなくなった旧画面の画像を削除。mkdocs --strict 通過。**残り: 画面のスクリーンショット (未掲載)** |
 
 各フェーズの終わりに、そのツールのガイドを書き、旧ツールとの互換確認の結果をここへ残す。
 
-Windows 向けの標準インストーラを作る環境 (krkrz_linux と同じ形式の外枠) は別計画。
+Windows 向けの標準インストーラを作る環境 (krkrz_linux と同じ形式の外枠) は別計画 → 設計案 [TODO-windows-package.md](TODO-windows-package.md) (2026-10-27)。
 
 ## 決めること
 

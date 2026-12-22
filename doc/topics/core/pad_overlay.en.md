@@ -1,5 +1,5 @@
 ---
-source_hash: e55e8ab4560a
+source_hash: 2c9a01baf5e9
 ---
 
 # Observing Gamepad State (PadOverlay)
@@ -7,12 +7,12 @@ source_hash: e55e8ab4560a
 The SDL3 build of the engine includes a debug overlay that shows the gamepad
 state ( on/off for 16 buttons and analog values for 6 axes ) in real time in
 the upper-left corner of the screen. It is useful when checking controller
-behavior on actual hardware ( for example, the Switch ).
+behavior on actual hardware.
 
 For the detailed display specification and internals, see the guides in src/core:
 
-- [doc/PadOverlay.md](https://github.com/wamsoft/krkrz_develop/blob/master/doc/PadOverlay.md)
-- [doc/Gamepad.md](https://github.com/wamsoft/krkrz_develop/blob/master/doc/Gamepad.md)
+- [doc/PadOverlay.md](https://github.com/wamsoft/krkrz/blob/master/doc/PadOverlay.md)
+- [doc/Gamepad.md](https://github.com/wamsoft/krkrz/blob/master/doc/Gamepad.md)
 
 ---
 
@@ -35,8 +35,8 @@ For the detailed display specification and internals, see the guides in src/core
 - Cells: green while pressed, dark gray otherwise
 - Axes: stick axes range `-1.00 〜 +1.00`, trigger axes `0.00 〜 +1.00`
 
-The WINVER build has no gamepad abstraction API, so when shown through the
-OGLDrawDevice path, every button is off and every axis reads +0.00.
+On the WINVER build, the overlay appears when the draw device is switched to
+OGLDrawDevice (the pad state comes from XInput).
 
 ---
 

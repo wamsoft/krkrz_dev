@@ -1,5 +1,5 @@
 ---
-source_hash: 6790ab6c5f72
+source_hash: 38b2419a3dd2
 ---
 
 # Getting and Displaying License Information
@@ -51,7 +51,7 @@ string, so **do not write a `switch` that assumes the list is exhaustive**
 | `font-engine` | Font engine ( FreeType / HarfBuzz, etc. ) |
 | `audio` | Audio ( libogg / libvorbis / Opus, etc. ) |
 | `video` | Movie ( libvpx / libyuv, etc. ) |
-| `ui` | UI rendering ( Elements / ThorVG ) |
+| `ui` | UI rendering ( Elements; ThorVG only in builds that include it ) |
 | `platform` | Platform ( SDL3 / ANGLE, etc. ) |
 | `font` | Bundled fonts |
 | `data` | Entries placed in the project's `licenses` folder |

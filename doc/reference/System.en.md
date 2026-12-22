@@ -59,6 +59,7 @@ The System class gets and sets information about the Kirikiri engine and the env
 - [padAxisRightTrigger](#padaxisrighttrigger)
 - [padEnabled](#padenabled)
 - [replActive](#replactive)
+- [backKeyAsEscape](#backkeyasescape)
 
 ### Methods
 
@@ -1255,6 +1256,27 @@ is running. To check right at startup, also use `System.getArgument("-replfile")
 
 ---
 
+### backKeyAsEscape
+
+Property \ Access: `r/w`
+
+**Type**: `Boolean`
+
+**Description**
+
+Which key code the device "back" key (Android back button / back gesture) is delivered as
+
+If true (default) it is delivered to [Window.onKeyDown](Window.md#onkeydown) etc. as `VK_ESCAPE`; if false, as `VK_BROWSER_BACK`.
+With the default, scripts that close screens with ESC also close them with the back key.
+To give the back key its own behavior (for example, an exit confirmation on the title screen), set it to false and handle `VK_BROWSER_BACK`.
+
+It can also be set with the startup option `-backkey=escape` / `-backkey=back` (assigning the property takes precedence).
+On platforms without a back key it only holds the value.
+
+With Android touch input, a two-finger tap is also delivered as ESC (same as iOS).
+
+---
+
 ### terminate
 
 Method
@@ -1865,6 +1887,12 @@ Shows the about dialog (1.1.0 and later)
 
 Shows the about dialog.
 
+Opens the version, copyright, and environment information in a window of its own.
+The WINVER build does not return until it is closed. The SDL build returns immediately
+(the game does not stop; if the window is already open, it is just brought to the front).
+In environments where two windows cannot be shown (such as Steam Deck game mode (gamescope)), nothing is shown and only a log line is written.
+The same content can be obtained as a string with [System.getAboutString](#getaboutstring).
+
 ---
 
 ### dumpHeap
@@ -2189,7 +2217,7 @@ Sets drawing statistics logging
 
 In builds with `KRKRZ_DRAW_STATS=ON`, while MemoryOverlay is shown, toggles a mode that writes
 `DrawThreadPool` usage statistics to the log every 500 ms.
-Use it on target hardware (game consoles, etc.) when the real-time display scrolls too fast to read.
+Use it on actual hardware when the real-time display scrolls too fast to read.
 Calling it in OFF builds or while MemoryOverlay is hidden does no harm,
 but nothing is logged.
 

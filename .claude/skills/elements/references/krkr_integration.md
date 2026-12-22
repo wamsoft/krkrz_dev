@@ -136,7 +136,7 @@ navigator)。こちらは**吉里吉里Z のゲーム (KAG/kag 機構) に実際
   保つ**だけで足りる。elements 側にファイル名検索を足す対応は不要 (2026-08-08 結論)。
   ただし `showFile` 自体は autopath に乗らない (§2) ので呼び出しはパス付きで。
 - engine のファイル I/O は監査済みで健全: `ELEMENTS_FILE_IO_SUPPORT=OFF` +
-  `TVG_FILE_IO=OFF` 強制 + `StoragesResourceLoader` 経由 (画像/フォント/JSON すべて)。
+  `ELEMENTS_FILE_IO_SUPPORT=OFF` + `StoragesResourceLoader` 経由 (画像/フォント/JSON すべて)。
   独自の I/O インタフェースを足す必要はない。
 
 ## 7. 画面遷移とエフェクト

@@ -12,10 +12,9 @@ TJS 式を評価することができます。
 出力するデバッグメッセージが流れます。表示レベルは
 [コマンドラインオプション](CommandLine.md) の `-loglevel=` で調整可能です。
 
-Win32 ビルドは windowed subsystem として作られているため、
+Windows 版は WINVER / SDL とも GUI アプリケーションとして作られていて、
 `cmd.exe` / PowerShell 等から起動すると親プロセスのコンソールが
-そのまま使われます。SDL ビルドは console subsystem なので
-端末上で常にメッセージが見えます。
+そのまま使われます。
 
 ![](../_assets/Console.png)
 
@@ -34,7 +33,7 @@ krkrz64 -repl data/      # Win32 版
 明示的に無効化したい場合は `-repl=no` / `-repl=off` / `-repl=false` /
 `-repl=0` を指定します。
 
-Win32 ( windowed subsystem ) 版は REPL 起動時に `AttachConsole` で親プロセス
+Windows 版は REPL 起動時に `AttachConsole` で親プロセス
 のコンソールを取得し、無ければ `AllocConsole` で新規確保します。
 
 #### 新規コンソールを強制する ( `-repl=new` )

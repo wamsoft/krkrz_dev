@@ -29,7 +29,7 @@
   "exp_body": [
     "The shape of this API is not settled yet. **It may change or be removed",
     "without notice** (the major version is not bumped even for incompatible changes).",
-    "See [versioning](https://github.com/wamsoft/krkrz_develop/blob/master/doc/Versioning.md)",
+    "See [versioning](https://github.com/wamsoft/krkrz/blob/master/doc/Versioning.md)",
     "for how versions are bumped."
   ],
   "untranslated": "*(Not yet translated)*"

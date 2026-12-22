@@ -1,5 +1,5 @@
 ---
-source_hash: 3046dd456bfe
+source_hash: 597b40f21a40
 ---
 
 # Telling Kirikiri 2 and Kirikiri Z Apart
@@ -10,5 +10,4 @@ Scripts stored as text have no such problem.
 
 ## Dynamic detection
 The System.versionInformation property reads "吉里吉里[きりきり] 2 実行コア…" in Kirikiri 2 but "吉里吉里[きりきり] Z 実行コア…" in Kirikiri Z, so you can tell them apart.  
-Also note the version string change: System.versionString returns 1.0.0.001.  
-The version number was reset with Kirikiri Z, so be careful if your code expects something like 2.X.X.XXX.
+System.versionString returns the engine version (e.g. 2.7.0.0). Its range overlaps with Kirikiri 2, so do not use it to tell them apart.

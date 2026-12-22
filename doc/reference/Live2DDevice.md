@@ -22,7 +22,7 @@
 
 | 引数 | 既定値 | 説明 |
 | --- | --- | --- |
-| `oglbase` | `&nbsp;` | GetProcAddress を保持してるオブジェクト<br>以下のいずれかを指定できる:<br>- krkrgles プラグインが提供する OpenGL コンテキストオブジェクト<br>- 新しい吉里吉里Z の OGLDrawDevice (本体組み込みの OpenGL 描画デバイス)<br>現在の OGLコンテキストに対して初期化されます |
+| `oglbase` | `&nbsp;` | GLGetProcAddress を保持してるオブジェクト<br>以下のいずれかを指定できる:<br>- krkrgles プラグインが提供する OpenGL コンテキストオブジェクト<br>- Window (本体組み込みの OpenGL 描画 = OGLDrawDevice を使う構成の場合)<br>現在の OGLコンテキストに対して初期化されます |
 
 ---
 

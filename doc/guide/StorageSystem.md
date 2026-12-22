@@ -62,12 +62,10 @@
 
 ## データ保存場所
 
-データ保存場所は
-
-の -datapath オプションで指定されたフォルダです。[System.dataPath](../reference/System.md#datapath) プロパティで取得することができます。
+データ保存場所は、[コマンドラインオプション](CommandLine.md)の -datapath オプションで指定されたフォルダです。[System.dataPath](../reference/System.md#datapath) プロパティで取得することができます。
 
 吉里吉里が出力する各種ログやユーザごとの設定ファイルはここに出力されます。
 
--datapath を指定しない場合、Windows では実行ファイルの隣の `savedata`、**Linux 版では `~/.local/share/<orgname>/<appname>/`** になります ( 2026-10 から )。詳しくは [コマンドラインオプション](CommandLine.md) の -datapath を参照してください。
+-datapath を指定しない場合、Windows では実行ファイルの隣の `savedata`、**Linux 版では `~/.local/share/<orgname>/<appname>/`**、macOS 版では `~/Library/Application Support/<orgname>/<appname>/` になります。詳しくは [コマンドラインオプション](CommandLine.md) の -datapath を参照してください。
 
 また、ユーザがゲームやツールなどを作る場合は、データはここに保存することが推奨されます。

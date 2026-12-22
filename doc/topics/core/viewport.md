@@ -6,7 +6,7 @@
 
 内部構造の詳細は src/core 側のガイドを参照:
 
-- [doc/Viewport.md](https://github.com/wamsoft/krkrz_develop/blob/master/doc/Viewport.md)
+- [doc/Viewport.md](https://github.com/wamsoft/krkrz/blob/master/doc/Viewport.md)
 
 !!! note "対応ビルド / 対応 DrawDevice"
     配置の指定 ( fit / zoom / align / offset ) は **Windows ネイティブ ( WINVER )

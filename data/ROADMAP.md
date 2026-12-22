@@ -6,8 +6,8 @@
 - 進め方: **1 イテレーション = 1〜2 デモ** (実装 → 実機確認 → doc 反映 → commit)。
   バックログは「候補」であり、最初に全部作らない。よさそうなものから順次着手し、
   完了したらこのファイルのチェックを更新する。
-- UI 操作系は全体的に **Elements (Dialog クラス)** を利用する (SDL ビルド前提)。
-  Elements が無い環境 (WINVER 等) ではパネル無しでも最低限動くようにする。
+- UI 操作系は全体的に **Elements (ElementsDialog クラス)** を利用する (SDL3 / WINVER の両方で使える)。
+  Elements を外したビルドではパネル無しでも最低限動くようにする。
 - **WIN 専用機能系 (menu / win32dialog / windowEx / layerExDraw / win32ole 等) は後回し**。
 
 ## 全体アーキテクチャ (3 層 + 束ね機構)
@@ -101,11 +101,11 @@ readme.txt 推奨、資材自己完結、canLink ガード) に加えて:
       差し替え済み (2026-09-01)。ブラウザ (Edge) 実機でハブ → 縦組みシーンの
       表示まで確認済み。
 - [x] **elements_bench (Elements 負荷計測) 追加** (2026-08-12)。
-      `Dialog.renderStats` (描画パイプラインの区間計測: update/raster/
+      `ElementsDialog.renderStats` (描画パイプラインの区間計測: update/raster/
       acquire/upload/present の累積時間+回数) を新設し、更新パターン別
       シナリオ (静的/キャレット点滅/毎フレーム setVar/アニメ小/広域/複合) と
       renderCache A/B トグル付きのベンチ画面を core デモに追加
-      (`src/core/data/elements_bench/`)。NX 実測・部分再描画の before/after
+      (`src/core/data/elements_bench/`)。家庭用機での実測・部分再描画の before/after
       確認用。実測で Windows SDL は再ラスタ時の upload (テクスチャ転送) が
       サイズ非依存 ~10ms 級で支配的と判明 (ElementsDialog.md に記録)。
 - [x] doc/ にデモ一覧ページ新設 (2026-08-16)。`doc/demos.md` = ブラウザ実行 (wasm)
@@ -122,7 +122,7 @@ renderer も作り、描画は host 借用方式で全 DrawDevice に配線し�
 WINVER 版 (`WinElementsModalRunner`) がある。以下は当時の計画の記録。
 
 デモ本体とは独立の基盤タスク。WINVER はフェードアウト予定だが当面使い続ける
-ため、Elements (Dialog クラス) を WINVER でも利用可能にする。作業は
+ため、Elements (ElementsDialog クラス) を WINVER でも利用可能にする。作業は
 「WINVER 対応」ではなく **SDL 依存の剥がし**として行う — LIB ビルド等の
 非 SDL プラットフォーム全般に効く投資と位置づける。
 
@@ -192,7 +192,7 @@ iTVPDialogRenderer / OGLDialogRenderer は既に中立):
       可視化、VK_PAD* のイベント + getKeyState マトリクス、rumblePad (弱/強/両方
       + 時間)、padEnabled、setPadOverlay、onJoypadChange。資材不要 (実パッドは要)。
       ※ Elements パネル表示中は VK_PAD* がパネルに消費されるため、
-        Dialog.registerHotKey で全ボタンを確保してバイパスさせている
+        ElementsDialog.registerHotKey で全ボタンを確保してバイパスさせている
         (パネルのチェックで ON/OFF を切り替えて挙動差を確認できる)
 - [x] layer_tree — レイヤツリー / ヒットテスト / フォーカス (2026-08-16)。
       htMask + hitThreshold の 3 帯、htProvince (領域画像をコード生成した円)、
@@ -215,7 +215,6 @@ iTVPDialogRenderer / OGLDialogRenderer は既に中立):
       texUploadUsePBO の A/B、getSystemAllocatorInfo、doCompact /
       clearGraphicCache / resetMemoryPeak / setMemoryOverlay。資材不要。
       ※ 実測: 全面塗り = 転送率 92.8% に対し、動いた矩形だけ update なら 3.2%
-      ※ WINVER は本画面を毎フレーム全画面転送する実装 (TODO.md に記録)
 - [ ] sound — WaveSoundBuffer: 再生・ループ・ラベル・fade・pan、PhaseVocoder
       (現デモから移設)、SoundBuffer、**ゲインコントロール** (setGainQueryCallback で
       曲別 dB / CLI 全体ゲイン -opus_gain・-ogg_gain / ReplayGain -*_rg の効果を実聴。
@@ -226,12 +225,10 @@ iTVPDialogRenderer / OGLDialogRenderer は既に中立):
 - [ ] video — VideoOverlay: layer / overlay モード、シーク、ループ
 - [x] softkey_ime — 文字入力 / 仮想キーボード / IME (2026-08-16)。onKeyPress で
       文字を受ける自前入力欄、Layer.imeMode + setAttentionPoint、内蔵仮想
-      キーボード (Dialog.virtualKeyboard の auto/always/never と
+      キーボード (ElementsDialog.virtualKeyboard の auto/always/never と
       hasPhysicalKeyboard)、System.inputString、Clipboard。資材不要。
       ※ 作成中に SDL のクリップボードが空実装だったのを SDL3 API で実装
       ※ demolib に onKeyPress フックを追加
-      ※ doc の ElementsDialog.md が ElementsDialog.virtualKeyboard と誤記
-        (正しくは Dialog.virtualKeyboard) → 修正
 - [x] a11y — 読み上げ (スクリーンリーダー対応) (2026-10-05)。Layer に描いた
       選択肢を ElementsDialog.setGameA11y で載せて onGameA11yAction で受ける、
       フォーカス連鎖の Layer を a11yLayers で自動で載せる (hint の名前 /
@@ -240,7 +237,7 @@ iTVPDialogRenderer / OGLDialogRenderer は既に中立):
       画面 JSON の "a11y" キー。読み上げログ (REPL 起動時) を画面に出す。資材不要。
       ※ 作成中に elements 側 1 件を修正: 画面 JSON の "a11y": {hidden} が
         bool しか受けず、TJS の辞書から渡すと (true が 1 になる) 効かなかった
-      ※ Web 版は読み上げの口が無い (AccessKit はデスクトップのみ)
+      ※ Web 版は読み上げの口が無い (AccessKit に Web 版が無い)
 - [ ] storage — Storages / autoPath / アーカイブ / BinaryStream / セーブデータ
       (Web では IDBFS 永続化の確認を兼ねる)
 - [x] webui — ブラウザ UI (WebServer) (2026-08-16)。内蔵 HTTP + SSE サーバで

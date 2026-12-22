@@ -1,0 +1,7 @@
+# bun / PocketJS のビルド生成物
+sample/node_modules/
+sample/*/dist/
+sample/*/.pocket/
+# 動作確認用にコピーしたもの (ビルド生成物)
+testdata/*.dll
+testdata/*.pkb

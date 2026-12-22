@@ -1,5 +1,5 @@
 ---
-source_hash: ab53ad84abf3
+source_hash: 1d3d7ea4314d
 ---
 
 # Graphic System
@@ -20,6 +20,7 @@ The engine has the following built-in draw devices. The default at startup depen
 | [SDLOGLDrawDevice](../reference/SDLOGLDrawDevice.md) | Direct OpenGL ES drawing | Default for the SDL3 build (when built with OpenGL) |
 | [SDLDrawDevice](../reference/SDLDrawDevice.md) | Standard drawing with SDL_Renderer | SDL3 build. Default when built without OpenGL |
 | [OGLDrawDevice](../reference/OGLDrawDevice.md) | Full-featured version with OpenGL ES plus GL classes such as [Canvas](../reference/Canvas.md) | Available in both builds |
+| [GPUDrawDevice](../reference/GPUDrawDevice.md) | Drawing with SDL_GPU (Canvas and related classes are also available) | Default on SDL3 builds with `KRKRZ_CANVAS_GPU=ON` |
 | [NullDrawDevice](../reference/NullDrawDevice.md) | Does not draw anything | For testing |
 
 The OpenGL devices require an environment where OpenGL ES is available. Also, if the SDL3 build is started with `-drawdevice=sdl`, you cannot switch to an OpenGL device at run time.
@@ -47,7 +48,7 @@ In a standard Kirikiri setup, the following formats can be loaded into a layer w
   
   The main and mask images may be in different formats.
 
-You can also add loadable image formats with Susie plug-ins. A Susie plug-in can be loaded with the [Plugins.link](../reference/Plugins.md#link) method.
+On the Windows-native (WINVER) build, you can also add loadable image formats with Susie plug-ins. A Susie plug-in can be loaded with the [Plugins.link](../reference/Plugins.md#link) method.
 
 When a Susie plug-in hands over a 32bpp bitmap, it is treated as a bitmap with an alpha channel.
 

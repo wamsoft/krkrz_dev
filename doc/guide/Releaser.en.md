@@ -1,5 +1,5 @@
 ---
-source_hash: fd233c30d20b
+source_hash: 6895b5230230
 ---
 
 # Releaser
@@ -34,7 +34,7 @@ Relative paths in the settings file are resolved against the folder containing t
  "exe": "krkrz64.exe",
  "output": "release/game.exe",
  "setOptions": true,
- "options": "; 起動オプション\ndebugwin=no\n",
+ "options": "; 起動オプション\ncontfreq=60\n",
  "icon": "game.ico",
  "version": {
   "FileDescription": "ゲームの名前",
@@ -69,7 +69,7 @@ Relative paths in the settings file are resolved against the folder containing t
   List only the security settings you want to change.
   
   - `forcedataxp3`: when set to 1, the project is loaded only from xp3 archives (data.xp3, data.exe, or one bound to the executable), and the data folder and the like are no longer used
-  - `acceptfilenameargument`: when set to 0, command-line arguments are not treated as the project folder
+  - `acceptfilenameargument`: with 0 (default), a command-line argument is treated as the project folder. With 1 / 2 it is not, and is passed to the script as a file argument ([Command-Line Options](CommandLine.md))
   - `disablemsgmap` and `disableapplock` (plus `disabled3d9` for the WINVER build) can also be changed
 - **dataMode / data**  
   How the project is handled. In `data`, specify an xp3 file or the project folder (for a folder, the Releaser creates the xp3).
@@ -90,6 +90,7 @@ Relative paths in the settings file are resolved against the folder containing t
 Launching `krkrrelease` opens the release settings screen (if you pass a settings file as an argument, it opens with that file loaded).
 
 - «開く…» (Open...) / «保存» (Save) read and write the settings file
+- You can also drag and drop the settings file (.json), the base exe, or an icon (.ico) onto the window
 - When you choose «元にする exe» (Base exe) (or press «調べる» (Inspect)), the screen shows the kind of executable (WINVER build / SDL build), its current security settings, and its embedded options, and lists that executable's items in the security settings section
 - Fill in each field and press «作成する» (Create) to make the release. The steps performed and the list of created files are shown
 
