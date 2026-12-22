@@ -1,5 +1,5 @@
 ---
-source_hash: 2f0c94232724
+source_hash: ea8ab1ece292
 ---
 
 # Logging
@@ -9,7 +9,7 @@ The output level and format can be controlled in several ways.
 
 For the detailed specification and design, see the guide in src/core:
 
-- [doc/Logging.md](https://github.com/wamsoft/krkrz_develop/blob/master/doc/Logging.md)
+- [doc/Logging.md](https://github.com/wamsoft/krkrz/blob/master/doc/Logging.md)
 
 ---
 
@@ -21,7 +21,7 @@ Kirikiri Z has the following five log levels (higher in the list means more impo
 - `warning` — warnings ( `TVPAddImportantLog` )
 - `info` — normal log ( `TVPAddLog` )
 - `debug` — debug information
-- `off` — suppress everything
+- `verbose` — even finer detail ( not included in default builds )
 
 The build-time defaults are:
 
@@ -33,7 +33,7 @@ The build-time defaults are:
 
 To override it at run time, use the command-line option
 [`-loglevel=<level>`](../../guide/CommandLine.md).
-This is handy for temporarily collecting a detailed log from a distributed binary.
+This is handy for temporarily collecting a detailed log from a distributed binary other than `MASTER`.
 
 ```
 krkrz64 -loglevel=debug data/

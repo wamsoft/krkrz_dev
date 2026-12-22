@@ -1,11 +1,11 @@
 ---
-source_hash: e90d7c39929d
+source_hash: a150f958aa76
 ---
 
 # Playing a Movie
 
 A Kirikiri Z TJS2 sample script.
-It plays a movie in mixer (VMR9) mode.
+It plays a movie in overlay mode.
 This is the standard way to play a movie in front of everything else.
 
 
@@ -15,7 +15,7 @@ class MainWindow extends Window {
 	function MainWindow( width, height ) {
 		super.Window();
 		video = new VideoOverlay(this);
-		video.mode = vomMixer;
+		video.mode = vomOverlay;
 		video.open("test.mpg");
 		setInnerSize( video.originalWidth, video.originalHeight );
 		video.play();

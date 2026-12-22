@@ -1,5 +1,5 @@
 ---
-source_hash: bb70fa85cceb
+source_hash: d523913cbdaa
 ---
 
 # Overview of the Elements UI System
@@ -28,7 +28,7 @@ for the API, see the [ElementsDialog class reference](../../reference/ElementsDi
 │    ※ 吉里吉里に依存しない。単体アプリからも同じ JSON が動く      │
 ├─────────────────────────────────────────────────────────────┤
 │ ① elements ( cycfi/elements の派生 )                          │
-│    ウィジェットの土台、レイアウト計算、フォーカス、ThorVG 描画    │
+│    ウィジェットの土台、レイアウト計算、フォーカス、描画           │
 └─────────────────────────────────────────────────────────────┘
 ```
 
@@ -40,7 +40,7 @@ for the API, see the [ElementsDialog class reference](../../reference/ElementsDi
 - **② elements_modal** (`external/elements/external/elements_modal`) — the screen JSON specification and
   construction, the variable store, named actions, screen transitions, and `overlay_session` (an interface that
   only receives a target buffer and input). It does not depend on Kirikiri; the same JSON also runs in a standalone app.
-- **① elements** (derived from cycfi/elements) — widget foundations, layout computation, focus, ThorVG rendering.
+- **① elements** (derived from cycfi/elements) — widget foundations, layout computation, focus, rendering.
 
 **Layers ① and ② work independently of Kirikiri Z.** A screen JSON can be displayed and operated the same way in a
 standalone host application; layer ③'s job is to place it over the game screen and connect it to the game's input and resources.
@@ -62,10 +62,20 @@ When in doubt, ask: "**Is this feature meaningful even without Kirikiri Z?**" If
 
 ## Data flow
 
-**Rendering**: At the end of each game frame, `DrawDevice::Show()` calls `PaintOverlay`;
-② draws into a pixel buffer, and ③ uploads it to a texture for each DrawDevice (SDL / OpenGL /
-D3D11) and displays it over the game screen. Frames that need no redraw present the previous texture
-as-is, and only changed rectangles are redrawn.
+**Rendering**: At the end of each game frame, `DrawDevice::Show()` calls `PaintOverlay` and ① draws
+the widgets. Shapes and images use elements' CPU rasterizer and text uses glyph images from glyphware
+supplied by ③. Depending on the DrawDevice, the result reaches the screen in one of
+two ways:
+
+- **Drawn on the GPU** (default on the GPU mode and the OpenGL ES DrawDevices): ③ receives ①'s drawing
+  commands and draws them as 2D meshes on the GPU into a texture per dialog. Only shapes that cannot be
+  drawn that way are rendered on the CPU and pasted as images
+- **Drawn on the CPU** (D3D11 / SDL_Renderer DrawDevices, or `-elementsgpu=no`): ② draws into a pixel
+  buffer and ③ uploads it to a texture for each DrawDevice
+
+Either way, frames that need no redraw present the previous texture as-is, and only changed rectangles are
+redrawn. The SSOT for the mechanism is
+[ElementsVectorRendering.md](https://github.com/wamsoft/krkrz/blob/master/doc/ElementsVectorRendering.md).
 
 **Input**: ③ intercepts the window's mouse / key / pad input and passes it to the visible dialog.
 Only input that ② did not handle flows on to the game (layers) (when non-modal).
@@ -110,11 +120,12 @@ and atlas replacement is [setAtlasImage](../../reference/ElementsDialog.md#setat
 |---|---|---|
 | [Dialog (guide)](../../guide/ElementsDialog.md) | ③④ | How to use display modes, flows, lists, variables and input bindings |
 | [ElementsDialog class reference](../../reference/ElementsDialog.md) | ③ | All members of the TJS API |
-| [ElementsDialog.md](https://github.com/wamsoft/krkrz_develop/blob/master/doc/ElementsDialog.md) | ③ | **SSOT for the engine-side implementation**. DrawDevice connection, input routing, multiple instances, partial redraw, measurement |
+| [ElementsDialog.md](https://github.com/wamsoft/krkrz/blob/master/doc/ElementsDialog.md) | ③ | **SSOT for the engine-side implementation**. DrawDevice connection, input routing, multiple instances, partial redraw, measurement |
+| [ElementsVectorRendering.md](https://github.com/wamsoft/krkrz/blob/master/doc/ElementsVectorRendering.md) | ①③ | **SSOT for rendering**. How dialogs are drawn on the CPU / GPU, the path per DrawDevice, and the verification status |
 | [elements_modal README](https://github.com/wamsoft/elements/blob/develop/external/elements_modal/README.md) | ② | **SSOT for the screen JSON specification**. Widget list, variable binding, themes, atlases, transitions, effects |
 | [elements repository](https://github.com/wamsoft/elements) | ① | The library itself (derived from cycfi/elements) |
 | [Gamepad input](gamepad.md) | ③ | Pad-to-key conversion (dialog pad navigation is built on top of this) |
-| [Virtual cursor position](https://github.com/wamsoft/krkrz_develop/blob/master/doc/VirtualCursor.md) | ③ | The basis for hover detection and cursor queries. Key / pad navigation does not move the real OS cursor |
+| [Virtual cursor position](https://github.com/wamsoft/krkrz/blob/master/doc/VirtualCursor.md) | ③ | The basis for hover detection and cursor queries. Key / pad navigation does not move the real OS cursor |
 
 ## Terminology
 

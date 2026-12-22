@@ -8,12 +8,13 @@
 
 ## 音声
 * WAVE
-* Ogg vorbis(wuvorbis.dll)
-* opus(kropus.dll)
+* Ogg Vorbis (本体内蔵)
+* Opus (本体内蔵)
 
 ## 動画
-* MPEG I
-* WMV
-* H.264(Windows7以降)
-* Theora
+* WebM (VP8 / VP9)
+* MPEG-1
+* MP4 / WMV (Windows ネイティブ (WINVER) 版のみ)
+
+詳細は[対応ファイル形式](../../specification/fileformat.md)を参照。
 

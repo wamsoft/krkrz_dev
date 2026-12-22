@@ -3,7 +3,7 @@
 !!! warning "Experimental (not covered by stability guarantees)"
     The shape of this API is not settled yet. **It may change or be removed
     without notice** (the major version is not bumped even for incompatible changes).
-    See [versioning](https://github.com/wamsoft/krkrz_develop/blob/master/doc/Versioning.md)
+    See [versioning](https://github.com/wamsoft/krkrz/blob/master/doc/Versioning.md)
     for how versions are bumped.
 
     Elements ベースの UI 機構はまだ形が固まっていません。2026-09-04 にはクラス名自体を `Dialog` から改名しました ( 互換エイリアス無し )。
@@ -434,18 +434,21 @@ Property \ Access: `r/w`
 Focus ring display
 
 Controls display of the generic ring ( blue rounded rectangle ) Elements draws around the focused element
-( it acts like a static property for the whole class ). The default is true.
+( it acts like a static property for the whole class ). The default is false ( screens are expected to draw focus themselves ).
 
 ```tjs
-global.ElementsDialog.focusRing = false;    // アプリ全体で消す
+global.ElementsDialog.focusRing = true;     // アプリ全体で出す
 ```
 
-The rings on button / slider / dial / thumbwheel all disappear together. Turn it off for image UIs that have
+The rings on button / slider / dial / thumbwheel all appear together. Use it on screens built from plain widgets
+to show where the focus is. Leave it at the default false for image UIs that have
 per-state artwork ( normal / over / pressed / disabled ) as assets, where the generic ring overlaps the
 artwork and gets in the way. **Focus itself remains active**, so
 key/pad navigation and switching to the hilite frame keep working as before.
 
-This is an application-wide setting, not per screen ( a global theme flag ).
+This is an application-wide setting, not per screen ( a global theme flag ). A screen that changes it
+temporarily reads it on entry and writes it back on exit ( reading returns the effective value even
+before the first screen is shown ).
 
 When accessing it from inside a class, write `global.ElementsDialog.focusRing`. Inside a method of a class
 that inherits ElementsDialog, a bare `ElementsDialog` refers to the parent class, and assigning to the static property
@@ -1049,14 +1052,14 @@ Method
 
 **Return value**
 
-The family name actually registered ( the ThorVG embedded name takes precedence ).
+The family name actually registered ( the embedded name takes precedence ).
 
 **Description**
 
 Registers a font for Elements
 
 Registers a font used by Elements dialogs through krkrz Storages.
-Returns the embedded family name ThorVG read from the file ( an empty string if it
+Returns the embedded family name glyphware read from the file ( an empty string if it
 could not be read ). Scripts can use this return value
 to incorporate the font into a theme or for logging.
 
@@ -1627,6 +1630,11 @@ Sets the base directory for pad_icon
 Sets the base directory for pad_icon ( Kenney input prompts ). dir is a unified storage
 path ( may be inside an XP3 ). It expects xbox/ps/switch/keyboard directories, each with vector/*.svg,
 under it. If left unset, pad_icon shows a gray placeholder.
+
+The engine itself cannot draw SVG. SVG icons are drawn only while a plugin that can draw SVG
+( such as layerExVector ) is loaded. Without one, a pad_icon in screen JSON that omits `use_font`
+is shown with the font version ( the Kenney font in each directory ). A pad_icon that asks for the
+SVG version explicitly ( `"use_font": false` ) shows the placeholder.
 
 ---
 

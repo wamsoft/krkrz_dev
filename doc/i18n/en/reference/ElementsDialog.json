@@ -282,11 +282,11 @@
       }
     },
     "ElementsDialog.registerFont": {
-      "hash": "0c709574bfbe",
+      "hash": "a716be3e0e29",
       "ja": {
         "summary": "Elements 用フォントの登録",
-        "description": "Elements ダイアログで使用するフォントを krkrz Storages 経由で登録\nします。ThorVG がファイルから読み取った embedded family 名 ( 取れな\nかった場合は空文字 ) を戻り値として返します。スクリプトはこの戻り値\nを見て theme への組込みやログ表示に利用できます。\n\nweight / slant / stretch は font_constants の整数値です ( 詳細は\n`StoragesResourceLoader.h` を参照 )。",
-        "returns": "実際に登録された family 名 ( ThorVG embedded 優先 )。",
+        "description": "Elements ダイアログで使用するフォントを krkrz Storages 経由で登録\nします。glyphware がファイルから読み取った embedded family 名 ( 取れな\nかった場合は空文字 ) を戻り値として返します。スクリプトはこの戻り値\nを見て theme への組込みやログ表示に利用できます。\n\nweight / slant / stretch は font_constants の整数値です ( 詳細は\n`StoragesResourceLoader.h` を参照 )。",
+        "returns": "実際に登録された family 名 ( embedded 優先 )。",
         "params": {
           "family": "登録時に使うファミリ名を指定します。",
           "path": "フォントファイル ( .ttf / .otf ) の Storages パスを指定します。",
@@ -297,8 +297,8 @@
       },
       "tr": {
         "summary": "Registers a font for Elements",
-        "description": "Registers a font used by Elements dialogs through krkrz Storages.\nReturns the embedded family name ThorVG read from the file ( an empty string if it\ncould not be read ). Scripts can use this return value\nto incorporate the font into a theme or for logging.\n\nweight / slant / stretch are integer values from font_constants ( see\n`StoragesResourceLoader.h` for details ).",
-        "returns": "The family name actually registered ( the ThorVG embedded name takes precedence ).",
+        "description": "Registers a font used by Elements dialogs through krkrz Storages.\nReturns the embedded family name glyphware read from the file ( an empty string if it\ncould not be read ). Scripts can use this return value\nto incorporate the font into a theme or for logging.\n\nweight / slant / stretch are integer values from font_constants ( see\n`StoragesResourceLoader.h` for details ).",
+        "returns": "The family name actually registered ( the embedded name takes precedence ).",
         "params": {
           "family": "Family name to register under.",
           "path": "Storages path of the font file ( .ttf / .otf ).",
@@ -854,17 +854,17 @@
       }
     },
     "ElementsDialog.setPadIconBase": {
-      "hash": "f7cf2de20be8",
+      "hash": "b2ed89ba7529",
       "ja": {
         "summary": "pad_icon のベースディレクトリを設定する",
-        "description": "pad_icon ( Kenney input prompts ) のベースディレクトリを設定します。dir は統一ストレージ\nパス ( XP3 内でも可 )。配下に xbox/ps/switch/keyboard の各ディレクトリ + vector/*.svg がある\n構成を想定します。未設定のままだと pad_icon は灰色プレースホルダになります。",
+        "description": "pad_icon ( Kenney input prompts ) のベースディレクトリを設定します。dir は統一ストレージ\nパス ( XP3 内でも可 )。配下に xbox/ps/switch/keyboard の各ディレクトリ + vector/*.svg がある\n構成を想定します。未設定のままだと pad_icon は灰色プレースホルダになります。\n\n本体は SVG を描く部品を持ちません。SVG のアイコンは、SVG を描けるプラグイン\n( layerExVector など ) が読み込まれているときだけ描かれます。プラグインが無いときは、\n画面 JSON の pad_icon は `use_font` を省略するとフォント版 ( 各ディレクトリの Kenney の\nフォント ) で出ます。SVG 版を明示 ( `\"use_font\": false` ) した pad_icon はプレース\nホルダになります。",
         "params": {
           "dir": "pad_icon 素材のベースディレクトリ ( 統一ストレージパス )。"
         }
       },
       "tr": {
         "summary": "Sets the base directory for pad_icon",
-        "description": "Sets the base directory for pad_icon ( Kenney input prompts ). dir is a unified storage\npath ( may be inside an XP3 ). It expects xbox/ps/switch/keyboard directories, each with vector/*.svg,\nunder it. If left unset, pad_icon shows a gray placeholder.",
+        "description": "Sets the base directory for pad_icon ( Kenney input prompts ). dir is a unified storage\npath ( may be inside an XP3 ). It expects xbox/ps/switch/keyboard directories, each with vector/*.svg,\nunder it. If left unset, pad_icon shows a gray placeholder.\n\nThe engine itself cannot draw SVG. SVG icons are drawn only while a plugin that can draw SVG\n( such as layerExVector ) is loaded. Without one, a pad_icon in screen JSON that omits `use_font`\nis shown with the font version ( the Kenney font in each directory ). A pad_icon that asks for the\nSVG version explicitly ( `\"use_font\": false` ) shows the placeholder.",
         "params": {
           "dir": "Base directory of the pad_icon assets ( unified storage path )."
         }
@@ -968,14 +968,14 @@
       }
     },
     "ElementsDialog.focusRing": {
-      "hash": "a5e2ce7c6372",
+      "hash": "4872db6701f9",
       "ja": {
         "summary": "フォーカス枠の表示",
-        "description": "フォーカス中の要素に Elements が描く汎用の枠 ( 青い角丸 ) の表示です\n( クラス全体に効く static 相当 )。既定は true。\n\n```tjs\nglobal.ElementsDialog.focusRing = false;    // アプリ全体で消す\n```\n\nbutton / slider / dial / thumbwheel の枠がまとめて消えます。状態別の絵\n( 通常 / オーバー / 押し下げ / 無効 ) を素材として持つ画像 UI では、汎用の枠が\n絵に重なって邪魔になるので切ります。**フォーカス自体は生きている**ので、\nキー/パッドのナビゲーションと hilite フレームへの切替は従来どおり動きます。\n\n画面単位ではなくアプリ全体の設定です ( グローバルテーマのフラグ )。\n\nクラス内から触るときは `global.ElementsDialog.focusRing` と書きます。ElementsDialog を継承した\nクラスのメソッド内で素の `ElementsDialog` と書くと親クラス参照になり、static プロパティへの\n代入が「メンバが見つかりません」になります。"
+        "description": "フォーカス中の要素に Elements が描く汎用の枠 ( 青い角丸 ) の表示です\n( クラス全体に効く static 相当 )。既定は false ( 画面側が自前でフォーカスを描く前提 )。\n\n```tjs\nglobal.ElementsDialog.focusRing = true;     // アプリ全体で出す\n```\n\nbutton / slider / dial / thumbwheel の枠がまとめて付きます。部品をそのまま並べた\n画面で、どこにフォーカスがあるかを見せたいときに使います。状態別の絵\n( 通常 / オーバー / 押し下げ / 無効 ) を素材として持つ画像 UI では、汎用の枠が\n絵に重なって邪魔になるので既定の false のままにします。**フォーカス自体は生きている**ので、\nキー/パッドのナビゲーションと hilite フレームへの切替は従来どおり動きます。\n\n画面単位ではなくアプリ全体の設定です ( グローバルテーマのフラグ )。一時的に変える\n画面は、入るときに読んで出るときに書き戻します ( 読み出しは最初の画面を出す前でも\n実際に効く値を返します )。\n\nクラス内から触るときは `global.ElementsDialog.focusRing` と書きます。ElementsDialog を継承した\nクラスのメソッド内で素の `ElementsDialog` と書くと親クラス参照になり、static プロパティへの\n代入が「メンバが見つかりません」になります。"
       },
       "tr": {
         "summary": "Focus ring display",
-        "description": "Controls display of the generic ring ( blue rounded rectangle ) Elements draws around the focused element\n( it acts like a static property for the whole class ). The default is true.\n\n```tjs\nglobal.ElementsDialog.focusRing = false;    // アプリ全体で消す\n```\n\nThe rings on button / slider / dial / thumbwheel all disappear together. Turn it off for image UIs that have\nper-state artwork ( normal / over / pressed / disabled ) as assets, where the generic ring overlaps the\nartwork and gets in the way. **Focus itself remains active**, so\nkey/pad navigation and switching to the hilite frame keep working as before.\n\nThis is an application-wide setting, not per screen ( a global theme flag ).\n\nWhen accessing it from inside a class, write `global.ElementsDialog.focusRing`. Inside a method of a class\nthat inherits ElementsDialog, a bare `ElementsDialog` refers to the parent class, and assigning to the static property\nfails with \"member not found\"."
+        "description": "Controls display of the generic ring ( blue rounded rectangle ) Elements draws around the focused element\n( it acts like a static property for the whole class ). The default is false ( screens are expected to draw focus themselves ).\n\n```tjs\nglobal.ElementsDialog.focusRing = true;     // アプリ全体で出す\n```\n\nThe rings on button / slider / dial / thumbwheel all appear together. Use it on screens built from plain widgets\nto show where the focus is. Leave it at the default false for image UIs that have\nper-state artwork ( normal / over / pressed / disabled ) as assets, where the generic ring overlaps the\nartwork and gets in the way. **Focus itself remains active**, so\nkey/pad navigation and switching to the hilite frame keep working as before.\n\nThis is an application-wide setting, not per screen ( a global theme flag ). A screen that changes it\ntemporarily reads it on entry and writes it back on exit ( reading returns the effective value even\nbefore the first screen is shown ).\n\nWhen accessing it from inside a class, write `global.ElementsDialog.focusRing`. Inside a method of a class\nthat inherits ElementsDialog, a bare `ElementsDialog` refers to the parent class, and assigning to the static property\nfails with \"member not found\"."
       }
     },
     "ElementsDialog.baseSize": {

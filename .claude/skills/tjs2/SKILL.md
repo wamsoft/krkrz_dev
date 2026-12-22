@@ -36,7 +36,7 @@ TJS2 (TJS Just Script 2) は吉里吉里 / 吉里吉里Z (kirikiri Z) 内蔵の
 - **辞書リテラルの末尾カンマは無害** (Array と挙動が違うので注意)
 - 正規表現リテラルは `/pat/flags` (RegExp クラス)
 - 文字列リテラルは `"..."` または `'...'`
-- 整数は `0x` (16進), `0o` (8進), `0b` (2進) リテラル可。`123_456` のように `_` で桁区切りも可
+- 整数は `0x` (16進)、`0b` (2進)、先頭 `0` (8進。`0777`) が書ける。`0o` と `_` の桁区切りは**無い**
 
 ### 演算子
 
@@ -98,9 +98,9 @@ kirikiri のテキストストリーム (`tTVPTextReadStream`) 挙動 (`src/core
    - "UTF-8"     → UTF-8 として decode (失敗すれば `TJSNarrowToWideConversionError`)
    - "Shift_JIS" → SJIS として decode (失敗すれば同上)
    - それ以外    → `TVPUnsupportedEncoding` を throw
-3. **`DefaultReadEncoding` の初期値は `Shift_JIS`**。`TVPSetDefaultReadEncoding("UTF-8")` (TJS からは `Scripts.textEncoding = "UTF-8"` 相当) で切替可能
+3. **`DefaultReadEncoding` の初期値は `UTF-8`** (`KRKRZ_USE_SJIS=ON` でビルドした本体と旧版は `Shift_JIS`)。起動オプション `-readencoding=` か `Scripts.textEncoding` で切替可能
 
-**BOM 無し UTF-8 が読めるかはプロジェクトの `DefaultReadEncoding` 設定次第**。「新しい engine は BOM 必須」というのは誤りで、engine 実装は昔から同じ。プロジェクト側の設定を確認する。
+**BOM 無し UTF-8 が読めるかはプロジェクトの `DefaultReadEncoding` 設定次第**。「新しい engine は BOM 必須」というのは誤り。プロジェクト側の設定を確認する。
 
 ### ファイル書き出し (テキスト系)
 

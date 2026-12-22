@@ -3,7 +3,7 @@
 !!! warning "Experimental (not covered by stability guarantees)"
     The shape of this API is not settled yet. **It may change or be removed
     without notice** (the major version is not bumped even for incompatible changes).
-    See [versioning](https://github.com/wamsoft/krkrz_develop/blob/master/doc/Versioning.md)
+    See [versioning](https://github.com/wamsoft/krkrz/blob/master/doc/Versioning.md)
     for how versions are bumped.
 
     Elements ベースの UI 機構はまだ形が固まっていません。イベント / 変数まわりの API は ElementsDialog と揃えて変わることがあります。

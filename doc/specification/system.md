@@ -7,7 +7,7 @@
 現行の吉里吉里Z には、大きく分けて 2 つのビルド系統があります。
 
 - **WINVER** — Windows ネイティブ実装。描画は Direct3D 11、ウィンドウ/入力は Win32 API を用います。Windows 上での実行に特化した系統です。
-- **SDL(GENERIC)** — SDL3 を基盤としたクロスプラットフォーム実装で、こちらが既定の系統です。ウィンドウ/入力/表示を SDL3 に委ね、描画は OpenGL ES を基本とします。Windows / Linux / macOS / Android / Emscripten(web) を対象とします。
+- **SDL(GENERIC)** — SDL3 を基盤としたクロスプラットフォーム実装で、こちらが既定の系統です。ウィンドウ/入力/表示を SDL3 に委ね、描画は OpenGL ES を基本とします。Windows / Linux / macOS / Android / iOS / Emscripten(web) を対象とします。
 
 このほか、GENERIC 系統を静的ライブラリとしてまとめた **LIB** 形態があります。実行ファイルではなくライブラリとして他のアプリケーションへ組み込むための構成で、内部コンポーネントは SDL(GENERIC) と共通です。
 
@@ -29,12 +29,12 @@
 | 機能 | 実装 | 備考 |
 | --- | --- | --- |
 | ウィンドウ/入力/表示 | SDL3 | ウィンドウ生成・入力・タイミングなどを担います。 |
-| 描画デバイス | OpenGL ES ベース (SDLOGLDrawDevice) / SDL_Renderer ベース (SDLDrawDevice) | 既定は OpenGL ES ベースの SDLOGLDrawDevice。SDL_Renderer ベースの SDLDrawDevice も選択できます。 |
+| 描画デバイス | OpenGL ES ベース (SDLOGLDrawDevice) / SDL_Renderer ベース (SDLDrawDevice) | 既定は OpenGL ES ベースの SDLOGLDrawDevice。SDL_Renderer ベースの SDLDrawDevice も選択できます。`KRKRZ_CANVAS_GPU=ON` のビルドでは SDL_GPU ベースの GPUDrawDevice が既定です。 |
 | OpenGL ES | glad + プラットフォームの GLES/EGL | Windows 上では ANGLE へ透過的にフォールバックします。 |
 | 動画 | movie-player(webm) + pl_mpeg(MPEG-1) | Emscripten(web) ではブラウザの `<video>` を用いる WebMoviePlayer になります。 |
 | 音声 | miniaudio (no-device モード) | miniaudio はデバイス I/O 無効モードで PCM を生成し、出力デバイスは SDL3 が所有します。 |
 
-対応プラットフォームは Windows / Linux / macOS / Android / Emscripten(web) です。
+対応プラットフォームは Windows / Linux / macOS / Android / iOS / Emscripten(web) です。
 
 ## 共有コンポーネント
 

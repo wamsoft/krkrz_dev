@@ -1,5 +1,5 @@
 ---
-source_hash: 47c76d4e23d3
+source_hash: da7f5b50d980
 ---
 
 # xp3 Archive Tool
@@ -10,7 +10,7 @@ The xp3 archive tool ( `krkrxp3` ) packs the contents of a folder into an xp3 ar
 
 It succeeds the archive-creation part of the Kirikiri 2 Releaser ( krkrrel.exe ). The format is the same, and so is the default handling of each extension. It also reads Releaser profiles (.rpf) as is.
 
-Like the other [standard tools](Tools.md), it opens its GUI in a browser window when launched. It can also be used on the command line without opening the GUI (see "Using the command line" below).
+Like the other [standard tools](Tools.md), it opens its window when launched. It can also be used on the command line without opening the GUI (see "Using the command line" below).
 
 > **Note:**
 > This tool does not bind archives to executables (exe) or set an exe's options or icon (see [Releaser](Releaser.md)).
@@ -100,14 +100,14 @@ CompressIndex=1
 
 ## Using the GUI
 
-Launching `krkrxp3` shows the GUI in a browser window. If you pass a folder as an argument at launch, it opens in the 「作成」 (Create) screen; if you pass an xp3 file (or .exe), it opens in the 「中身を見る」 (View contents) screen.
+Launching `krkrxp3` opens its window. If you pass a folder as an argument at launch, it opens in the 「作成」 (Create) screen; if you pass an xp3 file (or .exe), it opens in the 「中身を見る」 (View contents) screen. Dragging and dropping them onto the window does the same.
 
 ### 「作成」 (Create) tab
 
 - **「元のフォルダ」 (Source folder)**  
   Specifies the folder to pack into the archive. You can also choose it with 「参照…」 (Browse...).
   
-  When a folder is specified, the number of files, total size, and handling (compress / store only / exclude) are listed for each extension found in the folder. You can change the handling of each extension here. If the folder has default.rpf, the screen indicates that its settings were loaded.
+  When you choose a folder, or type one and press 「調べる」 (Scan), the number of files, total size, and handling (compress / store only / exclude) are listed for each extension found in the folder. You can change the handling of each extension here. If the folder has default.rpf, the screen indicates that its settings were loaded.
 - **「出力ファイル」 (Output file)**  
   Specifies the xp3 file to write. By default it is written as "folder name.xp3" in the same location as the source folder (if the profile has an output file name, that is used).
 - **Options**  

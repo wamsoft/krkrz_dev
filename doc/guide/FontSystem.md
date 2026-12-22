@@ -8,7 +8,7 @@
 ```
   フォントファイル (.ttf/.otf/.ttc)
     │  ①exe 埋め込み (resource/)      ②data 外だし + fonts.json (宣言・遅延)
-    │  ③実行時登録 (Font.addFont 等)  ④システムフォント (Windows GDI)
+    │  ③実行時登録 (Font.addFont 等)  ④OS のフォント
     ▼
   ┌───────────────────────────────────────────────┐
   │ FontSystem (名前→ストレージ対応・遅延ロード)  │←─ fonts.json
@@ -20,9 +20,9 @@
   │  FreeType + HarfBuzz + BiDi / レジストリ・検索) │
   └───┬───────────────┬───────────────┬───────────┘
       ▼               ▼               ▼
-  Layer.drawText   Layer.draw     ThorVG テキスト
-  (ラスタライザ     GlyphwareText  (Elements UI /
-   3種切替)        (シェイピング)   layerExVector)
+  Layer.drawText   Layer.draw     Elements UI /
+  (ラスタライザ     GlyphwareText  layerExVector
+   3種切替)        (シェイピング)   (layerExVector は ThorVG)
 ```
 
 - フォントのバイトデータは **`FontStream` 共有バッファに 1 フォント 1 部**だけ
@@ -121,7 +121,7 @@ python tools/fontgen/gen_fonts_json.py \
 RTL 用の **Noto Sans Arabic / Noto Sans Hebrew** を同梱しています
 (SDL 版含む全プラットフォームでアラビア語/ヘブライ語が同一表示)。他の
 スクリプトも Noto ファミリ (https://notofonts.github.io/) から取得すると
-埋め込みの Noto Sans JP / Roboto と見た目が揃います
+Noto Sans JP / Roboto と見た目が揃います
 (候補: Noto Sans Thai / Devanagari / KR / SC / TC など。詳細は
 `src/core/data/fonts/README.md`)。
 
@@ -148,8 +148,8 @@ OS にインストール済みのフォントを**フォント名だけで**使�
   プラグインで登録した埋め込みフォントも同様に名前で使えます。
 - **SDL 版ほか** は起動時に OS のフォント一覧から**名前とファイルの対応だけ**を
   登録し、実ファイルは初めて使ったときに読みます (fonts.json と同じ遅延ロード)。
-  一覧の取得元は Windows が DirectWrite、Linux が fontconfig です
-  (macOS / Android は未対応)。同じ名前が fonts.json や実行時登録にあれば
+  一覧の取得元は Windows が DirectWrite、Linux が fontconfig、macOS が CoreText です
+  (iOS / Android は未対応)。同じ名前が fonts.json や実行時登録にあれば
   そちらが優先されます。配布物の見た目を実行環境に左右させたくない場合は
   起動オプション `-systemfont=no` で無効にできます。
 
@@ -193,8 +193,8 @@ Regular") である点に注意してください。fonts.json 生成器が連�
 で絵文字グリフの扱いを選びます。
 
 - カラー絵文字フォント (既定 "Noto Color Emoji") は fonts.json の外だし宣言が
-  前提です。未配置の場合は同梱モノクロ絵文字 (Noto Emoji) へ自動フォール
-  バックします (豆腐にはなりません)。
+  前提です。未配置の場合は、モノクロ絵文字 (Noto Emoji) が使えるときはそちらで
+  描きます (既定では埋め込まれないので fonts.json で宣言してください)。
 - 既定フォント名は `Font.emojiFaceName` / `Font.colorEmojiFaceName` で変更可能。
 - WINVER の既定ラスタライザ (GDI) は絵文字グリフを持たないため、
   `Font.rasterizer = 0` (FreeType) または `= 2` (glyphware) にして使います。
@@ -391,7 +391,7 @@ tp_stub にフォントサービス API (`TVPCreateFontStream` / `TVPFontAcquire
 
 - **文字が � (U+FFFD) で出る** — その文字を持つフォントがどこにもありません。
   日本語なら fonts.json で日本語フォントを宣言するか、OS のフォントを使って
-  ください (`-systemfont=no` を付けていないか、SDL 版の macOS / Android では
+  ください (`-systemfont=no` を付けていないか、iOS / Android では
   OS のフォントが使えない点にも注意)。
 - **フォント名を指定したのに既定フォントで描かれる** — 名前が未登録です。
   `Font.getFontInfo(名前)` が void を返すか確認し、fonts.json の宣言名 /

@@ -1,5 +1,5 @@
 ---
-source_hash: 12859d47d756
+source_hash: 015f43bea773
 ---
 
 # Key and Signing Tool
@@ -69,14 +69,14 @@ The command-line syntax has changed from the Kirikiri 2 tool (see "Using the com
 
 ## Generating keys
 
-Launching the key and signing tool opens its screen in a browser window (the screen is embedded in the executable, so no internet connection is needed). The screen is divided into three tabs, 「鍵の生成」 (Generate keys), 「署名」 (Sign), and 「署名の確認」 (Verify signatures), and 「鍵の生成」 is shown first.
+Launching the key and signing tool opens its screen. The screen is divided into three tabs, 「鍵の生成」 (Generate keys), 「署名」 (Sign), and 「署名の確認」 (Verify signatures), and 「鍵の生成」 is shown first.
 
 - **鍵の長さ (Key length)**  
   Selects the length of the key to generate. The default of 1024 bits (the same as the Kirikiri 2 tool) is normally fine.
 - **「鍵を作る」 (Create keys) button**  
   Click it to start generating a key pair. Longer keys can take a few seconds.
   
-  When generation finishes, the generated key pair appears in the 「公開鍵」 (Public key) and 「秘密鍵」 (Private key) fields below. You can also copy the contents of these fields.
+  When generation finishes, the generated key pair appears in the 「公開鍵」 (Public key) and 「秘密鍵」 (Private key) fields below. Each 「コピー」 (Copy) button copies the key to the clipboard.
 - **Destination folder and file names**  
   Specifies the folder and file names for saving the generated key pair. The default file names are public.txt for the public key and private.txt for the private key.
 - **「保存」 (Save) button**  
@@ -91,7 +91,7 @@ Click the 「署名」 (Sign) tab to show the signing screen.
 - **秘密鍵 (Private key)**  
   Specify the private key file. You can also choose it with the 「参照…」 (Browse...) button.
 - **対象ファイル (Target files)**  
-  Specifies the files to sign. Write one file per line, or choose files with the 「追加…」 (Add...) button. You can sign multiple files at once. The 「クリア」 (Clear) button empties the list.
+  The list of files to sign. Add files with the 「追加…」 (Add...) button, or drag and drop them onto the window. You can sign multiple files at once. The 「クリア」 (Clear) button empties the list.
 - **「署名する」 (Sign) button**  
   Signs the target files. The results are listed per file.
   
@@ -112,7 +112,7 @@ Click the 「署名の確認」 (Verify signatures) tab to show the verification
 - **公開鍵 (Public key)**  
   Specify the public key file. You can also choose it with the 「参照…」 (Browse...) button.
 - **対象ファイル (Target files)**  
-  Specifies the files whose signatures to verify. As with signing, write one file per line or add them with the 「追加…」 (Add...) button. You can verify multiple files at once.
+  Specifies the files whose signatures to verify. As with signing, add them with the 「追加…」 (Add...) button or by drag and drop. You can verify multiple files at once.
 - **「確認する」 (Verify) button**  
   Verifies the signatures of the target files.
   

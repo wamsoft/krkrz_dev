@@ -1,5 +1,5 @@
 ---
-source_hash: 6146398207fe
+source_hash: 45f3a8808141
 ---
 
 # 3D Graphic System
@@ -15,7 +15,7 @@ These GL classes work only while [OGLDrawDevice](../reference/OGLDrawDevice.md) 
 For environments without OpenGL, there is a build that runs the same classes on the SDL3 GPU API (SDL_GPU) (CMake option `KRKRZ_CANVAS_GPU=ON`; SDL3 builds only, mutually exclusive with the OpenGL version). The class names and APIs are the same as the OpenGL ES version, and the draw device is [GPUDrawDevice](../reference/GPUDrawDevice.md) (in this build it is also available under the name `OGLDrawDevice`, so scripts work unchanged). The differences are:
 
 - Shaders are not compiled at run time; they are looked up in a pre-converted pack (`canvas_shaders.kzgs`). Using a shader that is not in the pack raises an exception (dump them with the command-line option [-gpushadercollect](CommandLine.md) and convert them)
-- drawText is not supported (clipping with masks/stencils (beginMaskClip / beginStencilClip), post effects (beginEffect / endEffect), TextureLayerTreeOwner, and GLCompositor are available. Overlay movies appear on top of the Canvas through the same path as SDLDrawDevice)
+- drawText, clipping with masks/stencils (beginMaskClip / beginStencilClip), post effects (beginEffect / endEffect), TextureLayerTreeOwner, and GLCompositor work in the same way. Overlay movies appear on top of the Canvas through the same path as SDLDrawDevice
 - `Texture.nativeHandle` is an SDL_GPU texture rather than a GL texture name
 
 Details of the current status are in `doc/CanvasGPU.md` in the engine source.

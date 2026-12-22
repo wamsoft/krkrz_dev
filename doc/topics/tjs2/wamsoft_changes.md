@@ -38,7 +38,7 @@
 
 | 追加された機能 | 概要 |
 | --- | --- |
-| SDL3 クロスプラットフォームビルド | Windows / Linux / macOS / Android / Emscripten(web) 対応の generic ビルド、および静的ライブラリ形態の LIB ビルド |
+| SDL3 クロスプラットフォームビルド | Windows / Linux / macOS / Android / iOS / Emscripten(web) 対応の generic ビルド、および静的ライブラリ形態の LIB ビルド |
 | OpenGL ES 描画パス | 遅延初期化される GPU 描画デバイス [OGLDrawDevice](../../reference/OGLDrawDevice.md) と、[Canvas](../../reference/Canvas.md) / [Texture](../../reference/Texture.md) / [ShaderProgram](../../reference/ShaderProgram.md) / [Offscreen](../../reference/Offscreen.md) / VertexBuffer / Matrix32 / Matrix44 等の GL クラス群 |
 | GLCompositor | 非 GL 描画デバイス下でも裏で OpenGL ES オフスクリーン合成し Layer へ書き戻すクラス ( [GLCompositor](../../reference/GLCompositor.md) ) |
 | Canvas トランジション描画 | `Canvas.drawTransition` による GPU ベースの画面遷移描画 |

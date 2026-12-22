@@ -3,7 +3,7 @@
 !!! warning "実験中 ( 安定保証の対象外 )"
     この API はまだ形が固まっていません。**予告なく変更・削除される
     ことがあります** ( 非互換変更でもメジャー番号は上がりません )。
-    版の上げ方は [バージョン運用](https://github.com/wamsoft/krkrz_develop/blob/master/doc/Versioning.md)
+    版の上げ方は [バージョン運用](https://github.com/wamsoft/krkrz/blob/master/doc/Versioning.md)
     を参照してください。
 
     Elements ベースの UI 機構はまだ形が固まっていません。2026-09-04 にはクラス名自体を `Dialog` から改名しました ( 互換エイリアス無し )。
@@ -437,18 +437,21 @@ global.ElementsDialog.language = "sc";   // 以後 "Noto Sans JP" 指定は SC �
 フォーカス枠の表示
 
 フォーカス中の要素に Elements が描く汎用の枠 ( 青い角丸 ) の表示です
-( クラス全体に効く static 相当 )。既定は true。
+( クラス全体に効く static 相当 )。既定は false ( 画面側が自前でフォーカスを描く前提 )。
 
 ```tjs
-global.ElementsDialog.focusRing = false;    // アプリ全体で消す
+global.ElementsDialog.focusRing = true;     // アプリ全体で出す
 ```
 
-button / slider / dial / thumbwheel の枠がまとめて消えます。状態別の絵
+button / slider / dial / thumbwheel の枠がまとめて付きます。部品をそのまま並べた
+画面で、どこにフォーカスがあるかを見せたいときに使います。状態別の絵
 ( 通常 / オーバー / 押し下げ / 無効 ) を素材として持つ画像 UI では、汎用の枠が
-絵に重なって邪魔になるので切ります。**フォーカス自体は生きている**ので、
+絵に重なって邪魔になるので既定の false のままにします。**フォーカス自体は生きている**ので、
 キー/パッドのナビゲーションと hilite フレームへの切替は従来どおり動きます。
 
-画面単位ではなくアプリ全体の設定です ( グローバルテーマのフラグ )。
+画面単位ではなくアプリ全体の設定です ( グローバルテーマのフラグ )。一時的に変える
+画面は、入るときに読んで出るときに書き戻します ( 読み出しは最初の画面を出す前でも
+実際に効く値を返します )。
 
 クラス内から触るときは `global.ElementsDialog.focusRing` と書きます。ElementsDialog を継承した
 クラスのメソッド内で素の `ElementsDialog` と書くと親クラス参照になり、static プロパティへの
@@ -1059,14 +1062,14 @@ TJS 側で処理する場合は、`"close_on_click"` を指定しない button �
 
 **戻り値**
 
-実際に登録された family 名 ( ThorVG embedded 優先 )。
+実際に登録された family 名 ( embedded 優先 )。
 
 **解説**
 
 Elements 用フォントの登録
 
 Elements ダイアログで使用するフォントを krkrz Storages 経由で登録
-します。ThorVG がファイルから読み取った embedded family 名 ( 取れな
+します。glyphware がファイルから読み取った embedded family 名 ( 取れな
 かった場合は空文字 ) を戻り値として返します。スクリプトはこの戻り値
 を見て theme への組込みやログ表示に利用できます。
 
@@ -1646,6 +1649,12 @@ pad_icon のベースディレクトリを設定する
 pad_icon ( Kenney input prompts ) のベースディレクトリを設定します。dir は統一ストレージ
 パス ( XP3 内でも可 )。配下に xbox/ps/switch/keyboard の各ディレクトリ + vector/*.svg がある
 構成を想定します。未設定のままだと pad_icon は灰色プレースホルダになります。
+
+本体は SVG を描く部品を持ちません。SVG のアイコンは、SVG を描けるプラグイン
+( layerExVector など ) が読み込まれているときだけ描かれます。プラグインが無いときは、
+画面 JSON の pad_icon は `use_font` を省略するとフォント版 ( 各ディレクトリの Kenney の
+フォント ) で出ます。SVG 版を明示 ( `"use_font": false` ) した pad_icon はプレース
+ホルダになります。
 
 ---
 

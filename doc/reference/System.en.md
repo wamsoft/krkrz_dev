@@ -1258,7 +1258,7 @@ is running. To check right at startup, also use `System.getArgument("-replfile")
 
 ### backKeyAsEscape
 
-Property \ Access: `rw`
+Property \ Access: `r/w`
 
 **Type**: `Boolean`
 
@@ -1887,10 +1887,10 @@ Shows the about dialog (1.1.0 and later)
 
 Shows the about dialog.
 
-The WINVER build shows the “version, copyright, and environment information” dialog and does not return until it is closed.
-The SDL build opens the version information page in a browser (app window) and returns immediately
-(the game does not stop; if the page is already open, it is just reopened).
-In environments where a browser cannot be opened (such as Steam Deck game mode (gamescope)), nothing is shown and only a log line is written.
+Opens the version, copyright, and environment information in a window of its own.
+The WINVER build does not return until it is closed. The SDL build returns immediately
+(the game does not stop; if the window is already open, it is just brought to the front).
+In environments where two windows cannot be shown (such as Steam Deck game mode (gamescope)), nothing is shown and only a log line is written.
 The same content can be obtained as a string with [System.getAboutString](#getaboutstring).
 
 ---
@@ -2217,7 +2217,7 @@ Sets drawing statistics logging
 
 In builds with `KRKRZ_DRAW_STATS=ON`, while MemoryOverlay is shown, toggles a mode that writes
 `DrawThreadPool` usage statistics to the log every 500 ms.
-Use it on target hardware (game consoles, etc.) when the real-time display scrolls too fast to read.
+Use it on actual hardware when the real-time display scrolls too fast to read.
 Calling it in OFF builds or while MemoryOverlay is hidden does no harm,
 but nothing is logged.
 

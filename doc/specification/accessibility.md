@@ -134,7 +134,7 @@ Layer に生やして使うメンバ (どれも任意):
  REPL: Agent.a11yTree / a11yLog / a11yAction, .a11y / .a11ylog / .say
 ```
 
-- `KRKRZ_USE_A11Y` (既定は `KRKRZ_USE_ELEMENTS` と同じ) と Elements の `ELEMENTS_A11Y_ACCESSKIT` を連動させる。LIB 変種と NX などでは OFF。
+- `KRKRZ_USE_A11Y` (既定は `KRKRZ_USE_ELEMENTS` と同じ) と Elements の `ELEMENTS_A11Y_ACCESSKIT` を連動させる。LIB 変種と家庭用機などでは OFF。
 - OFF の場合でも、`Agent.a11yTree()` だけは Elements の L0〜L2 で動く (AccessKit なしで検証できる)。
 
 ## 3. ウィンドウへの接続

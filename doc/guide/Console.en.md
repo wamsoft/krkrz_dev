@@ -1,5 +1,5 @@
 ---
-source_hash: 07121a52d62b
+source_hash: 6eda16baac33
 ---
 
 # Console
@@ -16,10 +16,8 @@ Kirikiri system and by user scripts through [Debug.message](../reference/Debug.m
 and similar methods appear in the terminal you launched from. You can adjust
 the display level with `-loglevel=` in the [command-line options](CommandLine.md).
 
-The Win32 build is built as a windowed subsystem application, so when you
-launch it from `cmd.exe`, PowerShell, etc., it uses the parent process's
-console as is. The SDL build is a console subsystem application, so messages
-are always visible in the terminal.
+The Windows builds (both WINVER and SDL) are GUI applications; when launched from
+`cmd.exe` / PowerShell, they use the console of the parent process.
 
 ![](../_assets/Console.png)
 
@@ -38,7 +36,7 @@ Without `-repl`, the REPL does not start ( there is no automatic TTY detection )
 To disable it explicitly, specify `-repl=no` / `-repl=off` / `-repl=false` /
 `-repl=0`.
 
-When the REPL starts, the Win32 ( windowed subsystem ) build obtains the parent
+When the REPL starts, the Windows build obtains the parent
 process's console with `AttachConsole`, or allocates a new one with
 `AllocConsole` if there is none.
 

@@ -1,5 +1,5 @@
 ---
-source_hash: ea16f5b56e03
+source_hash: aaa6ed7c646a
 ---
 
 # About Plugins
@@ -10,7 +10,7 @@ Plugins connect to Kirikiri and are used to extend its functionality.
 
 Currently, there are three kinds of plugins that Kirikiri can use:
 
-- Susie Plug-ins (image loading and archive access)
+- Susie Plug-ins (image loading and archive access; Windows-native (WINVER) build only)
 - Plugins that extend the formats WaveSoundBuffer can play
 - Other Kirikiri-specific plugins
 
@@ -34,7 +34,7 @@ The [Plugins.link](../reference/Plugins.md#link) method looks for the specified 
 | Windows 32-bit | `plugin/` |
 | Linux / other desktops (including 64-bit) | `plugin/` |
 | macOS | The folder containing the executable (`Contents/MacOS` in the app bundle) |
-| Android | None (plugins are statically linked) |
+| Android / iOS | None (plugins are statically linked) |
 
 !!! warning "Important (change in 2026-10)"
     `plugin64/` is used **only by the 64-bit Windows build**. On Linux and other platforms, `plugin/` is searched even in 64-bit builds. This follows the same rule as the CMake install destination (`plugin/`), and the behavior on Linux has not changed.
@@ -48,10 +48,10 @@ If an auto search path is somewhere that cannot be accessed as a local file, suc
 
 Putting them in the plugin/plugin64 folders is also important for loading the right 32-bit or 64-bit plugins on Windows.
 
-In addition, Kirikiri's configuration tools ( Releaser and the -userconf option ) look for plugins to collect the embedded option information of each plugin, in the following order.
+In addition, Kirikiri's settings screen ( the -userconf option ) looks for plugins to collect the embedded option information of each plugin, in the following order.
 
 1. The folder containing the Kirikiri engine
-2. The plugin folder in the folder containing the Kirikiri engine
+2. The plugin folder (plugin64 on 64-bit Windows) in the folder containing the Kirikiri engine
 
 The SDL build's -userconf reads `<plugin name>.options.json` next to each plugin from "the folder containing the Kirikiri engine" and from "the plugin folder".
 
@@ -59,7 +59,7 @@ Kirikiri's configuration tools do not search the auto search paths, so plugins t
 
 ## Automatic Plugin Loading
 
-Kirikiri can automatically find plugins and load them at startup. To have a plugin loaded automatically, change its extension from dll to tpm.
+The Windows-native (WINVER) build can automatically find plugins and load them at startup (on the SDL3 build, load them with [Plugins.link](../reference/Plugins.md#link)). To have a plugin loaded automatically, change its extension from dll to tpm.
 
 At startup (just before running startup.tjs), Kirikiri looks for files with the tpm extension in the following folders and loads them automatically as plugins.
 
@@ -76,7 +76,7 @@ At this stage, the specification for "other Kirikiri-specific plugins" is **not 
 
 ## About Susie Plug-ins
 
-You can use plugins for "Susie32", the image viewer by Takechin.
+You can use plugins for "Susie32", the image viewer by Takechin (Windows-native (WINVER) build only).
 
 Both the 00IN type (image plugins) and the 00AM type (archive plugins) can be used, with the following limitations and Kirikiri-specific behaviors.
 
@@ -125,14 +125,15 @@ For plugins that add classes, see the page for each class in the reference; for 
 | **shrinkCopy** | Adds fast shrink copying to [Layer](../reference/Layer.md). |
 | **sigcheck** | Adds background verification of file signatures to [Window](../reference/Window.md). |
 
-#### OpenGL ES Rendering
+#### OpenGL ES / GPU Rendering
 
-Plugins that render with GLES ( ANGLE/glad ). The target GL context is supplied by the Kirikiri engine's `OGLDrawDevice` or, on Windows, by `GLESAdaptor` in `krkrgles`.
+Plugins that render with GLES ( ANGLE/glad ). The target GL context is supplied by the Kirikiri engine's `OGLDrawDevice` or, on Windows, by `GLESAdaptor` in `krkrgles`. With an engine built with `KRKRZ_CANVAS_GPU=ON`, krkreffekseer / krkrlive2d / krkrthreepp draw with SDL_GPU through the same API ( krkrgles is for the OpenGL build only ).
 
 | Plugin | Description |
 |---|---|
 | **krkreffekseer** | Adds the `EffekseerDevice` / `EffekseerEffect` / `EffekseerPlayer` classes, which draw [Effekseer](https://effekseer.github.io/) effects ( .efk / .efkefc / .efkzip ) to a host-supplied GL context. |
 | **krkrlive2d** | Adds the `Live2DDevice` / `Live2DModel` / `Live2DPlayer` / `Live2DMatrix` classes, which play and draw Live2D Cubism models. **Because it requires the Live2D Cubism Core, it is built only when the `CUBISM_SDK_CORE` environment variable ( the `Core` folder of the Cubism SDK ) is set**. |
+| **krkrthreepp** | Adds the classes of the threepp namespace, which display 3D scenes and VRM models ( [reference](../reference/threepp/index.md) ). |
 | **krkrgles** | Adds the `GLESAdaptor` / `GLESTexture` classes, which pull the results rendered with OpenGL ES ( via ANGLE/EGL ) into a [Layer](../reference/Layer.md). It includes a post-effect mechanism that runs entirely on the GPU. **It creates the EGL/ANGLE context from `Window.HWND`, so it is Windows only** ( on macOS / Linux, use the engine's `OGLDrawDevice` for the GL context ). |
 
 ### Windows Only ( WINVER Build )

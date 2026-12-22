@@ -1,5 +1,5 @@
 ---
-source_hash: 7bbf820749ca
+source_hash: 19cd4883b675
 ---
 
 # Environment-Dependent Problems
@@ -27,7 +27,7 @@ Please also see [Command-Line Options](CommandLine.md).
 
 ## Environment-Dependent Symptoms
 
-Below, "engine settings" refers to the configuration tool for end users (エンジン設定.exe, "Engine Settings").
+Below, "engine settings" refers to the [settings screen](Configure.md) that opens when the engine is started with `-userconf`.
 
 - **The installed data is corrupted**  
   Symptoms include read errors such as "a read error occurred", "freezes while the game is running", "EAccessViolation errors", and other unpredictable behavior.
@@ -38,25 +38,25 @@ Below, "engine settings" refers to the configuration tool for end users (エン�
   
   Have the user check whether the display driver is the latest stable version, and if it is old, update it to the latest stable version.
   
-  Alternatively, changing the "double buffering method" or "wait for vertical sync" setting in the engine settings may help.
+  Alternatively, changing the draw device with the [-drawdevice](CommandLine.md) startup option may help.
   
   If the user uses "nView Desktop Manager", a utility bundled with nVIDIA graphics cards, have them uninstall or disable it.
 - **Screen drawing is abnormally slow**  
-  If screen drawing is abnormally slow, especially when Kirikiri scales up the image in full screen or when double buffering is explicitly enabled, changing the "double buffering method" or "wait for vertical sync" setting in the engine settings may help.
+  If screen drawing is abnormally slow, especially when Kirikiri scales up the image in full screen, changing the draw device with the [-drawdevice](CommandLine.md) startup option may help.
   
   Also, if scaling is done by the engine rather than the monitor, performance may degrade due to the scaling. In this case, setting "screen resolution in full screen" to "closest resolution" in the engine settings makes the display do the scaling, but depending on the display, the image may not be shown with the correct aspect ratio.
 - **The screen stays black, or the image is garbled**  
-  If the screen stays black, the image is garbled, or it freezes, especially when Kirikiri scales up the image in full screen, changing the "double buffering method" or "wait for vertical sync" setting in the engine settings may help.
+  If the screen stays black, the image is garbled, or it freezes, especially when Kirikiri scales up the image in full screen, changing the draw device with the [-drawdevice](CommandLine.md) startup option may help.
 - **Video playback fails**  
   If video playback using overlays fails (an error is shown, or it freezes), or if it freezes right after video playback starts, disabling hardware acceleration may help. In "Display Properties" (the dialog box shown by right-clicking the desktop and choosing "Properties" from the context menu), on the "Settings" tab, press the "Advanced" button, and in the resulting dialog box's "Troubleshoot" tab, move the "Hardware acceleration" slider step by step from full toward "None" and try each setting.
   
   It is also recommended to provide a setting in your script that turns off video playback.
   
-  Alternatively, changing the "double buffering method" or "wait for vertical sync" setting in the engine settings may help.
+  Alternatively, changing the draw device with the [-drawdevice](CommandLine.md) startup option may help.
 - **Sound cuts out, stops playing, or freezes during sound playback**  
   Depending on the sound card and environment, playback may stutter, have noise, or become inaudible partway through. In some cases, symptoms such as freezing only during sound playback appear.
   
-  If this happens during transitions (screen changes) or heavy effects, setting "System - low priority" to "Yes" or "System - reduce CPU usage" to "Yes" in the engine settings may help.
+  If this happens during transitions (screen changes) or heavy effects, setting "System - low priority" to "Yes" or setting a rate for "System - processing wait" (Windows-native build) in the engine settings may help.
   
   (Kirikiri Z's audio output uses miniaudio (WASAPI shared mode). Settings specific to the old DirectSound have been removed.)
 - **Controls do not work properly**  
@@ -72,7 +72,6 @@ Below, "engine settings" refers to the configuration tool for end users (エン�
   
   If the pad driver really cannot be disabled, Kirikiri can be set not to use the pad. Have the user set "use pad" to "Do not use" in the engine settings.
   
-  With a third-party mouse driver, wheel input may not work. In that case, setting "mouse wheel detection method" to "window messages" in the engine settings may help.
 - **Thrashing occurs frequently**  
   Due to insufficient memory, thrashing (heavy swapping in and out) may occur frequently.
   

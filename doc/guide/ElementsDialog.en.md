@@ -1,5 +1,5 @@
 ---
-source_hash: f21ded550dcf
+source_hash: dfc9c9d817b1
 ---
 
 # Dialogs
@@ -8,7 +8,7 @@ source_hash: f21ded550dcf
 
 Kirikiri Z has a built-in mechanism for showing dialogs, containing buttons, check boxes, text input, and so on, from a layout written in JSON / Dictionary. From TJS it is used through the [ElementsDialog](../reference/ElementsDialog.md) class (formerly `Dialog`; it was renamed because that generic name tended to clash with class names in game scripts).
 
-These dialogs are implemented by embedding [Elements](https://github.com/wamsoft/elements) (a ThorVG-based C++ GUI library). Unlike platform-specific native dialogs (such as WIN32Dialog on Win32), the same JSON definition produces the same-looking dialog in both the SDL3 build and the native Windows (D3D11) build. You just pass a layout written in JSON / JSONC (JSON with comments), and the engine handles layout calculation, drawing, and input processing.
+These dialogs are implemented by embedding [Elements](https://github.com/wamsoft/elements) (a C++ GUI library). Unlike platform-specific native dialogs (such as WIN32Dialog on Win32), the same JSON definition produces the same-looking dialog in both the SDL3 build and the native Windows (D3D11) build. You just pass a layout written in JSON / JSONC (JSON with comments), and the engine handles layout calculation, drawing, and input processing.
 
 Because the mechanism aims at a cross-platform UI that does not depend on the standard Windows GUI, it was designed primarily for the SDL3 build, but it works the same way in the WINVER (native Windows) build.
 
@@ -69,6 +69,20 @@ Writing a `transitions` entry in the screen JSON in object form declares a trans
 #### Coordinating with exit animations
 
 Adding `"on": "exit"` to an element's `"animate"` plays an exit animation before the screen closes / transitions. Besides in-screen triggers such as close_on_click / Esc, it is also triggered by [close](../reference/ElementsDialog.md#close) from TJS (the dialog closes after the animation finishes; while a flow is running, transitions are not resolved and the whole flow ends).
+
+With `"actions"` (a string or an array), the animation plays only when the screen was closed by one of those actions (Esc and `close()` count as an empty string). Use it, for example, to slide the buttons out only for buttons that switch menus, and close immediately when starting the game.
+
+```
+"animate": [ { "on": "exit", "actions": ["go_config", "go_extra"], ... } ]
+```
+
+#### Changing the destination with a variable ( target_var )
+
+With `"target_var"` in the object form of `transitions`, the value of that variable is used as the destination each time a transition happens. The value is written the same way as `target`; if it is empty or not set, `target` applies.
+
+```
+"go_title": { "target": "title", "target_var": "title_target" }
+```
 
 For equivalent transitions on the GPU (OpenGL drawing) side, see Canvas transition drawing in [3D Graphic System](Graphic3DSystem.md).
 
@@ -232,7 +246,7 @@ Saving to the game's save data and feeding values back after loading is the host
 var cfg = ElementsDialog.getSharedVars();   // %[ "cfg_bgm" => "70", ... ]
 // ロード
 ElementsDialog.clearSharedVars();
-foreach_dict_of(cfg, function(k, v) { ElementsDialog.setSharedVar(k, v); });
+Scripts.foreach(cfg, function(k, v) { ElementsDialog.setSharedVar(k, v); });
 ```
 
 Values go in and out as strings. Only values "written as a change" go to the shared store; widget initial values (`"initial"` / `"value"`) do not — this avoids untouched items being fixed to the defaults of whichever screen was opened first.
@@ -241,13 +255,15 @@ Values go in and out as strings. Only values "written as a change" go to the sha
 
 - **Two-state toggles** (`checkbox` / `toggle_button` / `slide_switch`) become two-way with the variable store through `"value_var"` (`""` / `"0"` / `"false"` = off). A click writes back, and the state follows [setVar](../reference/ElementsDialog.md#setvar) (following does not fire `onAction`). ON/OFF items on a settings screen can be handled without host callbacks.
 - **Sliders** (`slider` / `slider_with_range` / `atlas_slider`) can be constrained to **one tick at a time** with `"snap": true`. The thumb jumps from tick to tick even while dragging, and key, wheel, pad, and screen reader increments also move one tick. One tick is determined by `"step"` (0..1) or by `step / (max - min)` of `"display"` (for example, `"display": { "min": 0, "max": 100, "step": 10 }` gives 10 steps).
+- **The value display of a slider** ( `"display"` ) takes the text before and after the value from `"prefix"` / `"suffix"`. For text that depends on the language, such as a unit, write an id of the screen's `"strings"` in `"prefix_id"` / `"suffix_id"` to get the text in the current language.
+- **Outlined labels** use `"outline_width"` / `"outline_color"`; text drawn over atlas widgets uses `"text_outline_width"` / `"text_outline_color"`.
 - **The `image` widget** can swap the picture itself through `"image_var"`. The variable's value is used directly as the image path (`"resources/x.png"` / `"mem://thumb_3"` / empty = draw nothing), so screens such as a save list whose thumbnails change as you page, or a CG viewer that steps through pictures, can be written **without rebuilding**.
 - To swap **a whole atlas**, declare `"atlases": { "cg": { "path": ..., "swappable": true } }` in the screen JSON and swap it with [setAtlasImage](../reference/ElementsDialog.md#setatlasimage). Widgets are not recreated, so layout and focus are kept. **The replacement must have the same rectangle layout** (frames / rect do not change, so if picture positions differ, the wrong picture appears). [swappableAtlases](../reference/ElementsDialog.md#swappableatlases) tells you which atlas names can be swapped.
 - **Atlases are not released when a screen closes.** Decoded pictures are cached keyed by "path + scale" and kept across screen switches (to avoid failing to decode because a large contiguous block cannot be obtained after the heap fragments during long play, which would build a screen with no pictures). The amount held can be read with [atlasCacheStats](../reference/ElementsDialog.md#atlascachestats), and dropped by calling [trimAtlasCache](../reference/ElementsDialog.md#trimatlascache) at scene boundaries (title → main game, etc.). ⚠ **Atlases used by the screen currently shown are still referenced and are not dropped** — call it after closing the screen. To change the budget itself, use [atlasCacheBudget](../reference/ElementsDialog.md#atlascachebudget).
 
 ## Showing multiple non-modal dialogs and focus
 
-The placement of non-modal (overlay) panels is specified with the top-level `"align"` / `"margin"` in the screen JSON, and the reference area for placement and scaling is chosen with the top-level `"base"` — `"window"` (default; relative to the whole window) / `"content"` (relative to the area where the game image is shown; for UI that should follow the game image, such as a subtitle window). Scaling follows the ratio of the window (or display area) to the game's base surface, so in full screen and similar modes the UI is enlarged at the same rate as the game. For titles whose UI is authored at a different resolution from the game screen (game screen 640x400 / UI 1920x1080, etc.), setting [ElementsDialog.baseSize](../reference/ElementsDialog.md#basesize) to the size of the authoring base surface makes that the scaling denominator, so the UI is not affected by changes to the game-side base surface size.
+The placement of non-modal (overlay) panels is specified with the top-level `"align"` / `"margin"` in the screen JSON, and the reference area for placement and scaling is chosen with the top-level `"base"` — `"window"` (default; relative to the whole window) / `"content"` (relative to the area where the game image is shown; for UI that should follow the game image, such as a subtitle window). When a `"window"` panel would touch an edge hidden by a device cutout or the like, only its position is moved inward; its size does not change. Scaling follows the ratio of the window (or display area) to the game's base surface, so in full screen and similar modes the UI is enlarged at the same rate as the game. For titles whose UI is authored at a different resolution from the game screen (game screen 640x400 / UI 1920x1080, etc.), setting [ElementsDialog.baseSize](../reference/ElementsDialog.md#basesize) to the size of the authoring base surface makes that the scaling denominator, so the UI is not affected by changes to the game-side base surface size.
 
 Non-modal dialogs ([showJson](../reference/ElementsDialog.md#showjson) / the [startFlow](../reference/ElementsDialog.md#startflow) family) are managed as an instance list with z-order, and several can be shown at once. The mouse is hit-tested from the frontmost instance, and keyboard / gamepad input goes to the instance that holds focus (the end of the z-order takes precedence). When a modal dialog is stacked on top, the instances below keep drawing but their input is blocked.
 

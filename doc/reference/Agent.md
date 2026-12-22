@@ -3,7 +3,7 @@
 !!! warning "実験中 ( 安定保証の対象外 )"
     この API はまだ形が固まっていません。**予告なく変更・削除される
     ことがあります** ( 非互換変更でもメジャー番号は上がりません )。
-    版の上げ方は [バージョン運用](https://github.com/wamsoft/krkrz_develop/blob/master/doc/Versioning.md)
+    版の上げ方は [バージョン運用](https://github.com/wamsoft/krkrz/blob/master/doc/Versioning.md)
     を参照してください。
 
     開発・検証用の API です。REPL / デバッグ窓の整備にあわせて変わります。

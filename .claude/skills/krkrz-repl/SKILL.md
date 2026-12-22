@@ -38,8 +38,7 @@ TJS eval / 状態確認が `-replfile` でできる**)。REPL/実行キュー/�
   WINVER で `System.captureScreen` / `Agent.captureScreen` が overlay 込み PNG を保存できる。
 
 したがって **WINVER でも SDL3 と同様に GUI 検証 (入力注入 + captureScreen 目視) が可能**。
-SDL3 専用として残るのは起動時 UserConfig UI (`-userconf`、ゲーム窓生成前の独立 OS
-ウィンドウが必須) のみ。
+起動時の設定画面 (`-userconf`) とバージョン情報 (`-about`) も、どちらの変種でも本体の窓に出る。
 
 ## 重要: 作業に入る前に
 

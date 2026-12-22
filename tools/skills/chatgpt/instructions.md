@@ -27,7 +27,7 @@
 - `instanceof "Array"` のようにクラス名は文字列。文字コードは `#c`、逆は `$n` (`charCodeAt` は無い)
 - 文字列の真偽は数値変換の結果で決まる (`"foo"` は偽)
 - 無名関数から外側関数のローカル変数は見えないことが多い。迷ったら素の `for` ループで書く。`this` を固定するなら `incontextof`
-- テキストの読み込みは BOM 優先、BOM が無ければ既定エンコーディング (初期値は Shift_JIS)。`Array.save` は UTF-16LE 固定
+- テキストの読み込みは BOM 優先、BOM が無ければ既定エンコーディング (初期値は UTF-8。旧版と SJIS ビルドは Shift_JIS)。`Array.save` は UTF-16LE 固定
 
 詳しくは 01_tjs2_skill の「JS との主な違い」を検索して確認する。
 

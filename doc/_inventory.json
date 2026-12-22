@@ -791,6 +791,7 @@
     ],
     "properties": [
       "appDataPath",
+      "backKeyAsEscape",
       "buildVariantName",
       "dataPath",
       "desktopHeight",

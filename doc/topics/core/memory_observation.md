@@ -5,9 +5,9 @@
 **入口** をまとめたガイドです。設計上の詳細や根拠は src/core 側の
 開発者ドキュメントを参照してください。
 
-- 詳細ガイド: [doc/MemoryGuide.md](https://github.com/wamsoft/krkrz_develop/blob/master/doc/MemoryGuide.md)
-- 設計・実装根拠: [doc/MemoryDesign.md](https://github.com/wamsoft/krkrz_develop/blob/master/doc/MemoryDesign.md)
-- リーク監査の運用: [doc/LeakAudit.md](https://github.com/wamsoft/krkrz_develop/blob/master/doc/LeakAudit.md)
+- 詳細ガイド: [doc/MemoryGuide.md](https://github.com/wamsoft/krkrz/blob/master/doc/MemoryGuide.md)
+- 設計・実装根拠: [doc/MemoryDesign.md](https://github.com/wamsoft/krkrz/blob/master/doc/MemoryDesign.md)
+- リーク監査の運用: [doc/LeakAudit.md](https://github.com/wamsoft/krkrz/blob/master/doc/LeakAudit.md)
 
 ---
 

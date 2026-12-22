@@ -1,5 +1,5 @@
 ---
-source_hash: 99c457dfb9a2
+source_hash: 6c444d24a211
 ---
 
 # Font System
@@ -12,7 +12,7 @@ It covers everything from preparing fonts and registering them to choosing betwe
 ```
   Font files (.ttf/.otf/.ttc)
     │  (1) Embedded in exe (resource/)   (2) External in data + fonts.json (declared, lazy)
-    │  (3) Runtime registration          (4) System fonts (Windows GDI)
+    │  (3) Runtime registration          (4) Fonts of the OS
     │      (Font.addFont, etc.)
     ▼
   ┌──────────────────────────────────────────────────┐
@@ -25,9 +25,9 @@ It covers everything from preparing fonts and registering them to choosing betwe
   │  FreeType + HarfBuzz + BiDi / registry, search)   │
   └───┬───────────────┬───────────────┬──────────────┘
       ▼               ▼               ▼
-  Layer.drawText   Layer.draw     ThorVG text
-  (3 switchable    GlyphwareText  (Elements UI /
-   rasterizers)    (shaping)       layerExVector)
+  Layer.drawText   Layer.draw     Elements UI /
+  (3 switchable    GlyphwareText  layerExVector
+   rasterizers)    (shaping)       (layerExVector via ThorVG)
 ```
 
 - Font byte data is loaded **only once per font into a shared `FontStream`
@@ -130,7 +130,7 @@ Bundled example: in addition to Noto Color Emoji, the core demo's
 `src/core/data/fonts` includes **Noto Sans Arabic / Noto Sans Hebrew** for RTL
 (Arabic/Hebrew look the same on all platforms, including the SDL build). If you
 get fonts for other scripts from the Noto family (https://notofonts.github.io/),
-they will match the look of the embedded Noto Sans JP / Roboto
+they will match the look of Noto Sans JP / Roboto
 (candidates: Noto Sans Thai / Devanagari / KR / SC / TC, etc. For details, see
 `src/core/data/fonts/README.md`).
 
@@ -158,8 +158,8 @@ You can use fonts installed in the OS **by font name alone**.
   fonts registered with the `addFont` plugin can likewise be used by name.
 - **The SDL build and others** register **only the name-to-file mapping** from the
   OS font list at startup, and read the actual file on first use (the same lazy
-  loading as fonts.json). The list comes from DirectWrite on Windows and
-  fontconfig on Linux (macOS / Android are not supported). If the same name exists
+  loading as fonts.json). The list comes from DirectWrite on Windows,
+  fontconfig on Linux, and CoreText on macOS (iOS / Android are not supported). If the same name exists
   in fonts.json or in a runtime registration, that one takes precedence. If you do
   not want the look of your distribution to depend on the runtime environment,
   disable this with the command-line option `-systemfont=no`.
@@ -205,8 +205,8 @@ an alias, so usually either form works.
 selects how emoji glyphs are handled.
 
 - The color emoji font (default "Noto Color Emoji") is expected to be declared
-  externally in fonts.json. If it is not present, it automatically falls back to
-  the bundled monochrome emoji (Noto Emoji) (no tofu boxes).
+  externally in fonts.json. If it is not present, the monochrome emoji font
+  (Noto Emoji) is used when available (it is not embedded by default, so declare it in fonts.json).
 - The default font names can be changed with `Font.emojiFaceName` / `Font.colorEmojiFaceName`.
 - The default WINVER rasterizer (GDI) has no emoji glyphs, so use it with
   `Font.rasterizer = 0` (FreeType) or `= 2` (glyphware).
@@ -422,8 +422,8 @@ repository.
 
 - **Characters appear as � (U+FFFD)** — No font has that character. For Japanese,
   declare a Japanese font in fonts.json or use OS fonts (check that you have not
-  passed `-systemfont=no`, and note that OS fonts are not available in the SDL
-  build on macOS / Android).
+  passed `-systemfont=no`, and note that OS fonts are not available on
+  iOS / Android).
 - **A font name is specified but the default font is used** — The name is not
   registered. Check whether `Font.getFontInfo(name)` returns void, and use a name or
   alias declared in fonts.json, or a face name returned by `Font.addFont`.

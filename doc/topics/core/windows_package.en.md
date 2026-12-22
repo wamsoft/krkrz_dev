@@ -1,5 +1,5 @@
 ---
-source_hash: 291419958a82
+source_hash: a4aec0eb77e4
 ---
 
 # Windows Distribution Packages (krkrz_windows)
@@ -102,11 +102,11 @@ There are two kinds of signatures.
 
 | Signature | Purpose | How |
 |---|---|---|
-| Authenticode | The "publisher" shown by Windows; fewer SmartScreen warnings | A code signing certificate. The wrapper's `sign` applies it with `signtool`; the certificate is passed through environment variables |
+| Authenticode | The "publisher" shown by Windows; fewer SmartScreen warnings | A code signing certificate. The wrapper's `sign` applies it with `signtool`; the certificate is passed through environment variables. Azure Artifact Signing (no local certificate) is also supported, with a setup script |
 | Kirikiri `.sig` | Detecting modified or damaged files (the sigcheck plugin, the file corruption check tool) | A key made with `krkrsign`. The releaser adds it |
 
 Authenticode rewrites the exe, so the order is **Authenticode → remake the `.sig` files**. The wrapper's `sign`
-keeps this order. DLLs the vendor has already signed (such as `d3dcompiler_47.dll`) are not re-signed. Without a
+keeps this order. DLLs Microsoft signed (such as `d3dcompiler_47.dll`) are kept as they are, and files signed by other publishers (such as the engine and plugins signed by the Kirikiri distributor) get the distributor's signature instead (more publishers to keep can be configured). Without a
 timestamp server, signatures become invalid when the certificate expires, so specify one for releases.
 
 Titles with `.sig` files can ship the standard file corruption check tool (`krkrcheck`) under any name. The public

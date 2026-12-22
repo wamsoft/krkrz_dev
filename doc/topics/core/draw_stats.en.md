@@ -1,5 +1,5 @@
 ---
-source_hash: 74108e1f11b5
+source_hash: 62180df25198
 ---
 
 # Measuring DrawThreadPool Utilization (DrawStats)
@@ -12,12 +12,12 @@ and in the log.
 
 The main purpose is **finding the cause when the main CPU is saturated while
 the other cores sit idle**. This situation is typical on embedded platforms
-such as the Switch, and this tool lets you narrow it down just by watching
+such as game consoles, and this tool lets you narrow it down just by watching
 from the outside.
 
 Detailed usage and how to read the output are covered in the guide in src/core:
 
-- [doc/DrawStats.md](https://github.com/wamsoft/krkrz_develop/blob/master/doc/DrawStats.md)
+- [doc/DrawStats.md](https://github.com/wamsoft/krkrz/blob/master/doc/DrawStats.md)
 
 ---
 
@@ -42,8 +42,8 @@ The **SCALE** in the threshold check `pixelNum >= factor * SCALE` of
 cmake --preset x64-windows -DKRKRZ_THREAD_PIXEL_SCALE=500
 ```
 
-- **Default is 100** ( chosen from comparisons on actual Switch hardware )
-- With 500 (the old value), single-thread execution dominates on the Switch and the workers go unused
+- **Default is 100** ( chosen from comparisons on actual console hardware )
+- With 500 (the old value), single-thread execution dominates on consoles and the workers go unused
 
 ---
 

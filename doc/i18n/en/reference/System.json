@@ -431,14 +431,14 @@
       }
     },
     "System.showVersion": {
-      "hash": "324aa3c41264",
+      "hash": "46a21f3cd8fa",
       "ja": {
         "summary": "aboutダイアログの表示(1.1.0以降)",
-        "description": "aboutダイアログを表示します。\n\nWINVER 版は「バージョン・著作権・環境情報」のダイアログを表示し、閉じるまで戻りません。\nSDL 版はブラウザ ( アプリ表示 ) でバージョン情報の画面を開き、すぐに戻ります\n( ゲームは止まりません。もう開いていれば開き直すだけです )。\nブラウザを開けない環境 ( Steam Deck のゲームモード (gamescope) など ) では何も表示せず、ログに出すだけです。\n表示する内容は [System.getAboutString](#getaboutstring) で文字列として取れます。"
+        "description": "aboutダイアログを表示します。\n\nバージョン・著作権・環境情報の画面を、専用のウィンドウで開きます。\nWINVER 版は閉じるまで戻りません。SDL 版はすぐに戻ります\n( ゲームは止まりません。もう開いていれば前に出すだけです )。\nウィンドウを 2 つ出せない環境 ( Steam Deck のゲームモード (gamescope) など ) では何も表示せず、ログに出すだけです。\n表示する内容は [System.getAboutString](#getaboutstring) で文字列として取れます。"
       },
       "tr": {
         "summary": "Shows the about dialog (1.1.0 and later)",
-        "description": "Shows the about dialog.\n\nThe WINVER build shows the “version, copyright, and environment information” dialog and does not return until it is closed.\nThe SDL build opens the version information page in a browser (app window) and returns immediately\n(the game does not stop; if the page is already open, it is just reopened).\nIn environments where a browser cannot be opened (such as Steam Deck game mode (gamescope)), nothing is shown and only a log line is written.\nThe same content can be obtained as a string with [System.getAboutString](#getaboutstring)."
+        "description": "Shows the about dialog.\n\nOpens the version, copyright, and environment information in a window of its own.\nThe WINVER build does not return until it is closed. The SDL build returns immediately\n(the game does not stop; if the window is already open, it is just brought to the front).\nIn environments where two windows cannot be shown (such as Steam Deck game mode (gamescope)), nothing is shown and only a log line is written.\nThe same content can be obtained as a string with [System.getAboutString](#getaboutstring)."
       }
     },
     "System.dumpHeap": {
@@ -1159,10 +1159,10 @@
       }
     },
     "System.setDrawStatsLog": {
-      "hash": "fbe175600b10",
+      "hash": "2ee508e97beb",
       "ja": {
         "summary": "描画統計ログ出力の設定",
-        "description": "`KRKRZ_DRAW_STATS=ON` ビルドかつ MemoryOverlay 表示中、500ms ごとに\n`DrawThreadPool` 利用統計をログに書き出すモードを切り替えます。\n実機 ( Switch 等 ) でリアルタイム表示が速く流れて読めない場合に\n利用します。OFF ビルドや MemoryOverlay 非表示時に呼んでも実害は\nありませんが、ログは出力されません。",
+        "description": "`KRKRZ_DRAW_STATS=ON` ビルドかつ MemoryOverlay 表示中、500ms ごとに\n`DrawThreadPool` 利用統計をログに書き出すモードを切り替えます。\n実機でリアルタイム表示が速く流れて読めない場合に\n利用します。OFF ビルドや MemoryOverlay 非表示時に呼んでも実害は\nありませんが、ログは出力されません。",
         "returns": "設定後の状態が真 ( 1 ) または偽 ( 0 ) で返ります。",
         "params": {
           "enable": "真でログ出力、偽で停止。引数を省略 ( または void ) すると\n現在の状態をトグルします。"
@@ -1170,7 +1170,7 @@
       },
       "tr": {
         "summary": "Sets drawing statistics logging",
-        "description": "In builds with `KRKRZ_DRAW_STATS=ON`, while MemoryOverlay is shown, toggles a mode that writes\n`DrawThreadPool` usage statistics to the log every 500 ms.\nUse it on target hardware (game consoles, etc.) when the real-time display scrolls too fast to read.\nCalling it in OFF builds or while MemoryOverlay is hidden does no harm,\nbut nothing is logged.",
+        "description": "In builds with `KRKRZ_DRAW_STATS=ON`, while MemoryOverlay is shown, toggles a mode that writes\n`DrawThreadPool` usage statistics to the log every 500 ms.\nUse it on actual hardware when the real-time display scrolls too fast to read.\nCalling it in OFF builds or while MemoryOverlay is hidden does no harm,\nbut nothing is logged.",
         "returns": "The resulting state as true (1) or false (0).",
         "params": {
           "enable": "true to log, false to stop. If omitted (or void),\nthe current state is toggled."
@@ -1619,6 +1619,17 @@
       "tr": {
         "summary": "Whether driven by the REPL",
         "description": "true if the REPL (`-repl` / `-replfile` / `-replweb`) is enabled. Read-only.\nUse it to change behavior only while driven by an agent (for example, using the modal response channel of\n[System.choice](System.md#choice) instead of a confirmation dialog).\nIn builds without the REPL (MASTER, etc.) it is always false.\n\nIn the WINVER build the REPL becomes active after the startup script, so it is still false while `startup.tjs`\nis running. To check right at startup, also use `System.getArgument(\"-replfile\")` or similar."
+      }
+    },
+    "System.backKeyAsEscape": {
+      "hash": "bc098cd8473d",
+      "ja": {
+        "summary": "端末の「戻る」キー ( Android の戻るボタン / 戻るジェスチャ ) をどのキーコードで渡すか",
+        "description": "真 ( 既定 ) なら `VK_ESCAPE` として、偽なら `VK_BROWSER_BACK` として [Window.onKeyDown](Window.md#onkeydown) 等に渡します。\n既定のままなら、 ESC で画面を閉じる作りのスクリプトは戻るキーでもそのまま閉じます。\nタイトルでは終了確認を出す等、戻るキーだけ別の挙動にしたい場合は偽にして `VK_BROWSER_BACK` を受け取ってください。\n\n起動オプション `-backkey=escape` / `-backkey=back` でも指定できます ( プロパティへの代入が優先 )。\n戻るキーの無い機種では値を持つだけです。\n\nAndroid のタッチ操作では、 2 本指タップも ESC として渡ります ( iOS と同じ )。"
+      },
+      "tr": {
+        "summary": "Which key code the device \"back\" key (Android back button / back gesture) is delivered as",
+        "description": "If true (default) it is delivered to [Window.onKeyDown](Window.md#onkeydown) etc. as `VK_ESCAPE`; if false, as `VK_BROWSER_BACK`.\nWith the default, scripts that close screens with ESC also close them with the back key.\nTo give the back key its own behavior (for example, an exit confirmation on the title screen), set it to false and handle `VK_BROWSER_BACK`.\n\nIt can also be set with the startup option `-backkey=escape` / `-backkey=back` (assigning the property takes precedence).\nOn platforms without a back key it only holds the value.\n\nWith Android touch input, a two-finger tap is also delivered as ESC (same as iOS)."
       }
     },
     "process:System.commandExecute": {

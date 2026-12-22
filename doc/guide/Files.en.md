@@ -1,5 +1,5 @@
 ---
-source_hash: fe6c5bc29b02
+source_hash: 31dd3d50f0b6
 ---
 
 # Files and Folders
@@ -24,7 +24,7 @@ It does not cover every file; it focuses on files that need particular attention
 - ****data.xp3** and **data.exe****  
   If this file is in the same folder as the Kirikiri executable, Kirikiri treats it as the project folder and runs it. → [Starting Kirikiri](Startup.md)
 - ***.**tpm****  
-  Plugins for Kirikiri that are loaded automatically at startup. → [About Plugins](Plugins.md)
+  Plugins for Kirikiri that are loaded automatically at startup ( Windows-native (WINVER) build only ). → [About Plugins](Plugins.md)
 - ****tools** folder**  
   Contains the Kirikiri Z [standard tools](Tools.md) (krkrxp3 / krkrsign / krkrcheck / krkrimg / krkraudio / krkrloop). They are for development, so you do not need to include them in distributions for end users (except the file corruption check tool). The krdevui.dll used by the Kirikiri 2 development tools is no longer needed.
 - ****krmovie (movie playback)****  
@@ -36,7 +36,7 @@ It does not cover every file; it focuses on files that need particular attention
 - ****krkr.eXe****  
   The Kirikiri engine itself. You may rename it when distributing to end users.
 - ***.**cf** and *.**cfu****  
-  Files that contain options for the Kirikiri engine. To make the options set for the engine in "Kirikiri Settings" (-userconf) take effect (these include settings such as the -datapath option), you also need to include these files in the distribution for end users. → [Kirikiri Configuration](Configure.md)
+  Files that contain options for the Kirikiri engine. Write the .cf file by hand and include it in the distribution. Changes made in "Kirikiri Settings" (-userconf) are saved in the per-user .cfu file. → [Kirikiri Configuration](Configure.md)
   In Linux distributions, write `orgname` / `appname`, which determine the save data location ( `~/.local/share/<orgname>/<appname>/` ), in `<exe name>.cf` and bundle it ( krkrz_linux in [Linux distribution package](../topics/core/linux_package.md) generates it automatically ).
 - ****krkrcheck** (file corruption check tool) and its .**ini** file**  
   The [file corruption check tool](FileChkTool.md). You may rename it when distributing to end users, but in that case the executable and the .ini file must have the same name (the Kirikiri 2 «ファイル破損チェックツール.ini» also works as is). When distributing to end users, you usually place it in the same folder as the Kirikiri executable.
@@ -62,7 +62,7 @@ It does not cover every file; it focuses on files that need particular attention
   Pre-rendered font data output by the tftSave plugin ([Creating pre-rendered font data](FontMaker.md)).
 - ***.png *.jpeg *.jpg *.tlg *.bmp**  
   Image files. → [Graphic System](GraphicSystem.md)
-- ***.wav *.tcw *.ogg *.opus**  
+- ***.wav *.ogg *.opus**  
   Sound files. → [Sound System](SoundSystem.md)
-- ***.wmv *.mpg *.mp4 *.ogv**  
+- ***.webm *.mpg *.mp4 *.wmv**  
   Movie files. → [VideoOverlay class](../reference/VideoOverlay.md)

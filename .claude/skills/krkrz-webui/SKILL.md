@@ -108,7 +108,7 @@ es.onmessage = e => render(JSON.parse(e.data));
 | `WebServer.openBrowser([url [, appMode=true]])` | url をブラウザで開く。appMode 時 Edge/Chrome を `--app` で試し不可なら既定ブラウザへ。url 省略で稼働中 URL。**SDL 版でもアプリモード可** |
 | `WebServer.active` / `WebServer.url` | 稼働中か / 待受 URL |
 
-組み込みルート: `GET /` = 埋め込み UI (**Console / Watch のタブ**) / `GET /events` = ログ SSE /
+組み込みルート: `GET /` = 埋め込み UI (**Console / Watch / Pad のタブ**) / `GET /events` = ログ SSE /
 `POST /cmd` = TJS 評価 / `GET /sub/<ch>` = 汎用 SSE /
 **`GET|POST /watch` + `/sub/watch` = 監視式** / **`POST /pad/exec` + `GET|POST /pad/file` = Pad** / **`GET|POST /state` + `/sub/state` = コントローラ** / **`POST /bye`** (下記)。
 **組み込みルートは `WebServer.register` より先に判定される**ので、これらのパスは
@@ -170,7 +170,7 @@ WebServer.registerPanel("mytool", "案件ツール", "/tool/tool.html");
 出る**ので、捨てプロファイルを使うなら `--disable-sync --no-first-run
 --no-default-browser-check` を添え、**終わったら必ずウィンドウごと片付ける**。
 
-### 監視式 API (`/watch`)### Pad API (`/pad/*`) — 複数行スクリプトの実行と保存
+### Pad API (`/pad/*`) — 複数行スクリプトの実行と保存
 
 - `POST /pad/exec` — body を**まるごと 1 回**実行 (`/cmd` の 1 行実行と違い、
   関数定義やループをそのまま流せる)。`{"ok","result","error"}`

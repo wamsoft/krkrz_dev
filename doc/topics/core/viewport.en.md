@@ -1,5 +1,5 @@
 ---
-source_hash: 16f9754600c1
+source_hash: 4f84dc9a4e2a
 ---
 
 # Controlling the Game Screen's Display Area (Viewport)
@@ -10,7 +10,7 @@ letterboxing, integer scaling, centering and so on to fit the window size while 
 
 For details of the internals, see the guide on the src/core side:
 
-- [doc/Viewport.md](https://github.com/wamsoft/krkrz_develop/blob/master/doc/Viewport.md)
+- [doc/Viewport.md](https://github.com/wamsoft/krkrz/blob/master/doc/Viewport.md)
 
 !!! note "Supported builds / supported DrawDevices"
     Placement settings (fit / zoom / align / offset) are available in **both the native Windows (WINVER)

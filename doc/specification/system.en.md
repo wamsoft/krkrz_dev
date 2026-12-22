@@ -1,5 +1,5 @@
 ---
-source_hash: 51b508dc940e
+source_hash: 1c50741c09b6
 ---
 
 # System Architecture
@@ -11,7 +11,7 @@ This page describes the system architecture of Kirikiri Z (the Wamsoft derivativ
 The current Kirikiri Z has two main build lines.
 
 - **WINVER** — The native Windows implementation. It draws with Direct3D 11 and uses the Win32 API for windows and input. This line is dedicated to running on Windows.
-- **SDL(GENERIC)** — A cross-platform implementation built on SDL3, and the default line. It delegates windows, input, and display to SDL3 and draws primarily with OpenGL ES. It targets Windows / Linux / macOS / Android / Emscripten (web).
+- **SDL(GENERIC)** — A cross-platform implementation built on SDL3, and the default line. It delegates windows, input, and display to SDL3 and draws primarily with OpenGL ES. It targets Windows / Linux / macOS / Android / iOS / Emscripten (web).
 
 In addition, there is a **LIB** form that packages the GENERIC line as a static library. It is intended for embedding into other applications as a library rather than as an executable, and its internal components are the same as SDL(GENERIC).
 
@@ -33,12 +33,12 @@ All lines share the core parts — the TJS2 language runtime, layer/Bitmap image
 | Feature | Implementation | Notes |
 | --- | --- | --- |
 | Window/input/display | SDL3 | Handles window creation, input, timing, and so on. |
-| Draw device | OpenGL ES based (SDLOGLDrawDevice) / SDL_Renderer based (SDLDrawDevice) | The default is the OpenGL ES based SDLOGLDrawDevice. The SDL_Renderer based SDLDrawDevice can also be selected. |
+| Draw device | OpenGL ES based (SDLOGLDrawDevice) / SDL_Renderer based (SDLDrawDevice) | The default is the OpenGL ES based SDLOGLDrawDevice. The SDL_Renderer based SDLDrawDevice can also be selected. In builds with `KRKRZ_CANVAS_GPU=ON`, the SDL_GPU based GPUDrawDevice is the default. |
 | OpenGL ES | glad + the platform's GLES/EGL | On Windows, it transparently falls back to ANGLE. |
 | Movie | movie-player (webm) + pl_mpeg (MPEG-1) | On Emscripten (web), this becomes WebMoviePlayer, which uses the browser's `<video>`. |
 | Sound | miniaudio (no-device mode) | miniaudio generates PCM with device I/O disabled, and SDL3 owns the output device. |
 
-Supported platforms are Windows / Linux / macOS / Android / Emscripten (web).
+Supported platforms are Windows / Linux / macOS / Android / iOS / Emscripten (web).
 
 ## Shared components
 

@@ -12,6 +12,11 @@
 # KRKRZ_BUILD_TOOLS=OFF でビルドしない。既定はデスクトップ (Windows / Linux / macOS) で ON、
 # モバイルと wasm は OFF (ツールはデスクトップ用)。Linux / macOS の triplet は本体と同じ
 # (x64-linux / x64-osx などは vcpkg の既定で静的ライブラリなので、そのまま exe 1 本になる)。
+#
+# KRKRZ_TOOLS_GUI (AUTO / ON / OFF) … ツールに画面を入れるか (krkrz_tools の KRT_GUI へ渡す)。
+#   画面を作るには bun と cargo (Rust) か、作成済みの PocketJS SDK (KZPOCKET_SDK_DIR) が要る。
+#   AUTO (既定) は、無ければ警告を出して CLI だけのツールを作る。ON は無ければ失敗させる (配布物用)。
+#
 # 初回は krkrz_tools 用の vcpkg ライブラリ (静的版) のビルドで時間がかかる。
 #---------------------------------------------------------------------------
 # 外枠 (krkrz_windows など) から include するときは KRKRZ_TOOLS_SOURCE_DIR で場所を渡す
@@ -27,6 +32,9 @@ else()
     set(_krkrz_tools_default ON)
 endif()
 option(KRKRZ_BUILD_TOOLS "標準ツール (src/tools/krkrz_tools) をビルドし、install で tools/ に置く" ${_krkrz_tools_default})
+
+set(KRKRZ_TOOLS_GUI "AUTO" CACHE STRING "標準ツールに画面を入れるか (AUTO / ON / OFF)")
+set_property(CACHE KRKRZ_TOOLS_GUI PROPERTY STRINGS AUTO ON OFF)
 
 if(NOT KRKRZ_BUILD_TOOLS)
     return()
@@ -52,8 +60,17 @@ set(_krkrz_tools_args
     # ツール側は自分の vcpkg.json を使うよう明示する
     "-DVCPKG_MANIFEST_DIR=${_KRKRZ_TOOLS_DIR}"
     "-DCMAKE_INSTALL_PREFIX=${_krkrz_tools_stage}"
+    # 1 つの構成しか持たないジェネレータ (Ninja / Makefile) では --config が効かないので、ここでも指定する
+    "-DCMAKE_BUILD_TYPE=Release"
     "-DKRT_INSTALL_BINDIR=."
+    "-DKRT_GUI=${KRKRZ_TOOLS_GUI}"
 )
+# 画面を作るための PocketJS の SDK (作成済み) とソース。無指定ならツール側が用意する
+foreach(_var KZPOCKET_SDK_DIR POCKETJS_DIR)
+    if(${_var})
+        list(APPEND _krkrz_tools_args "-D${_var}=${${_var}}")
+    endif()
+endforeach()
 if(CMAKE_C_COMPILER)
     list(APPEND _krkrz_tools_args "-DCMAKE_C_COMPILER=${CMAKE_C_COMPILER}")
 endif()

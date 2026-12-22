@@ -1,5 +1,5 @@
 ---
-source_hash: c2bc1160a597
+source_hash: 45ca3e334efe
 ---
 
 # Audio Format Converter
@@ -86,9 +86,9 @@ krkraudio                    画面を開く
 krkraudio <ファイル>...       画面を開き、ファイルを一覧に入れる
 ```
 
-The GUI opens in a browser window (see [Standard Tools](Tools.md) for launching and other common points).
+See [Standard Tools](Tools.md) for launching and other common points.
 
-The top of the screen is the list of files to process. «追加…» (Add...) adds files, and «クリア» (Clear) empties the list. The list shows the format, sample rate, number of channels, length (seconds), gain (Opus header gain or Vorbis ReplayGain tag), and whether a .sli exists.
+The top of the screen is the list of files to process. «追加…» (Add...) or drag and drop adds files, and «クリア» (Clear) empties the list. The list shows the format, sample rate, number of channels, length (seconds), gain (Opus header gain or Vorbis ReplayGain tag), and whether a .sli exists.
 
 Below it are three tabs.
 
@@ -101,7 +101,7 @@ Converts all files in the list.
 - **ビットレート (Bitrate)** (Ogg Opus): in kbps. 0 means automatic
 - **ビット数 (Bit depth)** (WAV): 16 / 24 / 32 (float)
 - **音量 (Volume)**: in dB (same as `--gain`)
-- **ラウドネスを ○○ LUFS に揃える (Normalize loudness to ○○ LUFS)**: when checked, does the same as `--normalize` (default -18)
+- **ラウドネスを揃える (Normalize loudness)**: when checked, does the same as `--normalize` (default -18)
 - **ReplayGain タグを書く (Write ReplayGain tags)** (Ogg Vorbis): does the same as `--replaygain`
 - **出力フォルダ (Output folder)**: when empty, output goes to the same folder as the source file. You can choose it with «参照…» (Browse...)
 - **上書き (Overwrite)**: when unchecked, existing output files are not overwritten and the conversion fails
@@ -118,7 +118,7 @@ For the **first file** in the list, writes out the volume at fixed intervals. Us
 
 - **1 秒あたり (Per second)**: the number of values per second (default 30)
 - **形式 (Format)**: JSON / CSV
-- **保存先 (Save to)**: if you specify a file name, the data is saved there. When empty, it is only shown on screen
+- **保存先 (Save to)**: if you specify a file name, the data is saved there. When empty, it is only shown on screen («結果をコピー» (Copy results) copies it to the clipboard)
 
 For the output format, see "Lip-sync volume format" below.
 

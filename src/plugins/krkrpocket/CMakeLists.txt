@@ -12,7 +12,7 @@ add_compile_options("$<$<AND:$<C_COMPILER_ID:MSVC>,$<COMPILE_LANGUAGE:C>>:/utf-8
 add_compile_options("$<$<AND:$<CXX_COMPILER_ID:MSVC>,$<COMPILE_LANGUAGE:CXX>>:/utf-8>")
 
 project(krkrpocket C CXX)
-# 親 (本体への静的組み込み) が 17 より新しい規格を指定していればそれに従う (PS5 の libc++ は C++20 必須)
+# 親 (本体への静的組み込み) が 17 より新しい規格を指定していればそれに従う (libc++ が C++20 を前提にする機種がある)
 if (NOT CMAKE_CXX_STANDARD OR CMAKE_CXX_STANDARD LESS 17)
 	set(CMAKE_CXX_STANDARD 17)
 endif ()

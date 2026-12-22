@@ -110,12 +110,12 @@ Xbox 系に固定されているため位置と刻印が食い違いません ( 
 
 ### Elements ダイアログとの関係
 
-[Dialog](../../reference/ElementsDialog.md) のパネルがキーボードフォーカスを持っていると、
+[ElementsDialog](../../reference/ElementsDialog.md) のパネルがキーボードフォーカスを持っていると、
 `VK_PAD*` はパネルのウィジェット操作 (十字 = フォーカスナビ / A = 決定 / B =
 cancel) に消費されます。「このパッドボタンだけは必ずゲーム側で受けたい」場合は
 [ElementsDialog.registerHotKey](../../reference/ElementsDialog.md#registerhotkey) で登録すると、
 ダイアログをバイパスして `Window.onKeyDown` へ直行します (入力の配送優先順位は
-[Dialog ガイド](../../guide/ElementsDialog.md) を参照)。逆に画面 JSON 側から
+[ElementsDialog ガイド](../../guide/ElementsDialog.md) を参照)。逆に画面 JSON 側から
 「この入力はゲームのもの」と宣言するには、`"bindings"` で
 `"action": "passthrough"` を指定します (パネルが消費せず素通しになります。
 `"none"` は消費した上で何もしない点が違います)。
