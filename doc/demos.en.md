@@ -1,5 +1,5 @@
 ---
-source_hash: 320fb9e6b87f
+source_hash: d25d4afb0a28
 ---
 
 # Demos (Run in Your Browser)
@@ -14,7 +14,7 @@ and **ESC returns to the menu** (exactly the same hub behavior as the desktop ve
     - On your first visit, the page **reloads once automatically** to register a Service Worker.
     - Startup loads **about 47 MB** (wasm + data + Japanese/emoji fonts). Nothing is loaded until you press "▶ Run" below.
     - Demos that use Elements panels are operated with the mouse; the others use the bottom bar or the keyboard (see each demo's instructions).
-    - The embedded build is the **2026-10-19 build (all 21 demos, Japanese / English)**. When the engine or the demos
+    - The embedded build is the **2026-12-23 build (all 21 demos, Japanese / English)**. When the engine or the demos
       are updated, the wasm must be rebuilt and replaced (the latest list is in
       `data/ROADMAP.md` in the repository).
 

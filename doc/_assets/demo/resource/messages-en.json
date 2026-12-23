@@ -450,6 +450,7 @@
         "Unable to initialize OpenGL.",
         "Unable to initialize glad EGL.",
         "Unable to load glad GLES (could not resolve GL functions).\nOpenGL ES context creation may have failed;\ncheck the preceding errors in the log.\nOn Windows this happens when the OpenGL driver lacks ES profile support\nand ANGLE's libEGL.dll / libGLESv2.dll are not found.\n",
+        "This window cannot use OpenGL (on some platforms SDL recreates a window used by SDLDrawDevice as a non-OpenGL window).\nTo use an OpenGL-based DrawDevice (OGLDrawDevice / SDLOGLDrawDevice) or Canvas, start with -drawdevice=sdlogl (the default) or -drawdevice=ogl",
         "Unknown data type.",
         "VertexBinder is empty.",
         "cannot get layerEventTargetInterface",
@@ -464,5 +465,12 @@
         "unimplemented: tTVPCharacterData::%1 for FullColored",
         "Bundled component licenses (%1)",
         "Run with -license=<name> to print the full text to standard output.",
-        "license information not found: %1"
+        "license information not found: %1",
+        "Startup failed",
+        "The game could not start.",
+        "Error code: %1",
+        "Please include this error code when you contact us.",
+        "The display, audio or gamepad system could not be initialized.\nClosing background software that hooks the screen (overlays, recording, remote desktop)\nor updating the graphics driver may fix this.",
+        "The game window could not be created.\nClosing background software that hooks the screen (overlays, recording, remote desktop)\nor updating the graphics driver may fix this.",
+        "Screen rendering could not be initialized.\nDisabling software that draws overlays (Steam, Discord, recording tools, etc.)\nor starting with the launch option -renderer=opengl or -renderer=software\nmay work around this."
 ]

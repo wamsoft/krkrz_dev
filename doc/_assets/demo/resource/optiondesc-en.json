@@ -830,7 +830,7 @@
 			},
 			{
 				"caption": "Divided processing of graphics rendering",
-				"description": "Set if the engine should divide and process graphics rendering.\n\nAdjusting this setting can sometimes stop the screen from blinking, but rendering performance can be affected.\n\nIf 'Double buffering' is enabled, set to options other than 'Disabled' here.\n\nOn the SDL3 build the default is 'disabled' (driver-synchronization overhead dominates in OpenGL environments). On the WINVER build the default is 'enabled'.",
+				"description": "Set if the engine should divide and process graphics rendering.\n\nAdjusting this setting can sometimes stop the screen from blinking, but rendering performance can be affected.\n\nOn the SDL3 build the default is 'disabled' (driver-synchronization overhead dominates in OpenGL environments). On the WINVER build the default is 'enabled'.",
 				"name": "gsplit",
 				"type": "select",
 				"user": true,
@@ -856,7 +856,7 @@
 			},
 			{
 				"caption": "Scaled display smoothing",
-				"description": "Set if smoothing is applied when scaling the display.\n\n'Smoothing' refers to smoothed scaling when image is scaled according to settings of 'Fullscreen mode resolution'. When disabled, 'Double buffering' is treated as 'Use GDI'.",
+				"description": "Set if smoothing is applied when scaling the display.\n\n'Smoothing' refers to smoothed scaling when image is scaled according to settings of 'Fullscreen mode resolution'.",
 				"name": "smoothzoom",
 				"type": "select",
 				"user": true,
@@ -1060,6 +1060,42 @@
 					{
 						"value": "yes",
 						"desc": "Enabled"
+					}
+				]
+			},
+			{
+				"caption": "Draw Elements dialogs on the GPU",
+				"description": "Selects whether Elements dialogs (ElementsDialog) are drawn on the GPU from their drawing commands. Effective with the GPU mode's GPUDrawDevice and the OpenGL ES draw devices (SDLOGLDrawDevice / OGLDrawDevice). With \"yes\" (default), text, shapes and images are drawn on the GPU into a texture per dialog, and only what cannot be drawn that way is rendered on the CPU and pasted as an image. With \"no\", everything is drawn on the CPU and then sent to the screen (for comparison, or to work around environments where the GPU path renders incorrectly).\n\nThe WINVER default draw device (D3D11) and SDLDrawDevice always draw on the CPU regardless of this option.",
+				"name": "elementsgpu",
+				"type": "select",
+				"user": false,
+				"values": [
+					{
+						"value": "yes",
+						"desc": "Yes",
+						"default": true
+					},
+					{
+						"value": "no",
+						"desc": "No (draw on the CPU)"
+					}
+				]
+			},
+			{
+				"caption": "Follow the OS display scaling",
+				"description": "Specifies whether to enlarge the window according to the OS display scaling (Windows \"Scale\", macOS Retina, etc.).\n\nWith \"No\" (the default), window sizes (Window.innerWidth / innerHeight, setInnerSize, etc.) are in actual screen pixels. On a 200% display a 1280x720 window looks half as large, but the picture is shown pixel for pixel.\n\nWith \"Yes\", window sizes are in virtual pixels (actual pixels divided by the OS scaling), and the picture is enlarged by the scaling factor (at 200%, a 1280x720 window is actually 2560x1440 pixels). It looks the same size as on a 100% display, and mouse coordinates are converted to virtual pixels as well.The window position and the screen size such as System.screenWidth / desktopWidth use the same unit.\n\nEffective on SDL3 builds (Windows / macOS / Linux) and the WINVER build. With \"Yes\", moving the window to a display with a different scaling changes the window size (in virtual pixels) and raises onResize.",
+				"name": "dpiscaling",
+				"type": "select",
+				"user": true,
+				"values": [
+					{
+						"value": "no",
+						"desc": "No (actual pixels)",
+						"default": true
+					},
+					{
+						"value": "yes",
+						"desc": "Yes (follow the OS scaling)"
 					}
 				]
 			},

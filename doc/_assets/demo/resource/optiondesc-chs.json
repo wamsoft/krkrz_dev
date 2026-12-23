@@ -13,7 +13,7 @@
 			},
 			{
 				"caption": "处理间隔",
-				"description": "这个设定可以让画面切换时的各种处理以一定的时间间隔运行，从而限制CPU的使用，降低CPU使用率。\n\n如果设定成“不等待”，画面切换时CPU的使用率可能会达到100%. \n\n设定成12～120(Hz)的各个数值的话，处理会按此频率运行。数值越小CPU的负载的负担就越小，不过运行可能会显得不流畅。在一些环境中可能没有效果。\n\n如果图形-等待垂直同步是“使用”状态的话，这个设定会被无视。",
+				"description": "这个设定可以让画面切换时的各种处理以一定的时间间隔运行，从而限制CPU的使用，降低CPU使用率。\n\n如果设定成“不等待”，画面切换时CPU的使用率可能会达到100%. \n\n设定成12～120(Hz)的各个数值的话，处理会按此频率运行。数值越小CPU的负载的负担就越小，不过运行可能会显得不流畅。在一些环境中可能没有效果。",
 				"name": "contfreq",
 				"type": "select",
 				"user": true,
@@ -830,7 +830,7 @@
 			},
 			{
 				"caption": "图形演算的分割处理",
-				"description": "设定是否把图形演算分割处理。\n\n更改设定可能会解决画面闪烁的问题，但渲染效率可能会降低。\n\n在使用“双缓存”的时候，推荐把这个设定设置成“不使用”之外的选项。\n\n在 SDL3 版本中未指定时默认为「不进行」（在 OpenGL 环境下驱动同步的开销占主导）。WINVER 版本的默认值为「进行」。",
+				"description": "设定是否把图形演算分割处理。\n\n更改设定可能会解决画面闪烁的问题，但渲染效率可能会降低。\n\n在 SDL3 版本中未指定时默认为「不进行」（在 OpenGL 环境下驱动同步的开销占主导）。WINVER 版本的默认值为「进行」。",
 				"name": "gsplit",
 				"type": "select",
 				"user": true,
@@ -856,7 +856,7 @@
 			},
 			{
 				"caption": "拉伸显示时的平滑化",
-				"description": "设定是否在拉伸时进行平滑化。\n\n这里的平滑化指的是引擎按照“全屏模式的分辨率”拉伸画面时“平滑”地拉伸图像。不使用平滑化的话默认为“双缓存”选择了“使用GDI”的设置。",
+				"description": "设定是否在拉伸时进行平滑化。\n\n这里的平滑化指的是引擎按照“全屏模式的分辨率”拉伸画面时“平滑”地拉伸图像。",
 				"name": "smoothzoom",
 				"type": "select",
 				"user": true,
@@ -1060,6 +1060,42 @@
 					{
 						"value": "yes",
 						"desc": "进行"
+					}
+				]
+			},
+			{
+				"caption": "用 GPU 绘制 Elements 对话框",
+				"description": "指定是否将 Elements 对话框 (ElementsDialog) 以绘制命令的形式在 GPU 上绘制。在 GPU 模式的 GPUDrawDevice 以及 OpenGL ES 绘制设备 (SDLOGLDrawDevice / OGLDrawDevice) 上有效。选择“是”(默认) 时，文字、图形、图像在 GPU 上绘制到每个对话框的纹理中，只有无法这样绘制的部分才在 CPU 上生成图像后贴上。选择“否”时，全部在 CPU 上绘制后再送往画面 (用于对比，或规避 GPU 路径显示异常的环境)。\n\nWINVER 的默认绘制设备 (D3D11) 和 SDLDrawDevice 无论此选项如何都在 CPU 上绘制。",
+				"name": "elementsgpu",
+				"type": "select",
+				"user": false,
+				"values": [
+					{
+						"value": "yes",
+						"desc": "是",
+						"default": true
+					},
+					{
+						"value": "no",
+						"desc": "否 (在 CPU 上绘制)"
+					}
+				]
+			},
+			{
+				"caption": "跟随操作系统的显示缩放",
+				"description": "指定是否按照操作系统的显示缩放（Windows 的“缩放”、macOS 的 Retina 等）放大窗口。\n\n“否”（默认）时，窗口大小（Window.innerWidth / innerHeight、setInnerSize 等）以实际屏幕像素处理。在 200% 缩放的屏幕上，1280x720 的窗口看起来只有一半大小，但画面按像素原样显示。\n\n“是”时，窗口大小以虚拟像素（实际像素除以缩放比例）处理，画面按缩放比例放大显示（200% 时 1280x720 的窗口实际为 2560x1440 像素）。看起来与 100% 缩放的屏幕大小相同，鼠标坐标也会换算为虚拟像素。窗口位置以及 System.screenWidth / desktopWidth 等屏幕大小也使用相同的单位。\n\n在 SDL3 构建（Windows / macOS / Linux）和 WINVER 构建中有效。选择“是”时，将窗口移到缩放比例不同的显示器上会改变窗口大小（虚拟像素）并触发 onResize。",
+				"name": "dpiscaling",
+				"type": "select",
+				"user": true,
+				"values": [
+					{
+						"value": "no",
+						"desc": "否（实际像素）",
+						"default": true
+					},
+					{
+						"value": "yes",
+						"desc": "是（跟随系统缩放）"
 					}
 				]
 			},
