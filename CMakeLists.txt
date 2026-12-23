@@ -102,6 +102,12 @@ list(APPEND TVP_PLUGINS
 krkrthreepp
 )
 
+# krkrlivliv : LivLiv 形式の 2.5D キャラクターの再生。描画は本体の 2D メッシュ描画口だけを使うので、
+#              OpenGL ES 版と SDL_GPU 版の本体で同じものが動く (全PF対象)。
+list(APPEND TVP_PLUGINS
+krkrlivliv
+)
+
 # krkrgles は EGL/ANGLE を Window.HWND から生成する作りで Windows 専用
 # (macOS / Linux には HWND が無い)。非 Windows では krkreffekseer / krkrlive2d の
 # GL コンテキスト供給は本体 OGLDrawDevice を使うため krkrgles は不要。

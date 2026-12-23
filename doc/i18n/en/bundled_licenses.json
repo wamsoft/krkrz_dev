@@ -17,7 +17,7 @@
   "`<データ>/licenses/*.txt` を実行時に列挙": "`<data>/licenses/*.txt` is enumerated at runtime",
   "bzip2 (BSD 系)": "bzip2 (BSD-style)",
   "clipparse が .clip 内のメタ情報 DB を読むために同梱ビルド (amalgamation)": "Built in (amalgamation) so clipparse can read the metadata database inside .clip files",
-  "libEGL / libGLESv2 を同梱する構成で必要。現状どのビルドも同梱していないのでマクロを定義する箇所は無い": "Required for configurations that bundle libEGL / libGLESv2. No build currently bundles them, so nothing defines the macro",
+  "libEGL / libGLESv2 を同梱する構成 (macOS) で必要。CMakeLists.txt の同梱処理の隣で定義する": "Required for configurations that bundle libEGL / libGLESv2 (macOS). Defined next to the bundling step in CMakeLists.txt",
   "three.js の C++ 移植": "A C++ port of three.js",
   "どちらかを選択 (実質パブリックドメイン)": "Choose either (effectively public domain)",
   "エンジン設定 (-userconf) とバージョン情報 (-about) の画面。KRKRZ_USERCONF (デスクトップ) のみ": "The engine settings (-userconf) and version information (-about) screens. Only with KRKRZ_USERCONF (desktop)",

@@ -376,6 +376,8 @@ nav:
         - reference/Live2DPlayer.md
       - 3D (krkrthreepp):
         - reference/threepp/index.md
+      - LivLiv (krkrlivliv):
+        - reference/LivLivPlayer.md
       - 描画 (layerExDraw):
         - reference/GdiPlus.md
         - reference/GdiPlus.Appearance.md

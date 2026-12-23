@@ -1,5 +1,5 @@
 ---
-source_hash: aaa6ed7c646a
+source_hash: 1f26e72b4b86
 ---
 
 # About Plugins
@@ -134,6 +134,7 @@ Plugins that render with GLES ( ANGLE/glad ). The target GL context is supplied 
 | **krkreffekseer** | Adds the `EffekseerDevice` / `EffekseerEffect` / `EffekseerPlayer` classes, which draw [Effekseer](https://effekseer.github.io/) effects ( .efk / .efkefc / .efkzip ) to a host-supplied GL context. |
 | **krkrlive2d** | Adds the `Live2DDevice` / `Live2DModel` / `Live2DPlayer` / `Live2DMatrix` classes, which play and draw Live2D Cubism models. **Because it requires the Live2D Cubism Core, it is built only when the `CUBISM_SDK_CORE` environment variable ( the `Core` folder of the Cubism SDK ) is set**. |
 | **krkrthreepp** | Adds the classes of the threepp namespace, which display 3D scenes and VRM models ( [reference](../reference/threepp/index.md) ). |
+| **krkrlivliv** | Adds the [LivLivPlayer](../reference/LivLivPlayer.md) class, which animates and draws 2.5D characters in the [LivLiv](https://github.com/livliv-dev/player) format ( `model.json` / `.livliv` ). It draws through the engine's 2D mesh interface, so the same DLL works with both the OpenGL ES and the SDL_GPU builds of the engine. A watermark requested by the model is always shown. |
 | **krkrgles** | Adds the `GLESAdaptor` / `GLESTexture` classes, which pull the results rendered with OpenGL ES ( via ANGLE/EGL ) into a [Layer](../reference/Layer.md). It includes a post-effect mechanism that runs entirely on the GPU. **It creates the EGL/ANGLE context from `Window.HWND`, so it is Windows only** ( on macOS / Linux, use the engine's `OGLDrawDevice` for the GL context ). |
 
 ### Windows Only ( WINVER Build )

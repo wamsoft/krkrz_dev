@@ -132,6 +132,7 @@ GLES ( ANGLE/glad ) で描画するプラグイン群です。描画先の GL �
 | **krkreffekseer** | [Effekseer](https://effekseer.github.io/) のエフェクト ( .efk / .efkefc / .efkzip ) をホスト供給の GL コンテキストへ描画する `EffekseerDevice` / `EffekseerEffect` / `EffekseerPlayer` クラスを追加します。 |
 | **krkrlive2d** | Live2D Cubism モデルを再生・描画する `Live2DDevice` / `Live2DModel` / `Live2DPlayer` / `Live2DMatrix` クラスを追加します。**Live2D Cubism Core が必要なため、環境変数 `CUBISM_SDK_CORE` ( Cubism SDK の `Core` フォルダ ) が設定されているときのみビルドされます**。 |
 | **krkrthreepp** | 3D シーンと VRM モデルを表示する threepp 名前空間のクラス群を追加します ( [リファレンス](../reference/threepp/index.md) )。 |
+| **krkrlivliv** | [LivLiv](https://github.com/livliv-dev/player) 形式の 2.5D キャラクター ( `model.json` / `.livliv` ) を動かして描く [LivLivPlayer](../reference/LivLivPlayer.md) クラスを追加します。本体の 2D メッシュ描画口を使うため、OpenGL ES 版と SDL_GPU 版の本体で同じ DLL が動きます。モデルが求める透かしは必ず表示されます。 |
 | **krkrgles** | OpenGL ES ( ANGLE/EGL 経由 ) で描画した結果を [Layer](../reference/Layer.md) へ吸い上げる `GLESAdaptor` / `GLESTexture` クラスを追加します。GPU 上で完結するポストエフェクト機構を持ちます。**EGL/ANGLE コンテキストを `Window.HWND` から生成するため Windows 専用**です ( macOS / Linux では GL コンテキストは本体 `OGLDrawDevice` を利用してください )。 |
 
 ### Windows ( WINVER ビルド ) 専用
