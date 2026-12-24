@@ -65,7 +65,7 @@ If someone who does not know the private key signs with another private key, the
 - Signatures created with Kirikiri 2's key and signing tool (.sig files and signatures embedded in an exe) can be verified with this tool
 - Signatures created with this tool can be verified with Kirikiri Z's sigcheck plugin
 
-The command-line syntax has changed from the Kirikiri 2 tool (see "Using the command line" below).
+The command-line syntax differs from the Kirikiri 2 tool, but the `-sign` syntax for signing works as before (see "Using the command line" below).
 
 ## Generating keys
 
@@ -172,7 +172,9 @@ The exit codes are as follows.
 | 2 | Failure (the key cannot be read, a file cannot be read or written, a .sig is missing, and so on) |
 
 > **Note:**
-> The Kirikiri 2 tool's syntax `krkrsign -sign "対象ファイル名" "秘密鍵ファイル名"` (target file, private key file) no longer works. Rewrite it as `krkrsign --cli sign --key=秘密鍵ファイル名 対象ファイル名`.
+> The Kirikiri 2 tool's syntax `krkrsign -sign "対象ファイル名" "秘密鍵ファイル名"` (target file, private key file) also works. It creates the same signature as `krkrsign --cli sign --key=秘密鍵ファイル名 対象ファイル名`, with the same exit codes, and never opens the window. It prints nothing on success, and prints errors in English. `-sign` must be the first argument and cannot be combined with other options.
+>
+> The Kirikiri 2 tool returned exit code 0 even when the target file did not exist; this tool returns 2. No other Kirikiri 2 syntax is supported.
 
 For options common to all tools (`--help` and others), see [Standard Tools](Tools.md).
 
