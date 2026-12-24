@@ -47,10 +47,8 @@ krkrz_dev 全体の未対応課題をここに集約する。**詳細な SSOT �
 
 [Versioning.md](src/core/doc/Versioning.md) の「移行メモ」= サマリとタグメッセージの冒頭に置く一覧。 リリース枝へ反映するときに拾う。
 
-(まだありません)
-
-- **要検証**: 2.7.0 で挙げた「Elements の文字の縦位置や図形の縁が 1 画素ほど変わる」は、elements の更新で解消しているかもしれない。
-  下の「elements 更新時の検証: 2.7.0 で出た見た目の差」の結果を見て、直っていれば「2.7.0 での差を解消した」と移行メモに書く。
+- Elements の拡大縮小・回転した画像: 2.7.0 で約 1 画素ずれて細い枠線が欠けていたのを直した (elements `4e6a94ad`)。等倍の画像は変わらない
+- (2.7.0 の移行メモに書き漏れ) SDL 版 (Windows) の既定の書体: OS のフォントの `.ttc` の書体番号の修正 (core `faa0fb99`) で、フォントを宣言していないプロジェクトの既定が «Yu Gothic» から本来の «Yu Gothic UI» に変わり、Elements や drawShapedText の仮名の字幅が狭くなる。前の見た目に戻すには `-deffont=` かフォントの宣言で書体を指定する
 
 2.7.0 (2026-12-23) までの分は krkrz.git のサマリ `d54e9bb1` と タグ `v2.7.0` の「■ 移行メモ」へ載せた
 (Elements のスクロール量・GPU 描画・SVG の扱い / `-userconf`・`-about` の画面 / macOS の OS フォント / SDL 版の `-drawdevice=sdl` /
@@ -122,7 +120,7 @@ registerHotKey の WINVER 配線)。
 | 優先 | 課題 | 内容 |
 |---|---|---|
 | 中 | Elements の描画を ThorVG から独自実装 (CPU / GPU) へ移す | SSOT [src/core/doc/ElementsVectorRendering.md](src/core/doc/ElementsVectorRendering.md) (確認状況 §7・残り §8)、経緯 [ElementsRenderingHistory.md](src/core/doc/ElementsRenderingHistory.md)。**2026-12-21 に既定を独自実装へ切り替えた**: 本体は ThorVG を持たず (CMake `KRKRZ_ELEMENTS_THORVG` 既定 OFF)、図形と画像は自前の CPU 描画、文字は glyphware。GPU モードと OpenGL ES の描画デバイスでは既定で描画命令のまま GPU で描く (`-elementsgpu=no` で CPU 版。CPU 版との差は縁だけで、3〜5 割速い)。D3D11 (WINVER の既定) の GPU 版は保留。GPU 版の確認 (2026-12-21): macOS (ANGLE の Metal、GLES 3.0) と Web (WebGL2) で表示を確認し、CPU 版との差は図形の縁だけ。Linux は sniper でビルドし Steam Deck (ネイティブ GL ES 3.2) で GPU 版・CPU 版とも表示を確認 (差は縁だけ、最大 18/255)。残り: GPU 版の Android での計測、OpenGL ES の家庭用機で小さい部分の描き直しが CPU 版より 0.3ms ほど遅い (描画先の切り替えの費用。詰めるなら小さい範囲だけ CPU で描く形。60fps は保つので優先度は低い。家庭用機の確認と計測は 2026-12-22 に完了。GPU モードは CPU 版よりおおむね 2〜8 割短い)、CPU 版の Windows ARM64 での表示確認、layerExVector の文字を ThorVG 無しの本体で試す |
-| 中 | elements 更新時の検証: 2.7.0 で出た見た目の差 | 2.7.0 の移行メモに「文字の縦位置や図形の縁が 1 画素ほど変わることがある。無効ボタンの薄さも修正」と載せた件。2026-12-23: elements 側で進行中の改修で問題点が見つかり、**直っている可能性がある** (未検証。問題点の中身は elements 側の記録で確認する)。次に `external/elements` を更新するとき (2.7.0 は `37663323`)、更新の前後で同じ画面を撮って比べる: ① 文字の縦位置 ② 図形の縁 ③ 無効にしたボタンの薄さ。GPU 描画と CPU 描画 (`-elementsgpu=no`) の両方で見る。結果は移行メモに反映する |
+| ✅ | elements 更新時の検証: 2.7.0 で出た見た目の差 | **2026-12-24 に確認** (elements `37663323` → `4e6a94ad`)。10 画面 (ギャラリー 7 ページ + 文字 / 無効表示 / 画像の変形) を、SDL の OpenGL ES 版と GPU モードのそれぞれ GPU 描画・CPU 描画で更新の前後に撮って比べた。更新で変わったのは拡大縮小・回転した画像だけで、欠けていた枠線が直った。2.6 系 (10 月のビルド) との差は残るが、どれも意図した変更: 文字の縦位置と図形の縁の 1 画素ほどの差 (描き手が ThorVG から自前に変わった)、無効ボタンの薄さ (0.64 → 0.8。disabled_opacity の二重掛けの修正)、選択中の印の色 (青緑 → 青。1 を超えた色成分の回り込みの修正 = elements `9b65e8fa`)、SDL 版の既定の書体 (上の移行メモ)。WINVER と Windows 以外は比べていない |
 | ✅ | iOS: 位置を指定して出す Elements のパネルが黒帯の外 (画面の左端) から描かれる | 2026-12-21 に iOS シミュレータ (iPhone 16 Pro) で確認。ゲーム画面の左右に黒帯が出る縦横比で、位置を指定して出すパネル (ギャラリーの左パネル) が画面の左端 (x≈0) から描かれ、左端の Dynamic Island に一部が隠れる。大きさはゲーム画面の縮尺と合っていて、位置だけが黒帯の幅ぶん左にずれる。全画面の画面は正しく中央に出る。macOS は黒帯が無いので出ない。**2026-12-22 に解消** (src/core `0a2bc03d`): 位置の基準の既定 (`"base": "window"`) はウィンドウ全面なので黒帯の外に置くのは仕様どおりで、切り欠きを避けていないのが原因だった。ウィンドウ基準のパネルをセーフエリアの内側へ寄せ、デモのパネルはゲーム画面基準 (`"base": "content"`) に変えた。Windows では `KRKRZ_SAFEAREA` で同じ条件を作って確認し、iOS シミュレータ (iPhone 16 Pro 横向き) でも左右の端のパネルが切り欠きを避けることと、注入したクリックが見た目の位置に当たることを確認済み (向きの反転と実際のタッチは未確認) |
 | ✅ 中 | Web: Elements の CPU 版 (`-elementsgpu=no`) で赤と青が入れ替わる | **2026-12-22 に解消** (src/core b4372280): BGRA のテクスチャも swizzle も無い GL では overlay の画素を送る前に赤と青を入れ替えるようにした。同じ原因で Android のエミュレータ (BGRA 無し・swizzle 有り) の GPU 版も赤と青が入れ替わっていた (描き込み先の swizzle を外して解消)。Windows で `KRKRZ_GLTEXFMT=rgba` / `rgba-noswizzle` を付けて両方を再現・確認。実機でも確認済み: Android のエミュレータは GPU 版と CPU 版の色が一致し、実機 (BGRA 対応) は修正の前後で画素が同じ。Web は CPU 版の色が直り、GPU 版と一致。以下は見つけたときの記録: 2026-12-21 に WebGL2 で見つけた。パネルの紺が茶色、水色が橙になる (緑は変わらない)。GPU 版は正しい。以前の CPU 版の画像も同じなので GPU 化より前からある。CPU で描いた画像 (BGRA) を WebGL へ渡すところで RGBA と取り違えている見込み (未調査)。Web の既定は GPU 版なので、ふだんは出ない |
 | ✅ | Elements: 文字入力 / IME のパネルで右端の «仮想キーボード» の文字とボタン列が画面の右端で切れる | 2026-12-21 に macOS で見つけた (コアデモの文字入力のパネル)。GPU 版でも CPU 版でも同じなので描き方ではなくレイアウトの問題。**2026-12-22 に解消** (src/core `0a2bc03d`): パネルの幅より長いラベル (`仮想キーボード (ElementsDialog.virtualKeyboard)`) が全部の行を押し広げていた。Windows でも同じで、ラベルを短くして収めた |
