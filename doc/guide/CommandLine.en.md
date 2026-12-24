@@ -718,9 +718,17 @@ The Kirikiri engine detects MMX / SSE to SSE4.2 / AVX / AVX2 / FMA3 (x86) and NE
 - **-**loglevel** (log output level)**  
   Overrides the log output level at startup.
   
-  The value is one of **'verbose'**, **'debug'**, **'info'**, **'warning'**, or **'error'** (case-insensitive). Only logs at or above the specified level are output. It takes effect only when given directly on the command line ( not from a .cf file or embedded options ) and is ignored in `MASTER` builds. Logs at the 'verbose' level are not included in default builds.
+  The value is one of **'verbose'**, **'debug'**, **'info'**, **'warning'**, or **'error'** (case-insensitive). Only logs at or above the specified level are output. However, startup and shutdown information, [Debug.message](../reference/Debug.md#message), and similar logs are output regardless of the level (use `-consolelog=no` below to suppress them). It takes effect only when given directly on the command line ( not from a .cf file or embedded options ) and is ignored in `MASTER` builds. Logs at the 'verbose' level are not included in default builds.
   
   If not specified, the default is `warning` for `MASTER` builds, `info` for other Release builds, and `debug` for Debug builds. Use it to temporarily collect detailed logs from a distributed binary.
+- **-**consolelog** (log output to the console)**  
+  Sets whether to write the engine log to the console (standard output). Use it when you call tools written in TJS from make and the like, and do not want the engine log mixed into the tool's output.
+  
+  The value is **'yes' (output)** or **'no' (do not output)**; if this option is not specified, 'yes' is assumed.
+  
+  With 'no', the engine log, including startup and shutdown information and [Debug.message](../reference/Debug.md#message), no longer appears on the console. Script errors do not appear on the console either. Logging to a file ( `-forcelog` / `-logerror` ), logging handlers, and the REPL display are not affected, and anything that plugins write directly to standard output still appears.
+  
+  It takes effect only when given directly on the command line ( not from a .cf file or embedded options ). It also works in `MASTER` builds. It has no effect on mobile platforms.
 - **-**repl** (enable the interactive TJS shell / for `KRKRZ_REPL` builds)**  
   Enables the interactive TJS REPL ( Read-Eval-Print Loop ) at startup.
   

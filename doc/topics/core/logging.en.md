@@ -46,6 +46,7 @@ krkrz64 -loglevel=debug data/
 | Option | Function |
 |---|---|
 | `-loglevel=<level>` | Set the log level at run time |
+| `-consolelog=no` | Do not write the engine log to the console |
 | `-debug=yes` | Debug mode ( enables debugging aids ) |
 | `-forcelog=yes` | Always write the console log to a file |
 | `-logerror=yes` | Write the log to a file on error |
