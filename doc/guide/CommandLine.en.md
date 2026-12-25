@@ -440,6 +440,12 @@ A mechanism that **adds gain (volume) in dB** when decoding compressed audio. It
   Fullscreen applies to the display the window is on, so the window goes fullscreen on the display specified by this option.
 
   This option is mainly intended for testing (checking behavior without disturbing work on the main display).
+- **-**osdialog** (use OS dialogs for prompts)**  
+  Sets whether `System.confirm` / `System.choice` / `System.inputString` use the dialogs of the OS.
+  
+  The value is **'no' (do not use)** or **'yes' (use)**; if this option is not specified, 'no' is assumed.
+  
+  With 'no', the prompts are shown on top of the game screen. The dialogs of the OS are still used while the game screen is not displayed yet, while another window is being operated, and so on. SDL3 builds with Elements use the Elements screens, and this option has no effect there.
 - **-**maximizebox** (enable/disable the window maximize button / SDL3 build on Windows only)**  
   Sets whether to show the maximize button in the title bar.
 

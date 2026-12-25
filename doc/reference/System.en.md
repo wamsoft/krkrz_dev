@@ -1409,6 +1409,11 @@ Shows a confirmation message (Yes / No)
 Shows a modal window that asks the user "Yes / No"
 (the Yes/No version of [System.inform](System.md#inform)). Other windows cannot be used
 while it is shown.
+It is shown on top of the game screen. The dialog of the OS is used while the game screen is not displayed
+yet, or, in the WINVER build, while another window is being operated (including when one is given as window),
+and so on. With the startup option `-osdialog=yes`, the dialog of the OS is always used (except in SDL3-family
+builds with Elements).
+
 When driven through the REPL file channel (`-replfile`), no blocking dialog is
 shown; instead the agent's answer is received through the modal response channel
 (`yes` / `y` / `1` / `true` / `ok` mean true).
@@ -1439,9 +1444,9 @@ Inputs a string
 
 Shows a modal dialog that lets the user enter one line of text
 (Kirikiri 2 compatible).
-The WINVER build shows a native input dialog, and the SDL build shows an
-Elements-based input dialog. On some platforms it may be replaced by the OS
-software keyboard or similar (void in unsupported environments).
+It is shown on top of the game screen. In the WINVER build the dialog of the OS is used under the same
+conditions as [System.confirm](System.md#confirm). In SDL3-family builds, if it cannot be shown
+on the screen, nothing is displayed and void is returned.
 While driven by the REPL, no blocking dialog is shown; input is received through the REPL
 response channel (default is returned if there is no responder).
 
@@ -1475,8 +1480,8 @@ such as a three-way "Save / Don't Save / Cancel").
 var r = System.choice("確認", "変更を保存しますか?", ["保存", "保存しない", "キャンセル"], 2);
 if(r == 0) save(); else if(r == 2) return;
 ```
-The WINVER build uses a TaskDialog, and SDL3-family builds use an Elements dialog (or the OS
-message box if that is unavailable). Focus is placed on the default button, and closing with Esc or the close button
+It is shown on top of the game screen (the dialog of the OS is used under the same conditions as
+[System.confirm](System.md#confirm)). Focus is placed on the default button, and closing with Esc or the close button
 also returns the default number.
 
 When driven through the REPL file channel (`-replfile`), no dialog is shown; instead

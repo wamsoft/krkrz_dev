@@ -98,10 +98,10 @@
       }
     },
     "System.confirm": {
-      "hash": "8d9bc33a7db1",
+      "hash": "16dbbab88afa",
       "ja": {
         "summary": "確認メッセージの表示 ( Yes / No )",
-        "description": "ユーザに「はい / いいえ」を問うためのモーダルウィンドウを表示します\n( [System.inform](System.md#inform) の Yes/No 版 )。表示中は他のウィンドウは\n操作できません。\nREPL のファイルチャネル ( `-replfile` ) で駆動中はブロッキングダイアログを\n表示せず、モーダル応答チャネルでエージェントの答えを受け取ります\n( `yes` / `y` / `1` / `true` / `ok` が真 )。",
+        "description": "ユーザに「はい / いいえ」を問うためのモーダルウィンドウを表示します\n( [System.inform](System.md#inform) の Yes/No 版 )。表示中は他のウィンドウは\n操作できません。\nゲームの画面に重ねて表示します。画面がまだ出ていないときや、WINVER ビルドで別の\nウィンドウを操作しているとき ( window に指定したときを含む ) などは OS のダイアログになります。\n起動時オプション `-osdialog=yes` で、常に OS のダイアログにできます ( Elements 入りの SDL3 系ビルドを除く )。\n\nREPL のファイルチャネル ( `-replfile` ) で駆動中はブロッキングダイアログを\n表示せず、モーダル応答チャネルでエージェントの答えを受け取ります\n( `yes` / `y` / `1` / `true` / `ok` が真 )。",
         "returns": "ユーザが「はい」を選んだ場合は真、「いいえ」またはダイアログを閉じた\n場合は偽が返ります。",
         "params": {
           "text": "表示するメッセージを指定します。",
@@ -111,7 +111,7 @@
       },
       "tr": {
         "summary": "Shows a confirmation message (Yes / No)",
-        "description": "Shows a modal window that asks the user \"Yes / No\"\n(the Yes/No version of [System.inform](System.md#inform)). Other windows cannot be used\nwhile it is shown.\nWhen driven through the REPL file channel (`-replfile`), no blocking dialog is\nshown; instead the agent's answer is received through the modal response channel\n(`yes` / `y` / `1` / `true` / `ok` mean true).",
+        "description": "Shows a modal window that asks the user \"Yes / No\"\n(the Yes/No version of [System.inform](System.md#inform)). Other windows cannot be used\nwhile it is shown.\nIt is shown on top of the game screen. The dialog of the OS is used while the game screen is not displayed\nyet, or, in the WINVER build, while another window is being operated (including when one is given as window),\nand so on. With the startup option `-osdialog=yes`, the dialog of the OS is always used (except in SDL3-family\nbuilds with Elements).\n\nWhen driven through the REPL file channel (`-replfile`), no blocking dialog is\nshown; instead the agent's answer is received through the modal response channel\n(`yes` / `y` / `1` / `true` / `ok` mean true).",
         "returns": "true if the user chooses \"Yes\"; false if the user chooses \"No\" or closes the\ndialog.",
         "params": {
           "text": "Message to show.",
@@ -121,10 +121,10 @@
       }
     },
     "System.inputString": {
-      "hash": "592039ac8309",
+      "hash": "c857697828f9",
       "ja": {
         "summary": "文字列の入力",
-        "description": "ユーザに 1 行のテキストを入力させるモーダルダイアログを表示します\n( 吉里吉里2 互換 )。\nWINVER ビルドではネイティブの入力ダイアログを、SDL ビルドでは\nElements ベースの入力ダイアログを表示します。プラットフォームによっては OS の\nソフトウェアキーボード等に差し替えられる場合があります ( 未対応環境では void )。\nREPL 駆動中はブロッキングダイアログを出さず、REPL の応答チャネル経由で\n入力を受け取ります ( 応答口が無い場合は default を返します )。",
+        "description": "ユーザに 1 行のテキストを入力させるモーダルダイアログを表示します\n( 吉里吉里2 互換 )。\nゲームの画面に重ねて表示します。WINVER ビルドでは\n[System.confirm](System.md#confirm) と同じ条件で OS のダイアログになります。\nSDL3 系ビルドで画面に出せないときは、何も表示せず void を返します。\nREPL 駆動中はブロッキングダイアログを出さず、REPL の応答チャネル経由で\n入力を受け取ります ( 応答口が無い場合は default を返します )。",
         "returns": "ユーザが入力した文字列が返ります。**キャンセルした場合は void** が返ります。",
         "params": {
           "caption": "ダイアログのタイトルを指定します。",
@@ -134,7 +134,7 @@
       },
       "tr": {
         "summary": "Inputs a string",
-        "description": "Shows a modal dialog that lets the user enter one line of text\n(Kirikiri 2 compatible).\nThe WINVER build shows a native input dialog, and the SDL build shows an\nElements-based input dialog. On some platforms it may be replaced by the OS\nsoftware keyboard or similar (void in unsupported environments).\nWhile driven by the REPL, no blocking dialog is shown; input is received through the REPL\nresponse channel (default is returned if there is no responder).",
+        "description": "Shows a modal dialog that lets the user enter one line of text\n(Kirikiri 2 compatible).\nIt is shown on top of the game screen. In the WINVER build the dialog of the OS is used under the same\nconditions as [System.confirm](System.md#confirm). In SDL3-family builds, if it cannot be shown\non the screen, nothing is displayed and void is returned.\nWhile driven by the REPL, no blocking dialog is shown; input is received through the REPL\nresponse channel (default is returned if there is no responder).",
         "returns": "The string the user entered. **void if the user cancels.**",
         "params": {
           "caption": "Title of the dialog.",
@@ -144,10 +144,10 @@
       }
     },
     "System.choice": {
-      "hash": "b0752ee198bd",
+      "hash": "cbdd174a9d54",
       "ja": {
         "summary": "選択肢から 1 つ選ぶ",
-        "description": "選択肢のボタンを並べたモーダルダイアログを表示し、選ばれたボタンの番号を返します\n( 「保存 / 保存しない / キャンセル」のような 3 択など、\n[System.confirm](System.md#confirm) の 2 択で表せない問い合わせに使います )。\n```tjs\nvar r = System.choice(\"確認\", \"変更を保存しますか?\", [\"保存\", \"保存しない\", \"キャンセル\"], 2);\nif(r == 0) save(); else if(r == 2) return;\n```\nWINVER ビルドは TaskDialog、SDL3 系ビルドは Elements のダイアログ ( 使えない場合は OS の\nメッセージボックス ) で表示します。既定のボタンにフォーカスが置かれ、Esc や閉じるボタンで\n閉じた場合も既定の番号が返ります。\n\nREPL のファイルチャネル ( `-replfile` ) で駆動中はダイアログを出さず、モーダル応答チャネルに\n`{\"type\":\"choice\",\"caption\":…,\"text\":…,\"choices\":[…],\"default\":n}` を出して\nエージェントの答えを待ちます。答えは選んだ要素の文字列 ( 大文字小文字は区別しない ) か番号で、\n空や該当しない値のときは既定の番号になります。",
+        "description": "選択肢のボタンを並べたモーダルダイアログを表示し、選ばれたボタンの番号を返します\n( 「保存 / 保存しない / キャンセル」のような 3 択など、\n[System.confirm](System.md#confirm) の 2 択で表せない問い合わせに使います )。\n```tjs\nvar r = System.choice(\"確認\", \"変更を保存しますか?\", [\"保存\", \"保存しない\", \"キャンセル\"], 2);\nif(r == 0) save(); else if(r == 2) return;\n```\nゲームの画面に重ねて表示します ( OS のダイアログになる条件は\n[System.confirm](System.md#confirm) と同じです )。既定のボタンにフォーカスが置かれ、Esc や閉じるボタンで\n閉じた場合も既定の番号が返ります。\n\nREPL のファイルチャネル ( `-replfile` ) で駆動中はダイアログを出さず、モーダル応答チャネルに\n`{\"type\":\"choice\",\"caption\":…,\"text\":…,\"choices\":[…],\"default\":n}` を出して\nエージェントの答えを待ちます。答えは選んだ要素の文字列 ( 大文字小文字は区別しない ) か番号で、\n空や該当しない値のときは既定の番号になります。",
         "returns": "選ばれたボタンの番号 ( choices の添字 ) が返ります。",
         "params": {
           "caption": "ダイアログのタイトルを指定します。",
@@ -158,7 +158,7 @@
       },
       "tr": {
         "summary": "Chooses one of several options",
-        "description": "Shows a modal dialog with a row of option buttons and returns the number of the button chosen\n(use it for questions that the two choices of [System.confirm](System.md#confirm) cannot express,\nsuch as a three-way \"Save / Don't Save / Cancel\").\n```tjs\nvar r = System.choice(\"確認\", \"変更を保存しますか?\", [\"保存\", \"保存しない\", \"キャンセル\"], 2);\nif(r == 0) save(); else if(r == 2) return;\n```\nThe WINVER build uses a TaskDialog, and SDL3-family builds use an Elements dialog (or the OS\nmessage box if that is unavailable). Focus is placed on the default button, and closing with Esc or the close button\nalso returns the default number.\n\nWhen driven through the REPL file channel (`-replfile`), no dialog is shown; instead\n`{\"type\":\"choice\",\"caption\":…,\"text\":…,\"choices\":[…],\"default\":n}` is sent to the modal response channel\nand the agent's answer is awaited. The answer is either the string of the chosen element (case-insensitive) or its number;\nan empty or unmatched value results in the default number.",
+        "description": "Shows a modal dialog with a row of option buttons and returns the number of the button chosen\n(use it for questions that the two choices of [System.confirm](System.md#confirm) cannot express,\nsuch as a three-way \"Save / Don't Save / Cancel\").\n```tjs\nvar r = System.choice(\"確認\", \"変更を保存しますか?\", [\"保存\", \"保存しない\", \"キャンセル\"], 2);\nif(r == 0) save(); else if(r == 2) return;\n```\nIt is shown on top of the game screen (the dialog of the OS is used under the same conditions as\n[System.confirm](System.md#confirm)). Focus is placed on the default button, and closing with Esc or the close button\nalso returns the default number.\n\nWhen driven through the REPL file channel (`-replfile`), no dialog is shown; instead\n`{\"type\":\"choice\",\"caption\":…,\"text\":…,\"choices\":[…],\"default\":n}` is sent to the modal response channel\nand the agent's answer is awaited. The answer is either the string of the chosen element (case-insensitive) or its number;\nan empty or unmatched value results in the default number.",
         "returns": "The number of the button chosen (the index into choices).",
         "params": {
           "caption": "Title of the dialog.",
