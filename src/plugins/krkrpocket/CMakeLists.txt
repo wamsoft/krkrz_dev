@@ -3,8 +3,8 @@ cmake_minimum_required(VERSION 3.19)
 # krkrpocket: PocketJS UI をレイヤに描く試作プラグイン (研究用)
 #
 # 必要なもの:
-#   KRKRPOCKET_SDK_DIR  … `bun tools/pocket.ts sdk build --triple <triple>` で作った PocketJS C SDK
-#                          (include/pocket, lib/<triple>/, src/guest-quickjs/)
+#   PocketJS C SDK      … kzpocket が用意する (bun と cargo があれば作り、無ければ作成済みを取る。KZPOCKET_SDK_SOURCE)
+#   KRKRPOCKET_SDK_DIR  … 手元の SDK を使うときだけ、その場所 (include/pocket, lib/<triple>/, src/guest-quickjs/)
 #   KRKRPOCKET_KZPOCKET_DIR … エンジン共通部 kzpocket (既定は submodule external/kzpocket = wamsoft/kzpocket)
 #   host/export/        … `pocket host export` で出したホスト契約 (pocket_profile.h)
 
@@ -21,8 +21,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(TPSTUB_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../tp_stub CACHE PATH "Path to tp_stub directory")
 include(${TPSTUB_DIR}/krkrz.cmake)
 
-set(KRKRPOCKET_SDK_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../pocketjs/.pocket-build/validation/sdk/win64-text"
-	CACHE PATH "PocketJS C SDK directory")
+set(KRKRPOCKET_SDK_DIR "" CACHE PATH "Existing PocketJS C SDK directory (empty: kzpocket prepares it)")
 set(KRKRPOCKET_KZPOCKET_DIR "${CMAKE_CURRENT_SOURCE_DIR}/external/kzpocket"
 	CACHE PATH "kzpocket (PocketJS embedding common part) directory")
 
@@ -30,12 +29,15 @@ set(KRKRPOCKET_KZPOCKET_DIR "${CMAKE_CURRENT_SOURCE_DIR}/external/kzpocket"
 if (NOT EXISTS "${KRKRPOCKET_KZPOCKET_DIR}/CMakeLists.txt")
 	message(FATAL_ERROR "krkrpocket: kzpocket not found in ${KRKRPOCKET_KZPOCKET_DIR} (run \"git submodule update --init src/plugins/krkrpocket/external/kzpocket\" or set KRKRPOCKET_KZPOCKET_DIR)")
 endif ()
-set(KZPOCKET_SDK_DIR "${KRKRPOCKET_SDK_DIR}" CACHE PATH "PocketJS C SDK directory" FORCE)
+if (KRKRPOCKET_SDK_DIR)
+	set(KZPOCKET_SDK_DIR "${KRKRPOCKET_SDK_DIR}" CACHE PATH "PocketJS C SDK directory" FORCE)
+endif ()
 # 本体と同じ kzgpu があればその純 C ヘッダーを使う (無ければ kzpocket の写し)
 if (DEFINED KRKRZ_KZGPU_DIR AND EXISTS "${KRKRZ_KZGPU_DIR}/include/kzgpu/kzgpu_host_api.h")
 	set(KZPOCKET_KZGPU_INCLUDE_DIR "${KRKRZ_KZGPU_DIR}/include/kzgpu" CACHE PATH "kzgpu pure C headers" FORCE)
 endif ()
 if (NOT TARGET kzpocket)
+	set(KZPOCKET_BUILD_SDL OFF CACHE BOOL "" FORCE)   # デスクトップアプリ用の土台は使わない
 	add_subdirectory(${KRKRPOCKET_KZPOCKET_DIR} ${CMAKE_CURRENT_BINARY_DIR}/kzpocket)
 endif ()
 

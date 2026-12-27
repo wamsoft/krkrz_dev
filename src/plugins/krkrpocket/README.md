@@ -138,21 +138,19 @@ GPU 版の残り: 家庭用ゲーム機の GPU モード・wasm / Android / iOS 
 
 ## ビルド
 
-PocketJS の C SDK が別途要る (PocketJS を `krkrz_dev` と同じ階層に置く前提)。PocketJS は文字計測の口
-(`pocket_runtime_set_text_provider`、`engine/runtime` と `programs/sdk/archive` に計 116 行) を足した
-fork を使う。基点は upstream `bbe698f`。
+通常のプラグインと同じく `krkrz_plugin()` で作る。単体でも、本体と一緒でもビルドできる。kzpocket は
+`add_subdirectory` で取り込み、QuickJS-NG・PocketJS ゲスト・Rust アーカイブもそちらで作る。
 
-```bash
-git clone -b krkrz-text-provider https://github.com/wamsoft/pocketjs.git ../pocketjs
-cd ../pocketjs
-bun install
-bun tools/pocket.ts sdk build --triple x86_64-pc-windows-msvc --toolchain 1.98.1 \
-    --out .pocket-build/validation/sdk/win64-text
-```
+PocketJS の C SDK は kzpocket が用意する (bun と cargo があればソースから作り、無ければ作成済みを取る。
+`KZPOCKET_SDK_SOURCE`)。PocketJS は文字計測の口 (`pocket_runtime_set_text_provider`) を足した fork
+([wamsoft/pocketjs](https://github.com/wamsoft/pocketjs) の `krkrz-text-provider`) を使い、その版は kzpocket が決める。
 
-プラグイン本体は通常のプラグインと同じく `krkrz_plugin()` で作る (`KRKRPOCKET_SDK_DIR` で SDK の場所、
-`KRKRPOCKET_KZPOCKET_DIR` で kzpocket の場所を変えられる)。kzpocket は `add_subdirectory` で取り込み、
-QuickJS-NG・PocketJS ゲスト・Rust アーカイブもそちらで作る。
+- `KRKRPOCKET_SDK_DIR`: 手元にある SDK を使うときだけ、その場所を渡す
+- `KRKRPOCKET_KZPOCKET_DIR`: kzpocket の場所 (既定は submodule `external/kzpocket`)
+- **本体と一緒にビルドするとき**: 本体の入力画面 (`-userconf` / `-about` / `PocketDialog`) も kzpocket を使う。
+  プラグインが先に取り込まれるので、このプラグインの kzpocket が両方に使われる。本体の `external/kzpocket` と
+  同じ版にそろえること (`kzpocket_dialog` の無い古い版だと、警告が出て本体の入力画面が無効になる)
+
 umbrella の `TVP_PLUGINS` にはまだ入れていない。
 
 ## 確認結果 (Windows x64 / SDL3 ビルド)
