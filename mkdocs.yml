@@ -90,6 +90,7 @@ plugins:
             "サウンドシステム": "Sound system"
             "ストレージシステム": "Storage system"
             "ダイアログ": "Dialogs"
+            "PocketDialog の画面定義": "PocketDialog screen definitions"
             "読み上げ (スクリーンリーダー)": "Screen reader support"
             "フォントシステム": "Font system"
             "トランジション": "Transitions"
@@ -240,6 +241,7 @@ nav:
       - サウンドシステム: guide/SoundSystem.md
       - ストレージシステム: guide/StorageSystem.md
       - ダイアログ: guide/ElementsDialog.md
+      - PocketDialog の画面定義: guide/PocketDialog.md
       - 読み上げ (スクリーンリーダー): guide/Accessibility.md
       - フォントシステム: guide/FontSystem.md
       - トランジション: guide/Transition.md
@@ -298,6 +300,7 @@ nav:
       - reference/Font.md
       - reference/ImageFunction.md
       - reference/Layer.md
+      - reference/PocketDialog.md
       - reference/Rect.md
       - reference/SoundBuffer.md
       - reference/SoundListener.md

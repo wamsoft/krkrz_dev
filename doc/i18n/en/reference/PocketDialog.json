@@ -1,0 +1,257 @@
+{
+  "class": "PocketDialog",
+  "entries": {
+    "PocketDialog": {
+      "hash": "49c12586bc71",
+      "ja": {
+        "summary": "ゲームの画面に重ねて出すモーダルの入力画面",
+        "description": "Dictionary で書いた定義から、ボタン・入力欄・一覧などを並べた画面を作り、ゲームと同じ\nウィンドウの中に重ねて表示します。閉じるまで呼び出し元へは戻りません。\nElements を組み込んでいないビルドでも使えます。\n\n```tjs\nvar dlg = new PocketDialog();\ndlg.onAction = function(id, value) {\nif(id == \"volume\") dlg.setVar(\"vol\", \"%d\".sprintf(value));\n};\nvar r = dlg.showModalDict(%[ title:\"設定\", content:%[ type:\"vtile\", children:[\n%[ type:\"input_box\", id:\"name\", text:\"名前\", initial_focus:true ],\n%[ type:\"slider\", id:\"volume\", min:0, max:100, step:5, initial:50 ],\n%[ type:\"label\", text:\"50\", text_var:\"vol\" ],\n%[ type:\"button\", id:\"ok\", text:\"OK\", primary:true, close_on_click:true ]\n] ] ]);\nif(r !== void && r.action == \"ok\") Debug.message(r.values.name);\n```\n\n使える部品と属性は [PocketDialog の画面定義](../guide/PocketDialog.md) を参照してください。\n\nこのクラスは `KRKRZ_USERCONF` を有効にしたビルドでだけ登録されます ( デスクトップでは既定で有効、\nモバイルと家庭用機では既定で無効 )。使えるかどうかは `typeof global.PocketDialog != \"undefined\"` で\n調べられます。\n\n[setVar](#setvar) などの画面を操作するメソッドは、**表示中だけ**働きます。\n[onAction](#onaction) やタイマなどから呼んでください。\n\n派生クラスの中で別の PocketDialog を作るときは `new global.PocketDialog()` と書いてください\n( 派生クラスの中の `PocketDialog` は、親クラスのコンストラクタを指します )。"
+      },
+      "tr": {
+        "summary": "A modal input screen shown on top of the game screen",
+        "description": "Builds a screen with buttons, input fields, lists, and so on from a definition written as a Dictionary,\nand shows it on top of the game, inside the same window. Control does not return to the caller until the screen is closed.\nIt is also available in builds without Elements.\n\n```tjs\nvar dlg = new PocketDialog();\ndlg.onAction = function(id, value) {\n    if(id == \"volume\") dlg.setVar(\"vol\", \"%d\".sprintf(value));\n};\nvar r = dlg.showModalDict(%[ title:\"Settings\", content:%[ type:\"vtile\", children:[\n    %[ type:\"input_box\", id:\"name\", text:\"Name\", initial_focus:true ],\n    %[ type:\"slider\", id:\"volume\", min:0, max:100, step:5, initial:50 ],\n    %[ type:\"label\", text:\"50\", text_var:\"vol\" ],\n    %[ type:\"button\", id:\"ok\", text:\"OK\", primary:true, close_on_click:true ]\n] ] ]);\nif(r !== void && r.action == \"ok\") Debug.message(r.values.name);\n```\n\nFor the available parts and attributes, see [PocketDialog screen definitions](../guide/PocketDialog.md).\n\nThis class is registered only in builds with `KRKRZ_USERCONF` enabled (enabled by default on desktop,\ndisabled by default on mobile and consoles). You can check whether it is available with\n`typeof global.PocketDialog != \"undefined\"`.\n\n[setVar](#setvar) and the other methods that operate the screen work **only while it is displayed**.\nCall them from [onAction](#onaction), a timer, and so on.\n\nTo create another PocketDialog inside a derived class, write `new global.PocketDialog()`\n(inside a derived class, `PocketDialog` refers to the constructor of the parent class)."
+      }
+    },
+    "PocketDialog.PocketDialog": {
+      "hash": "c13c553fdecd",
+      "ja": {
+        "summary": "PocketDialog オブジェクトの構築",
+        "description": "構築しただけでは何も表示されません。[showModalDict](#showmodaldict) で表示します。"
+      },
+      "tr": {
+        "summary": "Constructs a PocketDialog object",
+        "description": "Constructing the object does not show anything. Use [showModalDict](#showmodaldict) to show a screen."
+      }
+    },
+    "PocketDialog.showModalDict": {
+      "hash": "8604220d1427",
+      "ja": {
+        "summary": "画面を表示して閉じるまで待つ",
+        "description": "画面を重ねて表示し、[close](#close)・`close_on_click` のボタン・取り消しの操作のいずれかで\n閉じるまで待ちます。待っている間もイベントは処理されます。\n\n戻り値の辞書の内容は次のとおりです。\n\n| キー | 内容 |\n|---|---|\n| `action` | 閉じたボタンの id。[close](#close) で閉じたときはその引数。Esc やパッドの取り消しでは空文字列 |\n| `values` | 部品の id → 値の辞書。無効になっている部品は含まれません |\n| `indexes` | 選択肢を持つ部品の id → 選んでいる番号の辞書 |\n\n定義に `content` が無いときや、知らない部品名があるとき、すでに表示中のときは例外が発生します。",
+        "returns": "結果の辞書。ゲームの画面がまだ出ていないなど、重ねて表示できなかったときは void。",
+        "params": {
+          "definition": "画面の定義を表す辞書。形は [PocketDialog の画面定義](../guide/PocketDialog.md) を参照してください。",
+          "vars": "変数の初期値を表す辞書 ( 変数名 → 値 )。`text_var` や `value_var` で参照します。"
+        }
+      },
+      "tr": {
+        "summary": "Shows a screen and waits until it is closed",
+        "description": "Shows the screen on top of the game and waits until it is closed by [close](#close), a button with `close_on_click`,\nor a cancel operation. Events are processed while waiting.\n\nThe returned dictionary contains the following.\n\n| Key | Content |\n|---|---|\n| `action` | The id of the button that closed the screen. When closed by [close](#close), its argument. An empty string when canceled with Esc or the gamepad |\n| `values` | A dictionary of part id → value. Disabled parts are not included |\n| `indexes` | A dictionary of part id → selected index, for parts that have options |\n\nAn exception is thrown if the definition has no `content`, if it contains an unknown part name, or if this object is already displaying a screen.",
+        "returns": "The result dictionary, or void if the screen could not be shown, for example because the game screen is not displayed yet.",
+        "params": {
+          "definition": "A dictionary that defines the screen. For the format, see [PocketDialog screen definitions](../guide/PocketDialog.md).",
+          "vars": "A dictionary of initial variable values (variable name → value), referenced by `text_var`, `value_var`, and so on."
+        }
+      }
+    },
+    "PocketDialog.close": {
+      "hash": "80fb08897824",
+      "ja": {
+        "summary": "画面を閉じる",
+        "description": "表示中の画面を閉じます。[showModalDict](#showmodaldict) の戻り値の `action` には、引数の文字列が入ります。\n表示中でなければ何もしません。",
+        "params": {
+          "action": "結果の `action` にする文字列。省略すると取り消しと同じ空文字列です。"
+        }
+      },
+      "tr": {
+        "summary": "Closes the screen",
+        "description": "Closes the displayed screen. The argument becomes `action` in the return value of [showModalDict](#showmodaldict).\nDoes nothing if the screen is not displayed.",
+        "params": {
+          "action": "The string to use as `action` in the result. If omitted, it is an empty string, the same as canceling."
+        }
+      }
+    },
+    "PocketDialog.setVar": {
+      "hash": "5c0653d68de8",
+      "ja": {
+        "summary": "変数の値を設定する",
+        "description": "`text_var` / `value_var` / `enabled_var` でその変数を参照している部品に、すぐ反映されます。\n[onAction](#onaction) は呼ばれません。表示中でなければ何もしません ( 表示前の値は\n[showModalDict](#showmodaldict) の第 2 引数で渡します )。",
+        "params": {
+          "name": "変数名。",
+          "value": "値。文字列にして保持します。"
+        }
+      },
+      "tr": {
+        "summary": "Sets the value of a variable",
+        "description": "The change is reflected immediately in the parts that refer to the variable with `text_var` / `value_var` / `enabled_var`.\n[onAction](#onaction) is not called. Does nothing if the screen is not displayed (pass values needed before display\nas the second argument of [showModalDict](#showmodaldict)).",
+        "params": {
+          "name": "The variable name.",
+          "value": "The value. It is stored as a string."
+        }
+      }
+    },
+    "PocketDialog.getVar": {
+      "hash": "adff72c6499a",
+      "ja": {
+        "summary": "変数の値を得る",
+        "description": "部品を操作したときの値は、`value_var` の変数にも入ります。",
+        "returns": "値の文字列。変数が無いときや、表示中でないときは空文字列。",
+        "params": {
+          "name": "変数名。"
+        }
+      },
+      "tr": {
+        "summary": "Gets the value of a variable",
+        "description": "When the user operates a part, its value is also stored in its `value_var` variable.",
+        "returns": "The value as a string. An empty string if the variable does not exist or the screen is not displayed.",
+        "params": {
+          "name": "The variable name."
+        }
+      }
+    },
+    "PocketDialog.setOptions": {
+      "hash": "9f9a3480ea0b",
+      "ja": {
+        "summary": "選択肢を差し替える",
+        "description": "`select_list` / `selection_menu` / `cycle_picker` の選択肢を差し替えます。\n選択肢を空にできるのは `select_list` だけで、ほかの部品では例外が発生します。\n複数選べる一覧では、選択はすべて外れます。[onAction](#onaction) は呼ばれません。",
+        "returns": "差し替えられたら真。該当する部品が無いときや、表示中でないときは偽。",
+        "params": {
+          "id": "部品の id。",
+          "options": "選択肢の文字列の配列。",
+          "selected": "選ぶ番号。複数選べる一覧では番号の配列。省略すると今の番号のままです ( 選択肢が減って範囲を外れたときは最後の番号 )。"
+        }
+      },
+      "tr": {
+        "summary": "Replaces the options",
+        "description": "Replaces the options of a `select_list` / `selection_menu` / `cycle_picker`.\nOnly `select_list` can be made empty; for the other parts an exception is thrown.\nIn a multiple-selection list, all selections are cleared. [onAction](#onaction) is not called.",
+        "returns": "True if the options were replaced. False if there is no matching part or the screen is not displayed.",
+        "params": {
+          "id": "The id of the part.",
+          "options": "An array of option strings.",
+          "selected": "The index to select, or an array of indexes for a multiple-selection list. If omitted, the current index is kept (or becomes the last one if it is now out of range)."
+        }
+      }
+    },
+    "PocketDialog.setSelected": {
+      "hash": "84de794844a3",
+      "ja": {
+        "summary": "選んでいる番号を変える",
+        "description": "`select_list` / `selection_menu` / `cycle_picker` の選択を変えます。[onAction](#onaction) は呼ばれません。",
+        "returns": "変えられたら真。該当する部品が無いときや、表示中でないときは偽。",
+        "params": {
+          "id": "部品の id。",
+          "index": "番号。複数選べる一覧では番号の配列。`select_list` では -1 で選択なしにできます。"
+        }
+      },
+      "tr": {
+        "summary": "Changes the selected index",
+        "description": "Changes the selection of a `select_list` / `selection_menu` / `cycle_picker`. [onAction](#onaction) is not called.",
+        "returns": "True if the selection was changed. False if there is no matching part or the screen is not displayed.",
+        "params": {
+          "id": "The id of the part.",
+          "index": "The index, or an array of indexes for a multiple-selection list. For `select_list`, -1 clears the selection."
+        }
+      }
+    },
+    "PocketDialog.getSelected": {
+      "hash": "f327c25125eb",
+      "ja": {
+        "summary": "選んでいる番号を得る",
+        "returns": "番号 ( `select_list` で何も選んでいないときは -1 )。複数選べる一覧では番号の配列。該当する部品が無いときや、表示中でないときは void。",
+        "params": {
+          "id": "部品の id。"
+        }
+      },
+      "tr": {
+        "summary": "Gets the selected index",
+        "returns": "The index (-1 if nothing is selected in a `select_list`), or an array of indexes for a multiple-selection list. Void if there is no matching part or the screen is not displayed.",
+        "params": {
+          "id": "The id of the part."
+        }
+      }
+    },
+    "PocketDialog.setImage": {
+      "hash": "4ae338c9380a",
+      "ja": {
+        "summary": "画像を差し替える",
+        "description": "`image` の部品の絵を差し替えます。レイヤの内容は写し取るので、呼んだあとでレイヤを描き換えたり\n無効化したりしてもかまいません。",
+        "returns": "差し替えられたら真。該当する部品が無いときや、表示中でないときは偽。",
+        "params": {
+          "id": "部品の id。",
+          "layer": "絵を持つ [Layer](Layer.md) 。void を渡すと絵を消します。"
+        }
+      },
+      "tr": {
+        "summary": "Replaces an image",
+        "description": "Replaces the picture of an `image` part. The content of the layer is copied, so you can redraw or invalidate the layer\nafter the call.",
+        "returns": "True if the image was replaced. False if there is no matching part or the screen is not displayed.",
+        "params": {
+          "id": "The id of the part.",
+          "layer": "The [Layer](Layer.md) that has the picture. Passing void removes the picture."
+        }
+      }
+    },
+    "PocketDialog.setFocus": {
+      "hash": "476d878a30e1",
+      "ja": {
+        "summary": "フォーカスを移す",
+        "returns": "移せたら真。該当する部品が無い、無効になっている、表示中でないときは偽。",
+        "params": {
+          "id": "フォーカスを移す部品の id。"
+        }
+      },
+      "tr": {
+        "summary": "Moves the focus",
+        "returns": "True if the focus was moved. False if there is no matching part, the part is disabled, or the screen is not displayed.",
+        "params": {
+          "id": "The id of the part to move the focus to."
+        }
+      }
+    },
+    "PocketDialog.onAction": {
+      "hash": "cbc4a29d8518",
+      "ja": {
+        "summary": "部品が操作されたとき",
+        "description": "ユーザが部品を操作すると呼ばれます。この中で画面を操作したり、別の PocketDialog を表示したりできます。\n\n値の型は部品によって違います。[PocketDialog の画面定義](../guide/PocketDialog.md) の表を参照してください。\nボタンでは void です。`id` を付けていない部品では呼ばれません。",
+        "params": {
+          "id": "操作された部品の id。`double_click` に名前を付けた一覧では、その名前。",
+          "value": "新しい値。"
+        }
+      },
+      "tr": {
+        "summary": "Called when a part is operated",
+        "description": "Called when the user operates a part. You can operate the screen or show another PocketDialog from here.\n\nThe type of the value depends on the part. See the table in [PocketDialog screen definitions](../guide/PocketDialog.md).\nFor buttons it is void. It is not called for parts without an `id`.",
+        "params": {
+          "id": "The id of the operated part. For a list whose `double_click` is a name, that name.",
+          "value": "The new value."
+        }
+      }
+    },
+    "PocketDialog.onDrawItem": {
+      "hash": "313ed0ca42f8",
+      "ja": {
+        "summary": "一覧の行を描くとき",
+        "description": "`draw_items:true` を付けた `select_list` の行が見えたときに呼ばれます。行の絵を描いたレイヤを返すと、\nその**不透明度だけ**を使って表示します。色は画面側で付けます。\n\nレイヤの内容は写し取るので、1 枚のレイヤを使い回せます。一度描いた行の絵は、画面を閉じるか\n行の大きさが変わるまで取っておきます。例外が発生した行は、ログに記録して文字のまま表示します。\n\n```tjs\ndlg.onDrawItem = function(id, index, width, height) {\nwith(layer) {\n.setImageSize(width, height);\n.fillRect(0, 0, width, height, 0);\n.font.face = faces[index];\n.font.height = height - 8;\n.drawText(4, 4, faces[index], 0xFFFFFF);\n}\nreturn layer;\n};\n```",
+        "returns": "行を描いた [Layer](Layer.md) 。void を返すと `options` の文字を表示します。",
+        "params": {
+          "id": "一覧の id。",
+          "index": "行の番号。",
+          "width": "行の幅 ( 描画面のピクセル数 )。",
+          "height": "行の高さ ( 描画面のピクセル数 )。"
+        }
+      },
+      "tr": {
+        "summary": "Called to draw a row of a list",
+        "description": "Called when a row of a `select_list` with `draw_items:true` becomes visible. If you return a layer on which the row is drawn,\n**only its opacity** is used for display. The colors are applied by the screen.\n\nThe content of the layer is copied, so a single layer can be reused. The picture of a row, once drawn, is kept until the screen\nis closed or the row size changes. If an exception occurs for a row, it is written to the log and the row is shown as text.\n\n```tjs\ndlg.onDrawItem = function(id, index, width, height) {\n    with(layer) {\n        .setImageSize(width, height);\n        .fillRect(0, 0, width, height, 0);\n        .font.face = faces[index];\n        .font.height = height - 8;\n        .drawText(4, 4, faces[index], 0xFFFFFF);\n    }\n    return layer;\n};\n```",
+        "returns": "The [Layer](Layer.md) on which the row is drawn. If void is returned, the text in `options` is shown.",
+        "params": {
+          "id": "The id of the list.",
+          "index": "The row index.",
+          "width": "The width of the row (in pixels of the drawing surface).",
+          "height": "The height of the row (in pixels of the drawing surface)."
+        }
+      }
+    },
+    "PocketDialog.active": {
+      "hash": "6fb545436dd8",
+      "ja": {
+        "summary": "表示中かどうか",
+        "description": "[showModalDict](#showmodaldict) で表示している間、真になります。"
+      },
+      "tr": {
+        "summary": "Whether the screen is displayed",
+        "description": "True while a screen is displayed by [showModalDict](#showmodaldict)."
+      }
+    }
+  }
+}

@@ -1445,8 +1445,8 @@ Inputs a string
 Shows a modal dialog that lets the user enter one line of text
 (Kirikiri 2 compatible).
 It is shown on top of the game screen. In the WINVER build the dialog of the OS is used under the same
-conditions as [System.confirm](System.md#confirm). In SDL3-family builds, if it cannot be shown
-on the screen, nothing is displayed and void is returned.
+conditions as [System.confirm](System.md#confirm). SDL3-family builds have no OS dialog for text input, so when the prompt cannot be shown on the screen
+(including when `-osdialog=yes` is specified in a build without Elements), nothing is shown and void is returned.
 While driven by the REPL, no blocking dialog is shown; input is received through the REPL
 response channel (default is returned if there is no responder).
 

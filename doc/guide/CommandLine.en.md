@@ -1,5 +1,5 @@
 ---
-source_hash: cada6ea3ee6f
+source_hash: 7abe6dd0b256
 ---
 
 # Command-Line Options
@@ -445,7 +445,7 @@ A mechanism that **adds gain (volume) in dB** when decoding compressed audio. It
   
   The value is **'no' (do not use)** or **'yes' (use)**; if this option is not specified, 'no' is assumed.
   
-  With 'no', the prompts are shown on top of the game screen. The dialogs of the OS are still used while the game screen is not displayed yet, while another window is being operated, and so on. SDL3 builds with Elements use the Elements screens, and this option has no effect there.
+  With 'no', the prompts are shown on top of the game screen. The dialogs of the OS are still used while the game screen is not displayed yet, while another window is being operated, and so on. SDL3 builds have no OS dialog for text input, however, so there `System.inputString` shows nothing and returns void instead. SDL3 builds with Elements use the Elements screens, and this option has no effect there.
 - **-**maximizebox** (enable/disable the window maximize button / SDL3 build on Windows only)**  
   Sets whether to show the maximize button in the title bar.
 

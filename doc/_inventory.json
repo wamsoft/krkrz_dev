@@ -586,6 +586,26 @@
     ],
     "properties": []
   },
+  "PocketDialog": {
+    "events": [],
+    "file": "src/core/common/base/PocketDialog.cpp",
+    "methods": [
+      "close",
+      "getSelected",
+      "getVar",
+      "onAction",
+      "onDrawItem",
+      "setFocus",
+      "setImage",
+      "setOptions",
+      "setSelected",
+      "setVar",
+      "showModalDict"
+    ],
+    "properties": [
+      "active"
+    ]
+  },
   "Rect": {
     "events": [],
     "file": "src/core/common/visual/RectItf.cpp",
