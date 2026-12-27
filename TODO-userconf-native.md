@@ -96,7 +96,7 @@ kzpocket 本体と QuickJS-NG は C / C++ なので、どちらの場合も利�
 
 ```
 common/base/UserConfigModel     項目の一覧・今の値・検査・.cfu の読み書き (今の UserConfigWeb.cpp から切り出す。画面を知らない)
-common/base/userconf_ui/        画面 (TSX) と、コミットする .pkb・pocket_profile.h。設定と «バージョン情報» で 1 つ
+external/kzpocket/dialog_ui/    画面 (TSX) と、コミットする .pkb・pocket_profile.h。設定と «バージョン情報» と PocketDialog で 1 つ
 common/base/PocketScreen        PocketView の持ち主。状態の JSON を送り、操作を受け取る。文字は本体の glyphware
 窓の口 (小さな抽象)               窓を開く・入力を渡す・RGBA の画面 1 枚を出す・閉じる
   sdl3/                         SDL の窓 (SDL 版と家庭用機)
