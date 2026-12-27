@@ -13,6 +13,8 @@ API リファレンス: [ElementsDialog](../reference/ElementsDialog.md) (`annou
 | ビルド | `KRKRZ_USE_A11Y` (Windows / macOS / Linux / iOS / Android の通常ビルドは既定 ON。外枠の設定で OFF にできる: krkrz_ios は `ios-config.json` の `"a11y": false`、krkrz_android は `cmake.plugins` から `"a11y"` を外す)。Elements の `elements_a11y_accesskit` をリンクし、`KRKRZ_HAS_A11Y` を立てる。OFF でもツリーの取得 / 操作 / 読み上げログは使える (OS へ出ないだけ) |
 | ウィンドウ | 最初の `PaintOverlay` (メインウィンドウのデバイス) でメインウィンドウに付く。SDL3 版は `accesskit_host::attach_sdl`、WINVER は HWND に `attach` (どちらも `SetWindowSubclass` / 表示後の後付け)。iOS は SDL のウィンドウの root view に付き、SDL が GL / Metal の view を作って差し替えたら付け直す (`SyncA11y` が毎フレーム `refresh_native_view`)。Android はウィンドウの代わりに外枠の描画面 View が UI スレッドで問い合わせを受け、`sdl3/environ/A11yAndroid.cpp` 経由で渡す。スクリーンリーダーが繋がるまでは何もしない |
 | ゲーム本体の slot | OS への口を開いた時点で置く (常設)。ダイアログより下で、モーダルなダイアログの表示中は隠れる。空の live region (status) を最初から置いておき、`announce` で中身を変える (文字の入った live region が後から現れると、スクリーンリーダーは読まないことがある) |
+| 実装 | 窓への接続・読み上げログ・ゲーム本体の slot・Layer の自動は `common/visual/A11yService.*` (Elements の有無によらない)。画面側は `ElementsDialogManager` と `common/base/PocketA11y.*` がそれぞれ slot を出す |
+| `PocketDialog` | `PocketDialog` の画面 (`System.confirm` などの画面も) がダイアログより手前の slot になる。下の `ElementsDialog.*` は `PocketDialog` の静的メンバとしても同じ名前で使え、状態は 1 つを共有する。イベントは `ElementsDialog`、`PocketDialog` の順に探し、先に見つかった 1 つだけを呼ぶ。Elements を外したビルドではこちらを使う |
 | ダイアログ | `ElementsDialogManager` の各インスタンスが slot になる。重なり順・モーダル・位置 (`present_scale` / `present_off_x/y`) は `PaintOverlay` の末尾で同期する。画面 JSON の `"a11y"` (本体設計 §4) がそのまま効く |
 | `ElementsDialog.announce(text[, assertive])` | 読み上げさせる (最前面ダイアログの live region。ダイアログが無ければゲーム本体の slot の live region)。assertive=true は割り込みの指定 (読み上げ側がどう扱うかはスクリーンリーダー次第)。同じ文を続けて渡しても読む。スクリーンリーダーが繋がっていなくても受け付ける (繋がったら最新の状態が渡る) |
 | `ElementsDialog.setGameA11y(nodes[, focus])` | ゲーム本体 (Layer に描いた選択肢 / メニュー / 設定画面) を読み上げツリーに載せる。下の「ゲーム本体のノード」を参照 |
@@ -23,7 +25,7 @@ API リファレンス: [ElementsDialog](../reference/ElementsDialog.md) (`annou
 | `ElementsDialog.onA11yActiveChanged(active)` | `a11yActive` が変わったときに呼ばれる (スクリプトで関数を代入する。描画の外、WINVER の静止画面でも即時)。「繋がっていたら本文を読ませる」判定はキャッシュせず、これか読む直前の `a11yActive` で行う |
 | `ElementsDialog.a11yMode` | `"auto"` (既定) / `"off"` (OS へ出さない) |
 | `ElementsDialog.a11yLabel` | 読み上げツリーの根 (ウィンドウ) の名前。空なら最前面画面の名前 |
-| `Agent.a11yTree()` | 読み上げツリー (JSON 文字列)。`{"dialogs":[{"index","screen","modal","tree"}],"game":{"hidden","tree"}}`。`game` はゲーム本体の slot (無ければ `null`、`hidden` はモーダルなダイアログの下で隠れているか) |
+| `Agent.a11yTree()` | 読み上げツリー (JSON 文字列)。`{"dialogs":[{"index","screen","modal","tree"}],"game":{"hidden","tree"},"pocket":…}`。`pocket` は `PocketDialog` の画面 (無ければ `null`)。`game` はゲーム本体の slot (無ければ `null`、`hidden` はモーダルなダイアログの下で隠れているか) |
 | `Agent.a11yLog([since])` | 読み上げログ `%[lines, next]`。REPL が動いているときだけ溜まる。announce もここに残る |
 | `Agent.a11yAction(node, action[, arg])` | スクリーンリーダーと同じ経路で操作する (click / focus / increment / decrement / set_value)。最前面のダイアログから探し、モーダルなダイアログが無ければゲーム本体のノードも探す |
 | REPL | `.a11y` / `.a11ylog [N]` / `.a11ydo <node> <action> [arg]` / `.say <text>` (file / web / socket / console 共通) |

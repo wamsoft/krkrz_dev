@@ -10,11 +10,11 @@
 
 Agent クラスはエージェント駆動 (テスト/自動化) のための API を提供するクラスです。このクラスからオブジェクトを作成することはできません。System と同様に `Agent.click(...)` のように直接呼び出して使用します。
 
-このクラスは、入力イベント ( マウス / キー / ホイール ) の注入、実画面のキャプチャ、Elements ダイアログの観測・操作を行うための機能を提供します。外部エージェントから吉里吉里を駆動して動作を検証する用途を想定しています。
+このクラスは、入力イベント ( マウス / キー / ホイール ) の注入、実画面のキャプチャ、ダイアログ ( [ElementsDialog](ElementsDialog.md) / [PocketDialog](PocketDialog.md) ) の観測・操作を行うための機能を提供します。外部エージェントから吉里吉里を駆動して動作を検証する用途を想定しています。
 
-このクラスは REPL 機能が有効なとき ( コマンドラインオプションの `-repl` / `-replfile` / `-replweb` のいずれか ) に利用できます ( REPL 駆動については REPL.md を参照 )。Elements を外したビルド ( `KRKRZ_USE_ELEMENTS=OFF` ) でも利用でき、入力注入・`ignoreRealMouse`・`text`・`imeStatus`・`captureScreen`・`lastCapture` が使えます。
+このクラスは REPL 機能が有効なとき ( コマンドラインオプションの `-repl` / `-replfile` / `-replweb` のいずれか ) に利用できます ( REPL 駆動については REPL.md を参照 )。Elements を外したビルド ( `KRKRZ_USE_ELEMENTS=OFF` ) でも利用できます。
 
-座標はすべて論理座標で指定します。`shift` 引数はシフト状態のビットフラグで、既定値は 0 です。`button` 引数は 0 = 左ボタン / 1 = 右ボタン / 2 = 中ボタンです。`vk` 引数は仮想キーコードの数値です。ダイアログ系・読み上げ系のメソッド ( `dialogs` / `dialogTree` / `closeDialog` / `closeAllDialogs` / `dialogClick` / `dialogFocus` / `a11yTree` / `a11yLog` / `a11yAction` ) は Elements を有効にしたビルドにだけあり、Elements を外したビルドではメンバーそのものがありません。
+座標はすべて論理座標で指定します。`shift` 引数はシフト状態のビットフラグで、既定値は 0 です。`button` 引数は 0 = 左ボタン / 1 = 右ボタン / 2 = 中ボタンです。`vk` 引数は仮想キーコードの数値です。読み上げ系のメソッド ( `a11yTree` / `a11yLog` / `a11yAction` ) は、Elements を外して `KRKRZ_USE_A11Y` も無効にしたビルドにはありません。
 
 ## メンバー一覧
 
@@ -235,7 +235,7 @@ Agent の注入でその位置が更新されるので、有効にしてもホ�
 注入されるのは**キーイベントだけ**です。文字入力イベント
 ( [Window.onKeyPress](Window.md#onkeypress) ) は OS のテキスト入力経路を
 通って発生するため、このメソッドでは発生しません。自動テストで文字を
-入力したい場合は Elements の入力欄と [Agent.text](Agent.md#text) を
+入力したい場合はダイアログの入力欄と [Agent.text](Agent.md#text) を
 使用してください。
 
 ---
@@ -254,7 +254,7 @@ Agent の注入でその位置が更新されるので、有効にしてもホ�
 
 テキストの送出
 
-アクティブな Elements ダイアログの入力欄 ( input_box ) へ UTF-8 テキストを
+アクティブなダイアログの入力欄 ( input_box ) へ UTF-8 テキストを
 送出します。対象となる入力欄が無い場合は無視されます。
 
 ---
@@ -272,7 +272,8 @@ Agent の注入でその位置が更新されるので、有効にしてもホ�
 持っているか」で、ソフトキーボードや IME を開くかどうかの判断に使われている値
 そのものです。日本語入力が始まらない等の切り分けに使えます。
 
-`screen` はフロー ( navigator ) の現画面名で、単発のダイアログでは空です。
+`screen` はフロー ( navigator ) の現画面名で、単発のダイアログでは空です
+( PocketDialog の画面では `title` )。
 `focused` はフォーカス中のウィジェット id ですが、**id を追跡する仕掛けを持つ
 画面でのみ埋まります**。空だからフォーカスが無い、という意味ではありません
 ( フォーカスの有無を見たいときは `textFocus` か
@@ -282,7 +283,8 @@ Agent の注入でその位置が更新されるので、有効にしてもホ�
 
 アクティブなダイアログ一覧の取得
 
-現在アクティブな Elements ダイアログの記述子の配列を返します。
+現在アクティブなダイアログの記述子の配列を返します。奥から順に並び、
+[PocketDialog](PocketDialog.md) の画面は [ElementsDialog](ElementsDialog.md) の後に来ます。
 
 **関連:** [Agent.dialogTree](Agent.md#dialogtree)
 
@@ -380,7 +382,7 @@ Windows ネイティブ ( WINVER ) ビルドでのみ中身が入ります。他
 
 ダイアログを閉じる
 
-最前面の Elements ダイアログを閉じます。
+最前面のダイアログを閉じます。
 
 **関連:** [Agent.closeAllDialogs](Agent.md#closealldialogs)
 
@@ -394,7 +396,7 @@ Windows ネイティブ ( WINVER ) ビルドでのみ中身が入ります。他
 
 すべてのダイアログを閉じる
 
-すべての Elements ダイアログを強制的に閉じます。
+すべてのダイアログを強制的に閉じます。
 
 **関連:** [Agent.closeDialog](Agent.md#closedialog)
 
@@ -506,8 +508,8 @@ Windows ネイティブ ( WINVER ) ビルドでのみ中身が入ります。他
 スクリーンリーダーに見えている読み上げツリーを JSON 文字列で返します。
 スクリーンリーダーが繋がっていなくても取れます。
 
-`{"dialogs":[{"index","screen","modal","tree"}],"game":{"hidden","tree"}}` の形で、
-`dialogs` は表示中のダイアログ、`game` はゲーム本体
+`{"dialogs":[{"index","screen","modal","tree"}],"game":{"hidden","tree"},"pocket":…}` の形で、
+`dialogs` は表示中の ElementsDialog、`pocket` は表示中の [PocketDialog](PocketDialog.md) ( 無ければ `null` )、`game` はゲーム本体
 ( [ElementsDialog.setGameA11y](ElementsDialog.md#setgamea11y) /
 [ElementsDialog.a11yLayers](ElementsDialog.md#a11ylayers) ) のノードです
 ( 無ければ `null`。`hidden` はモーダルなダイアログの下で隠れているか )。

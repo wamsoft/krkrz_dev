@@ -10,11 +10,11 @@
 
 The Agent class provides an API for agent-driven operation (testing / automation). You cannot create objects from this class; like System, call its members directly, as in `Agent.click(...)`.
 
-This class provides injection of input events ( mouse / key / wheel ), capture of the actual screen, and observation and manipulation of Elements dialogs. It is intended for driving Kirikiri from an external agent to verify behavior.
+This class provides injection of input events ( mouse / key / wheel ), capture of the actual screen, and observation and manipulation of dialogs ( [ElementsDialog](ElementsDialog.md) / [PocketDialog](PocketDialog.md) ). It is intended for driving Kirikiri from an external agent to verify behavior.
 
-This class is available when the REPL feature is enabled ( any of the command-line options `-repl` / `-replfile` / `-replweb` ) ( see REPL.md for REPL-driven operation ). It is also available in builds without Elements ( `KRKRZ_USE_ELEMENTS=OFF` ), where input injection, `ignoreRealMouse`, `text`, `imeStatus`, `captureScreen` and `lastCapture` can be used.
+This class is available when the REPL feature is enabled ( any of the command-line options `-repl` / `-replfile` / `-replweb` ) ( see REPL.md for REPL-driven operation ). It is also available in builds without Elements ( `KRKRZ_USE_ELEMENTS=OFF` ).
 
-All coordinates are logical coordinates. The `shift` argument is a bit flag of the shift state; the default is 0. The `button` argument is 0 = left button / 1 = right button / 2 = middle button. The `vk` argument is a numeric virtual key code. The dialog and screen reader methods ( `dialogs` / `dialogTree` / `closeDialog` / `closeAllDialogs` / `dialogClick` / `dialogFocus` / `a11yTree` / `a11yLog` / `a11yAction` ) exist only in builds with Elements enabled; in builds without Elements these members do not exist at all.
+All coordinates are logical coordinates. The `shift` argument is a bit flag of the shift state; the default is 0. The `button` argument is 0 = left button / 1 = right button / 2 = middle button. The `vk` argument is a numeric virtual key code. The screen reader methods ( `a11yTree` / `a11yLog` / `a11yAction` ) do not exist in builds without Elements that also have `KRKRZ_USE_A11Y` disabled.
 
 ## Members
 
@@ -235,7 +235,7 @@ Injects a key press and release in one go, reproducing a single keystroke.
 Only **key events** are injected. Character input events
 ( [Window.onKeyPress](Window.md#onkeypress) ) are generated through the OS text input path,
 so this method does not trigger them. To enter text in automated tests,
-use an Elements input field together with [Agent.text](Agent.md#text).
+use a dialog input field together with [Agent.text](Agent.md#text).
 
 ---
 
@@ -253,7 +253,7 @@ Method
 
 Sends text
 
-Sends UTF-8 text to the input field ( input_box ) of the active Elements dialog.
+Sends UTF-8 text to the input field ( input_box ) of the active dialog.
 Ignored if there is no target input field.
 
 ---
@@ -271,7 +271,8 @@ An array of dialog descriptors. Each element is a dictionary of the form
 it is the very value used to decide whether to open the software keyboard or IME.
 Useful for isolating problems such as Japanese input not starting.
 
-`screen` is the current screen name of a flow ( navigator ); it is empty for a standalone dialog.
+`screen` is the current screen name of a flow ( navigator ); it is empty for a standalone dialog
+( for a PocketDialog screen it is the `title` ).
 `focused` is the id of the focused widget, but **it is filled in only on screens that have
 a mechanism for tracking ids**. Empty does not mean there is no focus
 ( to check whether anything has focus, use `textFocus` or
@@ -281,7 +282,8 @@ a mechanism for tracking ids**. Empty does not mean there is no focus
 
 Gets the list of active dialogs
 
-Returns an array of descriptors of the currently active Elements dialogs.
+Returns an array of descriptors of the currently active dialogs. They are ordered from back to front,
+and a [PocketDialog](PocketDialog.md) screen comes after any [ElementsDialog](ElementsDialog.md).
 
 **See also:** [Agent.dialogTree](Agent.md#dialogtree)
 
@@ -378,7 +380,7 @@ Method
 
 Closes a dialog
 
-Closes the frontmost Elements dialog.
+Closes the frontmost dialog.
 
 **See also:** [Agent.closeAllDialogs](Agent.md#closealldialogs)
 
@@ -392,7 +394,7 @@ Method
 
 Closes all dialogs
 
-Forcibly closes all Elements dialogs.
+Forcibly closes all dialogs.
 
 **See also:** [Agent.closeDialog](Agent.md#closedialog)
 
@@ -504,8 +506,8 @@ Gets the accessibility tree
 Returns the accessibility tree seen by screen readers as a JSON string.
 It is available even when no screen reader is connected.
 
-The form is `{"dialogs":[{"index","screen","modal","tree"}],"game":{"hidden","tree"}}`;
-`dialogs` are the dialogs being shown, and `game` is the node for the game itself
+The form is `{"dialogs":[{"index","screen","modal","tree"}],"game":{"hidden","tree"},"pocket":…}`;
+`dialogs` are the ElementsDialog instances being shown, `pocket` is the [PocketDialog](PocketDialog.md) being shown ( `null` if absent ), and `game` is the node for the game itself
 ( [ElementsDialog.setGameA11y](ElementsDialog.md#setgamea11y) /
 [ElementsDialog.a11yLayers](ElementsDialog.md#a11ylayers) )
 ( `null` if absent; `hidden` indicates whether it is hidden under a modal dialog ).

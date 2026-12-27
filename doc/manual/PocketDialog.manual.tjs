@@ -21,8 +21,12 @@
  *
  * 使える部品と属性は [PocketDialog の画面定義](../guide/PocketDialog.md) を参照してください。
  *
- * このクラスは `KRKRZ_USERCONF` を有効にしたビルドでだけ登録されます ( デスクトップでは既定で有効、
- * モバイルと家庭用機では既定で無効 )。使えるかどうかは `typeof global.PocketDialog != "undefined"` で
+ * スクリーンリーダー向けの [announce](#announce) / [setGameA11y](#setgamea11y) / [a11yLayers](#a11ylayers) などは
+ * クラス全体に効くメンバで、画面を出していなくても使えます。[ElementsDialog](ElementsDialog.md) にある同名の
+ * メンバと同じもので、設定は 1 つを共有します。Elements を組み込んでいないビルドではこちらを使います。
+ *
+ * このクラスは `KRKRZ_USERCONF` を有効にしたビルドでだけ登録されます ( デスクトップと、Elements を外した
+ * iOS / Android では既定で有効、ほかでは既定で無効 )。使えるかどうかは `typeof global.PocketDialog != "undefined"` で
  * 調べられます。
  *
  * [setVar](#setvar) などの画面を操作するメソッドは、**表示中だけ**働きます。
@@ -188,4 +192,94 @@ class PocketDialog {
 	 * [showModalDict](#showmodaldict) で表示している間、真になります。
 	 */
 	property active { getter; }
+
+	/**
+	 * スクリーンリーダーに読ませる
+	 *
+	 * [ElementsDialog.announce](ElementsDialog.md#announce) と同じです。PocketDialog の画面が出ている間は
+	 * その画面から、出ていなければ最前面のダイアログかゲーム本体から読ませます。
+	 *
+	 * ```tjs
+	 * global.PocketDialog.announce("セーブしました");
+	 * ```
+	 *
+	 * 読み上げの口 ( `KRKRZ_USE_A11Y` ) を外したビルドで Elements も無いときは、このメソッドと、以下の
+	 * 読み上げ用のメンバはありません。
+	 * @param text 読ませる文字列。
+	 * @param assertive 真なら割り込みを指定します。
+	 */
+	function announce(text, assertive = false);
+
+	/**
+	 * スクリーンリーダーが接続中かどうか ( 読み取り専用 )
+	 *
+	 * [ElementsDialog.a11yActive](ElementsDialog.md#a11yactive) と同じです。
+	 * @type bool
+	 */
+	property a11yActive { getter; }
+
+	/**
+	 * スクリーンリーダーの接続状態が変わった
+	 *
+	 * `PocketDialog` クラスへ関数を代入して受けます。
+	 * [ElementsDialog.onA11yActiveChanged](ElementsDialog.md#ona11yactivechanged) にも代入してあるときは、
+	 * そちらだけが呼ばれます。
+	 * @param active 接続中なら真。
+	 * @kind event
+	 */
+	function onA11yActiveChanged(active);
+
+	/**
+	 * 読み上げツリーを OS へ出すかどうか
+	 *
+	 * `"auto"` ( 既定 ) か `"off"` です。[ElementsDialog.a11yMode](ElementsDialog.md#a11ymode) と同じです。
+	 * @type String
+	 */
+	property a11yMode;
+
+	/**
+	 * 読み上げツリーの根 ( ウィンドウ ) の名前
+	 *
+	 * [ElementsDialog.a11yLabel](ElementsDialog.md#a11ylabel) と同じです。
+	 * @type String
+	 */
+	property a11yLabel;
+
+	/**
+	 * ゲーム本体の UI を読み上げツリーに載せる
+	 *
+	 * Layer に描いた選択肢やメニューを、スクリーンリーダーで読み、操作できるようにします。
+	 * ノードの書き方は [ElementsDialog.setGameA11y](ElementsDialog.md#setgamea11y) を参照してください。
+	 * @param nodes ノードの辞書の配列。
+	 * @param focus フォーカスしているノードの id。無ければ void。
+	 */
+	function setGameA11y(nodes, focus);
+
+	/**
+	 * ゲーム本体のノードを全て外す
+	 *
+	 * [setGameA11y](#setgamea11y) で載せたノードを全て外します。
+	 */
+	function clearGameA11y();
+
+	/**
+	 * ゲーム本体のノードへの操作
+	 *
+	 * スクリーンリーダーが [setGameA11y](#setgamea11y) のノードを操作したときに呼ばれます。`PocketDialog` クラスへ
+	 * 関数を代入して受けます。[ElementsDialog.onGameA11yAction](ElementsDialog.md#ongamea11yaction) にも代入してあるときは、
+	 * そちらだけが呼ばれます。
+	 * @param id 操作されたノードの `id`。
+	 * @param action `"click"` / `"focus"` / `"increment"` / `"decrement"` / `"set_value"`。
+	 * @param arg `"set_value"` のときの値 ( 文字列 )。
+	 * @kind event
+	 */
+	function onGameA11yAction(id, action, arg);
+
+	/**
+	 * Layer を読み上げツリーに自動で載せる
+	 *
+	 * [ElementsDialog.a11yLayers](ElementsDialog.md#a11ylayers) と同じです ( 既定は偽 )。
+	 * @type bool
+	 */
+	property a11yLayers;
 }

@@ -22,8 +22,12 @@ if(r !== void && r.action == "ok") Debug.message(r.values.name);
 
 For the available parts and attributes, see [PocketDialog screen definitions](../guide/PocketDialog.md).
 
-This class is registered only in builds with `KRKRZ_USERCONF` enabled (enabled by default on desktop,
-disabled by default on mobile and consoles). You can check whether it is available with
+The screen reader members such as [announce](#announce) / [setGameA11y](#setgamea11y) / [a11yLayers](#a11ylayers)
+apply to the whole class and can be used even when no screen is displayed. They are the same as the members of the
+same names on [ElementsDialog](ElementsDialog.md) and share one set of settings. In builds without Elements, use these.
+
+This class is registered only in builds with `KRKRZ_USERCONF` enabled (enabled by default on desktop and on
+iOS / Android builds without Elements, disabled by default elsewhere). You can check whether it is available with
 `typeof global.PocketDialog != "undefined"`.
 
 [setVar](#setvar) and the other methods that operate the screen work **only while it is displayed**.
@@ -41,6 +45,10 @@ To create another PocketDialog inside a derived class, write `new global.PocketD
 ### Properties
 
 - [active](#active)
+- [a11yActive](#a11yactive)
+- [a11yMode](#a11ymode)
+- [a11yLabel](#a11ylabel)
+- [a11yLayers](#a11ylayers)
 
 ### Methods
 
@@ -53,11 +61,16 @@ To create another PocketDialog inside a derived class, write `new global.PocketD
 - [getSelected](#getselected)
 - [setImage](#setimage)
 - [setFocus](#setfocus)
+- [announce](#announce)
+- [setGameA11y](#setgamea11y)
+- [clearGameA11y](#cleargamea11y)
 
 ### Events
 
 - [onAction](#onaction)
 - [onDrawItem](#ondrawitem)
+- [onA11yActiveChanged](#ona11yactivechanged)
+- [onGameA11yAction](#ongamea11yaction)
 
 ---
 
@@ -82,6 +95,62 @@ Property \ Access: `r`
 Whether the screen is displayed
 
 True while a screen is displayed by [showModalDict](#showmodaldict).
+
+---
+
+### a11yActive
+
+Property \ Access: `r`
+
+**Type**: `bool`
+
+**Description**
+
+Whether a screen reader is connected (read-only)
+
+Same as [ElementsDialog.a11yActive](ElementsDialog.md#a11yactive).
+
+---
+
+### a11yMode
+
+Property \ Access: `r/w`
+
+**Type**: `String`
+
+**Description**
+
+Whether to expose the accessibility tree to the OS
+
+`"auto"` (default) or `"off"`. Same as [ElementsDialog.a11yMode](ElementsDialog.md#a11ymode).
+
+---
+
+### a11yLabel
+
+Property \ Access: `r/w`
+
+**Type**: `String`
+
+**Description**
+
+Name of the root (window) of the accessibility tree
+
+Same as [ElementsDialog.a11yLabel](ElementsDialog.md#a11ylabel).
+
+---
+
+### a11yLayers
+
+Property \ Access: `r/w`
+
+**Type**: `bool`
+
+**Description**
+
+Puts Layers on the accessibility tree automatically
+
+Same as [ElementsDialog.a11yLayers](ElementsDialog.md#a11ylayers) (default: false).
 
 ---
 
@@ -294,6 +363,65 @@ Moves the focus
 
 ---
 
+### announce
+
+Method
+
+**Arguments**
+
+| Arguments | Default | Description |
+| --- | --- | --- |
+| `text` | `&nbsp;` | Text to be read. |
+| `assertive` | `false` | If true, requests an interruption. |
+
+**Description**
+
+Has the screen reader read text
+
+Same as [ElementsDialog.announce](ElementsDialog.md#announce). While a PocketDialog screen is displayed, the text is read
+from that screen; otherwise it is read from the frontmost dialog or from the game itself.
+
+```tjs
+global.PocketDialog.announce("Saved");
+```
+
+In builds that have neither the screen reader interface (`KRKRZ_USE_A11Y`) nor Elements, this method and the
+screen reader members below do not exist.
+
+---
+
+### setGameA11y
+
+Method
+
+**Arguments**
+
+| Arguments | Default | Description |
+| --- | --- | --- |
+| `nodes` | `&nbsp;` | Array of node dictionaries. |
+| `focus` | `&nbsp;` | Id of the focused node. void if there is none. |
+
+**Description**
+
+Puts the game's own UI on the accessibility tree
+
+Makes choices and menus drawn on Layers readable and operable with a screen reader.
+For how to write the nodes, see [ElementsDialog.setGameA11y](ElementsDialog.md#setgamea11y).
+
+---
+
+### clearGameA11y
+
+Method
+
+**Description**
+
+Removes all nodes of the game
+
+Removes all nodes added with [setGameA11y](#setgamea11y).
+
+---
+
 ### onAction
 
 Event
@@ -355,5 +483,47 @@ dlg.onDrawItem = function(id, index, width, height) {
     return layer;
 };
 ```
+
+---
+
+### onA11yActiveChanged
+
+Event
+
+**Arguments**
+
+| Arguments | Default | Description |
+| --- | --- | --- |
+| `active` | `&nbsp;` | True if connected. |
+
+**Description**
+
+The screen reader connection state changed
+
+Assign a function to the `PocketDialog` class to receive this event.
+If a function is also assigned to [ElementsDialog.onA11yActiveChanged](ElementsDialog.md#ona11yactivechanged),
+only that one is called.
+
+---
+
+### onGameA11yAction
+
+Event
+
+**Arguments**
+
+| Arguments | Default | Description |
+| --- | --- | --- |
+| `id` | `&nbsp;` | The `id` of the operated node. |
+| `action` | `&nbsp;` | `"click"` / `"focus"` / `"increment"` / `"decrement"` / `"set_value"`. |
+| `arg` | `&nbsp;` | The value (string) for `"set_value"`. |
+
+**Description**
+
+An action on a node of the game
+
+Called when the screen reader operates a node added with [setGameA11y](#setgamea11y). Assign a function to the
+`PocketDialog` class to receive it. If a function is also assigned to
+[ElementsDialog.onGameA11yAction](ElementsDialog.md#ongamea11yaction), only that one is called.
 
 ---

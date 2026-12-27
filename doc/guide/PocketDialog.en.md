@@ -1,5 +1,5 @@
 ---
-source_hash: 9d81952bdb6c
+source_hash: 40cece7aac7a
 ---
 
 # PocketDialog screen definitions
@@ -13,14 +13,16 @@ Choose between it and [ElementsDialog](ElementsDialog.md) as follows.
 | | PocketDialog | ElementsDialog |
 |---|---|---|
 | Suited to | Input screens of a fixed form, such as settings, entering a name, or choosing from a list | Screens that match the look of the game, multi-screen flows, resident menus |
-| Required build option | `KRKRZ_USERCONF` (enabled by default on desktop) | `KRKRZ_USE_ELEMENTS` |
+| Required build option | `KRKRZ_USERCONF` (enabled by default on desktop, and on iOS / Android builds without Elements) | `KRKRZ_USE_ELEMENTS` |
 | Display | Modal only | Modal / non-modal |
 | Definition | Dictionary | JSON / JSONC / Dictionary |
 | Appearance | Fixed (two kinds: light and dark) | Can be changed with images and styles |
 
-If you only need to ask "Yes / No", [System.confirm](../reference/System.md#confirm) is enough; to have the user pick one of several buttons, use [System.choice](../reference/System.md#choice); to have the user enter one line of text, use [System.inputString](../reference/System.md#inputstring).
+If you only need to show a message, [System.inform](../reference/System.md#inform) is enough. If you only need to ask "Yes / No", [System.confirm](../reference/System.md#confirm) is enough; to have the user pick one of several buttons, use [System.choice](../reference/System.md#choice); to have the user enter one line of text, use [System.inputString](../reference/System.md#inputstring).
 
-On Android, iOS, and consoles, `KRKRZ_USERCONF` is disabled by default. Enable it at build time to use this class.
+On consoles, and on Android and iOS builds that include Elements, `KRKRZ_USERCONF` is disabled by default. Enable it at build time to use this class.
+
+In builds without Elements (`KRKRZ_USE_ELEMENTS=OFF`), the screens of `System.inform` (except in the native Windows build), `System.confirm`, `System.choice`, and `System.inputString` are also shown on top of the game screen in the PocketDialog style.
 
 ## Basic form
 
@@ -167,7 +169,7 @@ dlg.showModalDict(%[ content:%[ type:"vtile", children:[
 
 ## Screen readers
 
-On desktop, the names and values of the parts are passed to the screen reader of the OS. The name is determined automatically from the text of the part, a preceding `label` in the same row or column, or the heading of the enclosing `group`. Add `a11y` only when that does not fit.
+The names and values of the parts are passed to the screen reader of the OS (except on consoles and in the browser build). The name is determined automatically from the text of the part, a preceding `label` in the same row or column, or the heading of the enclosing `group`. Add `a11y` only when that does not fit.
 
 ```tjs
 %[ type:"slider", id:"vol", min:0, max:100, a11y:"Sound effect volume" ]

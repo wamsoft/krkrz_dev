@@ -1,5 +1,5 @@
 ---
-source_hash: 3565bc50d605
+source_hash: 1898d4520500
 ---
 
 # Accessibility (Screen Reader) Support Design: Kirikiri Z Integration
@@ -17,6 +17,8 @@ API reference: [ElementsDialog](../reference/ElementsDialog.md) (`announce` / `s
 | Build | `KRKRZ_USE_A11Y` (ON by default for regular builds on Windows / macOS / Linux / iOS / Android; the wrappers can turn it off: `"a11y": false` in krkrz_ios's `ios-config.json`, or removing `"a11y"` from krkrz_android's `cmake.plugins`). Links Elements' `elements_a11y_accesskit` and defines `KRKRZ_HAS_A11Y`. Even when OFF, getting the tree, performing actions and the speech log still work (nothing is exposed to the OS) |
 | Window | Attached to the main window on the first `PaintOverlay` (for the main window's device). The SDL3 build uses `accesskit_host::attach_sdl`; WINVER calls `attach` on the HWND (both via `SetWindowSubclass`, attached after the window is shown). On iOS it attaches to the SDL window's root view and re-attaches when SDL replaces that view with a GL / Metal one (`SyncA11y` calls `refresh_native_view` every frame). On Android there is no window to attach to: the wrapper's surface View receives the queries on the UI thread and passes them on through `sdl3/environ/A11yAndroid.cpp`. Does nothing until a screen reader connects |
 | Game slot | Placed when the OS interface is opened (permanent). It sits below dialogs and is hidden while a modal dialog is shown. An empty live region (status) is placed from the start, and `announce` changes its content (screen readers may not read a live region that appears later already containing text) |
+| Implementation | The window connection, reading log, game slot and automatic Layers are in `common/visual/A11yService.*` (independent of whether Elements is built in). On the screen side, `ElementsDialogManager` and `common/base/PocketA11y.*` each provide slots |
+| `PocketDialog` | A `PocketDialog` screen (including those of `System.confirm` and similar) becomes a slot in front of the dialogs. The `ElementsDialog.*` members below are also available under the same names as static members of `PocketDialog`, sharing one state. Events look at `ElementsDialog` and then `PocketDialog`, and call only the first one found. Builds without Elements use these |
 | Dialogs | Each `ElementsDialogManager` instance becomes a slot. Stacking order, modality and position (`present_scale` / `present_off_x/y`) are synchronized at the end of `PaintOverlay`. The screen JSON's `"a11y"` (core design §4) takes effect as is |
 | `ElementsDialog.announce(text[, assertive])` | Makes the screen reader speak (via the live region of the frontmost dialog, or the game slot's live region if there is no dialog). assertive=true requests an interruption (how it is handled depends on the screen reader). Passing the same text repeatedly still reads it. Accepted even when no screen reader is connected (the latest state is delivered once one connects) |
 | `ElementsDialog.setGameA11y(nodes[, focus])` | Puts the game's own UI (choices / menus / settings screens drawn on Layers) into the accessibility tree. See "Game nodes" below |
@@ -27,7 +29,7 @@ API reference: [ElementsDialog](../reference/ElementsDialog.md) (`announce` / `s
 | `ElementsDialog.onA11yActiveChanged(active)` | Called when `a11yActive` changes (assign a function from script; called outside rendering, and immediately even on a static WINVER screen). Do not cache the "read the text if connected" decision; use this event or check `a11yActive` right before speaking |
 | `ElementsDialog.a11yMode` | `"auto"` (default) / `"off"` (not exposed to the OS) |
 | `ElementsDialog.a11yLabel` | Name of the accessibility tree root (the window). If empty, the name of the frontmost screen |
-| `Agent.a11yTree()` | The accessibility tree (JSON string). `{"dialogs":[{"index","screen","modal","tree"}],"game":{"hidden","tree"}}`. `game` is the game slot (`null` if none; `hidden` indicates whether it is hidden under a modal dialog) |
+| `Agent.a11yTree()` | The accessibility tree (JSON string). `{"dialogs":[{"index","screen","modal","tree"}],"game":{"hidden","tree"},"pocket":…}`. `pocket` is the `PocketDialog` screen (`null` if none). `game` is the game slot (`null` if none; `hidden` indicates whether it is hidden under a modal dialog) |
 | `Agent.a11yLog([since])` | The speech log `%[lines, next]`. Accumulated only while the REPL is running. announce calls are recorded here too |
 | `Agent.a11yAction(node, action[, arg])` | Performs an action through the same path as a screen reader (click / focus / increment / decrement / set_value). Searches from the frontmost dialog, and also searches game nodes if there is no modal dialog |
 | REPL | `.a11y` / `.a11ylog [N]` / `.a11ydo <node> <action> [arg]` / `.say <text>` (common to file / web / socket / console) |

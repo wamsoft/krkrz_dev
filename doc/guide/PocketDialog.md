@@ -9,14 +9,16 @@
 | | PocketDialog | ElementsDialog |
 |---|---|---|
 | 向いている用途 | 設定・名前の入力・一覧からの選択など、決まった形の入力画面 | ゲームの見た目に合わせた画面、複数画面のフロー、常駐メニュー |
-| 必要なビルド構成 | `KRKRZ_USERCONF` ( デスクトップでは既定で有効 ) | `KRKRZ_USE_ELEMENTS` |
+| 必要なビルド構成 | `KRKRZ_USERCONF` ( デスクトップと、Elements を外した iOS / Android では既定で有効 ) | `KRKRZ_USE_ELEMENTS` |
 | 表示 | モーダルのみ | モーダル / 非モーダル |
 | 定義 | Dictionary | JSON / JSONC / Dictionary |
 | 見た目 | 固定 ( 明るい / 暗いの 2 種類 ) | 画像やスタイルで変えられる |
 
-「はい / いいえ」を聞くだけなら [System.confirm](../reference/System.md#confirm) 、ボタンから 1 つ選ばせるなら [System.choice](../reference/System.md#choice) 、1 行の文字を入力させるなら [System.inputString](../reference/System.md#inputstring) で足ります。
+文を見せるだけなら [System.inform](../reference/System.md#inform) 、「はい / いいえ」を聞くだけなら [System.confirm](../reference/System.md#confirm) 、ボタンから 1 つ選ばせるなら [System.choice](../reference/System.md#choice) 、1 行の文字を入力させるなら [System.inputString](../reference/System.md#inputstring) で足ります。
 
-Android・iOS・家庭用機では `KRKRZ_USERCONF` が既定で無効です。使うには、ビルドのときに有効にします。
+家庭用機と、Elements を組み込んだ Android・iOS では `KRKRZ_USERCONF` が既定で無効です。使うには、ビルドのときに有効にします。
+
+Elements を外したビルド ( `KRKRZ_USE_ELEMENTS=OFF` ) では、`System.inform` ( Windows ネイティブ版を除く ) / `System.confirm` / `System.choice` / `System.inputString` の画面も、この PocketDialog の見た目でゲームの画面に重ねて出ます。
 
 ## 基本の形
 
@@ -163,7 +165,7 @@ dlg.showModalDict(%[ content:%[ type:"vtile", children:[
 
 ## 読み上げ ( スクリーンリーダー )
 
-デスクトップでは、部品の名前と値が OS のスクリーンリーダーへ伝わります。名前は、部品の文字・同じ行や列で前にある `label` ・囲んでいる `group` の題から自動で決まります。合わないときだけ `a11y` を付けます。
+部品の名前と値が OS のスクリーンリーダーへ伝わります ( 家庭用機とブラウザ版を除く )。名前は、部品の文字・同じ行や列で前にある `label` ・囲んでいる `group` の題から自動で決まります。合わないときだけ `a11y` を付けます。
 
 ```tjs
 %[ type:"slider", id:"vol", min:0, max:100, a11y:"効果音の音量" ]
@@ -173,6 +175,8 @@ dlg.showModalDict(%[ content:%[ type:"vtile", children:[
 ```
 
 使えるキーは `label` ( 名前 ) / `description` ( 補足 ) / `role` ( 種類 ) / `live` ( `"polite"` / `"assertive"` ) / `value_var` ( 値として読む変数 ) / `hidden` ( 読ませない ) です。
+
+ゲーム本体の UI や任意の文を読ませる方法は [読み上げ](Accessibility.md) を参照してください。
 
 ## 関連 API
 

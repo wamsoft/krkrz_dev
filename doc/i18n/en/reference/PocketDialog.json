@@ -2,14 +2,14 @@
   "class": "PocketDialog",
   "entries": {
     "PocketDialog": {
-      "hash": "49c12586bc71",
+      "hash": "53844af39787",
       "ja": {
         "summary": "ゲームの画面に重ねて出すモーダルの入力画面",
-        "description": "Dictionary で書いた定義から、ボタン・入力欄・一覧などを並べた画面を作り、ゲームと同じ\nウィンドウの中に重ねて表示します。閉じるまで呼び出し元へは戻りません。\nElements を組み込んでいないビルドでも使えます。\n\n```tjs\nvar dlg = new PocketDialog();\ndlg.onAction = function(id, value) {\nif(id == \"volume\") dlg.setVar(\"vol\", \"%d\".sprintf(value));\n};\nvar r = dlg.showModalDict(%[ title:\"設定\", content:%[ type:\"vtile\", children:[\n%[ type:\"input_box\", id:\"name\", text:\"名前\", initial_focus:true ],\n%[ type:\"slider\", id:\"volume\", min:0, max:100, step:5, initial:50 ],\n%[ type:\"label\", text:\"50\", text_var:\"vol\" ],\n%[ type:\"button\", id:\"ok\", text:\"OK\", primary:true, close_on_click:true ]\n] ] ]);\nif(r !== void && r.action == \"ok\") Debug.message(r.values.name);\n```\n\n使える部品と属性は [PocketDialog の画面定義](../guide/PocketDialog.md) を参照してください。\n\nこのクラスは `KRKRZ_USERCONF` を有効にしたビルドでだけ登録されます ( デスクトップでは既定で有効、\nモバイルと家庭用機では既定で無効 )。使えるかどうかは `typeof global.PocketDialog != \"undefined\"` で\n調べられます。\n\n[setVar](#setvar) などの画面を操作するメソッドは、**表示中だけ**働きます。\n[onAction](#onaction) やタイマなどから呼んでください。\n\n派生クラスの中で別の PocketDialog を作るときは `new global.PocketDialog()` と書いてください\n( 派生クラスの中の `PocketDialog` は、親クラスのコンストラクタを指します )。"
+        "description": "Dictionary で書いた定義から、ボタン・入力欄・一覧などを並べた画面を作り、ゲームと同じ\nウィンドウの中に重ねて表示します。閉じるまで呼び出し元へは戻りません。\nElements を組み込んでいないビルドでも使えます。\n\n```tjs\nvar dlg = new PocketDialog();\ndlg.onAction = function(id, value) {\nif(id == \"volume\") dlg.setVar(\"vol\", \"%d\".sprintf(value));\n};\nvar r = dlg.showModalDict(%[ title:\"設定\", content:%[ type:\"vtile\", children:[\n%[ type:\"input_box\", id:\"name\", text:\"名前\", initial_focus:true ],\n%[ type:\"slider\", id:\"volume\", min:0, max:100, step:5, initial:50 ],\n%[ type:\"label\", text:\"50\", text_var:\"vol\" ],\n%[ type:\"button\", id:\"ok\", text:\"OK\", primary:true, close_on_click:true ]\n] ] ]);\nif(r !== void && r.action == \"ok\") Debug.message(r.values.name);\n```\n\n使える部品と属性は [PocketDialog の画面定義](../guide/PocketDialog.md) を参照してください。\n\nスクリーンリーダー向けの [announce](#announce) / [setGameA11y](#setgamea11y) / [a11yLayers](#a11ylayers) などは\nクラス全体に効くメンバで、画面を出していなくても使えます。[ElementsDialog](ElementsDialog.md) にある同名の\nメンバと同じもので、設定は 1 つを共有します。Elements を組み込んでいないビルドではこちらを使います。\n\nこのクラスは `KRKRZ_USERCONF` を有効にしたビルドでだけ登録されます ( デスクトップと、Elements を外した\niOS / Android では既定で有効、ほかでは既定で無効 )。使えるかどうかは `typeof global.PocketDialog != \"undefined\"` で\n調べられます。\n\n[setVar](#setvar) などの画面を操作するメソッドは、**表示中だけ**働きます。\n[onAction](#onaction) やタイマなどから呼んでください。\n\n派生クラスの中で別の PocketDialog を作るときは `new global.PocketDialog()` と書いてください\n( 派生クラスの中の `PocketDialog` は、親クラスのコンストラクタを指します )。"
       },
       "tr": {
         "summary": "A modal input screen shown on top of the game screen",
-        "description": "Builds a screen with buttons, input fields, lists, and so on from a definition written as a Dictionary,\nand shows it on top of the game, inside the same window. Control does not return to the caller until the screen is closed.\nIt is also available in builds without Elements.\n\n```tjs\nvar dlg = new PocketDialog();\ndlg.onAction = function(id, value) {\n    if(id == \"volume\") dlg.setVar(\"vol\", \"%d\".sprintf(value));\n};\nvar r = dlg.showModalDict(%[ title:\"Settings\", content:%[ type:\"vtile\", children:[\n    %[ type:\"input_box\", id:\"name\", text:\"Name\", initial_focus:true ],\n    %[ type:\"slider\", id:\"volume\", min:0, max:100, step:5, initial:50 ],\n    %[ type:\"label\", text:\"50\", text_var:\"vol\" ],\n    %[ type:\"button\", id:\"ok\", text:\"OK\", primary:true, close_on_click:true ]\n] ] ]);\nif(r !== void && r.action == \"ok\") Debug.message(r.values.name);\n```\n\nFor the available parts and attributes, see [PocketDialog screen definitions](../guide/PocketDialog.md).\n\nThis class is registered only in builds with `KRKRZ_USERCONF` enabled (enabled by default on desktop,\ndisabled by default on mobile and consoles). You can check whether it is available with\n`typeof global.PocketDialog != \"undefined\"`.\n\n[setVar](#setvar) and the other methods that operate the screen work **only while it is displayed**.\nCall them from [onAction](#onaction), a timer, and so on.\n\nTo create another PocketDialog inside a derived class, write `new global.PocketDialog()`\n(inside a derived class, `PocketDialog` refers to the constructor of the parent class)."
+        "description": "Builds a screen with buttons, input fields, lists, and so on from a definition written as a Dictionary,\nand shows it on top of the game, inside the same window. Control does not return to the caller until the screen is closed.\nIt is also available in builds without Elements.\n\n```tjs\nvar dlg = new PocketDialog();\ndlg.onAction = function(id, value) {\n    if(id == \"volume\") dlg.setVar(\"vol\", \"%d\".sprintf(value));\n};\nvar r = dlg.showModalDict(%[ title:\"Settings\", content:%[ type:\"vtile\", children:[\n    %[ type:\"input_box\", id:\"name\", text:\"Name\", initial_focus:true ],\n    %[ type:\"slider\", id:\"volume\", min:0, max:100, step:5, initial:50 ],\n    %[ type:\"label\", text:\"50\", text_var:\"vol\" ],\n    %[ type:\"button\", id:\"ok\", text:\"OK\", primary:true, close_on_click:true ]\n] ] ]);\nif(r !== void && r.action == \"ok\") Debug.message(r.values.name);\n```\n\nFor the available parts and attributes, see [PocketDialog screen definitions](../guide/PocketDialog.md).\n\nThe screen reader members such as [announce](#announce) / [setGameA11y](#setgamea11y) / [a11yLayers](#a11ylayers)\napply to the whole class and can be used even when no screen is displayed. They are the same as the members of the\nsame names on [ElementsDialog](ElementsDialog.md) and share one set of settings. In builds without Elements, use these.\n\nThis class is registered only in builds with `KRKRZ_USERCONF` enabled (enabled by default on desktop and on\niOS / Android builds without Elements, disabled by default elsewhere). You can check whether it is available with\n`typeof global.PocketDialog != \"undefined\"`.\n\n[setVar](#setvar) and the other methods that operate the screen work **only while it is displayed**.\nCall them from [onAction](#onaction), a timer, and so on.\n\nTo create another PocketDialog inside a derived class, write `new global.PocketDialog()`\n(inside a derived class, `PocketDialog` refers to the constructor of the parent class)."
       }
     },
     "PocketDialog.PocketDialog": {
@@ -251,6 +251,137 @@
       "tr": {
         "summary": "Whether the screen is displayed",
         "description": "True while a screen is displayed by [showModalDict](#showmodaldict)."
+      }
+    },
+    "PocketDialog.announce": {
+      "hash": "83bb068640b7",
+      "ja": {
+        "summary": "スクリーンリーダーに読ませる",
+        "description": "[ElementsDialog.announce](ElementsDialog.md#announce) と同じです。PocketDialog の画面が出ている間は\nその画面から、出ていなければ最前面のダイアログかゲーム本体から読ませます。\n\n```tjs\nglobal.PocketDialog.announce(\"セーブしました\");\n```\n\n読み上げの口 ( `KRKRZ_USE_A11Y` ) を外したビルドで Elements も無いときは、このメソッドと、以下の\n読み上げ用のメンバはありません。",
+        "params": {
+          "text": "読ませる文字列。",
+          "assertive": "真なら割り込みを指定します。"
+        }
+      },
+      "tr": {
+        "summary": "Has the screen reader read text",
+        "description": "Same as [ElementsDialog.announce](ElementsDialog.md#announce). While a PocketDialog screen is displayed, the text is read\nfrom that screen; otherwise it is read from the frontmost dialog or from the game itself.\n\n```tjs\nglobal.PocketDialog.announce(\"Saved\");\n```\n\nIn builds that have neither the screen reader interface (`KRKRZ_USE_A11Y`) nor Elements, this method and the\nscreen reader members below do not exist.",
+        "params": {
+          "text": "Text to be read.",
+          "assertive": "If true, requests an interruption."
+        }
+      }
+    },
+    "PocketDialog.a11yActive": {
+      "hash": "83efcddb5cd2",
+      "ja": {
+        "summary": "スクリーンリーダーが接続中かどうか ( 読み取り専用 )",
+        "description": "[ElementsDialog.a11yActive](ElementsDialog.md#a11yactive) と同じです。"
+      },
+      "tr": {
+        "summary": "Whether a screen reader is connected (read-only)",
+        "description": "Same as [ElementsDialog.a11yActive](ElementsDialog.md#a11yactive)."
+      }
+    },
+    "PocketDialog.onA11yActiveChanged": {
+      "hash": "c0d869e057cd",
+      "ja": {
+        "summary": "スクリーンリーダーの接続状態が変わった",
+        "description": "`PocketDialog` クラスへ関数を代入して受けます。\n[ElementsDialog.onA11yActiveChanged](ElementsDialog.md#ona11yactivechanged) にも代入してあるときは、\nそちらだけが呼ばれます。",
+        "params": {
+          "active": "接続中なら真。"
+        }
+      },
+      "tr": {
+        "summary": "The screen reader connection state changed",
+        "description": "Assign a function to the `PocketDialog` class to receive this event.\nIf a function is also assigned to [ElementsDialog.onA11yActiveChanged](ElementsDialog.md#ona11yactivechanged),\nonly that one is called.",
+        "params": {
+          "active": "True if connected."
+        }
+      }
+    },
+    "PocketDialog.a11yMode": {
+      "hash": "b0a851d14337",
+      "ja": {
+        "summary": "読み上げツリーを OS へ出すかどうか",
+        "description": "`\"auto\"` ( 既定 ) か `\"off\"` です。[ElementsDialog.a11yMode](ElementsDialog.md#a11ymode) と同じです。"
+      },
+      "tr": {
+        "summary": "Whether to expose the accessibility tree to the OS",
+        "description": "`\"auto\"` (default) or `\"off\"`. Same as [ElementsDialog.a11yMode](ElementsDialog.md#a11ymode)."
+      }
+    },
+    "PocketDialog.a11yLabel": {
+      "hash": "d178ee4a5763",
+      "ja": {
+        "summary": "読み上げツリーの根 ( ウィンドウ ) の名前",
+        "description": "[ElementsDialog.a11yLabel](ElementsDialog.md#a11ylabel) と同じです。"
+      },
+      "tr": {
+        "summary": "Name of the root (window) of the accessibility tree",
+        "description": "Same as [ElementsDialog.a11yLabel](ElementsDialog.md#a11ylabel)."
+      }
+    },
+    "PocketDialog.setGameA11y": {
+      "hash": "e2e1e57e8384",
+      "ja": {
+        "summary": "ゲーム本体の UI を読み上げツリーに載せる",
+        "description": "Layer に描いた選択肢やメニューを、スクリーンリーダーで読み、操作できるようにします。\nノードの書き方は [ElementsDialog.setGameA11y](ElementsDialog.md#setgamea11y) を参照してください。",
+        "params": {
+          "nodes": "ノードの辞書の配列。",
+          "focus": "フォーカスしているノードの id。無ければ void。"
+        }
+      },
+      "tr": {
+        "summary": "Puts the game's own UI on the accessibility tree",
+        "description": "Makes choices and menus drawn on Layers readable and operable with a screen reader.\nFor how to write the nodes, see [ElementsDialog.setGameA11y](ElementsDialog.md#setgamea11y).",
+        "params": {
+          "nodes": "Array of node dictionaries.",
+          "focus": "Id of the focused node. void if there is none."
+        }
+      }
+    },
+    "PocketDialog.clearGameA11y": {
+      "hash": "b88144391179",
+      "ja": {
+        "summary": "ゲーム本体のノードを全て外す",
+        "description": "[setGameA11y](#setgamea11y) で載せたノードを全て外します。"
+      },
+      "tr": {
+        "summary": "Removes all nodes of the game",
+        "description": "Removes all nodes added with [setGameA11y](#setgamea11y)."
+      }
+    },
+    "PocketDialog.onGameA11yAction": {
+      "hash": "0a7306ab77ec",
+      "ja": {
+        "summary": "ゲーム本体のノードへの操作",
+        "description": "スクリーンリーダーが [setGameA11y](#setgamea11y) のノードを操作したときに呼ばれます。`PocketDialog` クラスへ\n関数を代入して受けます。[ElementsDialog.onGameA11yAction](ElementsDialog.md#ongamea11yaction) にも代入してあるときは、\nそちらだけが呼ばれます。",
+        "params": {
+          "id": "操作されたノードの `id`。",
+          "action": "`\"click\"` / `\"focus\"` / `\"increment\"` / `\"decrement\"` / `\"set_value\"`。",
+          "arg": "`\"set_value\"` のときの値 ( 文字列 )。"
+        }
+      },
+      "tr": {
+        "summary": "An action on a node of the game",
+        "description": "Called when the screen reader operates a node added with [setGameA11y](#setgamea11y). Assign a function to the\n`PocketDialog` class to receive it. If a function is also assigned to\n[ElementsDialog.onGameA11yAction](ElementsDialog.md#ongamea11yaction), only that one is called.",
+        "params": {
+          "id": "The `id` of the operated node.",
+          "action": "`\"click\"` / `\"focus\"` / `\"increment\"` / `\"decrement\"` / `\"set_value\"`.",
+          "arg": "The value (string) for `\"set_value\"`."
+        }
+      }
+    },
+    "PocketDialog.a11yLayers": {
+      "hash": "6aacd52916ff",
+      "ja": {
+        "summary": "Layer を読み上げツリーに自動で載せる",
+        "description": "[ElementsDialog.a11yLayers](ElementsDialog.md#a11ylayers) と同じです ( 既定は偽 )。"
+      },
+      "tr": {
+        "summary": "Puts Layers on the accessibility tree automatically",
+        "description": "Same as [ElementsDialog.a11yLayers](ElementsDialog.md#a11ylayers) (default: false)."
       }
     }
   }
