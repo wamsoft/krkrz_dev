@@ -382,6 +382,14 @@ ElementsDialog.registerFont("MyFont-Medium", "fonts/MyFont-VF.ttf#wght=500");   
 
 ダイアログ機能は `KRKRZ_USE_ELEMENTS=ON` ( デフォルト ) でビルドされたエンジンで利用できます。SDL3 ビルドと WINVER ( Windows ネイティブ / D3D11 ) ビルドの両方に対応します。`KRKRZ_USE_ELEMENTS=OFF` でビルドした場合は [ElementsDialog](../reference/ElementsDialog.md) / [ElementsPanel](../reference/ElementsPanel.md) クラスは登録されず、ダイアログ関連のコードはリンクから除外されて実行ファイルサイズが削減されます。その場合も、決まった形の入力画面であれば [PocketDialog](PocketDialog.md) で表示できます。
 
+Windows では、実行ファイルに組み込む代わりにプラグイン ( `krkrelements.dll` ) にすることもできます。`KRKRZ_USE_ELEMENTS=OFF` と `KRKRZ_ELEMENTS_PLUGIN=ON` を指定してビルドし、使う作品だけが DLL を同梱して読み込みます。
+
+```tjs
+Plugins.link("krkrelements.dll");
+```
+
+読み込んだあとの使い方と見た目は、組み込んだ場合と同じです。DLL は同じビルドの本体専用なので、本体を更新するときは DLL も一緒に差し替えてください。組み合わせが違うと読み込みに失敗します。
+
 ## 全体像と設計方針
 
 層構造 ( elements / elements_modal / krkrz 本体 / ゲーム側 ) と、

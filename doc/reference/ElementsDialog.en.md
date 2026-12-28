@@ -70,7 +70,8 @@ Layers can also be exposed with [setGameA11y](#setgamea11y) / [a11yLayers](#a11y
 and [announce](#announce) makes the screen reader read arbitrary text. For the full specification, see
 [Accessibility (screen reader) support](../specification/accessibility.md).
 
-The ElementsDialog class is not available in executables built with `KRKRZ_USE_ELEMENTS=OFF`.
+The ElementsDialog class is not available in executables built with `KRKRZ_USE_ELEMENTS=OFF`
+( unless `krkrelements.dll`, built with `KRKRZ_ELEMENTS_PLUGIN=ON`, is loaded with `Plugins.link` ).
 ElementsDialog is also available in the WINVER (native Windows / D3D11) build
 (non-modal / overlay modal / separate-window modal / flows /
 text input are all supported).

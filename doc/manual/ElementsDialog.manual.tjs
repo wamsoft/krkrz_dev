@@ -62,7 +62,8 @@
  * [アクセシビリティ (スクリーンリーダー) 対応](../specification/accessibility.md)
  * を参照してください。
  *
- * `KRKRZ_USE_ELEMENTS=OFF` でビルドした exe では ElementsDialog クラスは利用できません。
+ * `KRKRZ_USE_ELEMENTS=OFF` でビルドした exe では ElementsDialog クラスは利用できません
+ * ( `KRKRZ_ELEMENTS_PLUGIN=ON` で作った `krkrelements.dll` を `Plugins.link` した場合を除く )。
  * WINVER (Windows ネイティブ / D3D11) ビルドでも ElementsDialog は利用できます
  * (非モーダル / overlay モーダル / 独立ウィンドウモーダル / フロー /
  * テキスト入力すべてに対応)。

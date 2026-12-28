@@ -1,5 +1,5 @@
 ---
-source_hash: e66a5ff712e7
+source_hash: 806ecdb029db
 ---
 
 # Dialogs
@@ -385,6 +385,14 @@ The screen being shown can be read as is by the OS screen reader. For elements w
 ## Build configuration
 
 The dialog feature is available in engines built with `KRKRZ_USE_ELEMENTS=ON` (the default). Both the SDL3 build and the WINVER (native Windows / D3D11) build are supported. When built with `KRKRZ_USE_ELEMENTS=OFF`, the [ElementsDialog](../reference/ElementsDialog.md) / [ElementsPanel](../reference/ElementsPanel.md) classes are not registered, and the dialog-related code is excluded from linking, reducing the executable size. Even then, input screens of a fixed form can be shown with [PocketDialog](PocketDialog.md).
+
+On Windows it can also be built as a plugin (`krkrelements.dll`) instead of being embedded in the executable. Build with `KRKRZ_USE_ELEMENTS=OFF` and `KRKRZ_ELEMENTS_PLUGIN=ON`, and only the titles that use it ship and load the DLL.
+
+```tjs
+Plugins.link("krkrelements.dll");
+```
+
+Once loaded, usage and appearance are the same as when it is embedded. The DLL works only with the engine from the same build, so replace the DLL together with the engine when you update. Loading fails if they do not match.
 
 ## Overall picture and design policy
 
