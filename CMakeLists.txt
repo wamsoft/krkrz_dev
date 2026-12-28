@@ -139,6 +139,14 @@ list(APPEND PLUGINS
 )
 endif()
 
+# krkrstove : STOVE PC SDK 3.x。SDK は同梱できないので、場所を環境変数 STOVE_PCSDK で
+#             渡したときだけビルドする。SDK が 64bit 版だけなので Windows x64 限定。
+if(CMAKE_HOST_WIN32 AND DEFINED ENV{STOVE_PCSDK} AND "${VCPKG_TARGET_ARCHITECTURE}" STREQUAL "x64")
+list(APPEND TVP_PLUGINS
+krkrstove
+)
+endif()
+
 # ----------------------------------------------------
 # vcpkg マニフェスト統合
 #

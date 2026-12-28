@@ -46,7 +46,7 @@ Plugins to build live in the top-level `CMakeLists.txt` as two lists consumed by
 - A second block gated on `KRKRZ_VARIANT STREQUAL "WIN"` — Win32-only plugins (`addFont`, `windowEx`, `layerExDraw`, `win32ole`, …) that still use Win32 APIs and have not been ported.
 - `TVP_PLUGINS_STATIC` (passed via `CMAKEOPT`) — subset to link statically into the exe; see the plugin-system section of `src/core/CLAUDE.md` for the static-registration contract.
 
-Commented-out entries (`krkrlua`, `resourceRW`, `httpserv`, `steam`) are intentionally excluded from the default build — don't re-enable without checking why. `krkrlive2d` is added only when `$CUBISM_SDK_CORE` (the Core folder of the Cubism SDK) is set in the environment.
+Commented-out entries (`krkrlua`, `resourceRW`, `httpserv`, `steam`) are intentionally excluded from the default build — don't re-enable without checking why. `krkrlive2d` is added only when `$CUBISM_SDK_CORE` (the Core folder of the Cubism SDK) is set in the environment. `krkrstove` is added only for Windows x64 when `$STOVE_PCSDK` (the root of STOVE PC SDK 3.x) is set.
 
 When you need to modify plugin code itself, remember each `src/plugins/<name>/` is its own submodule: commits go to that plugin's upstream repo, not to `krkrz_dev`. The same applies to `src/core` and `script/*`.
 
