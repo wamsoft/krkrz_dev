@@ -112,7 +112,7 @@ Layer に生やして使うメンバ (どれも任意):
 
 - アクセシビリティ、UIA、TTS 関連のコードはない。どの WndProc も `WM_GETOBJECT` を処理せず、DefWindowProc に流している。
 - **Elements の UI はすべてオフスクリーン**で描かれる。
-  - `ElementsDialog` は `tTVPElementsDialogManager` が `overlay_session` を z 順に管理し、`PaintOverlay` (`common/visual/elements/ElementsDialogManager.cpp`) でゲームのフレームに合成する。
+  - `ElementsDialog` は `tTVPElementsDialogManager` が `overlay_session` を z 順に管理し、`PaintOverlay` (`plugins/krkrelements/ElementsDialogManager.cpp`) でゲームのフレームに合成する。
   - `ElementsPanel` は Layer のビットマップに描く。
   - 例外は `showModalJson(json,title,w,h)` だけで、これは専用の OS ウィンドウを作る (SDL: `SDLElementsModalRunner.cpp`、WINVER: `WinElementsModalRunner.cpp` の `ModalWndProc`)。
 - ネイティブウィンドウへの接続口:

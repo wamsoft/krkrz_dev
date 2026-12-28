@@ -13,14 +13,14 @@ Choose between it and [ElementsDialog](ElementsDialog.md) as follows.
 | | PocketDialog | ElementsDialog |
 |---|---|---|
 | Suited to | Input screens of a fixed form, such as settings, entering a name, or choosing from a list | Screens that match the look of the game, multi-screen flows, resident menus |
-| Required build option | `KRKRZ_USERCONF` (enabled by default on desktop, and on iOS / Android builds without Elements) | `KRKRZ_USE_ELEMENTS` |
+| Required build option | `KRKRZ_USE_POCKETDIALOG` (enabled by default on desktop, and on iOS / Android builds without Elements) | `KRKRZ_USE_ELEMENTS` |
 | Display | Modal only | Modal / non-modal |
 | Definition | Dictionary | JSON / JSONC / Dictionary |
 | Appearance | Fixed (two kinds: light and dark) | Can be changed with images and styles |
 
 If you only need to show a message, [System.inform](../reference/System.md#inform) is enough. If you only need to ask "Yes / No", [System.confirm](../reference/System.md#confirm) is enough; to have the user pick one of several buttons, use [System.choice](../reference/System.md#choice); to have the user enter one line of text, use [System.inputString](../reference/System.md#inputstring).
 
-On consoles, and on Android and iOS builds that include Elements, `KRKRZ_USERCONF` is disabled by default. Enable it at build time to use this class.
+On consoles, and on Android and iOS builds that include Elements, `KRKRZ_USE_POCKETDIALOG` is disabled by default. Enable it at build time to use this class.
 
 In builds without Elements (`KRKRZ_USE_ELEMENTS=OFF`), the screens of `System.inform` (except in the native Windows build), `System.confirm`, `System.choice`, and `System.inputString` are also shown on top of the game screen in the PocketDialog style.
 

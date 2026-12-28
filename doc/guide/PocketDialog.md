@@ -9,14 +9,14 @@
 | | PocketDialog | ElementsDialog |
 |---|---|---|
 | 向いている用途 | 設定・名前の入力・一覧からの選択など、決まった形の入力画面 | ゲームの見た目に合わせた画面、複数画面のフロー、常駐メニュー |
-| 必要なビルド構成 | `KRKRZ_USERCONF` ( デスクトップと、Elements を外した iOS / Android では既定で有効 ) | `KRKRZ_USE_ELEMENTS` |
+| 必要なビルド構成 | `KRKRZ_USE_POCKETDIALOG` ( デスクトップと、Elements を外した iOS / Android では既定で有効 ) | `KRKRZ_USE_ELEMENTS` |
 | 表示 | モーダルのみ | モーダル / 非モーダル |
 | 定義 | Dictionary | JSON / JSONC / Dictionary |
 | 見た目 | 固定 ( 明るい / 暗いの 2 種類 ) | 画像やスタイルで変えられる |
 
 文を見せるだけなら [System.inform](../reference/System.md#inform) 、「はい / いいえ」を聞くだけなら [System.confirm](../reference/System.md#confirm) 、ボタンから 1 つ選ばせるなら [System.choice](../reference/System.md#choice) 、1 行の文字を入力させるなら [System.inputString](../reference/System.md#inputstring) で足ります。
 
-家庭用機と、Elements を組み込んだ Android・iOS では `KRKRZ_USERCONF` が既定で無効です。使うには、ビルドのときに有効にします。
+家庭用機と、Elements を組み込んだ Android・iOS では `KRKRZ_USE_POCKETDIALOG` が既定で無効です。使うには、ビルドのときに有効にします。
 
 Elements を外したビルド ( `KRKRZ_USE_ELEMENTS=OFF` ) では、`System.inform` ( Windows ネイティブ版を除く ) / `System.confirm` / `System.choice` / `System.inputString` の画面も、この PocketDialog の見た目でゲームの画面に重ねて出ます。
 

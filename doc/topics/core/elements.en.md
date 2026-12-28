@@ -17,7 +17,7 @@ for the API, see the [ElementsDialog class reference](../../reference/ElementsDi
 │    画面の出し入れ、ゲーム状態との接続、画面遷移の方針           │
 │    ※ 共有の枠組みは無く、プロジェクトごとに書かれている         │
 ├─────────────────────────────────────────────────────────────┤
-│ ③ krkrz 本体 ( src/core/common/visual/elements/ )             │
+│ ③ krkrz 本体 ( src/core/plugins/krkrelements/ )             │
 │    TJS ElementsDialog クラス / DrawDevice への描画接続 / 入力ルーティング │
 │    複数インスタンスと z-order / モーダルの nested ループ         │
 │    ホスト資源との接続 ( Storages・フォント・ソフトキーボード )    │
@@ -34,7 +34,7 @@ for the API, see the [ElementsDialog class reference](../../reference/ElementsDi
 
 - **④ Game / TJS-side UI code** — showing and hiding screens, wiring to game state, screen-transition policy.
   There is no shared framework; each project writes its own.
-- **③ krkrz engine** (`src/core/common/visual/elements/`) — the TJS `ElementsDialog` class, rendering into the
+- **③ krkrz engine** (`src/core/plugins/krkrelements/`) — the TJS `ElementsDialog` class, rendering into the
   `DrawDevice`, input routing, multiple instances and z-order, nested loops for modals, and connections to host
   resources (Storages, fonts, the software keyboard).
 - **② elements_modal** (`external/elements/external/elements_modal`) — the screen JSON specification and

@@ -26,7 +26,7 @@ The screen reader members such as [announce](#announce) / [setGameA11y](#setgame
 apply to the whole class and can be used even when no screen is displayed. They are the same as the members of the
 same names on [ElementsDialog](ElementsDialog.md) and share one set of settings. In builds without Elements, use these.
 
-This class is registered only in builds with `KRKRZ_USERCONF` enabled (enabled by default on desktop and on
+This class is registered only in builds with `KRKRZ_USE_POCKETDIALOG` enabled (enabled by default on desktop and on
 iOS / Android builds without Elements, disabled by default elsewhere). You can check whether it is available with
 `typeof global.PocketDialog != "undefined"`.
 

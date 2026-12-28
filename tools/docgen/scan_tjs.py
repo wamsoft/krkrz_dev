@@ -142,7 +142,7 @@ EVENT_SOURCE_FILES = {
     "sdl3/environ/form.cpp": "Window",
     # ElementsDialog のクラスへ代入された関数を呼ぶ static なイベント
     # (onA11yActiveChanged / onGameA11yAction)。
-    "common/visual/elements/ElementsDialogManager.cpp": "ElementsDialog",
+    "plugins/krkrelements/ElementsDialogManager.cpp": "ElementsDialog",
 }
 FIRE_EX_EVENT_RE = re.compile(r'FireExEvent(?:Rect)?\s*\(\s*TJS_W\(\s*"(on[A-Z]\w*)"\s*\)')
 EVNAME_RE = re.compile(

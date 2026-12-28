@@ -26,7 +26,7 @@ if(r !== void && r.action == "ok") Debug.message(r.values.name);
 クラス全体に効くメンバで、画面を出していなくても使えます。[ElementsDialog](ElementsDialog.md) にある同名の
 メンバと同じもので、設定は 1 つを共有します。Elements を組み込んでいないビルドではこちらを使います。
 
-このクラスは `KRKRZ_USERCONF` を有効にしたビルドでだけ登録されます ( デスクトップと、Elements を外した
+このクラスは `KRKRZ_USE_POCKETDIALOG` を有効にしたビルドでだけ登録されます ( デスクトップと、Elements を外した
 iOS / Android では既定で有効、ほかでは既定で無効 )。使えるかどうかは `typeof global.PocketDialog != "undefined"` で
 調べられます。
 

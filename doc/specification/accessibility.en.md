@@ -116,7 +116,7 @@ Verified: on both the SDL3 and WINVER builds, we opened `data/elements_gallery` 
 
 - There is no accessibility, UIA or TTS code. No WndProc handles `WM_GETOBJECT`; it falls through to DefWindowProc.
 - **All Elements UI is drawn offscreen.**
-  - For `ElementsDialog`, `tTVPElementsDialogManager` manages `overlay_session`s in z-order, and `PaintOverlay` (`common/visual/elements/ElementsDialogManager.cpp`) composites them onto the game frame.
+  - For `ElementsDialog`, `tTVPElementsDialogManager` manages `overlay_session`s in z-order, and `PaintOverlay` (`plugins/krkrelements/ElementsDialogManager.cpp`) composites them onto the game frame.
   - `ElementsPanel` draws into a Layer's bitmap.
   - The only exception is `showModalJson(json,title,w,h)`, which creates a dedicated OS window (SDL: `SDLElementsModalRunner.cpp`; WINVER: `ModalWndProc` in `WinElementsModalRunner.cpp`).
 - Hooks into the native window:

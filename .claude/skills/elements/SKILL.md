@@ -62,7 +62,7 @@ dlg.showJson('{
 ```
 
 ### Dictionary で書く (`showDict`) — JSON 文字列を書かなくて済む
-`common/visual/elements/VariantJsonUtil.cpp` が Dictionary→JSON へ変換してから同じ経路に流す。JSON をエスケープせずに書けて可読性が高い。
+`plugins/krkrelements/VariantJsonUtil.cpp` が Dictionary→JSON へ変換してから同じ経路に流す。JSON をエスケープせずに書けて可読性が高い。
 
 ```tjs
 dlg.showDict(%[
@@ -288,8 +288,8 @@ GUI は `krkrz-repl` skill のファイルチャネル + Agent API で駆動・�
 ---
 
 ## 9. 実装場所 (深掘り時)
-- TJS `ElementsDialog` バインド: `common/visual/elements/DialogIntf.cpp`(showJson/showDict/showFlow/startFlow/close/onAction/onClose/setVar/registerFont/`active`/`defaultFontFamily`/`language`/`focusRing`/`renderCache`/`partialRedraw`/`renderScale`/`renderStats` 等)。
-- マネージャ: `common/visual/elements/`(`tTVPElementsDialogManager` = z-order インスタンスリスト)。
+- TJS `ElementsDialog` バインド: `plugins/krkrelements/DialogIntf.cpp`(showJson/showDict/showFlow/startFlow/close/onAction/onClose/setVar/registerFont/`active`/`defaultFontFamily`/`language`/`focusRing`/`renderCache`/`partialRedraw`/`renderScale`/`renderStats` 等)。
+- マネージャ: `plugins/krkrelements/`(`tTVPElementsDialogManager` = z-order インスタンスリスト)。
 - レンダラ提供口: `iTVPDialogRenderer`/`iTVPDialogRendererHost`(tp_stub 公開)。SDL=`SDLDialogRenderer` / OGL=`OGLDialogRenderer` / WINVER=`D3D11DialogRenderer` / 独立窓=`WinElementsModalRunner`。
 - JSON→UI: elements_modal(`json_layout.cpp` / `navigator` / `overlay_session`)。プラグイン向け C ABI: `tp_dialog_service.h`。
 - 関連 doc: `doc/Gamepad.md`(pad↔key)、`doc/D3D11Migration.md`(DestRect)、`external/elements/external/elements_modal/README.md`。
