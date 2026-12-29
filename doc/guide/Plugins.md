@@ -150,7 +150,7 @@ Win32 API に依存しているため、現時点では WINVER ビルドでの�
 | **krkrstove** | STOVE ストア ( PC ) の所有権確認・スタッツ・実績などを扱う Stove クラスを追加します。STOVE PC SDK 3.x が必要で、64bit 専用です。環境変数 `STOVE_PCSDK` に SDK の場所を設定したときだけビルドします。使い方は [プラグインのリポジトリ](https://github.com/wamsoft/krkrstove) の manual.tjs を参照してください。 |
 | **layerExDraw** | GDI+ による図形/テキスト描画を行う [GdiPlus](../reference/GdiPlus.md) クラス群を追加します。 |
 | **memfile** | メモリ上の仮想ファイル ( mem:// ) を [Storages](../reference/Storages.md) に追加します。 |
-| **menu** | ウィンドウメニューを構築する [MenuItem](../reference/MenuItem.md) クラスを追加します。 |
+| **menu** | ウィンドウメニューを構築する [MenuItem](../reference/MenuItem.md) クラスを追加します。SDL 版では同じ機能が本体に組み込まれていて、DLL なしで使えます ( [メニュー](Menu.md) )。 |
 | **messenger** | 外部プロセスとの WM_COPYDATA ベースのメッセージ交換を [Window](../reference/Window.md) に追加します。 |
 | **msgreceiver** | 外部制御の口 ( WM_COPYDATA 受信 ) を追加します ( 非推奨。messenger を利用してください )。 |
 | **process** | 外部プロセスの起動と監視を行う [Process](../reference/Process.md) クラスを追加します。 |

@@ -3294,6 +3294,7 @@ Root menu object
 
 The root menu object (an object of the Menu class).
 Menus registered as children of this root menu object appear in the menu bar.
+While the menu bar is shown, innerHeight is smaller by its height (the outer size of the window does not change).
 
 ---
 

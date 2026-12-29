@@ -1,5 +1,5 @@
 ---
-source_hash: 1f26e72b4b86
+source_hash: 627722a0173b
 ---
 
 # About Plugins
@@ -152,7 +152,7 @@ These depend on the Win32 API, so they are currently available only in the WINVE
 | **krkrstove** | Adds the Stove class for the STOVE store (PC): ownership check, stats, achievements and so on. It requires STOVE PC SDK 3.x, is 64-bit only, and is built only when the environment variable `STOVE_PCSDK` points to the SDK. See manual.tjs in the [plugin repository](https://github.com/wamsoft/krkrstove) for usage. |
 | **layerExDraw** | Adds the [GdiPlus](../reference/GdiPlus.md) classes, which draw shapes and text with GDI+. |
 | **memfile** | Adds in-memory virtual files ( mem:// ) to [Storages](../reference/Storages.md). |
-| **menu** | Adds the [MenuItem](../reference/MenuItem.md) class, which builds window menus. |
+| **menu** | Adds the [MenuItem](../reference/MenuItem.md) class, which builds window menus. In the SDL build the same feature is built into the engine and works without the DLL ( [Menus](Menu.md) ). |
 | **messenger** | Adds WM_COPYDATA-based message exchange with external processes to [Window](../reference/Window.md). |
 | **msgreceiver** | Adds an entry point for external control ( receiving WM_COPYDATA ) ( deprecated; use messenger instead ). |
 | **process** | Adds the [Process](../reference/Process.md) class, which launches and monitors external processes. |

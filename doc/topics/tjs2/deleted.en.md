@@ -1,5 +1,5 @@
 ---
-source_hash: fb9a590b20a1
+source_hash: 8143383f04c6
 ---
 
 # Features Removed in Kirikiri Z
@@ -9,7 +9,7 @@ Features removed from the Kirikiri Z engine can still be used by adding plugins 
 Available by linking KAGParser.dll, which ships with the Kirikiri Z repository.
 
 ## Menu class
-Available by linking menu.dll, which ships with the Kirikiri Z repository.
+Available by linking menu.dll, which ships with the Kirikiri Z repository (built into the engine in the SDL build; see [Menus](../../guide/Menu.md)).
 
 ## Pad class
 Available by loading Krkr2Compat, which ships with the Kirikiri Z repository.

@@ -4,6 +4,13 @@ This class is extended by several plugins.
 
 ## Plugin extension: menu
 
+Menu item
+
+A class representing an item of a menu bar or a pop-up menu.
+It becomes available after Plugins.link("menu.dll").
+In the SDL build the same feature is built into the engine and works without the DLL file.
+For how to use it, see "Menus" (doc/guide/Menu.md).
+
 ### Members
 
 #### Constructors
@@ -31,6 +38,7 @@ This class is extended by several plugins.
 - [add](#add)
 - [insert](#insert)
 - [popup](#popup)
+- [openBar](#openbar)
 - [remove](#remove)
 - [onClick](#onclick)
 
@@ -67,6 +75,7 @@ HMENU menu item handle
 The menu item handle of type HMENU in the Windows API.
 Use this property when a plugin or the like needs direct access to the menu item.
 Accessing it from TJS2 is meaningless.
+It is always 0 for the built-in menu of the SDL build.
 The value is an integer; when using it in a plugin, cast it to HMENU.
 
 ---
@@ -304,6 +313,25 @@ Note that other asynchronous events may occur while the menu is open.
 Window.menu itself cannot be shown as a pop-up.
 Hidden menu items cannot be shown as a pop-up.
 Menus that are not children of Window.menu cannot be shown as a pop-up.
+
+---
+
+### openBar
+
+Method
+
+**Return value**
+
+True if the menu bar was shown; false if, for example, there are no items to show.
+
+**Description**
+
+Calls up the menu bar (SDL build only)
+
+Shows the menu bar and makes its items selectable. Call this on Window.menu.
+If the bar is hidden by setting MenuItem.visible to false, it is shown temporarily and hidden again when the selection is made or canceled.
+The method returns without waiting for the selection.
+Only the built-in menu of the SDL build has this method; menu.dll of the native Windows build does not.
 
 ---
 

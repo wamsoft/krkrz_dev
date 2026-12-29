@@ -184,7 +184,7 @@ description: 吉里吉里Z (kirikiri Z) 本体クラス API のリファレン�
 | [LineParser](doc/reference/LineParser.md) | lineParser | 行パーサ |
 | [Process](doc/reference/Process.md) | process | プロセス起動 |
 | [Pad](doc/reference/Pad.md) | windowEx | ゲームパッド (高機能版) |
-| [MenuItem](doc/reference/MenuItem.md) | menu | メニュー項目 |
+| [MenuItem](doc/reference/MenuItem.md) | menu | メニュー項目。SDL 版は本体に内蔵 (`Plugins.link("menu.dll")` は同じく要る)。使い方は `doc/guide/Menu.md` |
 | [Unzip](doc/reference/Unzip.md) / [Zip](doc/reference/Zip.md) | minizip | ZIP I/O |
 | [PSD](doc/reference/PSD.md) | psdfile | PSD ファイル読込 |
 | [SimpleHTTPServer](doc/reference/SimpleHTTPServer.md) | httpserv | 簡易 HTTP サーバ |
@@ -281,7 +281,7 @@ var tex = new Texture(window, "image.png");
 
 ## 関連ドキュメント
 
-- ガイド (概念解説): `doc/guide/EventSystem.md`, `doc/guide/StorageSystem.md`, `doc/guide/GraphicSystem.md`, `doc/guide/SoundSystem.md`, `doc/guide/CommandLine.md`, `doc/guide/PocketDialog.md` (入力画面の定義)
+- ガイド (概念解説): `doc/guide/EventSystem.md`, `doc/guide/StorageSystem.md`, `doc/guide/GraphicSystem.md`, `doc/guide/SoundSystem.md`, `doc/guide/CommandLine.md`, `doc/guide/PocketDialog.md` (入力画面の定義), `doc/guide/Menu.md` (メニューバー / ポップアップ)
 - 読み上げ (スクリーンリーダー): `doc/guide/Accessibility.md`。Windows / macOS / Linux / iOS (VoiceOver) / Android (TalkBack) で既定 ON (`KRKRZ_USE_A11Y`)。Layer に描いた UI は `ElementsDialog.setGameA11y` (ノード表を渡す) か `ElementsDialog.a11yLayers = true` (フォーカス連鎖の Layer を自動で載せる。Layer に `a11yName` / `a11yRole` / `a11yHidden` / `onA11yAction` などを生やして補う — 一覧は `doc/reference/Layer.md` のクラス説明)。任意の文は `ElementsDialog.announce`
 - 周辺情報: `doc/topics/core/*.md` (gamepad〔刻印/位置 2 系統・padStyle〕, viewport, engine_setting, memory_observation, low_memory, draw_stats, pad_overlay, repl, logging, anti_cracking)
 - TJS2 言語本体は別 skill (`tjs2`)

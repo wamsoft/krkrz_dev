@@ -2209,14 +2209,14 @@
       }
     },
     "menu:Window.menu": {
-      "hash": "c00374215eed",
+      "hash": "9d34bda29320",
       "ja": {
         "summary": "ルートメニューオブジェクト",
-        "description": "ルートメニューオブジェクト ( Menu クラスのオブジェクト ) を表します。\nこのルートメニューオブジェクトの子として登録されたメニューはメニューバーに並ぶことになります。"
+        "description": "ルートメニューオブジェクト ( Menu クラスのオブジェクト ) を表します。\nこのルートメニューオブジェクトの子として登録されたメニューはメニューバーに並ぶことになります。\nメニューバーが出ると、そのぶん innerHeight が小さくなります (ウィンドウの外側の大きさは変わりません)。"
       },
       "tr": {
         "summary": "Root menu object",
-        "description": "The root menu object (an object of the Menu class).\nMenus registered as children of this root menu object appear in the menu bar."
+        "description": "The root menu object (an object of the Menu class).\nMenus registered as children of this root menu object appear in the menu bar.\nWhile the menu bar is shown, innerHeight is smaller by its height (the outer size of the window does not change)."
       }
     },
     "messenger:Window": {

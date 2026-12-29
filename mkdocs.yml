@@ -91,6 +91,7 @@ plugins:
             "ストレージシステム": "Storage system"
             "ダイアログ": "Dialogs"
             "PocketDialog の画面定義": "PocketDialog screen definitions"
+            "メニュー": "Menus"
             "読み上げ (スクリーンリーダー)": "Screen reader support"
             "フォントシステム": "Font system"
             "トランジション": "Transitions"
@@ -242,6 +243,7 @@ nav:
       - ストレージシステム: guide/StorageSystem.md
       - ダイアログ: guide/ElementsDialog.md
       - PocketDialog の画面定義: guide/PocketDialog.md
+      - メニュー: guide/Menu.md
       - 読み上げ (スクリーンリーダー): guide/Accessibility.md
       - フォントシステム: guide/FontSystem.md
       - トランジション: guide/Transition.md
