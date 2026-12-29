@@ -1,5 +1,5 @@
 ---
-source_hash: 57e77038cba5
+source_hash: 72ffe270b471
 ---
 
 # Menus
@@ -21,7 +21,7 @@ How the menu is displayed depends on the engine build, but the same script works
 | Native Windows build (WINVER) | The `menu.dll` plugin. This is the standard Windows menu |
 | SDL build | Built into the engine. It is drawn inside the game window, with the same look and operation as the standard Windows menu |
 
-In the SDL build, menus are available when the engine is built with `KRKRZ_USE_POCKETDIALOG` enabled (the default on desktop). No DLL file is needed. Operation has been confirmed on Windows; display and operation in other environments have not been confirmed.
+In the SDL build, menus are available when the engine is built with `KRKRZ_USE_POCKETDIALOG` enabled (the default on desktop). No DLL file is needed. Operation has been confirmed on Windows, Linux and macOS; display and operation on smartphones and consoles have not been confirmed.
 
 The `MenuItem` class does not exist until you link the plugin. Windows created before linking do not get the `menu` property either, so link near the beginning of the startup script. In a script that must also run on an engine without menus, check with `typeof global.MenuItem != "undefined"`.
 
