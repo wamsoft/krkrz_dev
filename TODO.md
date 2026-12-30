@@ -18,7 +18,7 @@ krkrz_dev 全体の未対応課題をここに集約する。**詳細な SSOT �
 | 本体の設定画面 (`-userconf`) をブラウザから PocketJS へ入れ替え | [TODO-userconf-native.md](TODO-userconf-native.md) (段階 5 まで済み。残りは家庭用機 = 段階 6) |
 | SDL 版の内蔵メニュー (`MenuItem` / `Window.menu`) | [src/core/doc/Menu.md](src/core/doc/Menu.md) (Windows / Linux / macOS で動作確認済み。Android / iOS / 家庭用機はビルドだけ。残り = 実機での指とパッドの操作 / Windows 以外での読み上げの確認 / 画面いっぱいに出す機種でのバーの呼び出し方 / macOS は OS 標準のメニューへ出すか) |
 | 本体のコンソール (`-repl`) をログ部と入力部に分ける | [TODO-console-tui.md](TODO-console-tui.md) (計画のみ・未着手) |
-| minizip-ng を使うプラグインのサイズ削減 | [TODO-minizip.md](TODO-minizip.md) (段階 1・2 とも済み。残り = `Zip` のマニュアルの定数値の修正、Linux / Android での確認) |
+| minizip-ng を使うプラグインのサイズ削減 | [TODO-minizip.md](TODO-minizip.md) (段階 1・2 とも済み。残り = Linux / Android での確認) |
 | Windows 版の配布パッケージ外枠 (krkrz_windows) | [TODO-windows-package.md](TODO-windows-package.md) (P1〜P5 済み。公開済み = https://github.com/wamsoft/krkrz_windows) |
 | ✅ README の整理と英語版 (krkrz_dev / 外枠リポジトリ / 標準ツール / エンジン) | [TODO-readme.md](TODO-readme.md) (**2026-10-20 に全 8 本完了**。共通構成 + ですます + `README_en.md`、鮮度は `tools/docgen/check_readme_en.py`。README の外の小さな残りは同ファイル «状況» に記載) |
 | 読み上げ (スクリーンリーダー対応) | [doc/specification/accessibility.md](doc/specification/accessibility.md) (Elements 側は `src/core/external/elements/docs/accessibility.md`) |
