@@ -364,6 +364,7 @@ nav:
       - reference/PSD.md
       - reference/PreRenderedFontImage.md
       - reference/Steam.md
+      - reference/Stove.md
       - reference/TemporaryFiles.md
       - reference/Zip.md
       - reference/Unzip.md
@@ -383,6 +384,8 @@ nav:
         - reference/threepp/index.md
       - LivLiv (krkrlivliv):
         - reference/LivLivPlayer.md
+      - Lottie (layerExVector):
+        - reference/LottiePlayer.md
       - 描画 (layerExDraw):
         - reference/GdiPlus.md
         - reference/GdiPlus.Appearance.md

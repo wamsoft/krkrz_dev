@@ -114,7 +114,7 @@ Takechin 氏作の画像ビューア「Susie32」用のプラグインを利用�
 | **layerExLongExposure** | 長時間露光 ( フレーム累積合成 ) 風の効果を [Layer](../reference/Layer.md) に追加します。 |
 | **layerExRaster** | ラスタスクロール効果を [Layer](../reference/Layer.md) に追加します。 |
 | **layerExSave** | レイヤ画像の非同期セーブ ( PNG / TLG5 ) を [Layer](../reference/Layer.md) / [Window](../reference/Window.md) に追加します。 |
-| **layerExVector** | thorvg による SVG などのベクター描画を [Layer](../reference/Layer.md) に追加します ( [GdiPlus](../reference/GdiPlus.md) 互換 API )。 |
+| **layerExVector** | thorvg による SVG などのベクター描画を [Layer](../reference/Layer.md) に追加します ( [GdiPlus](../reference/GdiPlus.md) 互換 API )。Lottie アニメーションを再生する [LottiePlayer](../reference/LottiePlayer.md) クラスも追加します。 |
 | **lineParser** | 行単位のテキスト解析を行う [LineParser](../reference/LineParser.md) クラスを追加します。 |
 | **minizip** | ZIP アーカイブの読み込み ( zip:// 自動検索パス ) と作成を行う [Zip](../reference/Zip.md) / [Unzip](../reference/Unzip.md) クラスを追加します。 |
 | **psdfile** | Photoshop PSD ファイルの読み込み・編集・保存を行う [PSD](../reference/PSD.md) クラスを追加します。`psd://` でレイヤ画像を直接ロードすることもできます。レイヤの状態からの合成 (調整レイヤ・レイヤー効果込み) やレイヤ単体の描画、シェイプ / パスのラスタライズも行えます。 |
@@ -147,7 +147,7 @@ Win32 API に依存しているため、現時点では WINVER ビルドでの�
 | **fstat** | ファイルサイズや更新日時の取得などを [Storages](../reference/Storages.md) に追加します。基本的なファイル操作 ( `fstat` / `getTime` / `copyFile` / `dirlist` 等 ) は本体にもあり、どのビルドでも使えます。本プラグインを読み込むと `fstat` / `getTime` / `currentPath` / `dirlistEx` は作成・アクセス日時や属性まで返す版に置き換わり、属性の設定などの Win32 固有の操作が加わります。 |
 | **gamepad** | ゲームパッドを直接扱う [Pad](../reference/Pad.md) クラスを追加します。 |
 | **httprequest** | HTTP 通信を行う [HttpRequest](../reference/HttpRequest.md) クラスを追加します。 |
-| **krkrstove** | STOVE ストア ( PC ) の所有権確認・スタッツ・実績などを扱う Stove クラスを追加します。STOVE PC SDK 3.x が必要で、64bit 専用です。環境変数 `STOVE_PCSDK` に SDK の場所を設定したときだけビルドします。使い方は [プラグインのリポジトリ](https://github.com/wamsoft/krkrstove) の manual.tjs を参照してください。 |
+| **krkrstove** | STOVE ストア ( PC ) の所有権確認・スタッツ・実績などを扱う [Stove](../reference/Stove.md) クラスを追加します。STOVE PC SDK 3.x が必要で、64bit 専用です。環境変数 `STOVE_PCSDK` に SDK の場所を設定したときだけビルドします。使い方は [プラグインのリポジトリ](https://github.com/wamsoft/krkrstove) の manual.tjs を参照してください。 |
 | **layerExDraw** | GDI+ による図形/テキスト描画を行う [GdiPlus](../reference/GdiPlus.md) クラス群を追加します。 |
 | **memfile** | メモリ上の仮想ファイル ( mem:// ) を [Storages](../reference/Storages.md) に追加します。 |
 | **menu** | ウィンドウメニューを構築する [MenuItem](../reference/MenuItem.md) クラスを追加します。SDL 版では同じ機能が本体に組み込まれていて、DLL なしで使えます ( [メニュー](Menu.md) )。 |

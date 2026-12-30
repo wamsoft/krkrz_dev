@@ -1,5 +1,5 @@
 ---
-source_hash: 627722a0173b
+source_hash: fb4f4bb53ea0
 ---
 
 # About Plugins
@@ -116,7 +116,7 @@ For plugins that add classes, see the page for each class in the reference; for 
 | **layerExLongExposure** | Adds a long-exposure-like effect ( accumulating frames ) to [Layer](../reference/Layer.md). |
 | **layerExRaster** | Adds a raster scroll effect to [Layer](../reference/Layer.md). |
 | **layerExSave** | Adds asynchronous saving of layer images ( PNG / TLG5 ) to [Layer](../reference/Layer.md) / [Window](../reference/Window.md). |
-| **layerExVector** | Adds vector drawing such as SVG via thorvg to [Layer](../reference/Layer.md) ( [GdiPlus](../reference/GdiPlus.md)-compatible API ). |
+| **layerExVector** | Adds vector drawing such as SVG via thorvg to [Layer](../reference/Layer.md) ( [GdiPlus](../reference/GdiPlus.md)-compatible API ). Also adds the [LottiePlayer](../reference/LottiePlayer.md) class, which plays Lottie animations. |
 | **lineParser** | Adds the [LineParser](../reference/LineParser.md) class, which parses text line by line. |
 | **minizip** | Adds the [Zip](../reference/Zip.md) / [Unzip](../reference/Unzip.md) classes, which read ZIP archives ( zip:// auto search path ) and create them. |
 | **psdfile** | Adds the [PSD](../reference/PSD.md) class, which loads, edits, and saves Photoshop PSD files. You can also load layer images directly with `psd://`. It can also composite from the layer states (including adjustment layers and layer effects), draw individual layers, and rasterize shapes / paths. |
@@ -149,7 +149,7 @@ These depend on the Win32 API, so they are currently available only in the WINVE
 | **fstat** | Adds getting file sizes, modification times, etc. to [Storages](../reference/Storages.md). Basic file operations ( `fstat` / `getTime` / `copyFile` / `dirlist`, etc. ) are also in the engine and available in every build. Loading this plugin replaces `fstat` / `getTime` / `currentPath` / `dirlistEx` with versions that also return creation / access times and attributes, and adds Win32-specific operations such as setting attributes. |
 | **gamepad** | Adds the [Pad](../reference/Pad.md) class, which handles gamepads directly. |
 | **httprequest** | Adds the [HttpRequest](../reference/HttpRequest.md) class, which performs HTTP communication. |
-| **krkrstove** | Adds the Stove class for the STOVE store (PC): ownership check, stats, achievements and so on. It requires STOVE PC SDK 3.x, is 64-bit only, and is built only when the environment variable `STOVE_PCSDK` points to the SDK. See manual.tjs in the [plugin repository](https://github.com/wamsoft/krkrstove) for usage. |
+| **krkrstove** | Adds the [Stove](../reference/Stove.md) class for the STOVE store (PC): ownership check, stats, achievements and so on. It requires STOVE PC SDK 3.x, is 64-bit only, and is built only when the environment variable `STOVE_PCSDK` points to the SDK. See manual.tjs in the [plugin repository](https://github.com/wamsoft/krkrstove) for usage. |
 | **layerExDraw** | Adds the [GdiPlus](../reference/GdiPlus.md) classes, which draw shapes and text with GDI+. |
 | **memfile** | Adds in-memory virtual files ( mem:// ) to [Storages](../reference/Storages.md). |
 | **menu** | Adds the [MenuItem](../reference/MenuItem.md) class, which builds window menus. In the SDL build the same feature is built into the engine and works without the DLL ( [Menus](Menu.md) ). |
