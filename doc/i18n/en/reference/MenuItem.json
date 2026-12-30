@@ -103,6 +103,28 @@
         "returns": "True if the menu bar was shown; false if, for example, there are no items to show."
       }
     },
+    "menu:MenuItem.barKey": {
+      "hash": "94483f9e7b2e",
+      "ja": {
+        "summary": "メニューバーを呼び出すキー (SDL 版のみ)",
+        "description": "メニューバーを呼び出すキーやゲームパッドのボタンの仮想キーコードを表します。値を設定することもできます。Window.menu に対して使います。\n0 を指定すると無効になります。初期値は 0 です。\n押したときの動きは MenuItem.openBar と同じです。バーが出ているときに押すと閉じます。\n指定したキーの Window.onKeyDown は呼ばれません。Shift / Ctrl / Alt と一緒に押したときは働きません。\nSDL 版の内蔵のメニューだけにあり、Windows ネイティブ版の menu.dll では値を入れても何も起きません。"
+      },
+      "tr": {
+        "summary": "Key that calls up the menu bar (SDL build only)",
+        "description": "The virtual key code of the key or gamepad button that calls up the menu bar. It can also be set. Use it on Window.menu.\nSpecify 0 to disable it. The initial value is 0.\nPressing the key works the same way as MenuItem.openBar. Pressing it while the bar is shown closes the bar.\nWindow.onKeyDown is not called for the specified key. The key has no effect when pressed together with Shift, Ctrl or Alt.\nOnly the built-in menu of the SDL build has this property; with menu.dll of the native Windows build, setting a value has no effect."
+      }
+    },
+    "menu:MenuItem.barSwipe": {
+      "hash": "89fb1c0aa623",
+      "ja": {
+        "summary": "画面の上端からのスワイプでメニューバーを呼び出すかどうか (SDL 版のみ)",
+        "description": "真にすると、画面の上端から下へ指を滑らせる ( マウスで引く ) 操作でメニューバーを呼び出せます。値を設定することもできます。Window.menu に対して使います。\n初期値は偽です。MenuItem.visible を偽にしてバーを隠しているときだけ働きます。\n有効にしている間、画面の上端を押したときの Window.onMouseDown は、滑らせる操作かどうかが分かるまで遅れて呼ばれます。\nSDL 版の内蔵のメニューだけにあり、Windows ネイティブ版の menu.dll では値を入れても何も起きません。"
+      },
+      "tr": {
+        "summary": "Whether a swipe from the top edge of the screen calls up the menu bar (SDL build only)",
+        "description": "When true, the menu bar can be called up by swiping down from the top edge of the screen with a finger (or dragging with the mouse). It can also be set. Use it on Window.menu.\nThe initial value is false. It works only while the bar is hidden by setting MenuItem.visible to false.\nWhile this is enabled, Window.onMouseDown for a press at the top edge of the screen is delayed until it is clear whether the press is a swipe.\nOnly the built-in menu of the SDL build has this property; with menu.dll of the native Windows build, setting a value has no effect."
+      }
+    },
     "menu:MenuItem.remove": {
       "hash": "67beb1a8993d",
       "ja": {

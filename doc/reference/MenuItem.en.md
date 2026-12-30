@@ -19,6 +19,8 @@ For how to use it, see "Menus" (doc/guide/Menu.md).
 
 #### Properties
 
+- [barKey](#barkey)
+- [barSwipe](#barswipe)
 - [HMENU](#hmenu)
 - [caption](#caption)
 - [checked](#checked)
@@ -61,6 +63,37 @@ Constructs a MenuItem object
 
 Constructs an object of the MenuItem class.
 To add the created menu item to a parent menu item, use the parent's MenuItem.add method.
+
+---
+
+### barKey
+
+Property \ Access: `r/w`
+
+**Description**
+
+Key that calls up the menu bar (SDL build only)
+
+The virtual key code of the key or gamepad button that calls up the menu bar. It can also be set. Use it on Window.menu.
+Specify 0 to disable it. The initial value is 0.
+Pressing the key works the same way as MenuItem.openBar. Pressing it while the bar is shown closes the bar.
+Window.onKeyDown is not called for the specified key. The key has no effect when pressed together with Shift, Ctrl or Alt.
+Only the built-in menu of the SDL build has this property; with menu.dll of the native Windows build, setting a value has no effect.
+
+---
+
+### barSwipe
+
+Property \ Access: `r/w`
+
+**Description**
+
+Whether a swipe from the top edge of the screen calls up the menu bar (SDL build only)
+
+When true, the menu bar can be called up by swiping down from the top edge of the screen with a finger (or dragging with the mouse). It can also be set. Use it on Window.menu.
+The initial value is false. It works only while the bar is hidden by setting MenuItem.visible to false.
+While this is enabled, Window.onMouseDown for a press at the top edge of the screen is delayed until it is clear whether the press is a swipe.
+Only the built-in menu of the SDL build has this property; with menu.dll of the native Windows build, setting a value has no effect.
 
 ---
 

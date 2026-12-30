@@ -1,5 +1,5 @@
 ---
-source_hash: 522b341da0c7
+source_hash: c18be711717e
 ---
 
 # Menus
@@ -19,7 +19,7 @@ How the menu is displayed depends on the engine build, but the same script works
 | Engine | Menu |
 |---|---|
 | Native Windows build (WINVER) | The `menu.dll` plugin. This is the standard Windows menu |
-| SDL build | Built into the engine. It is drawn inside the game window, with the same look and operation as the standard Windows menu |
+| SDL build | Built into the engine. It is drawn inside the game window, with the same look and operation as the standard Windows menu. On macOS, the menu bar appears in the OS menu at the top of the screen |
 
 In the SDL build, menus are available when the engine is built with `KRKRZ_USE_POCKETDIALOG` enabled (the default on desktop). No DLL file is needed. Operation has been confirmed on Windows, Linux and macOS; display and operation on smartphones and consoles have not been confirmed.
 
@@ -80,12 +80,14 @@ var win = new MainWindow();
 
 ## Window size
 
-On desktop, the menu bar takes space at the top of the inside of the window, and the game screen appears below it.
+On Windows and Linux, the menu bar takes space at the top of the inside of the window, and the game screen appears below it.
 
 - When the bar appears because items were added, or is hidden with `menu.visible`, **the outer size of the window does not change**. `innerHeight` grows or shrinks, and `onResize` is called.
 - `setInnerSize`, `setZoom`, and the minimum and maximum sizes are given without the bar. Call `setInnerSize` after creating the menu, and the game screen gets the size you specified.
 - When the window is too narrow for the items to fit on one line, the bar becomes two or more lines high.
 - The bar stays visible in full screen. Set `menu.visible = false` to hide it.
+
+On macOS, the bar appears in the OS menu at the top of the screen, so it takes no space inside the window.
 
 On devices that always use the whole screen, the bar is drawn over the game screen. The size of the game screen does not change.
 
@@ -103,6 +105,8 @@ On devices that always use the whole screen, the bar is drawn over the game scre
 - A key set in `shortcut` works even while the bar is hidden. `onKeyDown` is not called for that key.
 - While the bar is hidden, Alt and F10 do not bring up the menu.
 
+On macOS, the menu bar is operated the way the OS defines. Alt and F10 do not move to it. A shortcut written with `Ctrl` stays on the Control key and is not replaced with ⌘. While a menu of the menu bar is open, the game's drawing and timers stop. An item on the bar whose `enabled` is false is not shown in gray, but it cannot be chosen in the menu that opens.
+
 Screen readers such as NVDA and Narrator receive item names, check marks and shortcuts just as they do for standard OS menus, and items can be chosen from the screen reader as well. No script work is needed. For the SDL build this has been confirmed on Windows.
 
 ## Calling up a hidden bar
@@ -114,6 +118,18 @@ win.menu.visible = false;   // Normally hidden
 // ... when a pad button or an on-screen button is pressed
 if(typeof win.menu.openBar != "undefined") win.menu.openBar();
 ```
+
+The bar is drawn over the game screen, whose size does not change. While the bar is shown, the menu receives all input.
+
+You can also choose how the player calls it up. Both are off by default.
+
+```tjs
+win.menu.barKey = VK_PAD10;   // START on the gamepad (a keyboard key also works)
+win.menu.barSwipe = true;     // Swipe down from the top edge of the screen (also with the mouse)
+```
+
+- `onKeyDown` is not called for the button set in `barKey`. Pressing it again closes the bar.
+- With `barSwipe`, `onMouseDown` for a press at the top edge arrives slightly late, once it is clear whether the press is a swipe.
 
 ## Pop-up menus
 
