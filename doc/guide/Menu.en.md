@@ -1,5 +1,5 @@
 ---
-source_hash: 72ffe270b471
+source_hash: 522b341da0c7
 ---
 
 # Menus
@@ -102,6 +102,8 @@ On devices that always use the whole screen, the bar is drawn over the game scre
 
 - A key set in `shortcut` works even while the bar is hidden. `onKeyDown` is not called for that key.
 - While the bar is hidden, Alt and F10 do not bring up the menu.
+
+Screen readers such as NVDA and Narrator receive item names, check marks and shortcuts just as they do for standard OS menus, and items can be chosen from the screen reader as well. No script work is needed. For the SDL build this has been confirmed on Windows.
 
 ## Calling up a hidden bar
 

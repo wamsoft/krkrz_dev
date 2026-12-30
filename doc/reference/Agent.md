@@ -508,8 +508,8 @@ Windows ネイティブ ( WINVER ) ビルドでのみ中身が入ります。他
 スクリーンリーダーに見えている読み上げツリーを JSON 文字列で返します。
 スクリーンリーダーが繋がっていなくても取れます。
 
-`{"dialogs":[{"index","screen","modal","tree"}],"game":{"hidden","tree"},"pocket":…}` の形で、
-`dialogs` は表示中の ElementsDialog、`pocket` は表示中の [PocketDialog](PocketDialog.md) ( 無ければ `null` )、`game` はゲーム本体
+`{"dialogs":[{"index","screen","modal","tree"}],"game":{"hidden","tree"},"menu":…,"pocket":…}` の形で、
+`dialogs` は表示中の ElementsDialog、`pocket` は表示中の [PocketDialog](PocketDialog.md)、`menu` は SDL 版の内蔵メニュー ( 無ければ `null` )、`game` はゲーム本体
 ( [ElementsDialog.setGameA11y](ElementsDialog.md#setgamea11y) /
 [ElementsDialog.a11yLayers](ElementsDialog.md#a11ylayers) ) のノードです
 ( 無ければ `null`。`hidden` はモーダルなダイアログの下で隠れているか )。

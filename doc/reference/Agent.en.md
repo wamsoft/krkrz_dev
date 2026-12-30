@@ -506,8 +506,8 @@ Gets the accessibility tree
 Returns the accessibility tree seen by screen readers as a JSON string.
 It is available even when no screen reader is connected.
 
-The form is `{"dialogs":[{"index","screen","modal","tree"}],"game":{"hidden","tree"},"pocket":…}`;
-`dialogs` are the ElementsDialog instances being shown, `pocket` is the [PocketDialog](PocketDialog.md) being shown ( `null` if absent ), and `game` is the node for the game itself
+The form is `{"dialogs":[{"index","screen","modal","tree"}],"game":{"hidden","tree"},"menu":…,"pocket":…}`;
+`dialogs` are the ElementsDialog instances being shown, `pocket` is the [PocketDialog](PocketDialog.md) being shown, `menu` is the built-in menu of the SDL build ( each `null` if absent ), and `game` is the node for the game itself
 ( [ElementsDialog.setGameA11y](ElementsDialog.md#setgamea11y) /
 [ElementsDialog.a11yLayers](ElementsDialog.md#a11ylayers) )
 ( `null` if absent; `hidden` indicates whether it is hidden under a modal dialog ).

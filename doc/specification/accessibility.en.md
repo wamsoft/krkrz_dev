@@ -1,5 +1,5 @@
 ---
-source_hash: 1898d4520500
+source_hash: 4e32f4ed0571
 ---
 
 # Accessibility (Screen Reader) Support Design: Kirikiri Z Integration
@@ -19,6 +19,7 @@ API reference: [ElementsDialog](../reference/ElementsDialog.md) (`announce` / `s
 | Game slot | Placed when the OS interface is opened (permanent). It sits below dialogs and is hidden while a modal dialog is shown. An empty live region (status) is placed from the start, and `announce` changes its content (screen readers may not read a live region that appears later already containing text) |
 | Implementation | The window connection, reading log, game slot and automatic Layers are in `common/visual/A11yService.*` (independent of whether Elements is built in). On the screen side, `ElementsDialogManager` and `common/base/PocketA11y.*` each provide slots |
 | `PocketDialog` | A `PocketDialog` screen (including those of `System.confirm` and similar) becomes a slot in front of the dialogs. The `ElementsDialog.*` members below are also available under the same names as static members of `PocketDialog`, sharing one state. Events look at `ElementsDialog` and then `PocketDialog`, and call only the first one found. Builds without Elements use these |
+| Built-in menu (`MenuItem` / `Window.menu`, SDL build) | The menu bar of the main window and its open menus become a slot below `PocketDialog` and above the other screens. It is modal only while the user is choosing an item. No script work is needed (see the screen reader section of `src/core/doc/Menu.md`) |
 | Dialogs | Each `ElementsDialogManager` instance becomes a slot. Stacking order, modality and position (`present_scale` / `present_off_x/y`) are synchronized at the end of `PaintOverlay`. The screen JSON's `"a11y"` (core design §4) takes effect as is |
 | `ElementsDialog.announce(text[, assertive])` | Makes the screen reader speak (via the live region of the frontmost dialog, or the game slot's live region if there is no dialog). assertive=true requests an interruption (how it is handled depends on the screen reader). Passing the same text repeatedly still reads it. Accepted even when no screen reader is connected (the latest state is delivered once one connects) |
 | `ElementsDialog.setGameA11y(nodes[, focus])` | Puts the game's own UI (choices / menus / settings screens drawn on Layers) into the accessibility tree. See "Game nodes" below |
@@ -29,7 +30,7 @@ API reference: [ElementsDialog](../reference/ElementsDialog.md) (`announce` / `s
 | `ElementsDialog.onA11yActiveChanged(active)` | Called when `a11yActive` changes (assign a function from script; called outside rendering, and immediately even on a static WINVER screen). Do not cache the "read the text if connected" decision; use this event or check `a11yActive` right before speaking |
 | `ElementsDialog.a11yMode` | `"auto"` (default) / `"off"` (not exposed to the OS) |
 | `ElementsDialog.a11yLabel` | Name of the accessibility tree root (the window). If empty, the name of the frontmost screen |
-| `Agent.a11yTree()` | The accessibility tree (JSON string). `{"dialogs":[{"index","screen","modal","tree"}],"game":{"hidden","tree"},"pocket":…}`. `pocket` is the `PocketDialog` screen (`null` if none). `game` is the game slot (`null` if none; `hidden` indicates whether it is hidden under a modal dialog) |
+| `Agent.a11yTree()` | The accessibility tree (JSON string). `{"dialogs":[{"index","screen","modal","tree"}],"game":{"hidden","tree"},"menu":…,"pocket":…}`. `menu` is the built-in menu and `pocket` is the `PocketDialog` screen (each `null` if none). `game` is the game slot (`null` if none; `hidden` indicates whether it is hidden under a modal dialog) |
 | `Agent.a11yLog([since])` | The speech log `%[lines, next]`. Accumulated only while the REPL is running. announce calls are recorded here too |
 | `Agent.a11yAction(node, action[, arg])` | Performs an action through the same path as a screen reader (click / focus / increment / decrement / set_value). Searches from the frontmost dialog, and also searches game nodes if there is no modal dialog |
 | REPL | `.a11y` / `.a11ylog [N]` / `.a11ydo <node> <action> [arg]` / `.say <text>` (common to file / web / socket / console) |

@@ -362,15 +362,15 @@
       }
     },
     "Agent.a11yTree": {
-      "hash": "2086bb133647",
+      "hash": "87af13e7f0ce",
       "ja": {
         "summary": "読み上げツリーの取得",
-        "description": "スクリーンリーダーに見えている読み上げツリーを JSON 文字列で返します。\nスクリーンリーダーが繋がっていなくても取れます。\n\n`{\"dialogs\":[{\"index\",\"screen\",\"modal\",\"tree\"}],\"game\":{\"hidden\",\"tree\"},\"pocket\":…}` の形で、\n`dialogs` は表示中の ElementsDialog、`pocket` は表示中の [PocketDialog](PocketDialog.md) ( 無ければ `null` )、`game` はゲーム本体\n( [ElementsDialog.setGameA11y](ElementsDialog.md#setgamea11y) /\n[ElementsDialog.a11yLayers](ElementsDialog.md#a11ylayers) ) のノードです\n( 無ければ `null`。`hidden` はモーダルなダイアログの下で隠れているか )。\nノードの `id` は画面 JSON の `\"id\"` か setGameA11y の id で、無いものは\n`\"#<16 進>\"` になります。REPL の `.a11y` と同じです。",
+        "description": "スクリーンリーダーに見えている読み上げツリーを JSON 文字列で返します。\nスクリーンリーダーが繋がっていなくても取れます。\n\n`{\"dialogs\":[{\"index\",\"screen\",\"modal\",\"tree\"}],\"game\":{\"hidden\",\"tree\"},\"menu\":…,\"pocket\":…}` の形で、\n`dialogs` は表示中の ElementsDialog、`pocket` は表示中の [PocketDialog](PocketDialog.md)、`menu` は SDL 版の内蔵メニュー ( 無ければ `null` )、`game` はゲーム本体\n( [ElementsDialog.setGameA11y](ElementsDialog.md#setgamea11y) /\n[ElementsDialog.a11yLayers](ElementsDialog.md#a11ylayers) ) のノードです\n( 無ければ `null`。`hidden` はモーダルなダイアログの下で隠れているか )。\nノードの `id` は画面 JSON の `\"id\"` か setGameA11y の id で、無いものは\n`\"#<16 進>\"` になります。REPL の `.a11y` と同じです。",
         "returns": "読み上げツリーの JSON 文字列が返ります。"
       },
       "tr": {
         "summary": "Gets the accessibility tree",
-        "description": "Returns the accessibility tree seen by screen readers as a JSON string.\nIt is available even when no screen reader is connected.\n\nThe form is `{\"dialogs\":[{\"index\",\"screen\",\"modal\",\"tree\"}],\"game\":{\"hidden\",\"tree\"},\"pocket\":…}`;\n`dialogs` are the ElementsDialog instances being shown, `pocket` is the [PocketDialog](PocketDialog.md) being shown ( `null` if absent ), and `game` is the node for the game itself\n( [ElementsDialog.setGameA11y](ElementsDialog.md#setgamea11y) /\n[ElementsDialog.a11yLayers](ElementsDialog.md#a11ylayers) )\n( `null` if absent; `hidden` indicates whether it is hidden under a modal dialog ).\nA node's `id` is the `\"id\"` from the screen JSON or the id given to setGameA11y; nodes without one\nget `\"#<hex>\"`. Same as the REPL `.a11y` command.",
+        "description": "Returns the accessibility tree seen by screen readers as a JSON string.\nIt is available even when no screen reader is connected.\n\nThe form is `{\"dialogs\":[{\"index\",\"screen\",\"modal\",\"tree\"}],\"game\":{\"hidden\",\"tree\"},\"menu\":…,\"pocket\":…}`;\n`dialogs` are the ElementsDialog instances being shown, `pocket` is the [PocketDialog](PocketDialog.md) being shown, `menu` is the built-in menu of the SDL build ( each `null` if absent ), and `game` is the node for the game itself\n( [ElementsDialog.setGameA11y](ElementsDialog.md#setgamea11y) /\n[ElementsDialog.a11yLayers](ElementsDialog.md#a11ylayers) )\n( `null` if absent; `hidden` indicates whether it is hidden under a modal dialog ).\nA node's `id` is the `\"id\"` from the screen JSON or the id given to setGameA11y; nodes without one\nget `\"#<hex>\"`. Same as the REPL `.a11y` command.",
         "returns": "The accessibility tree as a JSON string."
       }
     },
