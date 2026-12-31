@@ -148,8 +148,9 @@ tuner, releaser) are built along with the engine and placed in `<install folder>
 
 - The tools are linked statically (`x64-windows-static` and so on) so each can ship as a single exe,
   so they are a separate build from the engine (`build/<preset>/krkrz_tools`, always Release; `cmake/KrkrzTools.cmake`)
-- The windows of the tools need [bun](https://bun.sh/) and Rust (`cargo`) to build. Without them, a warning is shown and
-  the tools are built for the command line only (`KRKRZ_TOOLS_GUI` = `AUTO` / `ON` / `OFF`; no windows on x86 / arm64 Windows)
+- The windows of the tools use the same PocketJS SDK as the engine (the published one is downloaded automatically).
+  Where it is not available, it is built with [bun](https://bun.sh/) and Rust (`cargo`); without those either, a warning is
+  shown and the tools are built for the command line only (`KRKRZ_TOOLS_GUI` = `AUTO` / `ON` / `OFF`; no windows on x86 / arm64 Windows)
 - The first time, building the static vcpkg libraries for the tools takes a while
 - Enabled by default on the desktop (Windows / Linux / macOS). `CMAKEOPT='-DKRKRZ_BUILD_TOOLS=OFF'` leaves them out
 

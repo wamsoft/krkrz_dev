@@ -35,8 +35,8 @@ make install          # bin/<プリセット>/Release/tools/ にツールが入�
 
 - ツールは、それぞれ実行ファイル 1 本で動きます (DLL などを一緒に置く必要はありません)
 - ツールをビルドしない場合は `CMAKEOPT='-DKRKRZ_BUILD_TOOLS=OFF'` を付けて `make prebuild` します
-- ツールの画面を作るには [bun](https://bun.sh/) と Rust (`cargo`) が要ります。無いときは警告を出し、コマンドラインだけの
-  ツールを作ります (`CMAKEOPT='-DKRKRZ_TOOLS_GUI=ON'` を付けると、作れないときにビルドを止めます)。x86 / arm64 の Windows では、
+- ツールの画面には PocketJS の SDK を使います。本体と一緒にビルドするときは、公開済みの SDK を自動で取ります。取れない環境では
+  [bun](https://bun.sh/) と Rust (`cargo`) で作り、それも無いときは警告を出して、コマンドラインだけのツールを作ります (`CMAKEOPT='-DKRKRZ_TOOLS_GUI=ON'` を付けると、作れないときにビルドを止めます)。x86 / arm64 の Windows では、
   画面の無いツールになります
 - krkrz_tools を単体でビルドすることもできます (手順は krkrz_tools の README を参照)
 
