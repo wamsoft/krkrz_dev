@@ -20,7 +20,7 @@ Choose between it and [ElementsDialog](ElementsDialog.md) as follows.
 
 If you only need to show a message, [System.inform](../reference/System.md#inform) is enough. If you only need to ask "Yes / No", [System.confirm](../reference/System.md#confirm) is enough; to have the user pick one of several buttons, use [System.choice](../reference/System.md#choice); to have the user enter one line of text, use [System.inputString](../reference/System.md#inputstring).
 
-When Elements is not in use, the screens of `System.inform` (except in the native Windows build), `System.confirm`, `System.choice`, and `System.inputString` are also shown on top of the game screen in the PocketDialog style.
+The screens of `System.inform` (except in the native Windows build), `System.confirm`, `System.choice`, and `System.inputString` are also shown on top of the game screen in the PocketDialog style. If your game uses Elements and you want these screens to match, the startup option `-stddialog=elements` switches them to Elements.
 
 ## Basic form
 

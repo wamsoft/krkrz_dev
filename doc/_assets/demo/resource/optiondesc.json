@@ -1109,6 +1109,42 @@
 				"value": ""
 			},
 			{
+				"caption": "確認画面に OS のダイアログを使う",
+				"description": "System.confirm / System.choice / System.inputString を、OS のダイアログで出すかどうかの設定です。\n\n「使わない」では、ゲームの画面に重ねて出します。ゲームの画面がまだ出ていないときや、別のウィンドウを操作しているときは、この設定に関わらず OS のダイアログになります。\n\nSDL3 ビルドには文字を入力する OS のダイアログが無いので、OS のダイアログを使う場合の System.inputString は何も表示せず void を返します。",
+				"name": "osdialog",
+				"type": "select",
+				"user": false,
+				"values": [
+					{
+						"value": "no",
+						"desc": "使わない",
+						"default": true
+					},
+					{
+						"value": "yes",
+						"desc": "使う"
+					}
+				]
+			},
+			{
+				"caption": "確認・入力の画面の種類",
+				"description": "System.inform / System.confirm / System.choice / System.inputString の画面を、PocketDialog と Elements のどちらで出すかの設定です。\n\n「Elements」は、Elements を組み込んだ本体か、プラグイン krkrelements.dll を読み込んだ後で効きます。使えないときは PocketDialog の画面になります。\n\nWINVER ビルドの System.inform は、この設定に関わらず OS のメッセージボックスです。「確認画面に OS のダイアログを使う」を「使う」にしたときは、そちらが優先されます。",
+				"name": "stddialog",
+				"type": "select",
+				"user": false,
+				"values": [
+					{
+						"value": "pocket",
+						"desc": "PocketDialog",
+						"default": true
+					},
+					{
+						"value": "elements",
+						"desc": "Elements (使えるとき)"
+					}
+				]
+			},
+			{
 				"caption": "ウィンドウ最大化ボタン",
 				"description": "タイトルバーの最大化ボタンを表示するかどうかの設定です。\n\n「無効」にすると最大化ボタンが消え、タイトルバーのダブルクリックや Win+↑ による最大化もできなくなります。ウィンドウ枠のドラッグによるリサイズと Alt+Enter のフルスクリーン切替は従来どおり使えます。\n\nSDL3 ビルドの Windows のみ有効です (他のプラットフォームでは何もしません)。",
 				"name": "maximizebox",
@@ -1656,6 +1692,24 @@
 				"length": 16,
 				"user": false,
 				"value": ""
+			},
+			{
+				"caption": "コンソールへのログ出力",
+				"description": "本体のログ (起動時・終了時の情報や Debug.message など) をコンソール (標準出力) へ出すかどうかの設定です。\n\n「出力しない」にすると、スクリプトのエラーもコンソールには出ません。ファイルへのログと REPL の表示は変わりません。\n\nコマンドラインで直接指定したときだけ有効です。",
+				"name": "consolelog",
+				"type": "select",
+				"user": false,
+				"values": [
+					{
+						"value": "yes",
+						"desc": "出力する",
+						"default": true
+					},
+					{
+						"value": "no",
+						"desc": "出力しない"
+					}
+				]
 			}
 		]
 	},

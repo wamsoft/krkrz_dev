@@ -1,6 +1,6 @@
 # サンプルの再整備 — PocketJS を基本に、Elements は追加で
 
-**状態: 段階 1〜4 を実装済み (2026-12-31)。残りは段階 5 (Web 版の組み直しと公開)。** 索引は [TODO.md](TODO.md)、デモ全体の長期計画は [data/ROADMAP.md](data/ROADMAP.md)。
+**状態: 段階 1〜4 を実装済み、段階 5 は埋め込みの差し替えまで済み (2026-12-31)。残りは公開 (push)。** 索引は [TODO.md](TODO.md)、デモ全体の長期計画は [data/ROADMAP.md](data/ROADMAP.md)。
 
 ## 目標
 
@@ -75,5 +75,7 @@ Elements のパネルは出したままにできるが、PocketDialog は閉じ�
 
 ### 段階 5 の注意
 
-- いま埋め込んである `doc/_assets/demo` は `?demo=` を知らない古いビルドなので、一覧の「実行」を押してもメニューから始まる。**一覧ページの公開 (push) は、埋め込みの差し替えと一緒にする。**
+- 一覧ページと埋め込み (`doc/_assets/demo`) は組で公開する。古い埋め込みは `?demo=` を知らず、「実行」を押してもメニューから始まる。
 - 差し替えは krkrz_web を既定の構成でビルドし、`tools/stage_docs.py <doc/_assets/demo> --clean` で置く。
+- 置いた後、`krkrz.wasm` にビルドした人のホームフォルダーのパスが入っていないことを確かめる (krkrz_web の `CMakeLists.txt` が `/home` へ置き換える)。
+- 確認は、専用のヘッダーを返さない素の HTTP サーバーで行う (公開先と同じく Service Worker を通る)。

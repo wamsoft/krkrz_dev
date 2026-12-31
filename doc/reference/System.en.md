@@ -1411,8 +1411,9 @@ Shows a modal window that asks the user "Yes / No"
 while it is shown.
 It is shown on top of the game screen. The dialog of the OS is used while the game screen is not displayed
 yet, or, in the WINVER build, while another window is being operated (including when one is given as window),
-and so on. With the startup option `-osdialog=yes`, the dialog of the OS is always used (except in SDL3-family
-builds with Elements).
+and so on. With the startup option `-osdialog=yes`, the dialog of the OS is always used.
+The screens look the same as [PocketDialog](PocketDialog.md). With the startup option `-stddialog=elements`,
+the Elements screens are used when Elements is available.
 
 When driven through the REPL file channel (`-replfile`), no blocking dialog is
 shown; instead the agent's answer is received through the modal response channel
@@ -1446,7 +1447,7 @@ Shows a modal dialog that lets the user enter one line of text
 (Kirikiri 2 compatible).
 It is shown on top of the game screen. In the WINVER build the dialog of the OS is used under the same
 conditions as [System.confirm](System.md#confirm). SDL3-family builds have no OS dialog for text input, so when the prompt cannot be shown on the screen
-(including when `-osdialog=yes` is specified in a build without Elements), nothing is shown and void is returned.
+(including when `-osdialog=yes` is specified), nothing is shown and void is returned.
 While driven by the REPL, no blocking dialog is shown; input is received through the REPL
 response channel (default is returned if there is no responder).
 

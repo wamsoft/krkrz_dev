@@ -16,7 +16,7 @@
 
 文を見せるだけなら [System.inform](../reference/System.md#inform) 、「はい / いいえ」を聞くだけなら [System.confirm](../reference/System.md#confirm) 、ボタンから 1 つ選ばせるなら [System.choice](../reference/System.md#choice) 、1 行の文字を入力させるなら [System.inputString](../reference/System.md#inputstring) で足ります。
 
-Elements を使っていない本体では、`System.inform` ( Windows ネイティブ版を除く ) / `System.confirm` / `System.choice` / `System.inputString` の画面も、この PocketDialog の見た目でゲームの画面に重ねて出ます。
+`System.inform` ( Windows ネイティブ版を除く ) / `System.confirm` / `System.choice` / `System.inputString` の画面も、この PocketDialog の見た目でゲームの画面に重ねて出ます。Elements を使うゲームで見た目を揃えたいときは、起動時オプション `-stddialog=elements` で Elements の画面に替えられます。
 
 ## 基本の形
 

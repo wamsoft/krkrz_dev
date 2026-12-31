@@ -441,7 +441,13 @@ tool.exe -replfile=D:/ch -datapath=D:/ch/sd -- -batch a.mmo
   
   設定可能な値は **'no' (使わない)**, **'yes' (使う)** のいずれかで、このオプションを指定しないと 'no' が指定されたものと見なされます。
   
-  'no' では、ゲームの画面に重ねて出します。ゲームの画面がまだ出ていないときや、別のウィンドウを操作しているときなどは、この設定に関わらず OS のダイアログになります。ただし SDL3 ビルドには文字を入力する OS のダイアログが無いので、`System.inputString` は何も表示せず void を返します。Elements 入りの SDL3 ビルドでは Elements の画面が使われ、このオプションは効きません。
+  'no' では、ゲームの画面に重ねて出します。ゲームの画面がまだ出ていないときや、別のウィンドウを操作しているときなどは、この設定に関わらず OS のダイアログになります。ただし SDL3 ビルドには文字を入力する OS のダイアログが無いので、`System.inputString` は何も表示せず void を返します。
+- **-**stddialog** (確認・入力の画面の種類)**  
+  `System.inform` / `System.confirm` / `System.choice` / `System.inputString` の画面を、[PocketDialog](../reference/PocketDialog.md) と [Elements](../reference/ElementsDialog.md) のどちらで出すかの設定です。
+  
+  設定可能な値は **'pocket' (PocketDialog)**, **'elements' (Elements)** のいずれかで、このオプションを指定しないと 'pocket' が指定されたものと見なされます。
+  
+  'elements' は、Elements を組み込んだ本体か、プラグイン `krkrelements.dll` を読み込んだ後で効きます。使えないときは PocketDialog の画面になります。WINVER ビルドの `System.inform` は、この設定に関わらず OS のメッセージボックスです。`-osdialog=yes` を指定したときは、そちらが優先されます。
 - **-**maximizebox** (ウィンドウ最大化ボタンの有効/無効 / SDL3 ビルドの Windows 限定)**  
   タイトルバーの最大化ボタンを表示するかどうかの設定です。
 

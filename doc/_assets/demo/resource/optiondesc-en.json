@@ -1109,6 +1109,42 @@
 				"value": ""
 			},
 			{
+				"caption": "Use OS dialogs for prompts",
+				"description": "Sets whether System.confirm / System.choice / System.inputString use the dialogs of the OS.\n\nWith \"Do not use\", they are shown on top of the game screen. The dialogs of the OS are still used while the game screen is not displayed yet, or while another window is being operated.\n\nSDL3 builds have no OS dialog for text input, so where an OS dialog would be used, System.inputString shows nothing and returns void.",
+				"name": "osdialog",
+				"type": "select",
+				"user": false,
+				"values": [
+					{
+						"value": "no",
+						"desc": "Do not use",
+						"default": true
+					},
+					{
+						"value": "yes",
+						"desc": "Use"
+					}
+				]
+			},
+			{
+				"caption": "Style of the standard prompts",
+				"description": "Selects whether the screens of System.inform / System.confirm / System.choice / System.inputString are shown with PocketDialog or with Elements.\n\n\"Elements\" takes effect in builds that include Elements, or after the plugin krkrelements.dll is loaded. When Elements is not available, the PocketDialog screens are used.\n\nIn the WINVER build, System.inform is always the message box of the OS. If \"Use OS dialogs for prompts\" is set to \"Use\", that setting takes precedence.",
+				"name": "stddialog",
+				"type": "select",
+				"user": false,
+				"values": [
+					{
+						"value": "pocket",
+						"desc": "PocketDialog",
+						"default": true
+					},
+					{
+						"value": "elements",
+						"desc": "Elements (when available)"
+					}
+				]
+			},
+			{
 				"caption": "Window maximize button",
 				"description": "Controls whether the title bar shows the maximize button.\n\nWhen disabled, the maximize button disappears and maximizing by double-clicking the title bar or pressing Win+Up also becomes unavailable. Resizing by dragging the window frame and toggling full screen with Alt+Enter keep working as before.\n\nEffective only on Windows in the SDL3 build (a no-op on other platforms).",
 				"name": "maximizebox",
@@ -1656,6 +1692,24 @@
 				"length": 16,
 				"user": false,
 				"value": ""
+			},
+			{
+				"caption": "Log output to the console",
+				"description": "Sets whether to write the engine log (startup and shutdown information, Debug.message, and so on) to the console (standard output).\n\nWith \"Do not output\", script errors are not shown on the console either. Logging to a file and the REPL display are not affected.\n\nTakes effect only when given directly on the command line.",
+				"name": "consolelog",
+				"type": "select",
+				"user": false,
+				"values": [
+					{
+						"value": "yes",
+						"desc": "Output",
+						"default": true
+					},
+					{
+						"value": "no",
+						"desc": "Do not output"
+					}
+				]
 			}
 		]
 	},

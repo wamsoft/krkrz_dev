@@ -1109,6 +1109,42 @@
 				"value": ""
 			},
 			{
+				"caption": "確認畫面使用系統對話框",
+				"description": "設定 System.confirm / System.choice / System.inputString 是否使用作業系統的對話框。\n\n選擇「不使用」時，將疊加顯示在遊戲畫面上。遊戲畫面尚未顯示或正在操作其他視窗時，無論此設定如何都會使用系統對話框。\n\nSDL3 版本沒有用於輸入文字的系統對話框，因此在使用系統對話框的情況下，System.inputString 不顯示任何內容並傳回 void。",
+				"name": "osdialog",
+				"type": "select",
+				"user": false,
+				"values": [
+					{
+						"value": "no",
+						"desc": "不使用",
+						"default": true
+					},
+					{
+						"value": "yes",
+						"desc": "使用"
+					}
+				]
+			},
+			{
+				"caption": "確認、輸入畫面的種類",
+				"description": "設定 System.inform / System.confirm / System.choice / System.inputString 的畫面使用 PocketDialog 還是 Elements 顯示。\n\n「Elements」在內建 Elements 的版本中，或載入外掛 krkrelements.dll 之後有效。無法使用時顯示 PocketDialog 的畫面。\n\nWINVER 版本的 System.inform 不受此設定影響，一律使用系統的訊息方塊。將「確認畫面使用系統對話框」設為「使用」時，以該設定為準。",
+				"name": "stddialog",
+				"type": "select",
+				"user": false,
+				"values": [
+					{
+						"value": "pocket",
+						"desc": "PocketDialog",
+						"default": true
+					},
+					{
+						"value": "elements",
+						"desc": "Elements（可用時）"
+					}
+				]
+			},
+			{
 				"caption": "視窗最大化按鈕",
 				"description": "設定標題列是否顯示最大化按鈕。\n\n設為「停用」後最大化按鈕會消失，雙擊標題列或按 Win+↑ 也無法最大化。拖曳視窗邊框調整大小以及 Alt+Enter 切換全螢幕仍然可以使用。\n\n僅在 SDL3 版本的 Windows 上有效（其他平台不執行任何動作）。",
 				"name": "maximizebox",
@@ -1656,6 +1692,24 @@
 				"length": 16,
 				"user": false,
 				"value": ""
+			},
+			{
+				"caption": "輸出日誌到主控台",
+				"description": "設定是否將引擎日誌（啟動和結束時的資訊、Debug.message 等）輸出到主控台（標準輸出）。\n\n選擇「不輸出」時，腳本錯誤也不會顯示在主控台上。檔案日誌和 REPL 的顯示不受影響。\n\n僅在命令列中直接指定時有效。",
+				"name": "consolelog",
+				"type": "select",
+				"user": false,
+				"values": [
+					{
+						"value": "yes",
+						"desc": "輸出",
+						"default": true
+					},
+					{
+						"value": "no",
+						"desc": "不輸出"
+					}
+				]
 			}
 		]
 	},

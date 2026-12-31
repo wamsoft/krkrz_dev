@@ -1,5 +1,5 @@
 ---
-source_hash: 7abe6dd0b256
+source_hash: e065fac83c7c
 ---
 
 # Command-Line Options
@@ -445,7 +445,13 @@ A mechanism that **adds gain (volume) in dB** when decoding compressed audio. It
   
   The value is **'no' (do not use)** or **'yes' (use)**; if this option is not specified, 'no' is assumed.
   
-  With 'no', the prompts are shown on top of the game screen. The dialogs of the OS are still used while the game screen is not displayed yet, while another window is being operated, and so on. SDL3 builds have no OS dialog for text input, however, so there `System.inputString` shows nothing and returns void instead. SDL3 builds with Elements use the Elements screens, and this option has no effect there.
+  With 'no', the prompts are shown on top of the game screen. The dialogs of the OS are still used while the game screen is not displayed yet, while another window is being operated, and so on. SDL3 builds have no OS dialog for text input, however, so there `System.inputString` shows nothing and returns void instead.
+- **-**stddialog** (style of the standard prompts)**  
+  Selects whether the screens of `System.inform` / `System.confirm` / `System.choice` / `System.inputString` are shown with [PocketDialog](../reference/PocketDialog.md) or with [Elements](../reference/ElementsDialog.md).
+  
+  The value is **'pocket' (PocketDialog)** or **'elements' (Elements)**; if this option is not specified, 'pocket' is assumed.
+  
+  'elements' takes effect in builds that include Elements, or after the plugin `krkrelements.dll` is loaded. When Elements is not available, the PocketDialog screens are used. In the WINVER build, `System.inform` is always the message box of the OS regardless of this option. `-osdialog=yes` takes precedence over this option.
 - **-**maximizebox** (enable/disable the window maximize button / SDL3 build on Windows only)**  
   Sets whether to show the maximize button in the title bar.
 
