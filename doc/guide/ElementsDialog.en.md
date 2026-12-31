@@ -1,5 +1,5 @@
 ---
-source_hash: d74a189d6dd8
+source_hash: b0bbc46aebce
 ---
 
 # Dialogs
@@ -422,3 +422,4 @@ If you are unsure which layer to fix, read that first.
 - [ElementsDialog.registerImage](../reference/ElementsDialog.md#registerimage) / [registerLayerImage](../reference/ElementsDialog.md#registerlayerimage) / [unregisterImage](../reference/ElementsDialog.md#unregisterimage) / [clearImages](../reference/ElementsDialog.md#clearimages) — run-time images (`mem://`; registerLayerImage registers a layer's pixels as they are)
 - [ElementsDialog.setAtlasImage](../reference/ElementsDialog.md#setatlasimage) / [swappableAtlases](../reference/ElementsDialog.md#swappableatlases) — swappable atlases
 - [ElementsDialog.language](../reference/ElementsDialog.md#language) / [fontLanguages](../reference/ElementsDialog.md#fontlanguages) — i18n (display language and language-dependent font substitution)
+- Samples you can run: [elements_gallery](../demos.md#elements_gallery) / [elements_panel](../demos.md#elements_panel) / [elements_flow](../demos.md#elements_flow)

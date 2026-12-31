@@ -1,5 +1,5 @@
 ---
-source_hash: 6c444d24a211
+source_hash: 1fdd99cdff65
 ---
 
 # Font System
@@ -442,3 +442,4 @@ repository.
 - [Dialogs (Elements)](ElementsDialog.md)
 - Pre-rendered fonts: [FontMaker](FontMaker.md)
 - Engine internals (for developers): `src/core/doc/FontEngine.md`
+- Samples you can run: [text_font](../demos.md#text_font) / [text_emoji](../demos.md#text_emoji) / [text_glyphware](../demos.md#text_glyphware) / [text_vertical](../demos.md#text_vertical) / [text_rasterizer](../demos.md#text_rasterizer)

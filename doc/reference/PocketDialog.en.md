@@ -35,6 +35,8 @@ Call them from [onAction](#onaction), a timer, and so on.
 To create another PocketDialog inside a derived class, write `new global.PocketDialog()`
 (inside a derived class, `PocketDialog` refers to the constructor of the parent class).
 
+Samples you can run: [pocket_gallery](../demos.md#pocket_gallery) / [pocket_settings](../demos.md#pocket_settings)
+
 ## Members
 
 ### Constructors

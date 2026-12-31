@@ -76,6 +76,8 @@ ElementsDialog is also available in the WINVER (native Windows / D3D11) build
 (non-modal / overlay modal / separate-window modal / flows /
 text input are all supported).
 
+Samples you can run: [elements_gallery](../demos.md#elements_gallery) / [elements_panel](../demos.md#elements_panel) / [elements_flow](../demos.md#elements_flow)
+
 ## Members
 
 ### Constructors
@@ -400,7 +402,7 @@ the game draws on its own. Key presses are not buffered but fed to the input tar
 so the input field updates in real time.
 The current version supports only uppercase alphanumeric characters.
 
-The core demo for trying it out is `softkey_ime`.
+A sample you can run: [elements_panel](../demos.md#elements_panel).
 
 **See also:** [ElementsDialog.hasPhysicalKeyboard](ElementsDialog.md#hasphysicalkeyboard)
 

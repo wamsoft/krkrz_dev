@@ -4,6 +4,8 @@ Canvasは描画機能を提供するクラスです。
 Windowを生成すると、プロパティcanvasが自動的に作られます。
 使用する時は、このWindowのcanvasプロパティを使用します。
 
+動くサンプル: [gl_canvas](../demos.md#gl_canvas) / [gl_particles](../demos.md#gl_particles)
+
 ## メンバー一覧
 
 ### プロパティ

@@ -4,6 +4,8 @@ Canvas provides drawing functionality.
 When a Window is created, its canvas property is created automatically.
 To draw, use the canvas property of that Window.
 
+Samples you can run: [gl_canvas](../demos.md#gl_canvas) / [gl_particles](../demos.md#gl_particles)
+
 ## Members
 
 ### Properties

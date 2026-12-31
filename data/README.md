@@ -27,6 +27,10 @@
 `krkrz64.exe data -demotest` で全シーンを巡回して各デモの検証出力
 (`@demotest:scene ...`) を行い、最後に `@demotest:ok` で終了します。
 
+`-demo=<名前>` を付けると、そのデモから始まります (ESC でメニューへ)。名前は
+`addScene` の最後の引数で、省略するとフォルダー名です。全部のデモの名前と
+内容は、公開ドキュメントの一覧 ([doc/demos.md](../doc/demos.md)) にあります。
+
 ## 構成規約
 
 - **1 サンプル = 1 サブフォルダ**。サブフォルダ自体が「実行可能な data
@@ -85,6 +89,7 @@ krkrz_web を既定構成 (`KRKRZ_WEB_DATA_DIR` 未指定) でビルドすると
 起動します。ランチャでサンプルを選ぶと `?sample=<name>` 付きで
 リロードされ、そのフォルダがプロジェクトとして起動します
 (URL で直接 `krkrz.html?sample=transition_demo` と指定も可能)。
+`?demo=<名前>` は、メニュー付きのまま、そのデモから始めます。
 
 ## サンプル一覧
 
@@ -121,7 +126,9 @@ krkrz_web を既定構成 (`KRKRZ_WEB_DATA_DIR` 未指定) でビルドすると
    を 1 行追加する (`Storages.isExistentStorage` で存在確認するので、
    環境によって欠けても安全)。
 6. `readme.txt` に概要・実行方法・操作を記述し、この `README.md` の
-   「サンプル一覧」に 1 行追加。
+   「サンプル一覧」に 1 行追加。公開ドキュメントの一覧 (`doc/demos.md` と
+   `doc/demos.en.md`、画面写真は `doc/_assets/samples/`) にも足す。画面写真に
+   利用者名の入ったパスなどが写らないようにする。
 
 ## 将来: プラグイン別サンプルの集約
 

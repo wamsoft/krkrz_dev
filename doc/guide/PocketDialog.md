@@ -182,3 +182,4 @@ dlg.showModalDict(%[ content:%[ type:"vtile", children:[
 - [PocketDialog](../reference/PocketDialog.md) — クラスリファレンス
 - [System.confirm](../reference/System.md#confirm) / [System.choice](../reference/System.md#choice) / [System.inputString](../reference/System.md#inputstring) — 決まった形の問い合わせ
 - [ダイアログ](ElementsDialog.md) — ElementsDialog
+- 動くサンプル: [pocket_gallery](../demos.md#pocket_gallery) / [pocket_settings](../demos.md#pocket_settings)

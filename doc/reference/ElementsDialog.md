@@ -77,6 +77,8 @@ WINVER (Windows ネイティブ / D3D11) ビルドでも ElementsDialog は利�
 (非モーダル / overlay モーダル / 独立ウィンドウモーダル / フロー /
 テキスト入力すべてに対応)。
 
+動くサンプル: [elements_gallery](../demos.md#elements_gallery) / [elements_panel](../demos.md#elements_panel) / [elements_flow](../demos.md#elements_flow)
+
 ## メンバー一覧
 
 ### コンストラクタ
@@ -402,7 +404,7 @@ global.ElementsDialog.language = "sc";   // 以後 "Noto Sans JP" 指定は SC �
 流し込まれるため、入力欄がリアルタイムに更新されます。
 現バージョンでは大文字英数字のみ対応です。
 
-動作を確認できるコアデモは `softkey_ime` です。
+動くサンプルは [elements_panel](../demos.md#elements_panel) です。
 
 **関連:** [ElementsDialog.hasPhysicalKeyboard](ElementsDialog.md#hasphysicalkeyboard)
 

@@ -1,6 +1,6 @@
 # サンプルの再整備 — PocketJS を基本に、Elements は追加で
 
-**状態: 段階 1・2 を実装済み (2026-12-31)。段階 3 以降は未着手。** 索引は [TODO.md](TODO.md)、デモ全体の長期計画は [data/ROADMAP.md](data/ROADMAP.md)。
+**状態: 段階 1〜4 を実装済み (2026-12-31)。残りは段階 5 (Web 版の組み直しと公開)。** 索引は [TODO.md](TODO.md)、デモ全体の長期計画は [data/ROADMAP.md](data/ROADMAP.md)。
 
 ## 目標
 
@@ -33,8 +33,8 @@ Elements のパネルは出したままにできるが、PocketDialog は閉じ�
 ### demolib
 
 - パネルの定義は PocketDialog の Dictionary に統一し、シーンの `settingsDict()` が返す定義を `DemoShell` が開く (実装済み。開くたびに呼ばれるので、今の値から始まる)。`onPanelAction(id, 値)` の受け口は変えない。
-- `showPanelDict` (Elements) は Elements のサンプル用に残す。softkey_ime も、仮想キーボードの切り替えだけは Elements が使えるときに右下へ出す (段階 3 で `elements_panel` へ移す)。
-- pad_advanced のホストホットキーの見本は外した (段階 3 で `elements_panel` に作る)。全ボタンを観測する画面では、START の長押しで設定、BACK の長押しでメニューへ戻る。
+- `showPanelDict` (Elements) は Elements のサンプル用に残す。内蔵の仮想キーボードとホストホットキーの見本は `elements_panel` にまとめた。
+- pad_advanced は全ボタンを観測する画面なので、START の長押しで設定、BACK の長押しでメニューへ戻る。
 - 部品の置き換え: `slider_with_range` → `slider` (`value_var`) + `label` (同じ名前の `text_var`) / `toggle_button` → `checkbox` / `segmented_picker` → `cycle_picker` / `labeled_row` → `htile` + `label`。足りない部品は無い見込み。
 - Elements 用のパネル (`DemoPanel`) は Elements のサンプルだけが使う。
 - メニューに見出し (基本 / 描画 / 入力 / PocketJS / Elements / プラグイン) を付け、使えない区分は出さない。
@@ -56,7 +56,7 @@ Elements のパネルは出したままにできるが、PocketDialog は閉じ�
 
 - krkrz_web は `KRKRZ_USE_ELEMENTS=ON` のまま、PocketDialog も入れる (設定は対応済み)。1 つのバイナリで全部の区分が出る。
 - 一覧の元は `src/core/data/gallery/scenes.tjs` の 1 つ (実装済み)。コアだけのギャラリーと `data/startup.tjs` (Web とドキュメントが使う) の両方がそれを読む。
-- `doc/demos.md` (日英) を、全サンプルの一覧表にする: 名前・内容・画面写真・使う区分・「実行」ボタン。ボタンは埋め込みの同じページをそのサンプルから始める (`?demo=<名前>` → 起動オプション `-demo=`。hub に足す)。
+- `doc/demos.md` (日英) を、全サンプルの一覧表にする: 名前・内容・画面写真・使う区分・「実行」ボタン。ボタンは埋め込みの同じページをそのサンプルから始める (`?demo=<名前>` → 起動オプション `-demo=`。実装済み)。画面写真は `doc/_assets/samples/` (英語は `en/`)。
 - クラスリファレンスとガイド (PocketDialog / ElementsDialog / Menu など) から、対応するサンプルへリンクする。
 - ブラウザで制限があるもの (複数ウィンドウ、内蔵 Web サーバ、振動など) は一覧に明記し、動かない部分は画面にも案内を出す。
 - 埋め込みの成果物は約 46 MB で、差し替えのたびにリポジトリが増える。差し替えは全部そろってから 1 回にまとめる。
@@ -67,8 +67,13 @@ Elements のパネルは出したままにできるが、PocketDialog は閉じ�
 |---|---|---|
 | 1 (実装済み) | `halign` を本体に追加。demolib のパネルを PocketDialog にし、layer_basic と gl_particles で試す | 2 画面を SDL 版と WINVER で操作でき、見た目を確認してもらう |
 | 2 (実装済み) | 残り 12 のパネルを置き換え、メニューを区分けする。一覧の元を 1 つにする | プラグイン無しで全画面が操作できる。`-demotest` が両版で完走 |
-| 3 | PocketJS の新規 3 つと menu_demo の組み入れ、`elements_panel` | プラグインの有無で一覧が正しく変わる |
-| 4 | `-demo=` と `?demo=`、ドキュメントの一覧ページ (日英)、リンク | 手元の `mkdocs serve` で全部を実行できる |
+| 3 (実装済み) | PocketJS の新規 3 つと menu_demo の組み入れ、`elements_panel` | プラグインの有無で一覧が正しく変わる |
+| 4 (実装済み) | `-demo=` と `?demo=`、ドキュメントの一覧ページ (日英)、リンク | 手元の `mkdocs serve` で全部を実行できる |
 | 5 | Web 版を組み直して埋め込みを差し替え、公開 | 公開ページで確認 |
 
 各段階で readme.txt と日英の文言も一緒に更新する。
+
+### 段階 5 の注意
+
+- いま埋め込んである `doc/_assets/demo` は `?demo=` を知らない古いビルドなので、一覧の「実行」を押してもメニューから始まる。**一覧ページの公開 (push) は、埋め込みの差し替えと一緒にする。**
+- 差し替えは krkrz_web を既定の構成でビルドし、`tools/stage_docs.py <doc/_assets/demo> --clean` で置く。

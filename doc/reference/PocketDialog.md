@@ -36,6 +36,8 @@ if(r !== void && r.action == "ok") Debug.message(r.values.name);
 派生クラスの中で別の PocketDialog を作るときは `new global.PocketDialog()` と書いてください
 ( 派生クラスの中の `PocketDialog` は、親クラスのコンストラクタを指します )。
 
+動くサンプル: [pocket_gallery](../demos.md#pocket_gallery) / [pocket_settings](../demos.md#pocket_settings)
+
 ## メンバー一覧
 
 ### コンストラクタ

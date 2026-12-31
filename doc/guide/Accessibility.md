@@ -201,3 +201,4 @@ KAG3 には読み上げの拡張を入れていません。KAG 系の作品は�
 - [PocketDialog](../reference/PocketDialog.md): 同上
 - [Layer](../reference/Layer.md): Layer に生やす読み上げ用のメンバ ( クラス説明 )
 - [Agent](../reference/Agent.md): `a11yTree` / `a11yLog` / `a11yAction`
+- 動くサンプル: [a11y](../demos.md#a11y)

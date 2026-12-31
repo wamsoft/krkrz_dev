@@ -1,5 +1,5 @@
 ---
-source_hash: 9720daef8e8a
+source_hash: 1249c14284b1
 ---
 
 # Menus
@@ -149,3 +149,4 @@ In the SDL build, the list is placed so that it fits inside the window. If it is
 - [MenuItem](../reference/MenuItem.md) — class reference
 - [Window](../reference/Window.md) — `innerHeight` / `setInnerSize` / `onResize`
 - [Plugins](Plugins.md)
+- Samples you can run: [menu_demo](../demos.md#menu_demo)

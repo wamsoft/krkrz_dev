@@ -12,7 +12,7 @@ krkrz_dev 全体の未対応課題をここに集約する。**詳細な SSOT �
 | Elements の入力リピート / キャッシュ / 描画の精査 | [src/core/doc/ElementsAudit.md](src/core/doc/ElementsAudit.md) |
 | 仮想カーソル位置 (提案) | [src/core/doc/VirtualCursor.md](src/core/doc/VirtualCursor.md) |
 | デモ整備 | [data/ROADMAP.md](data/ROADMAP.md) |
-| サンプルの再整備 (PocketJS を基本に、Elements は追加で) | [TODO-demos.md](TODO-demos.md) (段階 2 = 操作画面の置き換えとメニューの区分けまで) |
+| サンプルの再整備 (PocketJS を基本に、Elements は追加で) | [TODO-demos.md](TODO-demos.md) (段階 4 = 全サンプルの一覧ページまで。残りは Web 版の差し替えと公開) |
 | 多言語化 (デモの i18n / 公開ドキュメントの英語版) | [TODO-i18n.md](TODO-i18n.md) |
 | 標準ツールの改定 (リリーサ / 署名 / 破損チェック / ループチューナ / 画像・音声コンバータ) | [TODO-tools.md](TODO-tools.md) |
 | 標準ツールの画面をブラウザからネイティブ (SDL3 + PocketJS) へ入れ替え | [TODO-tools-native.md](TODO-tools-native.md) (2026-12-22 旧画面の部品の片付けまで完了、Windows / macOS (Intel) / Linux の実機で確認済み。残りは macOS の配布の形。見つかった本体の再生の不具合 2 件 (looping の無限ループ・Smooth の未初期化メモリ) は修正済み (core `c7f2059f`)) |

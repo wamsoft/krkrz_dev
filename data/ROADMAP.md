@@ -223,12 +223,15 @@ iTVPDialogRenderer / OGLDialogRenderer は既に中立):
       距離減衰/ドップラー/減衰モデル。現 startup.tjs のホットキー実装を専用シーン化
       (前/後/左/右の離散位置サンプルも)。詳細は project_wavesound_3d_spatializer
 - [ ] video — VideoOverlay: layer / overlay モード、シーク、ループ
-- [x] softkey_ime — 文字入力 / 仮想キーボード / IME (2026-08-16)。onKeyPress で
-      文字を受ける自前入力欄、Layer.imeMode + setAttentionPoint、内蔵仮想
-      キーボード (ElementsDialog.virtualKeyboard の auto/always/never と
-      hasPhysicalKeyboard)、System.inputString、Clipboard。資材不要。
+- [x] softkey_ime — 文字入力 / IME / クリップボード (2026-08-16)。onKeyPress で
+      文字を受ける自前入力欄、Layer.imeMode + setAttentionPoint、
+      System.inputString、Clipboard。資材不要。
+      内蔵の仮想キーボードは elements_panel へ移した
       ※ 作成中に SDL のクリップボードが空実装だったのを SDL3 API で実装
       ※ demolib に onKeyPress フックを追加
+- [x] standard_dialogs / pocket_gallery / pocket_settings / menu_demo / elements_panel
+      (2026-12-31)。確認・入力の標準画面、PocketDialog の部品と実用例、メニュー、
+      出したままの Elements のパネル。計画は [TODO-demos.md](../TODO-demos.md)
 - [x] a11y — 読み上げ (スクリーンリーダー対応) (2026-10-05)。Layer に描いた
       選択肢を ElementsDialog.setGameA11y で載せて onGameA11yAction で受ける、
       フォーカス連鎖の Layer を a11yLayers で自動で載せる (hint の名前 /

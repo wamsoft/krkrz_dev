@@ -57,6 +57,8 @@ The following routes are built into the server ( they are not TJS members ).
 A minimal implementation example is in the core demo `webui` ( static serving, dynamic
 endpoints, and push from the game combined on one screen ).
 
+Samples you can run: [webui](../demos.md#webui)
+
 ## Members
 
 ### Properties

@@ -184,3 +184,4 @@ The available keys are `label` (name) / `description` (supplement) / `role` (kin
 - [PocketDialog](../reference/PocketDialog.md) — class reference
 - [System.confirm](../reference/System.md#confirm) / [System.choice](../reference/System.md#choice) / [System.inputString](../reference/System.md#inputstring) — prompts of a fixed form
 - [Dialogs](ElementsDialog.md) — ElementsDialog
+- Samples you can run: [pocket_gallery](../demos.md#pocket_gallery) / [pocket_settings](../demos.md#pocket_settings)

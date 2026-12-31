@@ -411,3 +411,4 @@ tp_stub にフォントサービス API (`TVPCreateFontStream` / `TVPFontAcquire
 - [ダイアログ (Elements)](ElementsDialog.md)
 - レンダリング済みフォント: [FontMaker](FontMaker.md)
 - エンジン内部実装 (開発者向け): `src/core/doc/FontEngine.md`
+- 動くサンプル: [text_font](../demos.md#text_font) / [text_emoji](../demos.md#text_emoji) / [text_glyphware](../demos.md#text_glyphware) / [text_vertical](../demos.md#text_vertical) / [text_rasterizer](../demos.md#text_rasterizer)

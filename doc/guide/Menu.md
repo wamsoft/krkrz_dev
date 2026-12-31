@@ -145,3 +145,4 @@ SDL 版では、一覧はウィンドウの中に収まるように出ます。�
 - [MenuItem](../reference/MenuItem.md) — クラスリファレンス
 - [Window](../reference/Window.md) — `innerHeight` / `setInnerSize` / `onResize`
 - [プラグイン](Plugins.md)
+- 動くサンプル: [menu_demo](../demos.md#menu_demo)
