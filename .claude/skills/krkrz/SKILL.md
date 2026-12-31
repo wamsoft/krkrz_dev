@@ -1,6 +1,6 @@
 ---
 name: krkrz
-description: 吉里吉里Z (kirikiri Z) 本体クラス API のリファレンス。TJS2 で吉里吉里Z 上のスクリプトを書く、レビューする、デバッグするときに使う。Layer / Window / Bitmap / System / Storages / Font / Plugins / Timer / Debug / AsyncTrigger / Scripts / BinaryStream / Matrix32 / Matrix44 / Rect / ImageFunction のコア API、サウンド系 (WaveSoundBuffer / SoundBuffer / VideoOverlay)、DrawDevice (BasicDrawDevice / SDLDrawDevice / OGLDrawDevice / GPUDrawDevice / NullDrawDevice)、OpenGL 描画系 (Canvas / Texture / ShaderProgram / Offscreen / VertexBinder / VertexBuffer)、および主要プラグイン提供クラス (HttpRequest / GdiPlus.* / WIN32Dialog / CSVParser / LineParser / Process / Pad / MenuItem / Unzip / Zip / PSD / SimpleHTTPServer / LivLivPlayer)、定義から作る入力画面 PocketDialog を網羅。**呼び出されたら必ず「共通パターン」と「クロスカッティング概念」を確認し、必要な詳細クラスは doc/reference/*.md を Read しに行くこと。** TJS2 言語そのものや組み込みクラス (Array / Dictionary / Math 等) は別 skill (`tjs2`) を参照。エンジン内部構造 (C++ 実装、レンダリングパイプライン詳細) は対象外。
+description: 吉里吉里Z (kirikiri Z) 本体クラス API のリファレンス。TJS2 で吉里吉里Z 上のスクリプトを書く、レビューする、デバッグするときに使う。Layer / Window / Bitmap / System / Storages / Font / Plugins / Timer / Debug / AsyncTrigger / Scripts / BinaryStream / Matrix32 / Matrix44 / Rect / ImageFunction のコア API、サウンド系 (WaveSoundBuffer / SoundBuffer / VideoOverlay)、DrawDevice (BasicDrawDevice / SDLDrawDevice / OGLDrawDevice / GPUDrawDevice / NullDrawDevice)、OpenGL 描画系 (Canvas / Texture / ShaderProgram / Offscreen / VertexBinder / VertexBuffer)、および主要プラグイン提供クラス (HttpRequest / GdiPlus.* / WIN32Dialog / CSVParser / LineParser / Process / Pad / MenuItem / Unzip / Zip / PSD / SimpleHTTPServer / LivLivPlayer / LottiePlayer / Stove)、定義から作る入力画面 PocketDialog を網羅。**呼び出されたら必ず「共通パターン」と「クロスカッティング概念」を確認し、必要な詳細クラスは doc/reference/*.md を Read しに行くこと。** TJS2 言語そのものや組み込みクラス (Array / Dictionary / Math 等) は別 skill (`tjs2`) を参照。エンジン内部構造 (C++ 実装、レンダリングパイプライン詳細) は対象外。
 ---
 
 > **パスの基点**: 本文の相対パスは **krkrz_dev リポジトリルート基準**。作業ディレクトリが krkrz_dev 以外 (krkrz_android / krkrz_ios などの外枠や案件フォルダ) のときは **`${KRKRZ_BASE}/krkrz_dev/` を前置して**読む (`echo $KRKRZ_BASE` で実パスを確認。マシンごとに値が違うので絶対パスは書き込まない)。
@@ -189,6 +189,8 @@ description: 吉里吉里Z (kirikiri Z) 本体クラス API のリファレン�
 | [PSD](doc/reference/PSD.md) | psdfile | PSD ファイル読込 |
 | [SimpleHTTPServer](doc/reference/SimpleHTTPServer.md) | httpserv | 簡易 HTTP サーバ |
 | [LivLivPlayer](doc/reference/LivLivPlayer.md) | krkrlivliv | LivLiv 形式の 2.5D キャラクター (`model.json` / `.livliv`) を動かして `Canvas` に描く |
+| [LottiePlayer](doc/reference/LottiePlayer.md) | layerExVector | Lottie アニメーション (`.json` / dotLottie の `.lottie`) を再生して `Layer` に描く |
+| [Stove](doc/reference/Stove.md) | krkrstove | STOVE ストア (PC) の所有権確認・スタッツ・実績など。Windows 64bit 専用で、STOVE PC SDK 3.x を用意したときだけビルドされる |
 
 ### 主要ユーティリティプラグイン (Scripts / Array / Dictionary 拡張)
 
