@@ -1,5 +1,5 @@
 ---
-source_hash: 806ecdb029db
+source_hash: d74a189d6dd8
 ---
 
 # Dialogs
@@ -384,9 +384,11 @@ The screen being shown can be read as is by the OS screen reader. For elements w
 
 ## Build configuration
 
-The dialog feature is available in engines built with `KRKRZ_USE_ELEMENTS=ON` (the default). Both the SDL3 build and the WINVER (native Windows / D3D11) build are supported. When built with `KRKRZ_USE_ELEMENTS=OFF`, the [ElementsDialog](../reference/ElementsDialog.md) / [ElementsPanel](../reference/ElementsPanel.md) classes are not registered, and the dialog-related code is excluded from linking, reducing the executable size. Even then, input screens of a fixed form can be shown with [PocketDialog](PocketDialog.md).
+The standard input screen of Kirikiri Z is [PocketDialog](PocketDialog.md). Add Elements when you want to build screens that match the look of your game.
 
-On Windows it can also be built as a plugin (`krkrelements.dll`) instead of being embedded in the executable. Build with `KRKRZ_USE_ELEMENTS=OFF` and `KRKRZ_ELEMENTS_PLUGIN=ON`, and only the titles that use it ship and load the DLL.
+Desktop engines (Windows / Linux / macOS) do not have Elements embedded, but once you ship and load the plugin `krkrelements.dll` (`libkrkrelements.so` on Linux, `libkrkrelements.dylib` on macOS), the [ElementsDialog](../reference/ElementsDialog.md) / [ElementsPanel](../reference/ElementsPanel.md) classes become available. Both the SDL3 build and the WINVER (native Windows / D3D11) build are supported.
+
+Placing the file is not enough to load it. Link it near the beginning of your startup script. The name written in the script is the same on every OS.
 
 ```tjs
 Plugins.link("krkrelements.dll");

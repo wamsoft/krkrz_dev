@@ -1,5 +1,5 @@
 ---
-source_hash: 38b2419a3dd2
+source_hash: b09cf9959b85
 ---
 
 # Getting and Displaying License Information
@@ -134,8 +134,8 @@ showLicenseDialog(win);          // モーダル。閉じるまでブロック
 showLicenseDialog(win, false);   // 非モーダル ( 戻り値 = ElementsDialog )
 ```
 
-Feel free to copy it into your project and modify it. In builds without
-ElementsDialog ( `KRKRZ_USE_ELEMENTS=OFF` ), it does nothing and returns void.
+Feel free to copy it into your project and modify it. When ElementsDialog
+is not available ( for example, when the Elements plugin is not loaded ), it does nothing and returns void.
 
 ## Adding Your Project's Assets to the List
 

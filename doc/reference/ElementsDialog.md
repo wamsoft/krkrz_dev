@@ -71,8 +71,8 @@ Layer に描いた UI も [setGameA11y](#setgamea11y) / [a11yLayers](#a11ylayers
 [アクセシビリティ (スクリーンリーダー) 対応](../specification/accessibility.md)
 を参照してください。
 
-`KRKRZ_USE_ELEMENTS=OFF` でビルドした exe では ElementsDialog クラスは利用できません
-( `KRKRZ_ELEMENTS_PLUGIN=ON` で作った `krkrelements.dll` を `Plugins.link` した場合を除く )。
+デスクトップの本体では、プラグイン `krkrelements.dll` を `Plugins.link` すると使えるようになります。
+ほかの機種では `KRKRZ_USE_ELEMENTS` を有効にしてビルドした本体で使えます。
 WINVER (Windows ネイティブ / D3D11) ビルドでも ElementsDialog は利用できます
 (非モーダル / overlay モーダル / 独立ウィンドウモーダル / フロー /
 テキスト入力すべてに対応)。

@@ -24,10 +24,9 @@ For the available parts and attributes, see [PocketDialog screen definitions](..
 
 The screen reader members such as [announce](#announce) / [setGameA11y](#setgamea11y) / [a11yLayers](#a11ylayers)
 apply to the whole class and can be used even when no screen is displayed. They are the same as the members of the
-same names on [ElementsDialog](ElementsDialog.md) and share one set of settings. In builds without Elements, use these.
+same names on [ElementsDialog](ElementsDialog.md) and share one set of settings. When Elements is not in use, use these.
 
-This class is registered only in builds with `KRKRZ_USE_POCKETDIALOG` enabled (enabled by default on desktop and on
-iOS / Android builds without Elements, disabled by default elsewhere). You can check whether it is available with
+This class is registered in builds with `KRKRZ_USE_POCKETDIALOG` enabled (the default). You can check whether it is available with
 `typeof global.PocketDialog != "undefined"`.
 
 [setVar](#setvar) and the other methods that operate the screen work **only while it is displayed**.

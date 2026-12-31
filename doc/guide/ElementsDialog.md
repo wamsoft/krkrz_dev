@@ -380,9 +380,11 @@ ElementsDialog.registerFont("MyFont-Medium", "fonts/MyFont-VF.ttf#wght=500");   
 
 ## ビルド構成
 
-ダイアログ機能は `KRKRZ_USE_ELEMENTS=ON` ( デフォルト ) でビルドされたエンジンで利用できます。SDL3 ビルドと WINVER ( Windows ネイティブ / D3D11 ) ビルドの両方に対応します。`KRKRZ_USE_ELEMENTS=OFF` でビルドした場合は [ElementsDialog](../reference/ElementsDialog.md) / [ElementsPanel](../reference/ElementsPanel.md) クラスは登録されず、ダイアログ関連のコードはリンクから除外されて実行ファイルサイズが削減されます。その場合も、決まった形の入力画面であれば [PocketDialog](PocketDialog.md) で表示できます。
+吉里吉里Z の標準の入力画面は [PocketDialog](PocketDialog.md) です。ゲームの見た目に合わせて画面を作り込みたいときに、Elements を足して使います。
 
-Windows では、実行ファイルに組み込む代わりにプラグイン ( `krkrelements.dll` ) にすることもできます。`KRKRZ_USE_ELEMENTS=OFF` と `KRKRZ_ELEMENTS_PLUGIN=ON` を指定してビルドし、使う作品だけが DLL を同梱して読み込みます。
+デスクトップ ( Windows / Linux / macOS ) の本体には Elements は組み込まれていませんが、プラグイン `krkrelements.dll` ( Linux は `libkrkrelements.so`、macOS は `libkrkrelements.dylib` ) を同梱して読み込めば、[ElementsDialog](../reference/ElementsDialog.md) / [ElementsPanel](../reference/ElementsPanel.md) クラスが使えるようになります。SDL3 ビルドと WINVER ( Windows ネイティブ / D3D11 ) ビルドの両方に対応します。
+
+置くだけでは読み込まれません。起動スクリプトの始めのほうでリンクします。スクリプトに書く名前はどの OS でも同じです。
 
 ```tjs
 Plugins.link("krkrelements.dll");

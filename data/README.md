@@ -19,7 +19,8 @@
 - **コア機能デモ** — `src/core/data/<demo>/scene.tjs`。Web ビルド
   (krkrz_web) ではステージング時に `core/` として合成され、デスクトップでは
   `../src/core/data/` を直接読む。コア単体の一括ギャラリーは
-  `src/core/data/gallery/` にもあります。
+  `src/core/data/gallery/` にもあり、一覧は両方とも
+  `src/core/data/gallery/scenes.tjs` を読みます。
 - **横断デモ** — `data/<demo>/scene.tjs` (複数プラグインをまたぐデモ)。
 
 ランチャはヘッドレステストに対応しています:
@@ -48,7 +49,7 @@
   し、**無い場合はその機能をスキップ**して落ちないようにします
   (サンプルは環境依存で欠けても最低限動くのが望ましい)。
 - **デモ共通ヘルパ demolib** — `src/core/data/demolib/demo_common.tjs`
-  (SSOT) に DemoWindow (FPS 表示 / 説明帯 / Elements パネル自動リトライ /
+  (SSOT) に DemoWindow (FPS 表示 / 説明帯 / 設定画面 (PocketDialog) /
   `-demotest` ヘッドレステスト) 等の共通機能があります。読み込みブロックと
   API は [src/core/data/demolib/readme.txt](../src/core/data/demolib/readme.txt)
   を参照。
@@ -73,9 +74,9 @@ bin/x64-windows/Release/krkrz64.exe  data/transition_demo
 - プラグイン DLL は実行ファイルと同じフォルダ、または実行ファイル配下の
   `plugin64/` (32bit は `plugin/`) にあれば読まれます。`make install` した
   `bin/` 以下には各プラグインが揃います。
-- Elements UI (`Dialog` クラス) を使うサンプルは **SDL3 ビルド +
-  KRKRZ_USE_ELEMENTS=ON** (既定 ON) が必要です (WINVER ビルドでは Dialog
-  クラスが登録されません)。→ プリセット `x64-windows` (SDL) を使用。
+- 操作の画面はどの本体にもある PocketDialog で作っています。Elements の
+  サンプルは、使えるとき (組み込み済み、またはプラグイン `krkrelements` を
+  読めたとき) だけ一覧に入ります。
 
 ### Web (krkrz_web) での実行
 
@@ -87,22 +88,23 @@ krkrz_web を既定構成 (`KRKRZ_WEB_DATA_DIR` 未指定) でビルドすると
 
 ## サンプル一覧
 
-| サンプル | 概要 | 主な対象 | 要 SDL/Elements |
-|---|---|---|---|
-| core (実体は [src/core/data](../src/core/data/)) | 入力・サウンド再生 (PhaseVocoder)・セーブ・ビデオ・UI 等の一括動作確認 (レガシー、順次個別デモへ分割予定) | エンジンコア全般 | ○ |
-| core/sysinfo | System / Storages の情報表示。demolib の動作確認を兼ねる | System / Storages / demolib | パネルのみ |
-| [vector_demo](vector_demo/) | layerExVector でベクタ描画 (プリミティブ/グラデ/パス) し layerExImage で加工 (ブラー/明度/カラー化/ノイズ) | layerExVector / layerExImage / Dialog | ○ |
-| [transition_demo](transition_demo/) | 標準 + extrans + extNagano のトランジションを Elements UI パネルで選択・パラメータ設定・実行 | トランジション全般 / extrans / extNagano / Dialog | ○ |
+| サンプル | 概要 | 主な対象 |
+|---|---|---|
+| core (実体は [src/core/data](../src/core/data/)) | 入力・サウンド再生 (PhaseVocoder)・セーブ・ビデオ・UI 等の一括動作確認 (レガシー、順次個別デモへ分割予定) | エンジンコア全般 |
+| core/sysinfo | System / Storages の情報表示。demolib の動作確認を兼ねる | System / Storages / demolib |
+| [vector_demo](vector_demo/) | layerExVector でベクタ描画 (プリミティブ/グラデ/パス) し layerExImage で加工 (ブラー/明度/カラー化/ノイズ) | layerExVector / layerExImage |
+| [transition_demo](transition_demo/) | 標準 + extrans + extNagano のトランジションを設定画面で選択・パラメータ設定・実行 | トランジション全般 / extrans / extNagano |
 
 横断デモを hub に載せるには、`data/<demo>/scene.tjs` を作り、
-`data/startup.tjs` の `tryScene(...)` に 1 行追加します (手順は下記)。
+`data/startup.tjs` に `addScene(...)` を 1 行追加します (手順は下記)。
+コアデモは `src/core/data/gallery/scenes.tjs` に足します。
 
 *(今後の追加計画・バックログは [ROADMAP.md](ROADMAP.md) を参照)*
 
 ## 新しいサンプルの追加手順
 
 1. `data/<new_sample>/scene.tjs` を作成し、`DemoScene` を継承したシーン
-   クラス (`create()` / `onDemoFrame()` / `onPanelAction()` / `onKeyDown()`
+   クラス (`create()` / `settingsDict()` / `onPanelAction()` / `onDemoFrame()` / `onKeyDown()`
    / `onDemoTest()` 等を override) を実装する。ヘルパやグローバルは hub で
    他シーンと同一プロセスに同居するため、**グローバル名の衝突を避け**、
    定数・ヘルパはクラス内メンバにする。
@@ -115,7 +117,7 @@ krkrz_web を既定構成 (`KRKRZ_WEB_DATA_DIR` 未指定) でビルドすると
 4. 依存プラグインは `create()` 内で `tryPlugin("xxx.dll")` (demolib、canLink
    ガード付き)。**無い場合はその機能をスキップ**して落ちないようにする。
 5. `data/startup.tjs` の横断デモ節に
-   `tryScene("<new_sample>/scene.tjs", function() { return new XxxScene(); });`
+   `addScene(scenes, "plugin", "<new_sample>/scene.tjs", function() { return new XxxScene(); });`
    を 1 行追加する (`Storages.isExistentStorage` で存在確認するので、
    環境によって欠けても安全)。
 6. `readme.txt` に概要・実行方法・操作を記述し、この `README.md` の
@@ -125,7 +127,7 @@ krkrz_web を既定構成 (`KRKRZ_WEB_DATA_DIR` 未指定) でビルドすると
 
 プラグインリポジトリ側に `sample/` (scene.tjs + 資材) を持たせ、
 集約スクリプトで `data/plugins/<plugin_name>/` へコピーした上で hub
-(`data/startup.tjs`) の `tryScene` 群へ自動登録する構成を検討しています。
+(`data/startup.tjs`) へ自動登録する構成を検討しています。
 
 ---
 

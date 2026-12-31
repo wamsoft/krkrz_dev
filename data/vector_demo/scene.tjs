@@ -18,8 +18,8 @@ I18n.add(%[
                                      en : "layerExVector.dll not found" ],
     "vector_demo.noplugin2"    => %[ ja : "プラグインを exe の隣か plugin64/ に置いてください",
                                      en : "Put the plugin next to the exe or in plugin64/" ],
-    "vector_demo.info"         => %[ ja : "パネルで 線幅/回転/グラデ色相/画像効果 を変更   R: 再描画",
-                                     en : "Change pen width / rotation / gradient hue / effect in the panel   R: redraw" ],
+    "vector_demo.info"         => %[ ja : "設定 (P) で 線幅/回転/グラデ色相/画像効果 を変更   R: 再描画",
+                                     en : "Change pen width / rotation / gradient hue / effect in Settings (P)   R: redraw" ],
     "vector_demo.l.prim"       => %[ ja : "プリミティブ (drawRectangle / Ellipse / Polygon / Arc / Pie)",
                                      en : "Primitives (drawRectangle / Ellipse / Polygon / Arc / Pie)" ],
     "vector_demo.l.grad"       => %[ ja : "グラデーション (線形 / 放射) と多重ペン", en : "Gradients (linear / radial) and multiple pens" ],
@@ -76,20 +76,21 @@ class VectorScene extends DemoScene
             stage.update();
         }
         setInfo(I18n.t("vector_demo.info"));
-        showPanelDict(panelDict());
     }
 
     function tryLoadFont()
     {
-        // 同梱フォント (font/*.ttf) を優先し、無ければ本体リソースの
-        // フォントにフォールバックする。glyphware 統一後は本体側の
-        // フォント資材をそのまま layerExVector からも利用できる。
+        // font/*.ttf を優先し、無ければコアデモの日本語フォント
+        // (src/core/data/fonts/)、それも無ければ本体リソースのフォントを使う。
+        // layerExVector は自分でフォントを読むので、Font.addFont /
+        // registerFontFile で本体に登録しただけでは使えない。
         //
         // リソースの実体パスはプラットフォームで違う (desktop = resource://./ 、
         // wasm = file://./resource/)。System.resourcePath がその差を吸収するので
         // 直書きせず必ず前置する。
         var res = System.resourcePath;
         var cand = ["NotoSansJP-VF.ttf", "NotoSans.ttf", "font.ttf",
+                    demolibPath + "../fonts/notosansjp-regular.otf",
                     res + "notosansjp-regular.otf",
                     res + "roboto-regular.ttf"];
         for (var i = 0; i < cand.count; i++) {
@@ -232,32 +233,17 @@ class VectorScene extends DemoScene
         fx.visible = true; vec.visible = false;
     }
 
-    function panelDict()
+    function settingsDict()
     {
         var effOpts = [];
         for (var i = 0; i < effects.count; i++) effOpts.add(effects[i].name);
-        return %[
-            size : [320, 320], background : [28, 30, 40, 236],
-            align : "top_right", margin : 14,
-            content : %[ type : "margin", padding : 14, child : %[ type : "vtile", children : [
-                %[ type : "vsize", height : 0, child : %[ type : "hspacer", width : 288 ] ],
-                %[ type : "align_center", child : %[ type : "label", text : I18n.t("vector_demo.panel.title"), size_scale : 1.2 ] ],
-                %[ type : "vspacer", height : 10 ],
-                %[ type : "labeled_row", label : I18n.t("vector_demo.panel.pen"), label_width : 90,
-                   child : %[ type : "slider_with_range", id : "pen", min : 1, max : 12, initial : penWidth ] ],
-                %[ type : "vspacer", height : 8 ],
-                %[ type : "labeled_row", label : I18n.t("vector_demo.panel.rot"), label_width : 90,
-                   child : %[ type : "slider", id : "rot", initial : rotation ] ],
-                %[ type : "vspacer", height : 8 ],
-                %[ type : "labeled_row", label : I18n.t("vector_demo.panel.hue"), label_width : 90,
-                   child : %[ type : "slider", id : "hue", initial : gradHue ] ],
-                %[ type : "vspacer", height : 8 ],
-                %[ type : "labeled_row", label : I18n.t("vector_demo.panel.fx"), label_width : 90,
-                   child : %[ type : "cycle_picker", id : "fx", options : effOpts, initial : effectIndex ] ],
-                %[ type : "vspacer", height : 12 ],
-                %[ type : "button", id : "redraw", text : I18n.t("vector_demo.panel.redraw") ]
-            ] ] ]
-        ];
+        return dlgPage(I18n.t("vector_demo.panel.title"), [
+            dlgSlider("pen", I18n.t("vector_demo.panel.pen"), 1, 12, 1, penWidth),
+            dlgSlider("rot", I18n.t("vector_demo.panel.rot"), 0, 1, 0.05, rotation),
+            dlgSlider("hue", I18n.t("vector_demo.panel.hue"), 0, 1, 0.05, gradHue),
+            dlgPicker("fx", I18n.t("vector_demo.panel.fx"), effOpts, effectIndex, 80),
+            dlgButtons(["redraw", I18n.t("vector_demo.panel.redraw")])
+        ]);
     }
 
     function onPanelAction(id, payload)

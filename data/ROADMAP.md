@@ -6,8 +6,8 @@
 - 進め方: **1 イテレーション = 1〜2 デモ** (実装 → 実機確認 → doc 反映 → commit)。
   バックログは「候補」であり、最初に全部作らない。よさそうなものから順次着手し、
   完了したらこのファイルのチェックを更新する。
-- UI 操作系は全体的に **Elements (ElementsDialog クラス)** を利用する (SDL3 / WINVER の両方で使える)。
-  Elements を外したビルドではパネル無しでも最低限動くようにする。
+- 操作の画面は **PocketDialog** で作る (どの本体でも使える)。Elements のデモは、
+  使えるときだけ一覧に入れる。計画は [TODO-demos.md](../TODO-demos.md)。
 - **WIN 専用機能系 (menu / win32dialog / windowEx / layerExDraw / win32ole 等) は後回し**。
 
 ## 全体アーキテクチャ (3 層 + 束ね機構)

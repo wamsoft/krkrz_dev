@@ -17,7 +17,7 @@ Plugins.link("menu.dll");
 | Windows ネイティブ版 ( WINVER ) | `menu.dll` プラグイン。Windows の標準のメニューです |
 | SDL 版 | 本体に組み込まれています。Windows の標準のメニューと同じ見た目と操作で、ゲームのウィンドウの中に描きます。macOS では、メニューバーは画面上端の OS のメニューに出ます |
 
-SDL 版では、`KRKRZ_USE_POCKETDIALOG` を有効にしてビルドした本体で使えます ( デスクトップでは既定で有効 )。DLL のファイルは要りません。Windows・Linux・macOS での動作を確認しています。スマートフォンや家庭用機での表示と操作は未確認です。
+SDL 版では、`KRKRZ_USE_POCKETDIALOG` を有効にしてビルドした本体で使えます ( 既定で有効 )。DLL のファイルは要りません。Windows・Linux・macOS での動作を確認しています。スマートフォンや家庭用機での表示と操作は未確認です。
 
 リンクするまで `MenuItem` クラスはありません。また、リンクより前に作ったウィンドウには `menu` プロパティが付かないので、起動スクリプトの始めのほうでリンクしてください。メニューの無い本体でも動かすスクリプトでは、`typeof global.MenuItem != "undefined"` で確かめられます。
 
