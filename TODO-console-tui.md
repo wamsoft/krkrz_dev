@@ -4,7 +4,7 @@
 **ログ部と入力部を分ける**計画。今の作りは [src/core/doc/REPL.md](src/core/doc/REPL.md) と
 [src/core/doc/Logging.md](src/core/doc/Logging.md)、索引は [TODO.md](TODO.md)。
 
-**状態 (2026-12-25): 計画のみ。実装は未着手。§8 の 3 点を決めてから始める。**
+**状態 (2026-12-31): 段階 0 を実装済み (§10。core `2cedc92f`)。段階 1 以降は未着手。§8 の 3 点は決定済み。**
 
 ## 1. 目標と条件
 
@@ -188,12 +188,11 @@ Ctrl+L で描き直す。
 変更の中心は `src/core` の `REPL.cpp` / `LogCore.cpp` / `ReplWebServer.cpp` (sink の登録だけ) と
 `external/icline`。icline を直したら `README.krkrz.md` に記録する。PocketJS まわりには触らない。
 
-## 8. 決めること
+## 8. 決まったこと (2026-12-31)
 
-1. **画面の形**: 普段は入力部だけ固定、F2 で全画面のログ表示、でよいか
-2. **既定値**: `-repl` を付けたら自動で分けた画面にするか (`auto`)。慎重にするなら、段階 1 では既定 `no` で出し、
-   使ってみてから `auto` に変える
-3. **Windows の起動役**: `krkrz64.com` を足してよいか。足さないなら `start "" /wait` を案内するだけにする
+1. **画面の形**: 普段は入力部だけ固定、F2 で全画面のログ表示 (§3.1 の案どおり)
+2. **既定値**: `-repltui` の既定は `auto`。`-repl` を付けたら自動で分けた画面にする (§6 のとおり)
+3. **Windows の起動役**: `krkrz64.com` を足す (§6 の案どおり)
 
 ## 9. 確認方法
 
@@ -218,6 +217,39 @@ Ctrl+L で描き直す。
 - `─` や `①` など、端末によって 1 桁にも 2 桁にもなる文字。conhost で区切り線があふれるなら `-` に替える
 - ログを遡っている間に新しい行が来たときの動き (端末ごとに違う)
 - 遡り・検索・選択・コピーが端末の機能のまま使えること
+
+## 10. 段階 0 の結果 (2026-12-31)
+
+表示は変えていない。core `2cedc92f`。
+
+| # | 直したこと | 場所 |
+|---|---|---|
+| B | ログを横から受け取るだけの登録口 `TVPLogAddObserver` / `TVPLogRemoveObserver` を足し、web 側をそちらへ移した。sink (`TVPLogSetConsoleSink`) の形と意味は変えていない。登録口は本体内部用で、プラグインには公開していない (最大 4 つ) | `LogIntf.h` `LogCore.cpp` `sdl3/utils/LogImpl.cpp` `ReplWebServer.cpp` |
+| E | 新しく開いたコンソールのスクリーンバッファを縮める処理を外した | `REPL.cpp` |
+| F | 入力待ちを起こす方法を、`TIOCSTI` からパイプ + `poll` に替えた (`TIOCSTI` は予備として残した) | `external/icline/src/tty.c` |
+| G | 元の処理が既定のとき、終了系のシグナル (TERM / INT / QUIT / HUP / SEGV / TRAP / BUS) は既定の動作へ戻して送り直す | 同上 |
+
+B のおまけ: web サーバを止めたときに sink を外してしまい、`-repl` の色付き表示まで消えていたのも直った。
+
+### 確かめたこと
+
+| 確認 | 結果 |
+|---|---|
+| SDL 版 x64 (`build/x64-windows`) で `-repl=new -replweb` | コンソールの警告行に色が付いたまま (文字属性 0x06)。同じ行がブラウザ側 (`/events`) にも届く |
+| その状態で `WebServer.stop()` | 以後もコンソールの色付き表示が続く |
+| `-repl=new` のバッファ | 120x9001 (窓は 120x30)。遡れる |
+| icline 単体 (msys2 の POSIX 環境・擬似端末) | 直した版: 別スレッドからの `ic_async_stop` で入力待ちが戻る / SIGTERM・SIGSEGV で終わる。元の版: 3 つとも戻らない・終わらない。通常の入力はどちらも同じ |
+
+試験のしかた: `build/ictest/` に `t.c` `run.py` `go.sh` がある (ビルドフォルダなので管理外)。
+コンソールの中身は、別プロセスから `AttachConsole` して文字と属性を読んだ。
+本体を起動役 (出力をファイルへ向ける道具) 経由で起動すると icline の出力がコンソールへ出ないので、直接起動する。
+
+### 確かめていないこと
+
+- **Linux の実機での F・G** (終了待ちから戻ること、SIGTERM)。WSL が起動できず、msys2 の POSIX 環境での確認まで
+- WINVER 版 (`x64-windows-win`) と x86 のビルド
+- LogCore を持たない機種 (`sdl3/utils/LogImpl.cpp` の `KRKRZ_REPL_WEB` 側) のビルド。この変更は手元ではコンパイルされていない
+- `Logging.md` / `REPL.md` の説明の更新 (段階 4 でまとめて行う。`Logging.md` には登録口の説明だけ足した)
 
 ## 参考
 
