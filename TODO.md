@@ -17,7 +17,7 @@ krkrz_dev 全体の未対応課題をここに集約する。**詳細な SSOT �
 | 標準ツールの改定 (リリーサ / 署名 / 破損チェック / ループチューナ / 画像・音声コンバータ) | [TODO-tools.md](TODO-tools.md) |
 | 標準ツールの画面をブラウザからネイティブ (SDL3 + PocketJS) へ入れ替え | [TODO-tools-native.md](TODO-tools-native.md) (2026-12-22 旧画面の部品の片付けまで完了、Windows / macOS (Intel) / Linux の実機で確認済み。残りは macOS の配布の形。見つかった本体の再生の不具合 2 件 (looping の無限ループ・Smooth の未初期化メモリ) は修正済み (core `c7f2059f`)) |
 | 本体の設定画面 (`-userconf`) をブラウザから PocketJS へ入れ替え | [TODO-userconf-native.md](TODO-userconf-native.md) (段階 5 まで済み。残りは家庭用機 = 段階 6) |
-| SDL 版の内蔵メニュー (`MenuItem` / `Window.menu`) | [src/core/doc/Menu.md](src/core/doc/Menu.md) (Windows / Linux / macOS で動作確認済み。Android / iOS / 家庭用機はビルドだけ。残り = 実機での指とパッドの操作 / Windows 以外での読み上げの確認 / macOS の全画面で上端に寄せて OS のメニューが出るかの確認) |
+| SDL 版の内蔵メニュー (`MenuItem` / `Window.menu`) | [src/core/doc/Menu.md](src/core/doc/Menu.md) (Windows / Linux / macOS で動作確認済み。Android / iOS / 家庭用機はビルドだけ。メニューの部品は kzpocket の共通のもの (`kzpocket/dialog/Menu.h`) を使う = ✅ 2027-01-01。残り = 実機での指とパッドの操作 / Windows 以外での読み上げの確認 / macOS の全画面で上端に寄せて OS のメニューが出るかの確認) |
 | 本体のコンソール (`-repl`) をログ部と入力部に分ける | [TODO-console-tui.md](TODO-console-tui.md) (計画のみ・未着手) |
 | minizip-ng を使うプラグインのサイズ削減 | [TODO-minizip.md](TODO-minizip.md) (段階 1・2 とも済み。残り = Linux / Android での確認) |
 | Windows 版の配布パッケージ外枠 (krkrz_windows) | [TODO-windows-package.md](TODO-windows-package.md) (P1〜P5 済み。公開済み = https://github.com/wamsoft/krkrz_windows) |
