@@ -136,6 +136,7 @@
                 "VCPKG_CHAINLOAD_TOOLCHAIN_FILE": "$env{VCPKG_ROOT}/scripts/toolchains/osx.cmake",
                 "VCPKG_CRT_LINKAGE":"dynamic",
                 "VCPKG_LIBRARY_LINKAGE":"static",
+                "CMAKE_OSX_DEPLOYMENT_TARGET":"11.0",
                 "KRKRZ_USE_OPENGL":"ON",
                 "VCPKG_OVERLAY_TRIPLETS":"${sourceDir}/src/core/cmake/vcpkg-triplets",
                 "VCPKG_OVERLAY_PORTS":"${sourceDir}/src/core/cmake/vcpkg-ports"

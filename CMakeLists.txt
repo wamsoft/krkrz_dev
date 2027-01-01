@@ -197,6 +197,7 @@ set(VCPKG_MANIFEST_DIR "${CMAKE_BINARY_DIR}" CACHE PATH
 
 project(${PROJECT_NAME} VERSION ${PROJECT_VERSION})
 krkrz_msvc_english_output()
+include(${CMAKE_CURRENT_SOURCE_DIR}/src/core/cmake/AppleHomePath.cmake)
 
 # macOS: src/core の sdl3/environ/macwindow.mm (Objective-C++)。 enable_language は
 # その言語を使うターゲットに共通する最上位で呼ぶ必要があり、 add_subdirectory 先の
