@@ -44,7 +44,7 @@ layerExVector.dll / layerExImage.dll を exe の隣か plugin64/ に置く
 
 ■ ヘッドレステスト
 
-  krkrz64.exe data/vector_demo -demotest
+  krkrz64.exe data/vector_demo -demotest -consolelog=info
   → "@demotest:vector_demo vector=.. image=.." と "@demotest:ok"
 
 ■ 対応ドキュメント

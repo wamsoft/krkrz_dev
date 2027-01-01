@@ -24,7 +24,7 @@
 - **横断デモ** — `data/<demo>/scene.tjs` (複数プラグインをまたぐデモ)。
 
 ランチャはヘッドレステストに対応しています:
-`krkrz64.exe data -demotest` で全シーンを巡回して各デモの検証出力
+`krkrz64.exe data -demotest -consolelog=info` で全シーンを巡回して各デモの検証出力
 (`@demotest:scene ...`) を行い、最後に `@demotest:ok` で終了します。
 検証出力は本体のログに出ます。標準出力で受け取るときは `-consolelog=info` を付けます。
 
