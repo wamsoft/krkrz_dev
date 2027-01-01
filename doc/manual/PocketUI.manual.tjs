@@ -1,0 +1,165 @@
+/**
+ * PocketJS で作った画面を動かす
+ *
+ * [PocketJS](https://github.com/pocket-nexus/pocketjs) で作った画面のファイル ( `.pkb` ) を読み込み、
+ * [レイヤ](Layer.md)か [Canvas](Canvas.md) に描きます。画面は TSX と Tailwind 風のクラスで書くので、
+ * 見た目も動きも自由に作れます。
+ *
+ * 設定や名前の入力のような決まった形の画面には、定義を書くだけで使える [PocketDialog](PocketDialog.md) が向いています。
+ *
+ * このクラスは画面を描くだけで、時間を進めることと入力を渡すことは呼び出し側で行います。
+ *
+ * ```tjs
+ * var ui = new PocketUI(layer, "title.pkb");
+ * ui.post('{"type":"state","value":{"title":"こんにちは"}}');
+ * System.addContinuousHandler(function(tick) {
+ *     ui.tick();
+ *     var line;
+ *     while((line = ui.receive()) !== void) Debug.message("画面からの通知: " + line);
+ * });
+ * ```
+ *
+ * 画面の大きさは 640x360 です。文字は本体のフォントで描かれます。
+ *
+ * このクラスは `KRKRZ_USE_POCKETUI` を有効にしたビルドで登録されます ( 既定で有効 )。
+ * 使えるかどうかは `typeof global.PocketUI != "undefined"` で調べられます。
+ * @experimental PocketJS 側の仕様が固まっていないため、メンバの変更や `.pkb` の作り直しが必要になることがあります。
+ */
+class PocketUI {
+	/**
+	 * PocketUI オブジェクトの構築
+	 *
+	 * 画面を読み込みます。読み込めないときは例外が発生します。
+	 *
+	 * Canvas に描くには、[canvasAvailable](#canvasavailable) が真のビルドが必要です。
+	 * @param layer 描画先のレイヤ。null を渡すとレイヤには描かず、[drawCanvas](#drawcanvas) だけで描きます。
+	 * @param storage 画面のファイル ( `.pkb` )
+	 * @param fonts 文字に使うフォント名。カンマ区切りで複数書くと、前のフォントに無い文字を後ろのフォントで描きます。省略すると既定のフォントを使います。
+	 * @param canvas 真にすると、レイヤに加えて [drawCanvas](#drawcanvas) でも描けるようになります。
+	 */
+	function PocketUI(layer, storage, fonts = void, canvas = false);
+
+	/**
+	 * 1 フレーム進める
+	 *
+	 * 画面を 1/60 秒進め、変わったところを描き直します。毎フレーム呼んでください。
+	 * @return 進められたら真。画面のスクリプトでエラーが起きたときなどは偽になり、内容がログに出ます。
+	 */
+	function tick();
+
+	/**
+	 * マウスの状態を渡す
+	 * @param x X 座標 ( 画面の左上が原点 )
+	 * @param y Y 座標
+	 * @param down ボタンを押しているか
+	 */
+	function setPointer(x, y, down);
+
+	/**
+	 * 画面へ通知を送る
+	 *
+	 * 画面側では `connectOverlay` で受け取ります。次の [tick](#tick) で届きます。
+	 * @param line 送る文字列。1 行の JSON を渡します。
+	 */
+	function post(line);
+
+	/**
+	 * 画面からの通知を受け取る
+	 * @return 通知の文字列 ( 1 行の JSON )。届いていなければ void。
+	 */
+	function receive();
+
+	/**
+	 * Canvas に描く
+	 *
+	 * [Canvas](Canvas.md) の描画中 ( DrawDevice の `onDraw` など ) に呼びます。Canvas の行列とクリップが効きます。
+	 * 文字は拡大後の大きさで描くので、拡大してもぼけません。
+	 * @param x 左上の X 座標
+	 * @param y 左上の Y 座標
+	 * @param scale 拡大率
+	 * @return 描けたら真。Canvas に描く指定をせずに構築したときは偽。
+	 */
+	function drawCanvas(x, y, scale = 1);
+
+	/**
+	 * 押しているボタン
+	 *
+	 * `PocketUI.BUTTON_UP` などの論理和です。離すときは 0 にします。
+	 */
+	property buttons { getter; setter; }
+
+	/**
+	 * 背景を塗らずに重ねるか
+	 *
+	 * 真にすると、画面が何も描いていないところは下のレイヤが透けて見えます。描画先のレイヤの
+	 * [type](Layer.md#type) は `ltAddAlpha` に変わります。
+	 *
+	 * 最初の [tick](#tick) より前に設定してください。あとから変えると例外が発生します。
+	 */
+	property transparent { getter; setter; }
+
+	/**
+	 * 画面の幅
+	 */
+	property width { getter; }
+
+	/**
+	 * 画面の高さ
+	 */
+	property height { getter; }
+
+	/**
+	 * Canvas に描けるか
+	 *
+	 * このプロパティはスタティックです。[drawCanvas](#drawcanvas) を使えるビルドなら真になります。
+	 */
+	property canvasAvailable { getter; }
+
+	/**
+	 * 直近の drawCanvas で描いた項目の数 ( 確認用 )
+	 */
+	property canvasItems { getter; }
+
+	/**
+	 * 直近の drawCanvas で使った頂点の数 ( 確認用 )
+	 */
+	property canvasVertices { getter; }
+
+	/**
+	 * 直近の drawCanvas で描けなかった命令の数 ( 確認用 )
+	 */
+	property canvasSkipped { getter; }
+
+	/**
+	 * SELECT ボタン
+	 */
+	const BUTTON_SELECT = 1;
+	/**
+	 * START ボタン
+	 */
+	const BUTTON_START = 8;
+	/**
+	 * 十字キーの上
+	 */
+	const BUTTON_UP = 16;
+	/**
+	 * 十字キーの右
+	 */
+	const BUTTON_RIGHT = 32;
+	/**
+	 * 十字キーの下
+	 */
+	const BUTTON_DOWN = 64;
+	/**
+	 * 十字キーの左
+	 */
+	const BUTTON_LEFT = 128;
+	/**
+	 * 決定ボタン
+	 */
+	const BUTTON_CIRCLE = 8192;
+	/**
+	 * 取り消しボタン
+	 */
+	const BUTTON_CROSS = 16384;
+}

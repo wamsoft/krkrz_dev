@@ -1,0 +1,272 @@
+{
+  "class": "PocketUI",
+  "entries": {
+    "PocketUI": {
+      "hash": "772ee78bbd48",
+      "ja": {
+        "summary": "PocketJS で作った画面を動かす",
+        "description": "[PocketJS](https://github.com/pocket-nexus/pocketjs) で作った画面のファイル ( `.pkb` ) を読み込み、\n[レイヤ](Layer.md)か [Canvas](Canvas.md) に描きます。画面は TSX と Tailwind 風のクラスで書くので、\n見た目も動きも自由に作れます。\n\n設定や名前の入力のような決まった形の画面には、定義を書くだけで使える [PocketDialog](PocketDialog.md) が向いています。\n\nこのクラスは画面を描くだけで、時間を進めることと入力を渡すことは呼び出し側で行います。\n\n```tjs\nvar ui = new PocketUI(layer, \"title.pkb\");\nui.post('{\"type\":\"state\",\"value\":{\"title\":\"こんにちは\"}}');\nSystem.addContinuousHandler(function(tick) {\nui.tick();\nvar line;\nwhile((line = ui.receive()) !== void) Debug.message(\"画面からの通知: \" + line);\n});\n```\n\n画面の大きさは 640x360 です。文字は本体のフォントで描かれます。\n\nこのクラスは `KRKRZ_USE_POCKETUI` を有効にしたビルドで登録されます ( 既定で有効 )。\n使えるかどうかは `typeof global.PocketUI != \"undefined\"` で調べられます。"
+      },
+      "tr": {
+        "summary": "Runs a screen made with PocketJS",
+        "description": "Loads a screen file (`.pkb`) made with [PocketJS](https://github.com/pocket-nexus/pocketjs) and draws it on\na [layer](Layer.md) or a [Canvas](Canvas.md). Screens are written in TSX with Tailwind-style classes, so both the\nlook and the motion are up to you.\n\nFor screens with a common shape, such as settings or name entry, [PocketDialog](PocketDialog.md) is a better fit: you only write a definition.\n\nThis class only draws the screen. Advancing time and passing input are the caller's job.\n\n```tjs\nvar ui = new PocketUI(layer, \"title.pkb\");\nui.post('{\"type\":\"state\",\"value\":{\"title\":\"Hello\"}}');\nSystem.addContinuousHandler(function(tick) {\n    ui.tick();\n    var line;\n    while((line = ui.receive()) !== void) Debug.message(\"from the screen: \" + line);\n});\n```\n\nThe screen size is 640x360. Text is drawn with the engine's fonts.\n\nThis class is registered in builds with `KRKRZ_USE_POCKETUI` enabled (the default). You can check whether it is available with\n`typeof global.PocketUI != \"undefined\"`."
+      }
+    },
+    "PocketUI.PocketUI": {
+      "hash": "7d7f45ce9247",
+      "ja": {
+        "summary": "PocketUI オブジェクトの構築",
+        "description": "画面を読み込みます。読み込めないときは例外が発生します。\n\nCanvas に描くには、[canvasAvailable](#canvasavailable) が真のビルドが必要です。",
+        "params": {
+          "layer": "描画先のレイヤ。null を渡すとレイヤには描かず、[drawCanvas](#drawcanvas) だけで描きます。",
+          "storage": "画面のファイル ( `.pkb` )",
+          "fonts": "文字に使うフォント名。カンマ区切りで複数書くと、前のフォントに無い文字を後ろのフォントで描きます。省略すると既定のフォントを使います。",
+          "canvas": "真にすると、レイヤに加えて [drawCanvas](#drawcanvas) でも描けるようになります。"
+        }
+      },
+      "tr": {
+        "summary": "Constructs a PocketUI object",
+        "description": "Loads the screen. An exception is thrown if it cannot be loaded.\n\nDrawing on a Canvas requires a build where [canvasAvailable](#canvasavailable) is true.",
+        "params": {
+          "layer": "The layer to draw on. If null, nothing is drawn on a layer and only [drawCanvas](#drawcanvas) draws the screen.",
+          "storage": "The screen file (`.pkb`)",
+          "fonts": "The font name to use for text. With several names separated by commas, characters missing from one font are drawn with the next. If omitted, the default font is used.",
+          "canvas": "If true, [drawCanvas](#drawcanvas) can be used in addition to the layer."
+        }
+      }
+    },
+    "PocketUI.tick": {
+      "hash": "20b5f1681858",
+      "ja": {
+        "summary": "1 フレーム進める",
+        "description": "画面を 1/60 秒進め、変わったところを描き直します。毎フレーム呼んでください。",
+        "returns": "進められたら真。画面のスクリプトでエラーが起きたときなどは偽になり、内容がログに出ます。"
+      },
+      "tr": {
+        "summary": "Advances one frame",
+        "description": "Advances the screen by 1/60 second and redraws what changed. Call this every frame.",
+        "returns": "True if the screen advanced. False if, for example, the screen's script raised an error; the details are written to the log."
+      }
+    },
+    "PocketUI.setPointer": {
+      "hash": "3ea36ea62a36",
+      "ja": {
+        "summary": "マウスの状態を渡す",
+        "params": {
+          "x": "X 座標 ( 画面の左上が原点 )",
+          "y": "Y 座標",
+          "down": "ボタンを押しているか"
+        }
+      },
+      "tr": {
+        "summary": "Passes the mouse state",
+        "params": {
+          "x": "X coordinate (the origin is the top left of the screen)",
+          "y": "Y coordinate",
+          "down": "Whether the button is pressed"
+        }
+      }
+    },
+    "PocketUI.post": {
+      "hash": "34df85a40780",
+      "ja": {
+        "summary": "画面へ通知を送る",
+        "description": "画面側では `connectOverlay` で受け取ります。次の [tick](#tick) で届きます。",
+        "params": {
+          "line": "送る文字列。1 行の JSON を渡します。"
+        }
+      },
+      "tr": {
+        "summary": "Sends a message to the screen",
+        "description": "The screen receives it with `connectOverlay`. It is delivered at the next [tick](#tick).",
+        "params": {
+          "line": "The string to send: one line of JSON."
+        }
+      }
+    },
+    "PocketUI.receive": {
+      "hash": "71a9f843f544",
+      "ja": {
+        "summary": "画面からの通知を受け取る",
+        "returns": "通知の文字列 ( 1 行の JSON )。届いていなければ void。"
+      },
+      "tr": {
+        "summary": "Receives a message from the screen",
+        "returns": "The message string (one line of JSON), or void if there is none."
+      }
+    },
+    "PocketUI.drawCanvas": {
+      "hash": "2463022c3263",
+      "ja": {
+        "summary": "Canvas に描く",
+        "description": "[Canvas](Canvas.md) の描画中 ( DrawDevice の `onDraw` など ) に呼びます。Canvas の行列とクリップが効きます。\n文字は拡大後の大きさで描くので、拡大してもぼけません。",
+        "returns": "描けたら真。Canvas に描く指定をせずに構築したときは偽。",
+        "params": {
+          "x": "左上の X 座標",
+          "y": "左上の Y 座標",
+          "scale": "拡大率"
+        }
+      },
+      "tr": {
+        "summary": "Draws on the Canvas",
+        "description": "Call this while the [Canvas](Canvas.md) is being drawn, for example in `onDraw` of the DrawDevice. The matrix and clipping of the Canvas apply.\nText is drawn at its enlarged size, so it stays sharp when scaled up.",
+        "returns": "True if the screen was drawn. False if the object was not constructed to draw on a Canvas.",
+        "params": {
+          "x": "X coordinate of the top left",
+          "y": "Y coordinate of the top left",
+          "scale": "Scale factor"
+        }
+      }
+    },
+    "PocketUI.buttons": {
+      "hash": "4287c6ff84ab",
+      "ja": {
+        "summary": "押しているボタン",
+        "description": "`PocketUI.BUTTON_UP` などの論理和です。離すときは 0 にします。"
+      },
+      "tr": {
+        "summary": "Buttons being pressed",
+        "description": "A bitwise OR of `PocketUI.BUTTON_UP` and so on. Set it to 0 to release them."
+      }
+    },
+    "PocketUI.transparent": {
+      "hash": "cfba189ede23",
+      "ja": {
+        "summary": "背景を塗らずに重ねるか",
+        "description": "真にすると、画面が何も描いていないところは下のレイヤが透けて見えます。描画先のレイヤの\n[type](Layer.md#type) は `ltAddAlpha` に変わります。\n\n最初の [tick](#tick) より前に設定してください。あとから変えると例外が発生します。"
+      },
+      "tr": {
+        "summary": "Whether to leave the background unpainted",
+        "description": "If true, the layers below show through wherever the screen draws nothing. The [type](Layer.md#type) of the target layer\nchanges to `ltAddAlpha`.\n\nSet this before the first [tick](#tick). Changing it later throws an exception."
+      }
+    },
+    "PocketUI.width": {
+      "hash": "c72fba9b0f13",
+      "ja": {
+        "summary": "画面の幅"
+      },
+      "tr": {
+        "summary": "Width of the screen"
+      }
+    },
+    "PocketUI.height": {
+      "hash": "2add60c30e1a",
+      "ja": {
+        "summary": "画面の高さ"
+      },
+      "tr": {
+        "summary": "Height of the screen"
+      }
+    },
+    "PocketUI.canvasAvailable": {
+      "hash": "2f2b54890403",
+      "ja": {
+        "summary": "Canvas に描けるか",
+        "description": "このプロパティはスタティックです。[drawCanvas](#drawcanvas) を使えるビルドなら真になります。"
+      },
+      "tr": {
+        "summary": "Whether drawing on a Canvas is possible",
+        "description": "This property is static. It is true in builds where [drawCanvas](#drawcanvas) can be used."
+      }
+    },
+    "PocketUI.canvasItems": {
+      "hash": "8ead63543b71",
+      "ja": {
+        "summary": "直近の drawCanvas で描いた項目の数 ( 確認用 )"
+      },
+      "tr": {
+        "summary": "Number of items drawn by the last drawCanvas (for checking)"
+      }
+    },
+    "PocketUI.canvasVertices": {
+      "hash": "74ecedd005ea",
+      "ja": {
+        "summary": "直近の drawCanvas で使った頂点の数 ( 確認用 )"
+      },
+      "tr": {
+        "summary": "Number of vertices used by the last drawCanvas (for checking)"
+      }
+    },
+    "PocketUI.canvasSkipped": {
+      "hash": "119dc578d0d3",
+      "ja": {
+        "summary": "直近の drawCanvas で描けなかった命令の数 ( 確認用 )"
+      },
+      "tr": {
+        "summary": "Number of commands the last drawCanvas could not draw (for checking)"
+      }
+    },
+    "PocketUI.BUTTON_SELECT": {
+      "hash": "55e7d5e5c710",
+      "ja": {
+        "summary": "SELECT ボタン"
+      },
+      "tr": {
+        "summary": "SELECT button"
+      }
+    },
+    "PocketUI.BUTTON_START": {
+      "hash": "f35be12d166a",
+      "ja": {
+        "summary": "START ボタン"
+      },
+      "tr": {
+        "summary": "START button"
+      }
+    },
+    "PocketUI.BUTTON_UP": {
+      "hash": "f32a5a0ca6fd",
+      "ja": {
+        "summary": "十字キーの上"
+      },
+      "tr": {
+        "summary": "D-pad up"
+      }
+    },
+    "PocketUI.BUTTON_RIGHT": {
+      "hash": "5290ee339662",
+      "ja": {
+        "summary": "十字キーの右"
+      },
+      "tr": {
+        "summary": "D-pad right"
+      }
+    },
+    "PocketUI.BUTTON_DOWN": {
+      "hash": "fe465d6a9d05",
+      "ja": {
+        "summary": "十字キーの下"
+      },
+      "tr": {
+        "summary": "D-pad down"
+      }
+    },
+    "PocketUI.BUTTON_LEFT": {
+      "hash": "43bfdc67cf2d",
+      "ja": {
+        "summary": "十字キーの左"
+      },
+      "tr": {
+        "summary": "D-pad left"
+      }
+    },
+    "PocketUI.BUTTON_CIRCLE": {
+      "hash": "77258c05fa30",
+      "ja": {
+        "summary": "決定ボタン"
+      },
+      "tr": {
+        "summary": "Confirm button"
+      }
+    },
+    "PocketUI.BUTTON_CROSS": {
+      "hash": "ddd90f6ec0bf",
+      "ja": {
+        "summary": "取り消しボタン"
+      },
+      "tr": {
+        "summary": "Cancel button"
+      }
+    }
+  }
+}

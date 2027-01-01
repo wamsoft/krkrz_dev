@@ -1,5 +1,5 @@
 ---
-source_hash: 1fdd99cdff65
+source_hash: db7905eed483
 ---
 
 # Font System
@@ -404,9 +404,11 @@ display (count limit).
   **the same fonts and the same look** as `Layer.drawText` and Elements ( only when
   variable font axes are used is a dedicated face opened, so as not to disturb the
   state of the shared face ).
-- The **layerExVector plugin** (`GdiPlus.loadFont(storage, name)`) also shares the
-  same engine. You can specify fonts embedded in the engine, such as
-  `resource://./roboto-regular.ttf`, or names declared in fonts.json.
+- The **layerExVector plugin** also shares the same engine. `new GdiPlus.Font("name", size)`
+  accepts the same names as `Layer.font.face`: names declared in fonts.json, names registered
+  with `Font.addFont` and so on, OS font names, variable axes such as `"name#wght=700"`, and
+  comma-separated lists. If none of them is found, the engine's default font is used. You can
+  also give a font file a name with `GdiPlus.loadFont(storage, name)` and use that name.
 - Every path uses a single shared FontStream buffer for the same font, so using
   the same font in several places does not increase memory.
 

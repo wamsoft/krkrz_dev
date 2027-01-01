@@ -170,6 +170,7 @@
     "methods": [
       "addLoggingHandler",
       "getLastLog",
+      "log",
       "logAsError",
       "message",
       "notice",
@@ -185,22 +186,18 @@
   },
   "ElementsDialog": {
     "events": [
-      "onA11yActiveChanged",
       "onAction",
       "onClose",
       "onDrag",
-      "onGameA11yAction",
       "onKeyCapture",
       "onScreen",
       "onScreenLeave",
       "onVar"
     ],
-    "file": "src/core/common/visual/elements/DialogIntf.cpp",
+    "file": "src/core/plugins/krkrelements/DialogIntf.cpp",
     "methods": [
       "activate",
-      "announce",
       "beginKeyCapture",
-      "clearGameA11y",
       "clearHotKeys",
       "clearImages",
       "clearSharedVars",
@@ -223,7 +220,6 @@
       "registerLayerImage",
       "renderStatsReset",
       "setAtlasImage",
-      "setGameA11y",
       "setPadIconAlias",
       "setPadIconBase",
       "setPadTheme",
@@ -245,10 +241,6 @@
       "unregisterImage"
     ],
     "properties": [
-      "a11yActive",
-      "a11yLabel",
-      "a11yLayers",
-      "a11yMode",
       "active",
       "atlasCacheBudget",
       "atlasCacheStats",
@@ -275,7 +267,7 @@
       "onDrag",
       "onVar"
     ],
-    "file": "src/core/common/visual/elements/PanelIntf.cpp",
+    "file": "src/core/plugins/krkrelements/PanelIntf.cpp",
     "methods": [
       "activate",
       "close",
@@ -604,6 +596,21 @@
     ],
     "properties": [
       "active"
+    ]
+  },
+  "PocketUI": {
+    "events": [],
+    "file": "src/core/common/base/PocketUI.cpp",
+    "methods": [
+      "drawCanvas",
+      "post",
+      "receive",
+      "setPointer",
+      "tick"
+    ],
+    "properties": [
+      "buttons",
+      "transparent"
     ]
   },
   "Rect": {

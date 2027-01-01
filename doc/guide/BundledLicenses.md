@@ -74,7 +74,7 @@
 | ANGLE | BSD-3-Clause | **`TVP_LICENSE_WITH_ANGLE` 有効時のみ** / libEGL / libGLESv2 を同梱する構成 (macOS) で必要。CMakeLists.txt の同梱処理の隣で定義する |
 | D3DCompiler | Microsoft 再頒布可能 | **`TVP_LICENSE_WITH_D3DCOMPILER` 有効時のみ** / 非 OSS。Windows SDK の再頒布可能コンポーネント。d3dcompiler へ直接リンクする WIN バリアントのみ |
 | SDL_GameControllerDB | Zlib |  |
-| PocketJS | MIT | **`TVP_LICENSE_WITH_POCKETJS` 有効時のみ** / PocketDialog の画面と、エンジン設定 (-userconf)・バージョン情報 (-about) の画面。KRKRZ_USE_POCKETDIALOG か KRKRZ_USERCONF を有効にしたときのみ |
+| PocketJS | MIT | **`TVP_LICENSE_WITH_POCKETJS` 有効時のみ** / PocketDialog・PocketUI の画面と、エンジン設定 (-userconf)・バージョン情報 (-about) の画面。KRKRZ_USE_POCKETDIALOG・KRKRZ_USE_POCKETUI・KRKRZ_USERCONF のどれかを有効にしたときのみ |
 | PocketJS (Rust crates) | MIT / Apache-2.0 / Zlib | **`TVP_LICENSE_WITH_POCKETJS` 有効時のみ** / PocketJS の実行時ライブラリに入る Rust のクレート一式 |
 | kzpocket | MIT | **`TVP_LICENSE_WITH_POCKETJS` 有効時のみ** / PocketJS をホストするライブラリ |
 | QuickJS-NG | MIT | **`TVP_LICENSE_WITH_POCKETJS` 有効時のみ** / PocketJS の画面を動かす JavaScript エンジン |

@@ -81,7 +81,6 @@ Scripts.execStorage(demolibPath + "demo_common.tjs");
 // --- 横断デモ (data/) の資材検索パスを登録 -----------------------------
 // これらのデモは単体起動時は自分のフォルダを project にするが、この統合
 // ランチャでは project = data/ なので、サブフォルダ配下の資材を明示登録する。
-Storages.addAutoPath("vector_demo/font/");
 Storages.addAutoPath("transition_demo/image/");
 
 // --- シーンを読み込む --------------------------------------------------

@@ -19,7 +19,7 @@ layerExImage で加工した結果を重ねて表示する (= ベクタ→画像
     clear / drawRectangle / drawEllipse / drawLine / drawPolygon /
     drawArc / drawPie / drawLines / drawPath / drawString
     GdiPlus.Appearance (addBrush / addPen、グラデ辞書指定) / GdiPlus.Path /
-    GdiPlus.loadFont / GdiPlus.Font
+    GdiPlus.Font
   layerExImage (Layer に付与):
     gaussianBlur / light / colorize / noise
 
@@ -38,16 +38,14 @@ layerExVector.dll / layerExImage.dll を exe の隣か plugin64/ に置く
 
 ■ フォント (アウトライン文字)
 
-  コアデモの日本語フォント (src/core/data/fonts/notosansjp-regular.otf) を
-  GdiPlus.loadFont で読み込んで使う。別のフォントで試すときは font/ フォルダに
-  .ttf を置く (候補名: NotoSansJP-VF.ttf / NotoSans.ttf / font.ttf)。
-  どれも無ければ本体に埋め込まれたフォントを使い、それも無ければその部分だけ
-  スキップする。
+  本体のフォントを名前で使う (GdiPlus.Font("Noto Sans JP,Yu Gothic UI,...", 26))。
+  並べた順に探し、どれも無ければ本体の既定のフォントになる。ファイルを直接使う
+  ときは GdiPlus.loadFont(ファイル, 名前) で読んで、その名前を指定する。
 
 ■ ヘッドレステスト
 
   krkrz64.exe data/vector_demo -demotest
-  → "@demotest:vector_demo vector=.. image=.. font=.." と "@demotest:ok"
+  → "@demotest:vector_demo vector=.. image=.." と "@demotest:ok"
 
 ■ 対応ドキュメント
 

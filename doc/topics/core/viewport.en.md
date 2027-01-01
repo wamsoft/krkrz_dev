@@ -52,14 +52,11 @@ window.setViewport("none", 1.0, 0, 0);   // fit=none, zoom=1.0, alignX=0, alignY
 ## Conceptual model
 
 ```
-[外側 surface] = Window.innerWidth / innerHeight = OS ウインドウ client
-        │  ビューポート設定 (fit / zoom / align / offset)
+[outer surface] = Window.innerWidth / innerHeight = client area of the OS window
+        │  viewport settings (fit / zoom / align / offset)
         ▼
-[内側ゲーム]  = primaryLayer のサイズ (TJS から setSize で指定)
+[inner game]    = size of primaryLayer (set from TJS with setSize)
 ```
-
-(Outer surface = `Window.innerWidth` / `innerHeight` = the OS window's client area; the viewport settings
-(fit / zoom / align / offset) map it to the inner game = the primaryLayer size, set from TJS with `setSize`.)
 
 - **Outer surface** … [Window.innerWidth](../../reference/Window.md#innerwidth) /
   [Window.innerHeight](../../reference/Window.md#innerheight). The Elements UI
@@ -94,9 +91,9 @@ the **shape** of the outer surface itself is left to user resizing and the platf
 Use [Window.aspectLock](../../reference/Window.md#aspectlock) when you want to lock it.
 
 ```tjs
-window.aspectLock = "16:9";        // ウインドウの内側を 16:9 に固定
-window.viewportFit = "integer";    // その中にゲーム画面をドットバイドットで配置
-window.aspectLock = "";            // 固定を解除
+window.aspectLock = "16:9";        // keep the inside of the window at 16:9
+window.viewportFit = "integer";    // place the game dot-by-dot inside it
+window.aspectLock = "";            // release the lock
 ```
 
 This is useful when you want to **separate** the aspect ratio of the game screen (primaryLayer) from that of the
@@ -155,19 +152,19 @@ For the wallpaper `image` you can pass a storage name (string), or a [Layer](../
 
 ```tjs
 var win = new Window();
-win.setInnerSize(1280, 720);       // 外側ウインドウ
+win.setInnerSize(1280, 720);       // outer window
 
 var lay = new Layer(win, null);    // primaryLayer
-lay.setSize(640, 400);             // 内側ゲーム解像度
+lay.setSize(640, 400);             // inner game resolution
 win.add(lay);
 
-win.viewportBgColor = 0xff203060;  // 余白の色
-win.viewportFit = "integer";       // 整数倍 (640x400 → 1280x800 は不可なので 1 倍)
+win.viewportBgColor = 0xff203060;  // margin color
+win.viewportFit = "integer";       // integer scale (640x400 -> 1280x800 does not fit, so 1x)
 
-// または 180% センタリング:
+// or 180%, centered:
 win.setViewport("custom", 1.8);
 
-// 余白に壁紙 (ストレージ名でもオブジェクトでも可):
+// wallpaper in the margins (a storage name or an object):
 win.setViewportWallpaper("bg_pattern.png", "cover");
-// win.setViewportWallpaper(myBitmap, "cover");   // Layer / Bitmap を直接渡す
+// win.setViewportWallpaper(myBitmap, "cover");   // pass a Layer / Bitmap directly
 ```

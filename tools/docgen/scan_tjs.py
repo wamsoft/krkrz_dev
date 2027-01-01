@@ -57,7 +57,7 @@ CLASSES = {
     "AsyncTrigger", "Plugins", "Rect", "Console", "VideoOverlay",
     "WaveSoundBuffer", "SoundBuffer", "SoundListener",
     "TextWriteStream", "TextReadStream", "BinaryStream",
-    "ElementsDialog", "ElementsPanel", "PocketDialog", "Agent", "WebServer",
+    "ElementsDialog", "ElementsPanel", "PocketDialog", "PocketUI", "Agent", "WebServer",
 }
 
 # Members present in the C++ binding but intentionally excluded from the

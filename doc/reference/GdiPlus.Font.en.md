@@ -138,7 +138,20 @@ Internal leading on the descent side (read-only)
 
 Font information
 
-Holds settings for drawing text with a font registered by loadFont().
+Holds the font and the size used to draw text. The font name is looked up in this order.
+
+1. Names registered with loadFont() (the font's own family name also works)
+2. The engine's fonts: names declared in fonts.json, names registered with Font.addFont / Font.registerFontFile, OS font names, and font file paths
+3. The engine's default font (when `""` is given, or when nothing else is found)
+
+Variable font axes can be given, as in `"name#wght=700"`. With several names separated by commas, characters missing from one font
+are drawn with the next. Characters still missing are looked up in the fonts registered with loadFont(), then in the engine's default font.
+
+```tjs
+var font = new GdiPlus.Font("Noto Sans JP#wght=700", 26);
+```
+
+2 and 3 are available when the engine includes the unified font engine (glyphware), which it does by default.
 
 ### Members
 
@@ -164,7 +177,7 @@ Constructor
 
 | Arguments | Default | Description |
 | --- | --- | --- |
-| `fontFamily` | `&nbsp;` | Font family name (the name registered with loadFont()) |
+| `fontFamily` | `&nbsp;` | Font name. Several names can be given, separated by commas |
 | `fontSize` | `&nbsp;` | Font size |
 
 **Description**
@@ -179,7 +192,7 @@ Property \ Access: `r/w`
 
 **Description**
 
-Font family name (the name registered with loadFont())
+Font name
 
 ---
 

@@ -1,5 +1,5 @@
 ---
-source_hash: da72753dfbfa
+source_hash: e9ef21588d8f
 ---
 
 # Bundled Licenses
@@ -78,7 +78,7 @@ Components built into the engine executable and written out to `licenses/` by `m
 | ANGLE | BSD-3-Clause | **Only when `TVP_LICENSE_WITH_ANGLE` is enabled** / Required for configurations that bundle libEGL / libGLESv2 (macOS). Defined next to the bundling step in CMakeLists.txt |
 | D3DCompiler | Microsoft redistributable | **Only when `TVP_LICENSE_WITH_D3DCOMPILER` is enabled** / Not OSS. A redistributable component of the Windows SDK. Only for the WIN variant, which links directly to d3dcompiler |
 | SDL_GameControllerDB | Zlib |  |
-| PocketJS | MIT | **Only when `TVP_LICENSE_WITH_POCKETJS` is enabled** / PocketDialog screens, and the engine settings (-userconf) and version information (-about) screens. Only with KRKRZ_USE_POCKETDIALOG or KRKRZ_USERCONF enabled |
+| PocketJS | MIT | **Only when `TVP_LICENSE_WITH_POCKETJS` is enabled** / PocketDialog and PocketUI screens, and the engine settings (-userconf) and version information (-about) screens. Only with KRKRZ_USE_POCKETDIALOG, KRKRZ_USE_POCKETUI, or KRKRZ_USERCONF enabled |
 | PocketJS (Rust crates) | MIT / Apache-2.0 / Zlib | **Only when `TVP_LICENSE_WITH_POCKETJS` is enabled** / The Rust crates included in the PocketJS runtime library |
 | kzpocket | MIT | **Only when `TVP_LICENSE_WITH_POCKETJS` is enabled** / The library that hosts PocketJS |
 | QuickJS-NG | MIT | **Only when `TVP_LICENSE_WITH_POCKETJS` is enabled** / The JavaScript engine that runs PocketJS screens |

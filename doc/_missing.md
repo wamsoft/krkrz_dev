@@ -19,6 +19,59 @@
 ## サマリー
 
 - クラス未作成: 0
-- 未記載メンバー合計: 0
-- コードに無いメンバー合計: 0
+- 未記載メンバー合計: 1
+- コードに無いメンバー合計: 24
+
+## Debug
+
+- manual: `doc/manual/Debug.manual.tjs`
+- code: `src/core/common/utils/DebugIntf.cpp`
+
+### 未記載メンバー
+- [ ] `log` (method)
+
+## ElementsDialog
+
+- manual: `doc/manual/ElementsDialog.manual.tjs`
+- code: `src/core/plugins/krkrelements/DialogIntf.cpp`
+
+### コードに存在しないメンバー（要確認）
+- [ ] `a11yActive`
+- [ ] `a11yLabel`
+- [ ] `a11yLayers`
+- [ ] `a11yMode`
+- [ ] `announce`
+- [ ] `clearGameA11y`
+- [ ] `onA11yActiveChanged`
+- [ ] `onGameA11yAction`
+- [ ] `setGameA11y`
+
+## PocketDialog
+
+- manual: `doc/manual/PocketDialog.manual.tjs`
+- code: `src/core/common/base/PocketDialog.cpp`
+
+### コードに存在しないメンバー（要確認）
+- [ ] `a11yActive`
+- [ ] `a11yLabel`
+- [ ] `a11yLayers`
+- [ ] `a11yMode`
+- [ ] `announce`
+- [ ] `clearGameA11y`
+- [ ] `onA11yActiveChanged`
+- [ ] `onGameA11yAction`
+- [ ] `setGameA11y`
+
+## PocketUI
+
+- manual: `doc/manual/PocketUI.manual.tjs`
+- code: `src/core/common/base/PocketUI.cpp`
+
+### コードに存在しないメンバー（要確認）
+- [ ] `canvasAvailable`
+- [ ] `canvasItems`
+- [ ] `canvasSkipped`
+- [ ] `canvasVertices`
+- [ ] `height`
+- [ ] `width`
 
