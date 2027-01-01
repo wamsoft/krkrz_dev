@@ -1,5 +1,5 @@
 ---
-source_hash: d523913cbdaa
+source_hash: 2781e99340e0
 ---
 
 # Overview of the Elements UI System
@@ -12,24 +12,24 @@ for the API, see the [ElementsDialog class reference](../../reference/ElementsDi
 ## Layer structure
 
 ```
-┌─────────────────────────────────────────────────────────────┐
-│ ④ ゲーム / TJS 側の UI コード                                  │
-│    画面の出し入れ、ゲーム状態との接続、画面遷移の方針           │
-│    ※ 共有の枠組みは無く、プロジェクトごとに書かれている         │
-├─────────────────────────────────────────────────────────────┤
-│ ③ krkrz 本体 ( src/core/plugins/krkrelements/ )             │
-│    TJS ElementsDialog クラス / DrawDevice への描画接続 / 入力ルーティング │
-│    複数インスタンスと z-order / モーダルの nested ループ         │
-│    ホスト資源との接続 ( Storages・フォント・ソフトキーボード )    │
-├─────────────────────────────────────────────────────────────┤
-│ ② elements_modal ( external/elements/external/elements_modal ) │
-│    画面 JSON の仕様と構築、変数 store、named action、画面遷移     │
-│    overlay_session ( 描画先バッファと入力を受け取るだけの口 )     │
-│    ※ 吉里吉里に依存しない。単体アプリからも同じ JSON が動く      │
-├─────────────────────────────────────────────────────────────┤
-│ ① elements ( cycfi/elements の派生 )                          │
-│    ウィジェットの土台、レイアウト計算、フォーカス、描画           │
-└─────────────────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────┐
+│ ④ Game / TJS-side UI code                                       │
+│    Shows and hides screens, connects to game state,             │
+│    decides the screen-transition policy                         │
+├─────────────────────────────────────────────────────────────────┤
+│ ③ krkrz engine (src/core/plugins/krkrelements/)                 │
+│    ElementsDialog class / drawing / input routing               │
+│    Multiple instances and z-order / nested modal loops          │
+│    Host resources (Storages, fonts, software keyboard)          │
+├─────────────────────────────────────────────────────────────────┤
+│ ② elements_modal (external/elements/external/elements_modal)    │
+│    Screen JSON, variable store, named actions, transitions      │
+│    overlay_session (only receives a buffer and input)           │
+│    * Independent of Kirikiri; also runs in standalone apps      │
+├─────────────────────────────────────────────────────────────────┤
+│ ① elements (derived from cycfi/elements)                        │
+│    Widget foundations, layout, focus, rendering                 │
+└─────────────────────────────────────────────────────────────────┘
 ```
 
 - **④ Game / TJS-side UI code** — showing and hiding screens, wiring to game state, screen-transition policy.

@@ -1,4 +1,4 @@
-<!-- source_hash: d0d44e7d6a99 -->
+<!-- source_hash: 0dec1ac2bb91 -->
 # krkrz_dev — Kirikiri Z integrated development repository
 
 [日本語](README.md) | English
