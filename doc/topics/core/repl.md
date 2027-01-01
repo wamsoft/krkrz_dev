@@ -36,6 +36,7 @@ REPL 関連のオプションはここに集約します ( 詳細は各節、書
 | オプション | 既定 | 内容 |
 |---|---|---|
 | `-repl[=yes\|no\|new]` | 無効 | コンソール REPL。`new` は新規コンソールを強制 |
+| `-consolelog=<off\|error\|warn\|info\|debug\|all>` | `-repl` のとき `info` | 端末に流すログの重さ。`-repl` なしの既定は `off` |
 | `-replfile=<dir>` | 無効 | ファイルチャネル ( **エージェント駆動の本命** ) |
 | `-replsocket=<name>` | 無効 | abstract unix socket チャネル ( Linux 系 ) |
 | `-replweb[=[host:]port]` | 無効 | HTTP + SSE サーバ + ブラウザ UI ( 既定 127.0.0.1:8899 ) |

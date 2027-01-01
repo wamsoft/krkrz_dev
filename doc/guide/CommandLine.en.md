@@ -1,5 +1,5 @@
 ---
-source_hash: e065fac83c7c
+source_hash: 73043c450ec7
 ---
 
 # Command-Line Options
@@ -142,7 +142,7 @@ The following options invoke only specific features of Kirikiri.
   
   Because the Kirikiri engine is a GUI application, simply running the Kirikiri executable with -printdatapath from the command prompt displays nothing. Use a pipe or redirection to capture the output.
 
-  Available in both the WINVER and SDL builds. The data storage folder is not created. Even if started without a project, the folder selection dialog is not shown. In the SDL build, the startup information log is written to the same standard output first, so take the data storage location from the last line of the output.
+  Available in both the WINVER and SDL builds. The data storage folder is not created. Even if started without a project, the folder selection dialog is not shown. If you turn on the engine log with `-consolelog`, the log is written to the same standard output as well.
 - **-**license** (print the bundled licenses)**  
   Prints the license information held by the engine, plugins, and project data to standard output, and exits.
 
@@ -156,7 +156,7 @@ The following options invoke only specific features of Kirikiri.
 
   Even if started without a project, the folder selection dialog is not shown (the license information is printed and the engine exits). If you start with a project, the entries in that project's `licenses` folder are also listed.
 
-  As with -printdatapath, because the Kirikiri engine is a GUI application, simply running it from the command prompt displays nothing. Use a pipe or redirection to capture the output. Note that the startup information log goes to the same standard output, so extract the license information part when processing it by machine.
+  As with -printdatapath, because the Kirikiri engine is a GUI application, simply running it from the command prompt displays nothing. Use a pipe or redirection to capture the output. If you turn on the engine log with `-consolelog`, the log is written to the same standard output as well.
 - **-**startup** (specify the startup script)**  
   Specifies the name of the script file to execute first.
   
@@ -431,7 +431,7 @@ A mechanism that **adds gain (volume) in dB** when decoding compressed audio. It
   - **primary**  
     Specifies the primary display.
   - **list**  
-    Only writes the list of displays to the log and does not select a display (`?` / `help` do the same). Use it to look up numbers and names.
+    Only writes the list of displays to the log and does not select a display (`?` / `help` do the same). Use it to look up numbers and names. To see it in the terminal, also add `-consolelog=info`.
 
   If no display matches, a warning and the list are written to the log, and the behavior is the same as when nothing is specified.
 

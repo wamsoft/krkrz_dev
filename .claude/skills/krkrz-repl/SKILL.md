@@ -61,7 +61,8 @@ TJS eval / 状態確認が `-replfile` でできる**)。REPL/実行キュー/�
 | `-replfile=<dir>` | **ファイルチャネルを起動 (外部エージェント向け、本命)**。`<dir>` の `cmd`/`resp` ファイルで駆動。`-repl` と独立。 |
 | `-replweb[=port]` | HTTP+SSE サーバ (既定 127.0.0.1:8899)。`GET /`=ブラウザ REPL ページ / `GET /events`=ログ SSE / `POST /cmd`=TJS 評価 / `GET /sub/<ch>`=汎用 SSE / `GET|POST /watch` + `GET /sub/watch`=監視式。`GET /` は Console / Watch / Pad のタブ UI (上のバーにイベント停止 / 終了)。`POST /pad/exec` は複数行スクリプトをまるごと実行できる。**`-replwebidle` は既定 5 秒で有効** = ブラウザを閉じたらアプリも終了 (`=no` で無効。ただし **一度でも SSE 購読が来てから武装**するので、curl だけ / 未接続の駆動は落ちない)。`-replwebopen=app|tab|no` で端末起動時もブラウザを開ける。**curl でも駆動できる** (`curl -X POST -d 'expr' http://127.0.0.1:8899/cmd`)。 |
 | `-nostartup` | startup.tjs の自動実行を抑止。window 無し起動でも即終了しない。明示的にスクリプトを呼んで初めて処理が始まる。`-nostartup=no/off/false/0` で無効。 |
-| `-loglevel=info` | ログレベル。コンソールに出る量を制御。`MASTER` ビルドだと既定 WARNING。 |
+| `-consolelog=<off\|error\|warn\|info\|debug\|all>` | 端末 (標準出力 / 標準エラー) に出すログの重さ。**指定しなければ `-repl` のときだけ `info`、`-replfile` / `-replweb` だけの起動では何も出ない**。出力をファイルに受けてログを読むなら `-consolelog=info` を付ける。付けなくても `.log` (`-replfile` から送れる) では読める。 |
+| `-loglevel=info` | ログを出す元の重さ (全出力先に効く)。`MASTER` ビルドだと既定 WARNING。詳細まで端末で見るには `-loglevel=debug -consolelog=debug`。 |
 | `-display=<番号\|名前>` | 起動するディスプレイ (モニタ) の指定。**マルチディスプレイ環境でメインディスプレイを占有せずに検証したいときに使う**。番号は 1 origin (Windows の `\\.\DISPLAYn` の n)、名前はモニタ名の部分一致、`primary` も可。`-display=list` で一覧をログ出力。WINVER / SDL3 両対応。 |
 
 > ⚠ **`-replweb` の既定ポート 8899 は PC 全体で 1 つ**。 別のセッション
@@ -122,7 +123,7 @@ CH="$SCRATCHPAD/replchan"
 
 bash "$S" start krkr \
   "$REPO/build/x64-windows-win/core/Release/krkrz64.exe" \
-  "$REPO/src/core/data" -readencoding=UTF-8 -replfile="$CH" -loglevel=info
+  "$REPO/src/core/data" -readencoding=UTF-8 -replfile="$CH" -consolelog=info
 # ... チャネル経由で評価・検証 ...
 bash "$S" stop krkr
 ```
@@ -409,12 +410,12 @@ TJS の評価は dot で始まらない行をそのまま入力する (式・文
 SSOT は `data/demolib/readme.txt` の「ヘッドレス自動テスト」)。
 
 ```bash
-krkrz <ABS>/src/core/data -demotest -demotestcap=<ABS_CAP_DIR>
+krkrz <ABS>/src/core/data -demotest -demotestcap=<ABS_CAP_DIR> -consolelog=info
 # 例 (Linux、エージェントのシェルから): WAYLAND_DISPLAY=wayland-0 を前置
 ```
 
 - 全シーンを 40 フレームずつ巡回し、各シーンを `<dir>/sceneNN.png` に保存して
-  `@demotest:ok` で自動終了 (01 = メニュー)。ログの
+  `@demotest:ok` で自動終了 (01 = メニュー)。ログ (標準出力で受けるには `-consolelog=info` が要る) の
   `@demotest:cap <path> <シーン名>` が番号 → シーン名の対応、
   `@demotest:<シーン名> ...` が各シーンの自己検証結果
 - `<dir>` は絶対パス、無ければ作られる。`-demotestcap` 単独でも巡回する

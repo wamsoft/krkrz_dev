@@ -1,5 +1,5 @@
 ---
-source_hash: b2d379c94e4f
+source_hash: 38fbce897b54
 ---
 
 # REPL (Read-Eval-Print Loop)
@@ -40,6 +40,7 @@ independent and can be combined.
 | Option | Default | Description |
 |---|---|---|
 | `-repl[=yes\|no\|new]` | Off | Console REPL. `new` forces a new console |
+| `-consolelog=<off\|error\|warn\|info\|debug\|all>` | `info` with `-repl` | Lowest severity of the log shown in the terminal. Without `-repl`, the default is `off` |
 | `-replfile=<dir>` | Off | File channel (**the primary choice for agent-driven use**) |
 | `-replsocket=<name>` | Off | Abstract Unix socket channel (Linux-family systems) |
 | `-replweb[=[host:]port]` | Off | HTTP + SSE server + browser UI (default 127.0.0.1:8899) |
