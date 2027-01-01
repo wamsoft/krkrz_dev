@@ -42,7 +42,7 @@ krkrz64 -loglevel=debug data/
 | オプション | 機能 |
 |---|---|
 | `-loglevel=<level>` | ログレベルの動的指定 |
-| `-consolelog=no` | 本体のログをコンソールへ出さない |
+| `-consolelog=<off\|error\|warn\|info\|debug\|all>` | コンソールへ出すログの重さ ( 既定は出さない。`-repl` のときは info ) |
 | `-debug=yes` | デバッグモード ( デバッグ支援機能を有効 ) |
 | `-forcelog=yes` | コンソールログを常時ファイルへ |
 | `-logerror=yes` | エラー時のログをファイルへ |

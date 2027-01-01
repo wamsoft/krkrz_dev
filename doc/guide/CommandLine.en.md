@@ -734,13 +734,15 @@ The Kirikiri engine detects MMX / SSE to SSE4.2 / AVX / AVX2 / FMA3 (x86) and NE
   
   If not specified, the default is `warning` for `MASTER` builds, `info` for other Release builds, and `debug` for Debug builds. Use it to temporarily collect detailed logs from a distributed binary.
 - **-**consolelog** (log output to the console)**  
-  Sets whether to write the engine log to the console (standard output). Use it when you call tools written in TJS from make and the like, and do not want the engine log mixed into the tool's output.
+  Sets the lowest severity of the engine log written to the console (standard output). The same setting applies to the log shown in the REPL ( `-repl` ) terminal.
   
-  The value is **'yes' (output)** or **'no' (do not output)**; if this option is not specified, 'yes' is assumed.
+  The value is one of **'off' (do not output)**, **'error' (errors only)**, **'warn' (warnings and above)**, **'info' (up to normal log)**, **'debug' (up to debug log)**, or **'all' (everything)**. 'no' means 'off', and 'yes' means 'info'.
   
-  With 'no', the engine log, including startup and shutdown information and [Debug.message](../reference/Debug.md#message), no longer appears on the console. Script errors do not appear on the console either. Logging to a file ( `-forcelog` / `-logerror` ), logging handlers, and the REPL display are not affected, and anything that plugins write directly to standard output still appears.
+  If this option is not specified, it is 'info' while `-repl` is in use and 'off' otherwise. In other words, the engine log does not appear on the console unless you ask for it. To receive the log through a pipe or a file on standard output, add `-consolelog=info`.
   
-  It takes effect only when given directly on the command line ( not from a .cf file or embedded options ). It also works in `MASTER` builds. It has no effect on mobile platforms.
+  With 'off', the engine log, including startup and shutdown information and [Debug.message](../reference/Debug.md#message), does not appear on the console. Script errors do not appear on the console either. Logging to a file ( `-forcelog` / `-logerror` ), logging handlers, and the browser display ( `-replweb` ) are not affected, and anything that plugins write directly to standard output still appears. Note that `-loglevel` filters at the source and applies to every destination, including files.
+  
+  Takes effect only when given directly on the command line ( it has no effect in .cf files or embedded options ). It is also available in `MASTER` builds. It has no effect on mobile.
 - **-**repl** (enable the interactive TJS shell / for `KRKRZ_REPL` builds)**  
   Enables the interactive TJS REPL ( Read-Eval-Print Loop ) at startup.
   

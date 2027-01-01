@@ -159,6 +159,7 @@ Ctrl+L で描き直す。
 | コンソールなしの起動 + `-repl` | 今と同じく新しい窓を開き、そこで動く |
 
 - `-consolelog=no` は、今と同じく `-repl` の画面には効かない
+  → **2027-01-01 に変更**: `-consolelog` は重さの指定になり、`-repl` の画面にも効く (§12)
 - `-loglevel` は今と同じ。画面だけの絞り込みはログ表示の側で行う
 - CMake のオプションは増やさない
 
@@ -341,6 +342,41 @@ B のおまけ: web サーバを止めたときに sink を外してしまい、
 
 - macOS の実機
 - 履歴検索 (Ctrl+R) の間に届いた行 (キー送りの道具で Ctrl が送れなかった)
+
+## 12. 端末へ出すログの既定を「出さない」に (2027-01-01)
+
+それまでは、標準出力が使える状態なら本体のログを常に全部書いていた (`-consolelog=no` で止める向き)。
+Windows の GUI アプリでは、ふつうに起動しても見えず、出力をパイプやファイルへ向けた道具にだけ混ざる、という
+ちぐはぐな既定だったので、向きを逆にした。
+
+- `-consolelog=<off|error|warn|info|debug|all>` … 端末へ出す重さの下限 (`no` = `off`、`yes` = `info`)
+- 指定しないとき: コンソール sink (`-repl`) があれば `info`、無ければ `off`
+- 既定の書き出し (標準出力 / 標準エラー) と、`-repl` の画面 (区切り線の上に流れる行・件数) の両方に効く
+- リングバッファ・ログファイル・logging handler・受け取り口 (`-replweb` のブラウザ表示) は変わらない。
+  `.log` と F2 のログ表示はリングバッファを読むので、端末で絞った行もそこでは見える
+- `-replfile` だけの起動は sink を持たないので `off`。出力をファイルに受けてログを読む道具は `-consolelog=info` を付ける
+- LogCore を使わない構成 (`sdl3/utils/LogImpl.cpp`) は重さで絞らず、`off` 以外なら全部出す
+
+実装は `common/utils/LogCore.cpp` (`TVPLogSetConsoleLevel` / `TVPLogConsoleThreshold`) と
+`common/utils/LogFormat.cpp` (`TVPLogParseConsoleArg`)。`TVPLogSetConsoleOutput` は無くした。
+
+確認 (Windows x64、`-loglevel=debug` で info / warn / error / debug を 1 行ずつ出し、標準出力をファイルに受けた):
+
+| 指定 | WINVER 版 | SDL 版 |
+|---|---|---|
+| なし | 0 行 | 0 行 |
+| `info` / `yes` | 69 行 (info・warn・error) | 45 行 |
+| `warn` | 48 行 (warn・error) | 17 行 |
+| `error` | 1 行 (error) | - |
+| `debug` | 70 行 (debug も) | - |
+| `no` | 0 行 | - |
+
+`-repl` の画面: 指定なしで info 以上が流れる / `-consolelog=error` でエラーだけ (件数も エラー 1) / `off` で何も流れない。
+どれも評価と終了は従来どおり。
+
+`-repl -consolelog=error` で流さなかった info / warn の行が `.log` で見えることも確認した。
+
+まだ確かめていないこと: Linux / macOS の実機 (標準エラーへ出す側)。
 
 ## 参考
 
