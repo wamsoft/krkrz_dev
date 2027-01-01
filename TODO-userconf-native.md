@@ -21,7 +21,7 @@
 |---|---|
 | Windows x86 | **動く**。PocketJS の C SDK を `i686-pc-windows-msvc` で作り、kzpocket の `PocketView` でサンプル 3 画面を 180 tick 動かした。描画は x64 と画素単位で一致し、ボタン操作と JSON の受け渡しも同じ (文字は仮の計測で、描画なし)。|
 | Windows arm64 | 未確認 |
-| 家庭用機 | PocketUI の試作が 2 機種の実機で動作済み。1 機種はビルドまで |
+| 家庭用機 | krkrpocket の試作が 2 機種の実機で動作済み。1 機種はビルドまで |
 | ライブラリの大きさ | Rust のアーカイブは 1 環境 3.7〜9 MB (no_std) |
 | exe の増加 | 約 2 MB + `.pkb` の見込み。上の確認用 exe (QuickJS-NG・kzpocket 込み、CRT は DLL) が x64 1.95 MB / x86 1.55 MB。本体は SDL と glyphware をもう持っている |
 | 設定項目 | 本体の `user: true` は 47 項目で、**すべて選択式**。文字の入力欄が要るのは、プラグインが文字列の項目を足した場合だけ |
@@ -106,7 +106,7 @@ common/base/PocketScreen        PocketView の持ち主。状態の JSON を送�
 
 - 描画は **CPU 版だけ**を使う。設定画面には十分で、`-userconf` はゲームの描画デバイスを作る前に動くため
 - 操作はマウス・タッチ・キーボード・パッド。**パッドだけで最後まで操作できること**
-- kzpocket は `external/` の submodule。プラグインや静的リンクの構成と、CMake のターゲットが二重にならないようにする
+- kzpocket は `external/` の submodule。krkrpocket プラグインや静的リンクの構成と、CMake のターゲットが二重にならないようにする
 - 文字: 設定画面は `TVPSystemInit()` より前に動くが、**この時点でも本体のフォント機構を使える** (SDL / WINVER の x64 で確認)。
   `TVPInializeFontRasterizers()` を呼んでから `TVPFontAcquireFace("Yu Gothic UI")` のように名前で字体を取れる。
   WINVER も GDI 経由で取れるので、フォントを探す処理を足す必要は無い。用意にかかる時間は SDL 約 0.3 秒、WINVER はほぼ 0

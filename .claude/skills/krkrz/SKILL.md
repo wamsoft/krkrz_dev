@@ -118,7 +118,6 @@ description: 吉里吉里Z (kirikiri Z) 本体クラス API のリファレン�
 | クラス | 役割 |
 |---|---|
 | [PocketDialog](doc/reference/PocketDialog.md) | ゲームの画面に重ねるモーダルの入力画面 (設定 / 名前の入力 / 一覧からの選択など)。Dictionary で定義して `showModalDict`。部品と属性は `doc/guide/PocketDialog.md`。**標準の入力画面はこちら**。全機種で既定で有効 (`KRKRZ_USE_POCKETDIALOG`)。使えるかは `typeof global.PocketDialog != "undefined"` で判定 |
-| [PocketUI](doc/reference/PocketUI.md) | PocketJS (TSX) で作って束ねた画面 (`.pkb`) をレイヤや Canvas に描く。毎フレーム `tick`、入力は `setPointer` / `buttons`、やり取りは `post` / `receive`。**実験中**。ふつうの入力画面は PocketDialog |
 | [ElementsDialog](doc/reference/ElementsDialog.md) / [ElementsPanel](doc/reference/ElementsPanel.md) | 見た目を作り込む画面、非モーダル、複数画面のフロー、常駐メニュー。凝った UI が要るときに足すもので、デスクトップでは `Plugins.link("krkrelements.dll")` してから使う (ほかの機種は `KRKRZ_USE_ELEMENTS=ON` のビルド)。作り方は skill `elements` |
 
 文を見せる / はい・いいえ / ボタンから選ぶ / 1 行入力だけなら `System.inform` / `confirm` / `choice` / `inputString` で足りる。

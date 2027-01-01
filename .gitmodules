@@ -190,6 +190,10 @@
 [submodule "src/tools/krkrz_tools"]
 	path = src/tools/krkrz_tools
 	url = https://github.com/wamsoft/krkrz_tools.git
+[submodule "src/plugins/krkrpocket/external/kzpocket"]
+	path = src/plugins/krkrpocket/external/kzpocket
+	url = https://github.com/wamsoft/kzpocket.git
+	branch = main
 [submodule "src/plugins/krkrlivliv"]
 	path = src/plugins/krkrlivliv
 	url = https://github.com/wamsoft/krkrlivliv.git

@@ -598,21 +598,6 @@
       "active"
     ]
   },
-  "PocketUI": {
-    "events": [],
-    "file": "src/core/common/base/PocketUI.cpp",
-    "methods": [
-      "drawCanvas",
-      "post",
-      "receive",
-      "setPointer",
-      "tick"
-    ],
-    "properties": [
-      "buttons",
-      "transparent"
-    ]
-  },
   "Rect": {
     "events": [],
     "file": "src/core/common/visual/RectItf.cpp",

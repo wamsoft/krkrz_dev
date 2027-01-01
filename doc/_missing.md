@@ -20,7 +20,7 @@
 
 - クラス未作成: 0
 - 未記載メンバー合計: 1
-- コードに無いメンバー合計: 24
+- コードに無いメンバー合計: 18
 
 ## Debug
 
@@ -61,17 +61,4 @@
 - [ ] `onA11yActiveChanged`
 - [ ] `onGameA11yAction`
 - [ ] `setGameA11y`
-
-## PocketUI
-
-- manual: `doc/manual/PocketUI.manual.tjs`
-- code: `src/core/common/base/PocketUI.cpp`
-
-### コードに存在しないメンバー（要確認）
-- [ ] `canvasAvailable`
-- [ ] `canvasItems`
-- [ ] `canvasSkipped`
-- [ ] `canvasVertices`
-- [ ] `height`
-- [ ] `width`
 

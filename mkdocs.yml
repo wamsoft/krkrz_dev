@@ -303,7 +303,6 @@ nav:
       - reference/ImageFunction.md
       - reference/Layer.md
       - reference/PocketDialog.md
-      - reference/PocketUI.md
       - reference/Rect.md
       - reference/SoundBuffer.md
       - reference/SoundListener.md
