@@ -41,6 +41,28 @@ krkrz64 -loglevel=debug -consolelog=debug data/
 `-loglevel` はログを出す元の重さで、すべての出力先に効きます。指定より軽いログは、ファイルにも残りません。コンソールで見るには、
 上の例のように `-consolelog` も指定します。
 
+本体とプラグインの途中経過は `debug` の重さです。調べたいことが既定のログに出ていないときは、上の例のように
+`-loglevel=debug` を付けて起動してください。逆に行が多すぎて困るときは、`-consolelog=warn` を付けるとコンソールに
+出す行だけが警告とエラーになり、ファイルのログは減りません。
+
+---
+
+## 行の見方
+
+```
+12:33:25 [layerExImage] plugin linked
+12:33:25 ! [win32ole] bad CLSID No.Such.Object
+```
+
+- 時刻の後に `!` が付く行は、`warning` 以上の重さです。
+- `[名前]` は、ログを出したプラグインなどの名前です。付かない行もあります。
+- 多くのプラグインは、読み込まれたときに `[プラグイン名] plugin linked` を 1 行出します。
+- 本体のデバッグ情報など、出した場所のソースファイル名と行番号が付く行もあります。
+
+プラグインのログも同じ重さに分かれていて、`-loglevel` と `-consolelog` が効きます。古いプラグインは
+`info` と `warning` の 2 種類だけで出します。プラグインを作るときの書き方は、上記の
+[doc/Logging.md](https://github.com/wamsoft/krkrz/blob/master/doc/Logging.md) にあります。
+
 ---
 
 ## 関連オプション

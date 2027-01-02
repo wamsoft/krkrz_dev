@@ -1,5 +1,5 @@
 ---
-source_hash: 697e1f0f6a0c
+source_hash: bda24312359c
 ---
 
 # Anti-Cracking Measures Specific to Kirikiri Z
@@ -41,8 +41,8 @@ In Kirikiri Z, the controller, script editor, and watch expressions were removed
 Disable these features.  
 In Kirikiri Z, plugins can obtain console output, so suppress that as well.  
 Disabling console output itself probably makes things slightly faster.
-Building without TVP\_LOG\_TO\_COMMANDLINE\_CONSOLE stops logs from being written to the command line (the public binaries are built with it ON, so they do output logs).  
-If you disable console output, note that some plugins write their OSS licenses to the log; when using such plugins, you must ship a separate text file containing the license.
+Logs are written to the command line only when the program is launched with `-consolelog` or `-repl`. The WINVER version does not attach to the terminal it was launched from when it is built without TVP\_LOG\_TO\_COMMANDLINE\_CONSOLE.  
+Do not rely on the log for the license notices of the libraries you use; include them in your distribution ( → [Licenses](../../guide/Licenses.md) ).
 
 ## Bytecode Compilation
 TJS2 scripts stored as-is are easy to analyze, so compile them to bytecode.  
