@@ -142,6 +142,21 @@ Plugins.link("krkr_jtypeset.dll");
 - `"width": 80` で長体、`"bold"` / `"italic"` / `"underline"` で字の形、`"auto_space": 0.25` で和文と欧文の間の空きを指定します。
 - `"wrap": true` の文字に `"phrase_break": "on"` を付けると、文節の切れ目で折り返します。
 - プラグインが無いときは、縁取りなどの無い塗りだけの文字になります。読み込むのは画面を出した後でも構いません。
+- 一度描くと、krkrelements を外すか終了するまで krkr_jtypeset は外せません ( [Plugins.unlink](../reference/Plugins.md#unlink) が偽を返します )。
+
+## 文字を枠に収める ( fit )
+
+訳文などで文字が長くなっても枠からはみ出さないように、大きさを自動で縮められます。
+
+```json
+{ "type": "label", "at": [20, 80, 360, 60], "text_id": "title",
+  "size": 40, "text_anchor": [0, 40], "fit": true, "fit_min_scale": 0.6 }
+```
+
+- `"fit": true` は、枠の幅を超えるときだけ、収まる大きさまで縮めます。`"fit_min_scale"` は縮める下限の倍率で、既定は 0.5 です。下限でも入らないときは、下限の大きさで描いてはみ出します。
+- `text_anchor` を付けた `label` では `"wrap": true` と併用できます。折り返した行が枠の**高さ**に収まるまで縮めます。行頭・行末禁則を守り、英単語の途中ではできるだけ折りません。
+- ボタンの文字には `"text_fit": true` と `"text_fit_min_scale"` を指定します。
+- 言語の切り替えや [setVar](../reference/ElementsDialog.md#setvar) で文字が変わっても、そのつど測り直します。
 
 ## ドラッグ操作 ( drag_at_var / onDrag )
 

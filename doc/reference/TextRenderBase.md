@@ -63,6 +63,25 @@ $xxx;   埋め込み指定(xxxは変数名) ※onEval で処理されます
 
 ### プロパティ
 
+- [defaultFace](#defaultface)
+- [defaultFontSize](#defaultfontsize)
+- [defaultBigFontSize](#defaultbigfontsize)
+- [defaultSmallFontSize](#defaultsmallfontsize)
+- [defaultLineSize](#defaultlinesize)
+- [defaultLineSpacing](#defaultlinespacing)
+- [defaultPitch](#defaultpitch)
+- [defaultAlign](#defaultalign)
+- [defaultValign](#defaultvalign)
+- [defaultRubySize](#defaultrubysize)
+- [defaultRubyOffset](#defaultrubyoffset)
+- [defaultChColor](#defaultchcolor)
+- [defaultShadow](#defaultshadow)
+- [defaultShadowColor](#defaultshadowcolor)
+- [defaultShadowDiff](#defaultshadowdiff)
+- [defaultEdge](#defaultedge)
+- [defaultEdgeColor](#defaultedgecolor)
+- [defaultBold](#defaultbold)
+- [defaultItalic](#defaultitalic)
 - [vertical](#vertical)
 - [timeScale](#timescale)
 - [fontScale](#fontscale)
@@ -96,6 +115,7 @@ $xxx;   埋め込み指定(xxxは変数名) ※onEval で処理されます
 - [onFontChange](#onfontchange)
 - [onGetTextWidth](#ongettextwidth)
 - [onGetGraphSize](#ongetgraphsize)
+- [contains](#contains)
 - [getKeyWait](#getkeywait)
 - [calcShowCount](#calcshowcount)
 - [calcLineOffset](#calclineoffset)
@@ -116,6 +136,196 @@ $xxx;   埋め込み指定(xxxは変数名) ※onEval で処理されます
 **解説**
 
 コンストラクタ
+
+---
+
+### defaultFace
+
+プロパティ \ アクセス: `r/w`
+
+**解説**
+
+フォントのフェイス名の既定値
+
+---
+
+### defaultFontSize
+
+プロパティ \ アクセス: `r/w`
+
+**解説**
+
+文字サイズの既定値
+
+---
+
+### defaultBigFontSize
+
+プロパティ \ アクセス: `r/w`
+
+**解説**
+
+大サイズの文字サイズの既定値
+
+---
+
+### defaultSmallFontSize
+
+プロパティ \ アクセス: `r/w`
+
+**解説**
+
+小サイズの文字サイズの既定値
+
+---
+
+### defaultLineSize
+
+プロパティ \ アクセス: `r/w`
+
+**解説**
+
+行サイズの既定値
+
+---
+
+### defaultLineSpacing
+
+プロパティ \ アクセス: `r/w`
+
+**解説**
+
+行間の既定値
+
+---
+
+### defaultPitch
+
+プロパティ \ アクセス: `r/w`
+
+**解説**
+
+文字間の既定値
+
+---
+
+### defaultAlign
+
+プロパティ \ アクセス: `r/w`
+
+**解説**
+
+水平アラインの既定値 -1:左 0:中央 1:右
+
+---
+
+### defaultValign
+
+プロパティ \ アクセス: `r/w`
+
+**解説**
+
+垂直アラインの既定値 -1:上 0:中央 1:下
+
+---
+
+### defaultRubySize
+
+プロパティ \ アクセス: `r/w`
+
+**解説**
+
+ルビサイズの既定値
+
+---
+
+### defaultRubyOffset
+
+プロパティ \ アクセス: `r/w`
+
+**解説**
+
+ルビオフセットの既定値
+
+---
+
+### defaultChColor
+
+プロパティ \ アクセス: `r/w`
+
+**解説**
+
+文字色の既定値
+
+---
+
+### defaultShadow
+
+プロパティ \ アクセス: `r/w`
+
+**解説**
+
+影を付けるかの既定値
+
+---
+
+### defaultShadowColor
+
+プロパティ \ アクセス: `r/w`
+
+**解説**
+
+影の色の既定値
+
+---
+
+### defaultShadowDiff
+
+プロパティ \ アクセス: `r/w`
+
+**解説**
+
+影のずらし量の既定値
+
+---
+
+### defaultEdge
+
+プロパティ \ アクセス: `r/w`
+
+**解説**
+
+縁を付けるかの既定値
+
+---
+
+### defaultEdgeColor
+
+プロパティ \ アクセス: `r/w`
+
+**解説**
+
+縁の色の既定値
+
+---
+
+### defaultBold
+
+プロパティ \ アクセス: `r/w`
+
+**解説**
+
+太字にするかの既定値
+
+---
+
+### defaultItalic
+
+プロパティ \ アクセス: `r/w`
+
+**解説**
+
+斜体にするかの既定値
 
 ---
 
@@ -153,7 +363,7 @@ $xxx;   埋め込み指定(xxxは変数名) ※onEval で処理されます
 
 ### renderOver
 
-プロパティ \ アクセス: `r/w`
+プロパティ \ アクセス: `r`
 
 **解説**
 
@@ -163,7 +373,7 @@ $xxx;   埋め込み指定(xxxは変数名) ※onEval で処理されます
 
 ### renderLines
 
-プロパティ \ アクセス: `r/w`
+プロパティ \ アクセス: `r`
 
 **解説**
 
@@ -173,7 +383,7 @@ $xxx;   埋め込み指定(xxxは変数名) ※onEval で処理されます
 
 ### renderCount
 
-プロパティ \ アクセス: `r/w`
+プロパティ \ アクセス: `r`
 
 **解説**
 
@@ -183,7 +393,7 @@ $xxx;   埋め込み指定(xxxは変数名) ※onEval で処理されます
 
 ### renderDelay
 
-プロパティ \ アクセス: `r/w`
+プロパティ \ アクセス: `r`
 
 **解説**
 
@@ -193,7 +403,7 @@ $xxx;   埋め込み指定(xxxは変数名) ※onEval で処理されます
 
 ### renderLeft
 
-プロパティ \ アクセス: `r/w`
+プロパティ \ アクセス: `r`
 
 **解説**
 
@@ -203,25 +413,25 @@ $xxx;   埋め込み指定(xxxは変数名) ※onEval で処理されます
 
 ### renderTop
 
-プロパティ \ アクセス: `r/w`
+プロパティ \ アクセス: `r`
 
 ---
 
 ### renderRight
 
-プロパティ \ アクセス: `r/w`
+プロパティ \ アクセス: `r`
 
 ---
 
 ### renderBottom
 
-プロパティ \ アクセス: `r/w`
+プロパティ \ アクセス: `r`
 
 ---
 
 ### renderText
 
-プロパティ \ アクセス: `r/w`
+プロパティ \ アクセス: `r`
 
 **解説**
 
@@ -231,7 +441,7 @@ $xxx;   埋め込み指定(xxxは変数名) ※onEval で処理されます
 
 ### maxScrollOffset
 
-プロパティ \ アクセス: `r/w`
+プロパティ \ アクセス: `r`
 
 **解説**
 
@@ -241,7 +451,7 @@ $xxx;   埋め込み指定(xxxは変数名) ※onEval で処理されます
 
 ### maxScrollLine
 
-プロパティ \ アクセス: `r/w`
+プロパティ \ アクセス: `r`
 
 **解説**
 
@@ -572,6 +782,27 @@ tick値
 **解説**
 
 レンダリング中のグラフィック文字のサイズ情報取得 ※要実装
+
+---
+
+### contains
+
+メソッド
+
+**引数**
+
+| 引数 | 既定値 | 説明 |
+| --- | --- | --- |
+| `x` | `&nbsp;` | x 座標 |
+| `y` | `&nbsp;` | y 座標 |
+
+**戻り値**
+
+含まれるなら true
+
+**解説**
+
+指定した位置が、レンダリング結果の領域に含まれるかどうか
 
 ---
 

@@ -190,6 +190,8 @@ description: 吉里吉里Z (kirikiri Z) 本体クラス API のリファレン�
 | [SimpleHTTPServer](doc/reference/SimpleHTTPServer.md) | httpserv | 簡易 HTTP サーバ |
 | [LivLivPlayer](doc/reference/LivLivPlayer.md) | krkrlivliv | LivLiv 形式の 2.5D キャラクター (`model.json` / `.livliv`) を動かして `Canvas` に描く |
 | [LottiePlayer](doc/reference/LottiePlayer.md) | layerExVector | Lottie アニメーション (`.json` / dotLottie の `.lottie`) を再生して `Layer` に描く |
+| [JTypeset](doc/reference/JTypeset.md) / [.Style](doc/reference/JTypeset.Style.md) / [.Paragraph](doc/reference/JTypeset.Paragraph.md) / [.Layout](doc/reference/JTypeset.Layout.md) | krkr_jtypeset | 日本語組版 (縦書き・ルビ・禁則・文節での折り返し・両端揃え・縁取り) を組んで `Layer` に描く |
+| [TextRenderBase](doc/reference/TextRenderBase.md) | krkr_jtypeset | TextRender プラグインと差し替えられるクラス。`textrender.dll` とはクラス名が同じなので同時に読み込まない |
 | [Stove](doc/reference/Stove.md) | krkrstove | STOVE ストア (PC) の所有権確認・スタッツ・実績など。Windows 64bit 専用で、STOVE PC SDK 3.x を用意したときだけビルドされる |
 
 ### 主要ユーティリティプラグイン (Scripts / Array / Dictionary 拡張)

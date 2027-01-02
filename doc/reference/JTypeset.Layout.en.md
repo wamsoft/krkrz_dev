@@ -6,6 +6,8 @@ A laid-out result. The origin (0, 0) is the top left (also for vertical text)
 
 ### Properties
 
+- [width](#width)
+- [height](#height)
 - [scale](#scale)
 - [complete](#complete)
 - [lines](#lines)
@@ -22,19 +24,39 @@ A laid-out result. The origin (0, 0) is the top left (also for vertical text)
 
 ---
 
-### scale
+### width
 
-Property \ Access: `r/w`
+Property \ Access: `r`
 
 **Description**
 
-Size. The line-progression direction includes the line spacing
+Width. Includes the line spacing in vertical writing
+
+---
+
+### height
+
+Property \ Access: `r`
+
+**Description**
+
+Height. Includes the line spacing in horizontal writing
+
+---
+
+### scale
+
+Property \ Access: `r`
+
+**Description**
+
+The factor by which the text was reduced
 
 ---
 
 ### complete
 
-Property \ Access: `r/w`
+Property \ Access: `r`
 
 **Description**
 
@@ -44,7 +66,7 @@ Whether all of the text fit
 
 ### lines
 
-Property \ Access: `r/w`
+Property \ Access: `r`
 
 **Description**
 
@@ -54,7 +76,7 @@ Property \ Access: `r/w`
 
 ### characters
 
-Property \ Access: `r/w`
+Property \ Access: `r`
 
 **Description**
 
@@ -64,7 +86,7 @@ Property \ Access: `r/w`
 
 ### placeholders
 
-Property \ Access: `r/w`
+Property \ Access: `r`
 
 **Description**
 
@@ -74,7 +96,7 @@ Property \ Access: `r/w`
 
 ### links
 
-Property \ Access: `r/w`
+Property \ Access: `r`
 
 **Description**
 

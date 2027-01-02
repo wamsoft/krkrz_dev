@@ -136,13 +136,49 @@
         "summary": "Strictness of the line-breaking rules (kinsoku): \"strict\" (default), \"normal\" or \"loose\""
       }
     },
-    "krkr_jtypeset:JTypeset.Paragraph.punctuationSpacing": {
-      "hash": "18dbd1e620b8",
+    "krkr_jtypeset:JTypeset.Paragraph.lineStartProhibited": {
+      "hash": "ac186a530531",
       "ja": {
-        "summary": "行末に置かない文字を足す・外す"
+        "summary": "行頭に置かない文字に足すもの (文字を並べた文字列)"
       },
       "tr": {
-        "summary": "Adds or removes characters that may not end a line"
+        "summary": "Characters to add to those that may not start a line (a string listing the characters)"
+      }
+    },
+    "krkr_jtypeset:JTypeset.Paragraph.lineStartAllowed": {
+      "hash": "7fa3043f8107",
+      "ja": {
+        "summary": "行頭に置かない文字から外すもの (文字を並べた文字列)"
+      },
+      "tr": {
+        "summary": "Characters to remove from those that may not start a line (a string listing the characters)"
+      }
+    },
+    "krkr_jtypeset:JTypeset.Paragraph.lineEndProhibited": {
+      "hash": "f35801fb6c21",
+      "ja": {
+        "summary": "行末に置かない文字に足すもの (文字を並べた文字列)"
+      },
+      "tr": {
+        "summary": "Characters to add to those that may not end a line (a string listing the characters)"
+      }
+    },
+    "krkr_jtypeset:JTypeset.Paragraph.lineEndAllowed": {
+      "hash": "229e283fc9d2",
+      "ja": {
+        "summary": "行末に置かない文字から外すもの (文字を並べた文字列)"
+      },
+      "tr": {
+        "summary": "Characters to remove from those that may not end a line (a string listing the characters)"
+      }
+    },
+    "krkr_jtypeset:JTypeset.Paragraph.punctuationSpacing": {
+      "hash": "6d435051f551",
+      "ja": {
+        "summary": "約物の空きを詰める 既定 true"
+      },
+      "tr": {
+        "summary": "Tightens the space around punctuation. Default: true"
       }
     },
     "krkr_jtypeset:JTypeset.Paragraph.hangingPunctuation": {
@@ -172,13 +208,31 @@
         "summary": "Its amount (em). Default 0.25"
       }
     },
-    "krkr_jtypeset:JTypeset.Paragraph.preserveSpaces": {
-      "hash": "afada0c00f0b",
+    "krkr_jtypeset:JTypeset.Paragraph.kanjiSkipStretch": {
+      "hash": "bca8837c673b",
       "ja": {
-        "summary": "揃えるときに和字の間を伸ばせる・縮められる量 (em)"
+        "summary": "揃えるときに和字の間を伸ばせる量 (em)"
       },
       "tr": {
-        "summary": "How much the gaps between Japanese characters may stretch or shrink when justifying (em)"
+        "summary": "How much the gaps between Japanese characters may stretch when justifying (em)"
+      }
+    },
+    "krkr_jtypeset:JTypeset.Paragraph.kanjiSkipShrink": {
+      "hash": "b4f2f3b29a16",
+      "ja": {
+        "summary": "揃えるときに和字の間を縮められる量 (em)"
+      },
+      "tr": {
+        "summary": "How much the gaps between Japanese characters may shrink when justifying (em)"
+      }
+    },
+    "krkr_jtypeset:JTypeset.Paragraph.preserveSpaces": {
+      "hash": "b2b3294cdd4c",
+      "ja": {
+        "summary": "空白をそのまま残す"
+      },
+      "tr": {
+        "summary": "Keeps spaces as they are"
       }
     },
     "krkr_jtypeset:JTypeset.Paragraph.tabWidth": {

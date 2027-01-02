@@ -20,10 +20,16 @@ Paragraph
 - [phrase](#phrase)
 - [squeeze](#squeeze)
 - [kinsoku](#kinsoku)
+- [lineStartProhibited](#linestartprohibited)
+- [lineStartAllowed](#linestartallowed)
+- [lineEndProhibited](#lineendprohibited)
+- [lineEndAllowed](#lineendallowed)
 - [punctuationSpacing](#punctuationspacing)
 - [hangingPunctuation](#hangingpunctuation)
 - [latinGap](#latingap)
 - [latinGapEm](#latingapem)
+- [kanjiSkipStretch](#kanjiskipstretch)
+- [kanjiSkipShrink](#kanjiskipshrink)
 - [preserveSpaces](#preservespaces)
 - [tabWidth](#tabwidth)
 - [text](#text)
@@ -187,13 +193,53 @@ Strictness of the line-breaking rules (kinsoku): "strict" (default), "normal" or
 
 ---
 
+### lineStartProhibited
+
+Property \ Access: `r/w`
+
+**Description**
+
+Characters to add to those that may not start a line (a string listing the characters)
+
+---
+
+### lineStartAllowed
+
+Property \ Access: `r/w`
+
+**Description**
+
+Characters to remove from those that may not start a line (a string listing the characters)
+
+---
+
+### lineEndProhibited
+
+Property \ Access: `r/w`
+
+**Description**
+
+Characters to add to those that may not end a line (a string listing the characters)
+
+---
+
+### lineEndAllowed
+
+Property \ Access: `r/w`
+
+**Description**
+
+Characters to remove from those that may not end a line (a string listing the characters)
+
+---
+
 ### punctuationSpacing
 
 Property \ Access: `r/w`
 
 **Description**
 
-Adds or removes characters that may not end a line
+Tightens the space around punctuation. Default: true
 
 ---
 
@@ -227,13 +273,33 @@ Its amount (em). Default 0.25
 
 ---
 
+### kanjiSkipStretch
+
+Property \ Access: `r/w`
+
+**Description**
+
+How much the gaps between Japanese characters may stretch when justifying (em)
+
+---
+
+### kanjiSkipShrink
+
+Property \ Access: `r/w`
+
+**Description**
+
+How much the gaps between Japanese characters may shrink when justifying (em)
+
+---
+
 ### preserveSpaces
 
 Property \ Access: `r/w`
 
 **Description**
 
-How much the gaps between Japanese characters may stretch or shrink when justifying (em)
+Keeps spaces as they are
 
 ---
 
@@ -249,7 +315,7 @@ Number of columns of a tab in that case
 
 ### text
 
-Property \ Access: `r/w`
+Property \ Access: `r`
 
 **Description**
 
@@ -259,7 +325,7 @@ The added text (read-only). A placeholder is one U+FFFC character
 
 ### length
 
-Property \ Access: `r/w`
+Property \ Access: `r`
 
 **Description**
 

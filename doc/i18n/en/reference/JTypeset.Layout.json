@@ -10,13 +10,31 @@
         "summary": "A laid-out result. The origin (0, 0) is the top left (also for vertical text)"
       }
     },
-    "krkr_jtypeset:JTypeset.Layout.scale": {
-      "hash": "d21a8e42e1a2",
+    "krkr_jtypeset:JTypeset.Layout.width": {
+      "hash": "3b319675ce02",
       "ja": {
-        "summary": "大きさ。行送りの方向は行間も含む"
+        "summary": "幅。縦書きでは行間も含む"
       },
       "tr": {
-        "summary": "Size. The line-progression direction includes the line spacing"
+        "summary": "Width. Includes the line spacing in vertical writing"
+      }
+    },
+    "krkr_jtypeset:JTypeset.Layout.height": {
+      "hash": "cbc968ecd60a",
+      "ja": {
+        "summary": "高さ。横書きでは行間も含む"
+      },
+      "tr": {
+        "summary": "Height. Includes the line spacing in horizontal writing"
+      }
+    },
+    "krkr_jtypeset:JTypeset.Layout.scale": {
+      "hash": "7acc76013c52",
+      "ja": {
+        "summary": "縮めた倍率"
+      },
+      "tr": {
+        "summary": "The factor by which the text was reduced"
       }
     },
     "krkr_jtypeset:JTypeset.Layout.complete": {

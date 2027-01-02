@@ -1,5 +1,5 @@
 ---
-source_hash: f3029febfc8d
+source_hash: 63ad185baf9b
 ---
 
 # Dialogs
@@ -146,6 +146,21 @@ Plugins.link("krkr_jtypeset.dll");
 - `"width": 80` condenses the glyphs, `"bold"` / `"italic"` / `"underline"` change their shape, and `"auto_space": 0.25` sets the gap between Japanese and Latin text.
 - `"phrase_break": "on"` on a text with `"wrap": true` breaks lines between phrases.
 - Without the plugin, the text is drawn as a plain fill, without outlines and so on. The plugin may be loaded after the screen is shown.
+- Once it has drawn something, krkr_jtypeset cannot be unloaded until krkrelements is unloaded or the application exits ([Plugins.unlink](../reference/Plugins.md#unlink) returns false).
+
+## Fitting text into its box (fit)
+
+Text can be reduced automatically so that it does not overflow its box when it becomes longer, for example in a translation.
+
+```json
+{ "type": "label", "at": [20, 80, 360, 60], "text_id": "title",
+  "size": 40, "text_anchor": [0, 40], "fit": true, "fit_min_scale": 0.6 }
+```
+
+- `"fit": true` reduces the text to a size that fits, only when it is wider than the box. `"fit_min_scale"` is the smallest allowed scale; the default is 0.5. If the text does not fit even at that scale, it is drawn at that scale and overflows.
+- On a `label` with a `text_anchor`, it can be combined with `"wrap": true`. The text is reduced until the wrapped lines fit the **height** of the box. Line-start/line-end prohibition rules are kept, and breaking inside an English word is avoided as far as possible.
+- For the text of a button, use `"text_fit": true` and `"text_fit_min_scale"`.
+- The text is measured again whenever it changes through a language switch or [setVar](../reference/ElementsDialog.md#setvar).
 
 ## Dragging (drag_at_var / onDrag)
 

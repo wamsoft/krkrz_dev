@@ -63,6 +63,25 @@ The text inside each link is recorded and can be looked up later
 
 ### Properties
 
+- [defaultFace](#defaultface)
+- [defaultFontSize](#defaultfontsize)
+- [defaultBigFontSize](#defaultbigfontsize)
+- [defaultSmallFontSize](#defaultsmallfontsize)
+- [defaultLineSize](#defaultlinesize)
+- [defaultLineSpacing](#defaultlinespacing)
+- [defaultPitch](#defaultpitch)
+- [defaultAlign](#defaultalign)
+- [defaultValign](#defaultvalign)
+- [defaultRubySize](#defaultrubysize)
+- [defaultRubyOffset](#defaultrubyoffset)
+- [defaultChColor](#defaultchcolor)
+- [defaultShadow](#defaultshadow)
+- [defaultShadowColor](#defaultshadowcolor)
+- [defaultShadowDiff](#defaultshadowdiff)
+- [defaultEdge](#defaultedge)
+- [defaultEdgeColor](#defaultedgecolor)
+- [defaultBold](#defaultbold)
+- [defaultItalic](#defaultitalic)
 - [vertical](#vertical)
 - [timeScale](#timescale)
 - [fontScale](#fontscale)
@@ -96,6 +115,7 @@ The text inside each link is recorded and can be looked up later
 - [onFontChange](#onfontchange)
 - [onGetTextWidth](#ongettextwidth)
 - [onGetGraphSize](#ongetgraphsize)
+- [contains](#contains)
 - [getKeyWait](#getkeywait)
 - [calcShowCount](#calcshowcount)
 - [calcLineOffset](#calclineoffset)
@@ -116,6 +136,196 @@ Constructor
 **Description**
 
 Constructor
+
+---
+
+### defaultFace
+
+Property \ Access: `r/w`
+
+**Description**
+
+Default font face name
+
+---
+
+### defaultFontSize
+
+Property \ Access: `r/w`
+
+**Description**
+
+Default text size
+
+---
+
+### defaultBigFontSize
+
+Property \ Access: `r/w`
+
+**Description**
+
+Default size for large text
+
+---
+
+### defaultSmallFontSize
+
+Property \ Access: `r/w`
+
+**Description**
+
+Default size for small text
+
+---
+
+### defaultLineSize
+
+Property \ Access: `r/w`
+
+**Description**
+
+Default line size
+
+---
+
+### defaultLineSpacing
+
+Property \ Access: `r/w`
+
+**Description**
+
+Default line spacing
+
+---
+
+### defaultPitch
+
+Property \ Access: `r/w`
+
+**Description**
+
+Default character spacing
+
+---
+
+### defaultAlign
+
+Property \ Access: `r/w`
+
+**Description**
+
+Default horizontal alignment. -1: left, 0: center, 1: right
+
+---
+
+### defaultValign
+
+Property \ Access: `r/w`
+
+**Description**
+
+Default vertical alignment. -1: top, 0: center, 1: bottom
+
+---
+
+### defaultRubySize
+
+Property \ Access: `r/w`
+
+**Description**
+
+Default ruby size
+
+---
+
+### defaultRubyOffset
+
+Property \ Access: `r/w`
+
+**Description**
+
+Default ruby offset
+
+---
+
+### defaultChColor
+
+Property \ Access: `r/w`
+
+**Description**
+
+Default text color
+
+---
+
+### defaultShadow
+
+Property \ Access: `r/w`
+
+**Description**
+
+Default for whether to add a shadow
+
+---
+
+### defaultShadowColor
+
+Property \ Access: `r/w`
+
+**Description**
+
+Default shadow color
+
+---
+
+### defaultShadowDiff
+
+Property \ Access: `r/w`
+
+**Description**
+
+Default shadow offset
+
+---
+
+### defaultEdge
+
+Property \ Access: `r/w`
+
+**Description**
+
+Default for whether to add an outline
+
+---
+
+### defaultEdgeColor
+
+Property \ Access: `r/w`
+
+**Description**
+
+Default outline color
+
+---
+
+### defaultBold
+
+Property \ Access: `r/w`
+
+**Description**
+
+Default for bold
+
+---
+
+### defaultItalic
+
+Property \ Access: `r/w`
+
+**Description**
+
+Default for italic
 
 ---
 
@@ -153,7 +363,7 @@ Scales the size of the font actually rendered by the given factor
 
 ### renderOver
 
-Property \ Access: `r/w`
+Property \ Access: `r`
 
 **Description**
 
@@ -163,7 +373,7 @@ Whether the rendering result overflows the area
 
 ### renderLines
 
-Property \ Access: `r/w`
+Property \ Access: `r`
 
 **Description**
 
@@ -173,7 +383,7 @@ Number of lines in the rendering result
 
 ### renderCount
 
-Property \ Access: `r/w`
+Property \ Access: `r`
 
 **Description**
 
@@ -183,7 +393,7 @@ Number of characters in the rendering result
 
 ### renderDelay
 
-Property \ Access: `r/w`
+Property \ Access: `r`
 
 **Description**
 
@@ -193,7 +403,7 @@ Total display time of the rendering result
 
 ### renderLeft
 
-Property \ Access: `r/w`
+Property \ Access: `r`
 
 **Description**
 
@@ -203,25 +413,25 @@ Area of the rendering result
 
 ### renderTop
 
-Property \ Access: `r/w`
+Property \ Access: `r`
 
 ---
 
 ### renderRight
 
-Property \ Access: `r/w`
+Property \ Access: `r`
 
 ---
 
 ### renderBottom
 
-Property \ Access: `r/w`
+Property \ Access: `r`
 
 ---
 
 ### renderText
 
-Property \ Access: `r/w`
+Property \ Access: `r`
 
 **Description**
 
@@ -231,7 +441,7 @@ Text of the rendering result (with only alignment and line breaks applied)
 
 ### maxScrollOffset
 
-Property \ Access: `r/w`
+Property \ Access: `r`
 
 **Description**
 
@@ -241,7 +451,7 @@ Offset when scrolled to the maximum
 
 ### maxScrollLine
 
-Property \ Access: `r/w`
+Property \ Access: `r`
 
 **Description**
 
@@ -572,6 +782,27 @@ Method
 **Description**
 
 Returns the size of a graphic character during rendering. Must be implemented
+
+---
+
+### contains
+
+Method
+
+**Arguments**
+
+| Arguments | Default | Description |
+| --- | --- | --- |
+| `x` | `&nbsp;` | x coordinate |
+| `y` | `&nbsp;` | y coordinate |
+
+**Return value**
+
+true if it is inside
+
+**Description**
+
+Whether the given position is inside the area of the rendering result
 
 ---
 

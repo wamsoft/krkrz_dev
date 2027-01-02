@@ -20,10 +20,16 @@
 - [phrase](#phrase)
 - [squeeze](#squeeze)
 - [kinsoku](#kinsoku)
+- [lineStartProhibited](#linestartprohibited)
+- [lineStartAllowed](#linestartallowed)
+- [lineEndProhibited](#lineendprohibited)
+- [lineEndAllowed](#lineendallowed)
 - [punctuationSpacing](#punctuationspacing)
 - [hangingPunctuation](#hangingpunctuation)
 - [latinGap](#latingap)
 - [latinGapEm](#latingapem)
+- [kanjiSkipStretch](#kanjiskipstretch)
+- [kanjiSkipShrink](#kanjiskipshrink)
 - [preserveSpaces](#preservespaces)
 - [tabWidth](#tabwidth)
 - [text](#text)
@@ -187,13 +193,53 @@
 
 ---
 
+### lineStartProhibited
+
+プロパティ \ アクセス: `r/w`
+
+**解説**
+
+行頭に置かない文字に足すもの (文字を並べた文字列)
+
+---
+
+### lineStartAllowed
+
+プロパティ \ アクセス: `r/w`
+
+**解説**
+
+行頭に置かない文字から外すもの (文字を並べた文字列)
+
+---
+
+### lineEndProhibited
+
+プロパティ \ アクセス: `r/w`
+
+**解説**
+
+行末に置かない文字に足すもの (文字を並べた文字列)
+
+---
+
+### lineEndAllowed
+
+プロパティ \ アクセス: `r/w`
+
+**解説**
+
+行末に置かない文字から外すもの (文字を並べた文字列)
+
+---
+
 ### punctuationSpacing
 
 プロパティ \ アクセス: `r/w`
 
 **解説**
 
-行末に置かない文字を足す・外す
+約物の空きを詰める 既定 true
 
 ---
 
@@ -227,13 +273,33 @@
 
 ---
 
+### kanjiSkipStretch
+
+プロパティ \ アクセス: `r/w`
+
+**解説**
+
+揃えるときに和字の間を伸ばせる量 (em)
+
+---
+
+### kanjiSkipShrink
+
+プロパティ \ アクセス: `r/w`
+
+**解説**
+
+揃えるときに和字の間を縮められる量 (em)
+
+---
+
 ### preserveSpaces
 
 プロパティ \ アクセス: `r/w`
 
 **解説**
 
-揃えるときに和字の間を伸ばせる・縮められる量 (em)
+空白をそのまま残す
 
 ---
 
@@ -249,7 +315,7 @@
 
 ### text
 
-プロパティ \ アクセス: `r/w`
+プロパティ \ アクセス: `r`
 
 **解説**
 
@@ -259,7 +325,7 @@
 
 ### length
 
-プロパティ \ アクセス: `r/w`
+プロパティ \ アクセス: `r`
 
 **解説**
 

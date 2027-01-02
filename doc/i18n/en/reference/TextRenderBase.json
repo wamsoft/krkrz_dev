@@ -43,6 +43,177 @@
         "description": "bigfontsize: size of large text\nsmallfontsize: size of small text\n\nFont\nface: font face\nbold: bold\nfontsize: font size\nrubysize: ruby size\nrubyoffset: ruby offset\ncolor: text color\nshadow: shadow on/off\nshadowcolor: shadow color\nedge: outline on/off\nedgecolor: outline color\nedgesize: outline width (px), used by drawToLayer. Only half shows outside the glyph. Default: 4 (added in krkr_jtypeset)\n\nStyle\nlinespacing: line spacing\npitch: letter spacing\nlinesize: line size\nalign: horizontal alignment. -1: left, 0: center, 1: right\nvalign: vertical alignment. -1: top, 0: middle, 1: bottom\nwordbreak: word wrapping. 0: off, 1: on"
       }
     },
+    "krkr_jtypeset:TextRenderBase.defaultFace": {
+      "hash": "fab840812e26",
+      "ja": {
+        "summary": "フォントのフェイス名の既定値"
+      },
+      "tr": {
+        "summary": "Default font face name"
+      }
+    },
+    "krkr_jtypeset:TextRenderBase.defaultFontSize": {
+      "hash": "0b61fe59ea85",
+      "ja": {
+        "summary": "文字サイズの既定値"
+      },
+      "tr": {
+        "summary": "Default text size"
+      }
+    },
+    "krkr_jtypeset:TextRenderBase.defaultBigFontSize": {
+      "hash": "8e4e3cc7adfe",
+      "ja": {
+        "summary": "大サイズの文字サイズの既定値"
+      },
+      "tr": {
+        "summary": "Default size for large text"
+      }
+    },
+    "krkr_jtypeset:TextRenderBase.defaultSmallFontSize": {
+      "hash": "95876ccb543f",
+      "ja": {
+        "summary": "小サイズの文字サイズの既定値"
+      },
+      "tr": {
+        "summary": "Default size for small text"
+      }
+    },
+    "krkr_jtypeset:TextRenderBase.defaultLineSize": {
+      "hash": "2254f79574f9",
+      "ja": {
+        "summary": "行サイズの既定値"
+      },
+      "tr": {
+        "summary": "Default line size"
+      }
+    },
+    "krkr_jtypeset:TextRenderBase.defaultLineSpacing": {
+      "hash": "7951c1cb92fa",
+      "ja": {
+        "summary": "行間の既定値"
+      },
+      "tr": {
+        "summary": "Default line spacing"
+      }
+    },
+    "krkr_jtypeset:TextRenderBase.defaultPitch": {
+      "hash": "e8c7445b0e09",
+      "ja": {
+        "summary": "文字間の既定値"
+      },
+      "tr": {
+        "summary": "Default character spacing"
+      }
+    },
+    "krkr_jtypeset:TextRenderBase.defaultAlign": {
+      "hash": "82065d7ed88a",
+      "ja": {
+        "summary": "水平アラインの既定値 -1:左 0:中央 1:右"
+      },
+      "tr": {
+        "summary": "Default horizontal alignment. -1: left, 0: center, 1: right"
+      }
+    },
+    "krkr_jtypeset:TextRenderBase.defaultValign": {
+      "hash": "71e308b45f81",
+      "ja": {
+        "summary": "垂直アラインの既定値 -1:上 0:中央 1:下"
+      },
+      "tr": {
+        "summary": "Default vertical alignment. -1: top, 0: center, 1: bottom"
+      }
+    },
+    "krkr_jtypeset:TextRenderBase.defaultRubySize": {
+      "hash": "5179d528d779",
+      "ja": {
+        "summary": "ルビサイズの既定値"
+      },
+      "tr": {
+        "summary": "Default ruby size"
+      }
+    },
+    "krkr_jtypeset:TextRenderBase.defaultRubyOffset": {
+      "hash": "12294419570c",
+      "ja": {
+        "summary": "ルビオフセットの既定値"
+      },
+      "tr": {
+        "summary": "Default ruby offset"
+      }
+    },
+    "krkr_jtypeset:TextRenderBase.defaultChColor": {
+      "hash": "c5d82400848f",
+      "ja": {
+        "summary": "文字色の既定値"
+      },
+      "tr": {
+        "summary": "Default text color"
+      }
+    },
+    "krkr_jtypeset:TextRenderBase.defaultShadow": {
+      "hash": "1c89097ea159",
+      "ja": {
+        "summary": "影を付けるかの既定値"
+      },
+      "tr": {
+        "summary": "Default for whether to add a shadow"
+      }
+    },
+    "krkr_jtypeset:TextRenderBase.defaultShadowColor": {
+      "hash": "7264ad9b3967",
+      "ja": {
+        "summary": "影の色の既定値"
+      },
+      "tr": {
+        "summary": "Default shadow color"
+      }
+    },
+    "krkr_jtypeset:TextRenderBase.defaultShadowDiff": {
+      "hash": "ca0c470eb88a",
+      "ja": {
+        "summary": "影のずらし量の既定値"
+      },
+      "tr": {
+        "summary": "Default shadow offset"
+      }
+    },
+    "krkr_jtypeset:TextRenderBase.defaultEdge": {
+      "hash": "368db6f2ac8a",
+      "ja": {
+        "summary": "縁を付けるかの既定値"
+      },
+      "tr": {
+        "summary": "Default for whether to add an outline"
+      }
+    },
+    "krkr_jtypeset:TextRenderBase.defaultEdgeColor": {
+      "hash": "88e4c3ea31a2",
+      "ja": {
+        "summary": "縁の色の既定値"
+      },
+      "tr": {
+        "summary": "Default outline color"
+      }
+    },
+    "krkr_jtypeset:TextRenderBase.defaultBold": {
+      "hash": "7161821e2a9e",
+      "ja": {
+        "summary": "太字にするかの既定値"
+      },
+      "tr": {
+        "summary": "Default for bold"
+      }
+    },
+    "krkr_jtypeset:TextRenderBase.defaultItalic": {
+      "hash": "4956265ae81d",
+      "ja": {
+        "summary": "斜体にするかの既定値"
+      },
+      "tr": {
+        "summary": "Default for italic"
+      }
+    },
     "krkr_jtypeset:TextRenderBase.setRenderSize": {
       "hash": "f5dd8cd6a94a",
       "ja": {
@@ -307,6 +478,25 @@
       },
       "tr": {
         "summary": "Area of the rendering result"
+      }
+    },
+    "krkr_jtypeset:TextRenderBase.contains": {
+      "hash": "c6ffade9a317",
+      "ja": {
+        "summary": "指定した位置が、レンダリング結果の領域に含まれるかどうか",
+        "returns": "含まれるなら true",
+        "params": {
+          "x": "x 座標",
+          "y": "y 座標"
+        }
+      },
+      "tr": {
+        "summary": "Whether the given position is inside the area of the rendering result",
+        "returns": "true if it is inside",
+        "params": {
+          "x": "x coordinate",
+          "y": "y coordinate"
+        }
       }
     },
     "krkr_jtypeset:TextRenderBase.renderText": {
