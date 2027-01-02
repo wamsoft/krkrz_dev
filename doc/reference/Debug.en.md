@@ -141,7 +141,7 @@ Outputs one log line with a severity and labels for its source, category, and lo
 
 If you pass source, the line takes the form `[source:category] location: text`. It arrives in this form at the console, the log file, and the handlers of [Debug.addLoggingHandler](Debug.md#addlogginghandler). In the browser REPL ( -replweb ), you can filter by each label.
 
-Scripts are free to decide what to put in source, category, and location. This method is not affected by filtering with the -loglevel command-line option.
+Scripts are free to decide what to put in source, category, and location. When the -loglevel command-line option is given, these lines are filtered like any other log. Without it, they are recorded regardless of severity.
 
 Older versions of Kirikiri Z do not have this method. In scripts that must run on both, check `typeof Debug.log != "undefined"` before calling it.
 

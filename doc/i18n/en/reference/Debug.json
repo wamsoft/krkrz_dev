@@ -47,10 +47,10 @@
       }
     },
     "Debug.log": {
-      "hash": "e999fe8ec726",
+      "hash": "02d18aa34e9b",
       "ja": {
         "summary": "重さと出どころを付けてログを出力",
-        "description": "ログの重さと、出どころ・分類・場所の札を付けて 1 行出力します。\n\nsource を渡すと、出力される行は `[出どころ:分類] 場所: 本文` の形になります。コンソール・ログファイル・[Debug.addLoggingHandler](Debug.md#addlogginghandler) のハンドラのどれにもこの形で届きます。ブラウザの REPL ( -replweb ) では、札の値ごとに絞り込めます。\n\nsource・category・location に何を入れるかはスクリプトが自由に決められます。コマンドラインオプションの -loglevel による絞り込みは受けません。\n\n古い吉里吉里Z には無いメソッドです。両方で動かすスクリプトでは `typeof Debug.log != \"undefined\"` で確かめてから呼んでください。",
+        "description": "ログの重さと、出どころ・分類・場所の札を付けて 1 行出力します。\n\nsource を渡すと、出力される行は `[出どころ:分類] 場所: 本文` の形になります。コンソール・ログファイル・[Debug.addLoggingHandler](Debug.md#addlogginghandler) のハンドラのどれにもこの形で届きます。ブラウザの REPL ( -replweb ) では、札の値ごとに絞り込めます。\n\nsource・category・location に何を入れるかはスクリプトが自由に決められます。コマンドラインオプションの -loglevel を指定すると、ほかのログと同じように絞り込まれます。指定しなければ、重さに関わらず記録されます。\n\n古い吉里吉里Z には無いメソッドです。両方で動かすスクリプトでは `typeof Debug.log != \"undefined\"` で確かめてから呼んでください。",
         "params": {
           "text": "出力する本文を指定します。",
           "level": "ログの重さを \"verbose\"、\"debug\"、\"info\"、\"warn\"、\"error\"、\"critical\" のどれか、または順に 0 ～ 5 の数値で指定します。大文字と小文字は区別しません。これ以外の値を渡すと例外が発生します。",
@@ -61,7 +61,7 @@
       },
       "tr": {
         "summary": "Outputs a log line with a severity and source",
-        "description": "Outputs one log line with a severity and labels for its source, category, and location.\n\nIf you pass source, the line takes the form `[source:category] location: text`. It arrives in this form at the console, the log file, and the handlers of [Debug.addLoggingHandler](Debug.md#addlogginghandler). In the browser REPL ( -replweb ), you can filter by each label.\n\nScripts are free to decide what to put in source, category, and location. This method is not affected by filtering with the -loglevel command-line option.\n\nOlder versions of Kirikiri Z do not have this method. In scripts that must run on both, check `typeof Debug.log != \"undefined\"` before calling it.",
+        "description": "Outputs one log line with a severity and labels for its source, category, and location.\n\nIf you pass source, the line takes the form `[source:category] location: text`. It arrives in this form at the console, the log file, and the handlers of [Debug.addLoggingHandler](Debug.md#addlogginghandler). In the browser REPL ( -replweb ), you can filter by each label.\n\nScripts are free to decide what to put in source, category, and location. When the -loglevel command-line option is given, these lines are filtered like any other log. Without it, they are recorded regardless of severity.\n\nOlder versions of Kirikiri Z do not have this method. In scripts that must run on both, check `typeof Debug.log != \"undefined\"` before calling it.",
         "params": {
           "text": "Specify the text to output.",
           "level": "Specify the severity as one of \"verbose\", \"debug\", \"info\", \"warn\", \"error\", or \"critical\", or as the corresponding number from 0 to 5. Case is ignored. Any other value throws an exception.",

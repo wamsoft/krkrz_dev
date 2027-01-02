@@ -141,7 +141,7 @@ Debug クラスは 吉里吉里のデバッグに関する機能を提供する�
 
 source を渡すと、出力される行は `[出どころ:分類] 場所: 本文` の形になります。コンソール・ログファイル・[Debug.addLoggingHandler](Debug.md#addlogginghandler) のハンドラのどれにもこの形で届きます。ブラウザの REPL ( -replweb ) では、札の値ごとに絞り込めます。
 
-source・category・location に何を入れるかはスクリプトが自由に決められます。コマンドラインオプションの -loglevel による絞り込みは受けません。
+source・category・location に何を入れるかはスクリプトが自由に決められます。コマンドラインオプションの -loglevel を指定すると、ほかのログと同じように絞り込まれます。指定しなければ、重さに関わらず記録されます。
 
 古い吉里吉里Z には無いメソッドです。両方で動かすスクリプトでは `typeof Debug.log != "undefined"` で確かめてから呼んでください。
 

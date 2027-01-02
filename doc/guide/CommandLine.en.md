@@ -1,5 +1,5 @@
 ---
-source_hash: 44e364c6c5fb
+source_hash: 85f39744cb8a
 ---
 
 # Command-Line Options
@@ -730,9 +730,9 @@ The Kirikiri engine detects MMX / SSE to SSE4.2 / AVX / AVX2 / FMA3 (x86) and NE
 - **-**loglevel** (log output level)**  
   Overrides the log output level at startup.
   
-  The value is one of **'verbose'**, **'debug'**, **'info'**, **'warning'**, or **'error'** (case-insensitive). Only logs at or above the specified level are output. However, startup and shutdown information, [Debug.message](../reference/Debug.md#message), and similar logs are output regardless of the level (use `-consolelog=no` below to suppress them). It takes effect only when given directly on the command line ( not from a .cf file or embedded options ) and is ignored in `MASTER` builds. Logs at the 'verbose' level are not included in default builds.
+  The value is one of **'verbose'**, **'debug'**, **'info'**, **'warning'**, **'error'**, **'critical'**, or **'off'** (case-insensitive). Only logs at or above the specified level are output. [Debug.message](../reference/Debug.md#message) counts as 'info' and [Debug.notice](../reference/Debug.md#notice) as 'warning'. Logs below the level are not kept in the log file or in [Debug.getLastLog](../reference/Debug.md#getlastlog) either. The environment information at the top of the log file is always kept. It takes effect only when given directly on the command line ( not from a .cf file or embedded options ) and is ignored in `MASTER` builds. Logs at the 'verbose' level are not included in default builds.
   
-  If not specified, the default is `warning` for `MASTER` builds, `info` for other Release builds, and `debug` for Debug builds. Use it to temporarily collect detailed logs from a distributed binary.
+  If not specified, the default is `debug` for Debug builds and `info` for all others ( `warning` for `MASTER` builds on mobile ). Use it to temporarily collect detailed logs from a distributed binary.
 - **-**consolelog** (log output to the console)**  
   Sets the lowest severity of the engine log written to the console (standard output). The same setting applies to the log shown in the REPL ( `-repl` ) terminal.
   

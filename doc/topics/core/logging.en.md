@@ -1,5 +1,5 @@
 ---
-source_hash: 9c66b779ad86
+source_hash: 3d0166b81e2b
 ---
 
 # Logging
@@ -16,11 +16,12 @@ For the detailed specification and design, see the guide in src/core:
 
 ## Log levels
 
-Kirikiri Z has the following five log levels (higher in the list means more important).
+Kirikiri Z has the following six log levels (higher in the list means more important).
 
+- `critical` — problems that prevent the program from continuing
 - `error` — errors
-- `warning` — warnings ( `TVPAddImportantLog` )
-- `info` — normal log ( `TVPAddLog` )
+- `warning` — warnings ( `Debug.notice` / `TVPAddImportantLog` )
+- `info` — normal log ( `Debug.message` / `TVPAddLog` )
 - `debug` — debug information
 - `verbose` — even finer detail ( not included in default builds )
 
@@ -28,7 +29,8 @@ The build-time defaults are:
 
 | Build | Default level |
 |---|---|
-| `MASTER` | `warning` |
+| `MASTER` ( desktop ) | `info` ( without the engine's detailed log ) |
+| `MASTER` ( mobile ) | `warning` |
 | Release ( non-MASTER ) | `info` |
 | Debug | `debug` |
 
@@ -40,7 +42,8 @@ This is handy for temporarily collecting a detailed log from a distributed binar
 krkrz64 -loglevel=debug -consolelog=debug data/
 ```
 
-`-loglevel` is the severity at the source and applies to every destination. To see the log on
+`-loglevel` is the severity at the source and applies to every destination; lines below it are not
+written to the log file either. To see the log on
 the console, also specify `-consolelog`, as in the example above.
 
 ---

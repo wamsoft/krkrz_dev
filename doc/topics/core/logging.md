@@ -12,11 +12,12 @@
 
 ## ログレベル
 
-吉里吉里Z は次の 5 段階のログレベルを持ちます ( 上ほど重要度が高い )。
+吉里吉里Z は次の 6 段階のログレベルを持ちます ( 上ほど重要度が高い )。
 
+- `critical` — 続行できない問題
 - `error` — エラー
-- `warning` — 警告 ( `TVPAddImportantLog` )
-- `info` — 通常ログ ( `TVPAddLog` )
+- `warning` — 警告 ( `Debug.notice` / `TVPAddImportantLog` )
+- `info` — 通常ログ ( `Debug.message` / `TVPAddLog` )
 - `debug` — デバッグ情報
 - `verbose` — さらに細かい情報 ( 既定のビルドには含まれない )
 
@@ -24,7 +25,8 @@
 
 | ビルド | デフォルトレベル |
 |---|---|
-| `MASTER` | `warning` |
+| `MASTER` ( デスクトップ ) | `info` ( 本体の詳しいログは含まれない ) |
+| `MASTER` ( モバイル ) | `warning` |
 | Release ( 非 MASTER ) | `info` |
 | Debug | `debug` |
 
@@ -36,7 +38,7 @@
 krkrz64 -loglevel=debug -consolelog=debug data/
 ```
 
-`-loglevel` はログを出す元の重さで、すべての出力先に効きます。コンソールで見るには、
+`-loglevel` はログを出す元の重さで、すべての出力先に効きます。指定より軽いログは、ファイルにも残りません。コンソールで見るには、
 上の例のように `-consolelog` も指定します。
 
 ---
