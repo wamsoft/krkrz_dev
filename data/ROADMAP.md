@@ -6,8 +6,8 @@
 - 進め方: **1 イテレーション = 1〜2 デモ** (実装 → 実機確認 → doc 反映 → commit)。
   バックログは「候補」であり、最初に全部作らない。よさそうなものから順次着手し、
   完了したらこのファイルのチェックを更新する。
-- UI 操作系は全体的に **Elements (ElementsDialog クラス)** を利用する (SDL3 / WINVER の両方で使える)。
-  Elements を外したビルドではパネル無しでも最低限動くようにする。
+- 操作の画面は **PocketDialog** で作る (どの本体でも使える)。Elements のデモは、
+  使えるときだけ一覧に入れる。計画の記録は [demos.md](../doc/history/demos.md)。
 - **WIN 専用機能系 (menu / win32dialog / windowEx / layerExDraw / win32ole 等) は後回し**。
 
 ## 全体アーキテクチャ (3 層 + 束ね機構)
@@ -223,12 +223,15 @@ iTVPDialogRenderer / OGLDialogRenderer は既に中立):
       距離減衰/ドップラー/減衰モデル。現 startup.tjs のホットキー実装を専用シーン化
       (前/後/左/右の離散位置サンプルも)。詳細は project_wavesound_3d_spatializer
 - [ ] video — VideoOverlay: layer / overlay モード、シーク、ループ
-- [x] softkey_ime — 文字入力 / 仮想キーボード / IME (2026-08-16)。onKeyPress で
-      文字を受ける自前入力欄、Layer.imeMode + setAttentionPoint、内蔵仮想
-      キーボード (ElementsDialog.virtualKeyboard の auto/always/never と
-      hasPhysicalKeyboard)、System.inputString、Clipboard。資材不要。
+- [x] softkey_ime — 文字入力 / IME / クリップボード (2026-08-16)。onKeyPress で
+      文字を受ける自前入力欄、Layer.imeMode + setAttentionPoint、
+      System.inputString、Clipboard。資材不要。
+      内蔵の仮想キーボードは elements_panel へ移した
       ※ 作成中に SDL のクリップボードが空実装だったのを SDL3 API で実装
       ※ demolib に onKeyPress フックを追加
+- [x] standard_dialogs / pocket_gallery / pocket_settings / menu_demo / elements_panel
+      (2026-12-31)。確認・入力の標準画面、PocketDialog の部品と実用例、メニュー、
+      出したままの Elements のパネル。計画の記録は [demos.md](../doc/history/demos.md)
 - [x] a11y — 読み上げ (スクリーンリーダー対応) (2026-10-05)。Layer に描いた
       選択肢を ElementsDialog.setGameA11y で載せて onGameA11yAction で受ける、
       フォーカス連鎖の Layer を a11yLayers で自動で載せる (hint の名前 /
@@ -285,7 +288,6 @@ iTVPDialogRenderer / OGLDialogRenderer は既に中立):
 - [ ] richtext_demo — krkr_richtext: リッチテキスト組版 + Elements スクロール
 - [ ] gl_plugin_mix — gl_particles + layerExVector で「ベクタ描画したスプライトを
       Canvas で大量アニメーション」(①GL 系と ③ベクタ系が揃ってから)
-- [ ] kag_mini — KAG3 最小シナリオ (script/KAG3 の動作確認を兼ねる)
 
 ### ② 個別プラグイン sample/ (各 plugin repo 内)
 

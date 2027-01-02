@@ -1,13 +1,13 @@
 # Threepp.GPURenderer
 
-SDL_GPU レンダラー (GPU モード用、試作)
+SDL_GPU レンダラー (SDL_GPU 版の本体用、試作)
 
-本体が GPU モード (SDL_GPU 版 Canvas のビルド) のときに、VRM / glTF を
+本体が SDL_GPU 版 (Canvas を SDL_GPU で動かすビルド) のときに、VRM / glTF を
 SDL_GPU で描く。呼び方は GLRenderer と同じで、GLCompositor.capture のコールバックの
 中で onBeginScene / render / onEndScene を呼ぶ (onBeginScene / onEndScene は何もしない)。
 VRM / glTF 表示向けの描画部で、MToon (輪郭線を含む)・スキニング・モーフ・表情の UV 移動・
 乗算色に対応する。MToon 以外のマテリアルは色・map・emissive だけを固定ライトで描く簡易表示で、
-シーンのライト・影・PBR は使わない。GPU モードでない本体では作れない (例外)。
+シーンのライト・影・PBR は使わない。SDL_GPU 版でない本体では作れない (例外)。
 
 ## メンバー一覧
 

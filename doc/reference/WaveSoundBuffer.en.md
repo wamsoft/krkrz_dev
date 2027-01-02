@@ -962,6 +962,8 @@ Manual in pseudo-code
 #### Methods
 
 - [getSample](#getsample)
+- [setDefaultCounts](#setdefaultcounts)
+- [setDefaultAheads](#setdefaultaheads)
 
 ---
 
@@ -1019,5 +1021,45 @@ Gets a sample value (old method)
 
 Gets the specified number of samples from the current playback position and returns their average.
 Negative sample values are ignored.
+
+---
+
+### setDefaultCounts
+
+Method
+
+**Arguments**
+
+| Arguments | Default | Description |
+| --- | --- | --- |
+| `count` | `&nbsp;` | Default value of sampleCount |
+
+**Description**
+
+Sets the default parameters for the new method
+
+Sets the default values of sampleCount/sampleAhead for
+WaveSoundBuffer instances created afterward.
+If not set, the initial values are count=100, aheads=0.
+This is a class method ( call it as WaveSoundBuffer.setDefaultCounts() ).
+
+---
+
+### setDefaultAheads
+
+Method
+
+**Arguments**
+
+| Arguments | Default | Description |
+| --- | --- | --- |
+| `ahead` | `&nbsp;` | Default value of sampleAhead |
+
+**Description**
+
+Sets the default value of sampleAhead
+
+Applies to WaveSoundBuffer instances created afterward.
+This is a class method ( call it as WaveSoundBuffer.setDefaultAheads() ).
 
 ---

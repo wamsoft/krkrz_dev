@@ -2,7 +2,7 @@
 
 標準ツール (`src/tools/krkrz_tools`) の画面を、ブラウザ ([appserve](https://github.com/wamsoft/appserve)) から
 SDL3 + PocketJS ([kzpocket](https://github.com/wamsoft/kzpocket) の `kzpocket_sdl`) へ入れ替える計画。
-ツール自体の仕様と進捗は [TODO-tools.md](TODO-tools.md)、索引は [TODO.md](TODO.md)。
+ツール自体の仕様と進捗は [TODO-tools.md](../../TODO-tools.md)、索引は [TODO.md](../../TODO.md)。
 
 **状態 (2026-12-22): 段階 0〜3 と 5 は完了。段階 4 は、Windows・macOS (Intel)・Linux の実機確認、配布の設定、krkrz_dev の
 submodule の版上げまで。残りは macOS の配布の形 (`.app` 化と署名) だけ。**
@@ -16,7 +16,7 @@ krkrz_tools のコミット: 段階 2 まで `0714ccc`、段階 3 は `d1b37c9`�
 | 画面とのやりとり (`/api/*` の HTTP → 状態と操作の JSON) | コマンドライン (`--cli`、オプション、出力、終了コード) |
 | 共通の枠 `libs/app` の GUI 側 | exe の名前と «1 ツール = exe 1 本» |
 
-対象外: 本体の `-userconf` ([TODO-userconf-native.md](TODO-userconf-native.md) で別に入れ替え済み) と `-replweb` / `-webui`。ツールではなく本体の機能なので、この計画では触らない。
+対象外: 本体の `-userconf` ([TODO-userconf-native.md](../../TODO-userconf-native.md) で別に入れ替え済み) と `-replweb` / `-webui`。ツールではなく本体の機能なので、この計画では触らない。
 
 ## 2. 現状 (2026-12-22、krkrz_tools `703b0c8`)
 
@@ -130,7 +130,7 @@ x86 / arm64 の Windows では作れない。x86 のプリセットは現在も�
   ビルドでも使うので、置き換えると CLI だけの exe にも kzpocket が要るようになる。`.pkb` をメモリから渡す口も、今の
   `UiLayer` で足りている。元に戻す・単語単位の移動が欲しくなったら考え直す。
 - kzpocket の `e222a28` 以降は、PocketJS SDK を自前で作るか作成済みを取るかを選べ (`KZPOCKET_SDK_SOURCE`)、Windows x86 の
-  SDK も作れる (詳細は [TODO-userconf-native.md](TODO-userconf-native.md) §3)。上げるときは、`cmake/KrtGui.cmake` が独自に
+  SDK も作れる (詳細は [TODO-userconf-native.md](../../TODO-userconf-native.md) §3)。上げるときは、`cmake/KrtGui.cmake` が独自に
   している bun / cargo と SDK の場所の判定を kzpocket 側に任せる形へ直す。作成済みの SDK は公開済み。版を上げるかは次のリリースの後に決める。
 
 ### 確かめ方

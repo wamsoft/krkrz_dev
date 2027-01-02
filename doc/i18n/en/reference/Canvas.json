@@ -2,12 +2,12 @@
   "class": "Canvas",
   "entries": {
     "Canvas": {
-      "hash": "99cf56bec5d2",
+      "hash": "7e4da61c0baa",
       "ja": {
-        "description": "Canvasは描画機能を提供するクラスです。\nWindowを生成すると、プロパティcanvasが自動的に作られます。\n使用する時は、このWindowのcanvasプロパティを使用します。"
+        "description": "Canvasは描画機能を提供するクラスです。\nWindowを生成すると、プロパティcanvasが自動的に作られます。\n使用する時は、このWindowのcanvasプロパティを使用します。\n\n動くサンプル: [gl_canvas](../demos.md#gl_canvas) / [gl_particles](../demos.md#gl_particles)"
       },
       "tr": {
-        "description": "Canvas provides drawing functionality.\nWhen a Window is created, its canvas property is created automatically.\nTo draw, use the canvas property of that Window."
+        "description": "Canvas provides drawing functionality.\nWhen a Window is created, its canvas property is created automatically.\nTo draw, use the canvas property of that Window.\n\nSamples you can run: [gl_canvas](../demos.md#gl_canvas) / [gl_particles](../demos.md#gl_particles)"
       }
     },
     "Canvas.clearColor": {

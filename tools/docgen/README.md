@@ -154,7 +154,11 @@ class Foo {
 公開クラスを追加するときは `scan_tjs.py` の `CLASSES` にも追記すること。
 
 意図的にドキュメントから外したいメンバは `EXCLUDED_MEMBERS` に
-`Class.member` を追加 (例: `System.isAndroid`)。
+`Class.member` を追加。
+
+複数のクラスが共有する登録関数 (例: 読み上げの `TVPAddA11yMembers`) は
+クラスのコンストラクタの外にあるため、`SHARED_MEMBER_FILES` に
+「ファイル → そのメンバを持つクラス名」を追加する。
 
 コンストラクタ／ファクトリは `TJS_BEGIN_NATIVE_*_DECL` マクロ越しでは
 登録されないため、scan_tjs は「クラス名と同名のメンバー」を検出できない。
@@ -187,7 +191,7 @@ mkdocs の設定は `mkdocs.yml`（リポジトリ直下）。検索は組み込
 
 ## 翻訳 (公開ドキュメントの他言語版)
 
-方針の SSOT は [TODO-i18n.md](../../TODO-i18n.md) の C。対象は公開サイトの範囲だけ。
+方針の SSOT は [policy.md](../../doc/i18n/policy.md) の C。対象は公開サイトの範囲だけ。
 サイトは mkdocs-static-i18n (接尾辞方式) で、`Foo.md` の訳を隣の `Foo.<lang>.md` に置く。
 訳の無いページは日本語版がそのまま出る。翻訳用の資材 (カタログ・用語集) は
 `doc/i18n/` に置き、サイトには出さない。訳語は [doc/i18n/glossary.md](../../doc/i18n/glossary.md) に揃える。

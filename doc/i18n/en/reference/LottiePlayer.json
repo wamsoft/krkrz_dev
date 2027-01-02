@@ -1,0 +1,302 @@
+{
+  "class": "LottiePlayer",
+  "entries": {
+    "layerExVector:LottiePlayer": {
+      "hash": "677adf561e8c",
+      "ja": {
+        "summary": "Lottie アニメーション (Bodymovin の JSON / zip で束ねた dotLottie) のプレイヤー",
+        "description": "時計は持ちません。毎フレーム progress() に経過時間を渡し、真が返ったら render() で描きます。"
+      },
+      "tr": {
+        "summary": "Player for Lottie animations (Bodymovin JSON, or dotLottie bundled in a zip)",
+        "description": "It has no clock of its own. Pass the elapsed time to progress() every frame, and draw with render() when it returns true."
+      }
+    },
+    "layerExVector:LottiePlayer.LottiePlayer": {
+      "hash": "b51e2be63271",
+      "ja": {
+        "summary": "コンストラクタ"
+      },
+      "tr": {
+        "summary": "Constructor"
+      }
+    },
+    "layerExVector:LottiePlayer.open": {
+      "hash": "c4706477d0f3",
+      "ja": {
+        "summary": "読み込み。読み込み済みのものは閉じます。",
+        "returns": "成功なら真。読めない形式や、指定した id が無いときは偽",
+        "params": {
+          "filename": "ファイル名 (吉里吉里のストレージ名)\ndotLottie は中の画像・フォントごと読みます。素の JSON が参照する外部の画像・フォントは、\nJSON からの相対パス、無ければファイル名だけで検索パスから探します。\n使える画像は PNG / JPEG / SVG です。読めない画像は表示されず、ログに出ます。\nフォントはプラグインの終了まで保持されます (同じものは使い回します)。",
+          "animation": "dotLottie の中のアニメーションの id。省略すると既定 (無ければ先頭) のもの"
+        }
+      },
+      "tr": {
+        "summary": "Loads an animation. Anything already loaded is closed.",
+        "returns": "true on success. false if the format cannot be read or the specified id does not exist.",
+        "params": {
+          "filename": "File name (Kirikiri storage name).\nA dotLottie file is read together with the images and fonts inside it. External images and fonts referenced by a plain JSON file\nare looked up by the path relative to the JSON file, and then by file name alone in the search paths.\nPNG, JPEG and SVG images can be used. Images that cannot be read are not shown, and are reported in the log.\nFonts are kept until the plugin is unloaded (the same font is reused).",
+          "animation": "Id of the animation in the dotLottie file. If omitted, the default one is used (or the first one if there is no default)."
+        }
+      }
+    },
+    "layerExVector:LottiePlayer.close": {
+      "hash": "f1e756669755",
+      "ja": {
+        "summary": "閉じる"
+      },
+      "tr": {
+        "summary": "Closes the animation"
+      }
+    },
+    "layerExVector:LottiePlayer.setSize": {
+      "hash": "9dbe82855e98",
+      "ja": {
+        "summary": "描画する大きさの指定。縦横比は保たず、この大きさに引き伸ばします。",
+        "description": "読み込み直後は元の大きさ (origWidth, origHeight) です。"
+      },
+      "tr": {
+        "summary": "Sets the size to draw at. The animation is stretched to this size without keeping the aspect ratio.",
+        "description": "Right after loading, it is the original size (origWidth, origHeight)."
+      }
+    },
+    "layerExVector:LottiePlayer.width": {
+      "hash": "18f50e38c04c",
+      "ja": {
+        "summary": "描画する幅"
+      },
+      "tr": {
+        "summary": "Width to draw at"
+      }
+    },
+    "layerExVector:LottiePlayer.height": {
+      "hash": "2ce1f104bb30",
+      "ja": {
+        "summary": "描画する高さ"
+      },
+      "tr": {
+        "summary": "Height to draw at"
+      }
+    },
+    "layerExVector:LottiePlayer.origWidth": {
+      "hash": "ea29611e55fa",
+      "ja": {
+        "summary": "素材の幅"
+      },
+      "tr": {
+        "summary": "Width of the source animation"
+      }
+    },
+    "layerExVector:LottiePlayer.origHeight": {
+      "hash": "1e2b2e4b54b5",
+      "ja": {
+        "summary": "素材の高さ"
+      },
+      "tr": {
+        "summary": "Height of the source animation"
+      }
+    },
+    "layerExVector:LottiePlayer.play": {
+      "hash": "170f569853d3",
+      "ja": {
+        "summary": "再生開始。終端にいるときは区間の先頭へ戻ります"
+      },
+      "tr": {
+        "summary": "Starts playback. If the position is at the end, it goes back to the start of the segment."
+      }
+    },
+    "layerExVector:LottiePlayer.stop": {
+      "hash": "c2745fde8f0f",
+      "ja": {
+        "summary": "停止。位置はそのまま"
+      },
+      "tr": {
+        "summary": "Stops playback. The position is kept."
+      }
+    },
+    "layerExVector:LottiePlayer.progress": {
+      "hash": "42c14cc05420",
+      "ja": {
+        "summary": "時間を進める",
+        "returns": "絵が変わったら真 (render() が必要)",
+        "params": {
+          "ms": "経過時間 (ミリ秒)"
+        }
+      },
+      "tr": {
+        "summary": "Advances the time",
+        "returns": "true if the picture has changed (render() is needed).",
+        "params": {
+          "ms": "Elapsed time in milliseconds."
+        }
+      }
+    },
+    "layerExVector:LottiePlayer.current": {
+      "hash": "b087ee816287",
+      "ja": {
+        "summary": "現在位置 (ミリ秒)"
+      },
+      "tr": {
+        "summary": "Current position (milliseconds)"
+      }
+    },
+    "layerExVector:LottiePlayer.frame": {
+      "hash": "be226e3a7d5e",
+      "ja": {
+        "summary": "現在位置 (コマ)"
+      },
+      "tr": {
+        "summary": "Current position (frames)"
+      }
+    },
+    "layerExVector:LottiePlayer.loop": {
+      "hash": "3e674e19bf33",
+      "ja": {
+        "summary": "ループするか"
+      },
+      "tr": {
+        "summary": "Whether to loop"
+      }
+    },
+    "layerExVector:LottiePlayer.subframe": {
+      "hash": "cf2c31b91587",
+      "ja": {
+        "summary": "真ならコマの間も補間して描く。既定は偽 (素材の fps のコマ単位)"
+      },
+      "tr": {
+        "summary": "If true, positions between frames are interpolated. The default is false (whole frames at the fps of the source)."
+      }
+    },
+    "layerExVector:LottiePlayer.playing": {
+      "hash": "b76d68448bfb",
+      "ja": {
+        "summary": "再生中か。ループなしで終端に達すると偽"
+      },
+      "tr": {
+        "summary": "Whether it is playing. Becomes false when the end is reached without looping."
+      }
+    },
+    "layerExVector:LottiePlayer.fps": {
+      "hash": "32b44e6362e5",
+      "ja": {
+        "summary": "素材の fps"
+      },
+      "tr": {
+        "summary": "fps of the source animation"
+      }
+    },
+    "layerExVector:LottiePlayer.totalFrame": {
+      "hash": "405443289859",
+      "ja": {
+        "summary": "総コマ数"
+      },
+      "tr": {
+        "summary": "Total number of frames"
+      }
+    },
+    "layerExVector:LottiePlayer.duration": {
+      "hash": "86928a1aef25",
+      "ja": {
+        "summary": "長さ (ミリ秒)"
+      },
+      "tr": {
+        "summary": "Length (milliseconds)"
+      }
+    },
+    "layerExVector:LottiePlayer.markers": {
+      "hash": "c34b19ec3fac",
+      "ja": {
+        "summary": "マーカー一覧 [ %[ name, begin, end ], ... ]"
+      },
+      "tr": {
+        "summary": "List of markers [ %[ name, begin, end ], ... ]"
+      }
+    },
+    "layerExVector:LottiePlayer.animations": {
+      "hash": "c193af07462c",
+      "ja": {
+        "summary": "dotLottie に入っているアニメーションの id の配列。素の JSON では空"
+      },
+      "tr": {
+        "summary": "Array of the ids of the animations in the dotLottie file. Empty for plain JSON."
+      }
+    },
+    "layerExVector:LottiePlayer.animation": {
+      "hash": "21b920930864",
+      "ja": {
+        "summary": "読み込んだアニメーションの id。素の JSON では空文字"
+      },
+      "tr": {
+        "summary": "Id of the loaded animation. An empty string for plain JSON."
+      }
+    },
+    "layerExVector:LottiePlayer.setSegment": {
+      "hash": "95597e6e8946",
+      "ja": {
+        "summary": "再生区間の指定 (コマ)"
+      },
+      "tr": {
+        "summary": "Sets the segment to play (in frames)"
+      }
+    },
+    "layerExVector:LottiePlayer.clearSegment": {
+      "hash": "54a7d97e0673",
+      "ja": {
+        "summary": "再生区間を全体に戻す"
+      },
+      "tr": {
+        "summary": "Resets the segment to the whole animation"
+      }
+    },
+    "layerExVector:LottiePlayer.setMarker": {
+      "hash": "7e96311835b9",
+      "ja": {
+        "summary": "マーカー名で再生区間を指定。長さ 0 のマーカーは、そこから最後までになります。",
+        "returns": "マーカーが無ければ偽"
+      },
+      "tr": {
+        "summary": "Sets the segment to play by marker name. A marker of length 0 means from that point to the end.",
+        "returns": "false if the marker does not exist."
+      }
+    },
+    "layerExVector:LottiePlayer.segmentBegin": {
+      "hash": "55436ed9d913",
+      "ja": {
+        "summary": "再生区間の先頭コマ"
+      },
+      "tr": {
+        "summary": "First frame of the segment"
+      }
+    },
+    "layerExVector:LottiePlayer.segmentEnd": {
+      "hash": "7f2c1dd0c934",
+      "ja": {
+        "summary": "再生区間の最後のコマ"
+      },
+      "tr": {
+        "summary": "Last frame of the segment"
+      }
+    },
+    "layerExVector:LottiePlayer.render": {
+      "hash": "dee61c52a6e6",
+      "ja": {
+        "summary": "レイヤへ描画。描画範囲は (透明部分も含めて) 上書きされます。",
+        "description": "レイヤの大きさは変えないので、先に setImageSize しておきます。",
+        "params": {
+          "layer": "描画先レイヤ",
+          "left": "描画位置",
+          "top": "描画位置"
+        }
+      },
+      "tr": {
+        "summary": "Draws to a layer. The drawn area is overwritten, including its transparent parts.",
+        "description": "The size of the layer is not changed, so call setImageSize beforehand.",
+        "params": {
+          "layer": "Layer to draw to.",
+          "left": "Position to draw at.",
+          "top": "Position to draw at."
+        }
+      }
+    }
+  }
+}

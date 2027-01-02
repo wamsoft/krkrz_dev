@@ -71,10 +71,13 @@ Layer に描いた UI も [setGameA11y](#setgamea11y) / [a11yLayers](#a11ylayers
 [アクセシビリティ (スクリーンリーダー) 対応](../specification/accessibility.md)
 を参照してください。
 
-`KRKRZ_USE_ELEMENTS=OFF` でビルドした exe では ElementsDialog クラスは利用できません。
+デスクトップの本体では、プラグイン `krkrelements.dll` を `Plugins.link` すると使えるようになります。
+ほかの機種では `KRKRZ_USE_ELEMENTS` を有効にしてビルドした本体で使えます。
 WINVER (Windows ネイティブ / D3D11) ビルドでも ElementsDialog は利用できます
 (非モーダル / overlay モーダル / 独立ウィンドウモーダル / フロー /
 テキスト入力すべてに対応)。
+
+動くサンプル: [elements_gallery](../demos.md#elements_gallery) / [elements_panel](../demos.md#elements_panel) / [elements_flow](../demos.md#elements_flow)
 
 ## メンバー一覧
 
@@ -401,7 +404,7 @@ global.ElementsDialog.language = "sc";   // 以後 "Noto Sans JP" 指定は SC �
 流し込まれるため、入力欄がリアルタイムに更新されます。
 現バージョンでは大文字英数字のみ対応です。
 
-動作を確認できるコアデモは `softkey_ime` です。
+動くサンプルは [elements_panel](../demos.md#elements_panel) です。
 
 **関連:** [ElementsDialog.hasPhysicalKeyboard](ElementsDialog.md#hasphysicalkeyboard)
 
@@ -1314,7 +1317,7 @@ image ウィジェットがあれば、再登録した時点で再デコード�
 Layer の画素を実行時画像として登録する
 
 layer の画像 ( メイン画像 ) の画素を、エンコードもファイルも介さずに name で実行時画像
-ストアへ登録します。TJS で描いた絵 ( TextRender でメッセージ窓と同じ書体で描いた文字など )
+ストアへ登録します。TJS で描いた絵 ( Layer に描いた文字や図形など )
 を、一覧の送りのたびに渡すような用途向けです。参照のしかた ( `"mem://<name>"` )、
 再登録で表示中の image がその場で差し替わること、[unregisterImage](#unregisterimage)
 で消せることは [registerImage](#registerimage) と同じです。1 つの name に入るのは

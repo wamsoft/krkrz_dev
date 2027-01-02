@@ -26,6 +26,7 @@ OpenGL(ES) コンテキストごとに 1 つ生成する。
 - [drawCallCount](#drawcallcount)
 - [drawVertexCount](#drawvertexcount)
 - [deviceInfo](#deviceinfo)
+- [glState](#glstate)
 
 ### メソッド
 
@@ -43,6 +44,12 @@ OpenGL(ES) コンテキストごとに 1 つ生成する。
 - [setCamera](#setcamera)
 - [resetCamera](#resetcamera)
 - [getGLError](#getglerror)
+- [probeFrameBuffer](#probeframebuffer)
+
+### 定数
+
+- [EffekseerProjectionOrthographic](#effekseerprojectionorthographic)
+- [EffekseerProjectionPerspective](#effekseerprojectionperspective)
 
 ---
 
@@ -217,6 +224,21 @@ onBeginScene で深度バッファをクリアするか (既定 true)
 **解説**
 
 読み出し専用: 設定値一式(辞書)
+
+---
+
+### glState
+
+プロパティ \ アクセス: `r/w`
+
+**解説**
+
+現在の GL ステート (読み出し専用、調査用)
+
+エフェクトが動いているのに何も描かれないときの切り分けに使う辞書。
+framebuffer / viewportX / viewportY / viewportW / viewportH / scissorTest / scissorW / scissorH /
+depthTest / stencilTest / cullFace / blend / colorMask / glError を持つ。
+SDL_GPU 版では void になる。
 
 ---
 
@@ -407,5 +429,46 @@ GLリソースの破棄/再構築 (コンテキスト喪失への対応)
 **解説**
 
 直近の GL エラーコードを取得する (読み出すとクリアされる。0 ならエラーなし)
+
+---
+
+### probeFrameBuffer
+
+メソッド
+
+**戻り値**
+
+辞書。nonzero = 0 でない画素の数、maxLum = R+G+B の最大値、maxAlpha = アルファの最大値、
+glError = GL エラーコード。SDL_GPU 版では void
+
+**解説**
+
+現在のフレームバッファを読み戻して内容を要約する (調査用)
+
+描いたものがフレームバッファに写っているかを確かめるのに使う。数十ラインだけを抜き取って調べる。
+
+---
+
+### EffekseerProjectionOrthographic
+
+定数
+
+値: `0`
+
+**解説**
+
+平行投影 (projectionMode の値)
+
+---
+
+### EffekseerProjectionPerspective
+
+定数
+
+値: `1`
+
+**解説**
+
+透視投影 (projectionMode の値)
 
 ---

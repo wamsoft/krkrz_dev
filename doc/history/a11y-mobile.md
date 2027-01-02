@@ -1,8 +1,8 @@
 # 読み上げ (スクリーンリーダー) の iOS / Android 対応 計画
 
 デスクトップ (Windows / macOS / Linux) で動いている読み上げ対応を、iOS (VoiceOver) と
-Android (TalkBack) でも OS へ届くようにする計画。索引は [TODO.md](TODO.md)。
-今の口と設計は [doc/specification/accessibility.md](doc/specification/accessibility.md)
+Android (TalkBack) でも OS へ届くようにする計画。索引は [TODO.md](../../TODO.md)。
+今の口と設計は [doc/specification/accessibility.md](../specification/accessibility.md)
 (Elements 側は `src/core/external/elements/docs/accessibility.md`、以下「本体設計」)。
 
 状態: **段階 0〜3 を実施 (2026-10-22〜23)、全リポジトリ push 済み**。iOS は Simulator と実機 (VoiceOver)、Android は実機 2 台で確認 (フォーカス枠・announce の不具合も修正済み)。段階 3 (既定 ON) も実施 (2026-10-22、サイズの増分は下の表)。確認の記録は §7。
@@ -32,7 +32,7 @@ Android (TalkBack) でも OS へ届くようにする計画。索引は [TODO.md
 | krkrz_ios `CMakeLists.txt` | `option(KRKRZ_USE_A11Y "" OFF)` を明示している |
 | krkrz_android | 何も指定していない (core の既定 = OFF) |
 | Elements `lib/src/a11y/accesskit_host.cpp` | `_WIN32` / `__APPLE__` (= macOS の NSWindow 前提) / `ELEMENTS_A11Y_UNIX` (AT-SPI、`__ANDROID__` は除外済み) の 3 系統。Android は `#else` に落ちて adapter が作られない (OS に出ないだけで動く)。**iOS は `__APPLE__` が立つので macOS 用の `accesskit_macos_*` 呼び出しがコンパイルされ、ビルドが通らない** |
-| krkrz `common/visual/elements/ElementsDialogManager.cpp` (座標の換算 `to_os`) | `#if defined(__linux__)` → ウィンドウ座標、`#elif defined(__APPLE__)` → ポイント × `native_scale()`。**Android は `__linux__` が立つので AT-SPI 用の分岐に入ってしまう**。iOS は macOS 用の分岐に入る |
+| krkrz `plugins/krkrelements/ElementsDialogManager.cpp` (座標の換算 `to_os`) | `#if defined(__linux__)` → ウィンドウ座標、`#elif defined(__APPLE__)` → ポイント × `native_scale()`。**Android は `__linux__` が立つので AT-SPI 用の分岐に入ってしまう**。iOS は macOS 用の分岐に入る |
 | accesskit-c の `accesskit-config.cmake` | OS 判定は `ANDROID` → `android` + `ANDROID_ABI`、`CMAKE_SYSTEM_NAME=iOS` → `CMAKE_OSX_SYSROOT` に `iphonesimulator` を含めば `ios-simulator`、それ以外 `ios`。arch は `CMAKE_OSX_ARCHITECTURES`。リンク依存は android = `android log`、ios = `UIKit Foundation CoreFoundation objc c++` を自分で付ける。どちらも外枠の今の configure (krkrz_ios の Makefile は `CMAKE_OSX_SYSROOT` / `CMAKE_OSX_ARCHITECTURES` を渡している) で正しく選ばれるはず |
 
 ## 2. OS ごとにホストがすること
@@ -143,7 +143,7 @@ C API は 2 系統ある。
 
 - `CMakeLists.txt`: `KRKRZ_USE_A11Y` の既定判定に `IOS` / `ANDROID` を (実機確認が済んだ段階で)
   入れる。それまでは外枠が `-DKRKRZ_USE_A11Y=ON` を渡したときだけ有効。
-- `common/visual/elements/ElementsDialogManager.cpp` の `to_os`: `__linux__` → `__linux__ && !__ANDROID__`、
+- `plugins/krkrelements/ElementsDialogManager.cpp` の `to_os`: `__linux__` → `__linux__ && !__ANDROID__`、
   `__APPLE__` の分岐が iOS でも正しいか (Phase 0 の結果次第)。iOS の view 差し替え
   (DrawDevice 切替) で `accesskit_host` を付け直す (`UpdateA11yHost` を view の変化でも回す)。
 - 新規 `sdl3/environ/android/A11yAndroid.cpp` (仮、`ANDROID && KRKRZ_HAS_A11Y` のときだけ

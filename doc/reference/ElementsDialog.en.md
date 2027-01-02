@@ -70,10 +70,13 @@ Layers can also be exposed with [setGameA11y](#setgamea11y) / [a11yLayers](#a11y
 and [announce](#announce) makes the screen reader read arbitrary text. For the full specification, see
 [Accessibility (screen reader) support](../specification/accessibility.md).
 
-The ElementsDialog class is not available in executables built with `KRKRZ_USE_ELEMENTS=OFF`.
+On desktop engines, the class becomes available once the plugin `krkrelements.dll` is loaded with `Plugins.link`.
+On other platforms, it is available in engines built with `KRKRZ_USE_ELEMENTS` enabled.
 ElementsDialog is also available in the WINVER (native Windows / D3D11) build
 (non-modal / overlay modal / separate-window modal / flows /
 text input are all supported).
+
+Samples you can run: [elements_gallery](../demos.md#elements_gallery) / [elements_panel](../demos.md#elements_panel) / [elements_flow](../demos.md#elements_flow)
 
 ## Members
 
@@ -399,7 +402,7 @@ the game draws on its own. Key presses are not buffered but fed to the input tar
 so the input field updates in real time.
 The current version supports only uppercase alphanumeric characters.
 
-The core demo for trying it out is `softkey_ime`.
+A sample you can run: [elements_panel](../demos.md#elements_panel).
 
 **See also:** [ElementsDialog.hasPhysicalKeyboard](ElementsDialog.md#hasphysicalkeyboard)
 
@@ -1303,7 +1306,7 @@ Whether the image was registered. False if there is no image or the range is emp
 
 Registers a layer's pixels as a runtime image
 
-Registers the pixels of the layer's image (its main image) in the runtime image store under name, without encoding them or going through a file. This is meant for passing pictures drawn in TJS (such as text drawn with TextRender in the same typeface as the message window) each time a list scrolls. Referencing it (`"mem://<name>"`), having a displayed image update immediately when re-registered, and removing it with [unregisterImage](#unregisterimage) all work the same as with [registerImage](#registerimage). One name holds either an image file or layer pixels, not both; registering again replaces it, including its kind.
+Registers the pixels of the layer's image (its main image) in the runtime image store under name, without encoding them or going through a file. This is meant for passing pictures drawn in TJS (such as text or shapes drawn on a Layer) each time a list scrolls. Referencing it (`"mem://<name>"`), having a displayed image update immediately when re-registered, and removing it with [unregisterImage](#unregisterimage) all work the same as with [registerImage](#registerimage). One name holds either an image file or layer pixels, not both; registering again replaces it, including its kind.
 
 How alpha is handled depends on the layer type. `ltAddAlpha` is taken as already premultiplied, `ltOpaque` ignores alpha and is treated as opaque, and any other type is treated as non-premultiplied alpha and is premultiplied when registered.
 

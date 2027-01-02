@@ -1,6 +1,6 @@
 """reference (tjsdoc.py の生成物) の翻訳カタログ。
 
-方針は TODO-i18n.md の C。生成された md を直接訳すと再生成で消えるので、
+方針は doc/i18n/policy.md の C。生成された md を直接訳すと再生成で消えるので、
 manual.tjs の解説文をメンバー単位で JSON カタログへ抜き出し、訳をそこに書く。
 tjsdoc.py の --extract / --lang から呼ばれる。
 

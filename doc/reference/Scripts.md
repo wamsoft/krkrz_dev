@@ -424,6 +424,15 @@ optionのデフォルト値がArray/Dictionaryと違うので注意（デバッ�
 - [propSet](#propset)
 - [propGet](#propget)
 - [safeEvalStorage](#safeevalstorage)
+- [stringFuzzySearch](#stringfuzzysearch)
+
+#### 定数
+
+- [pfMemberEnsure](#pfmemberensure)
+- [pfMemberMustExist](#pfmembermustexist)
+- [pfIgnoreProp](#pfignoreprop)
+- [pfHiddenMember](#pfhiddenmember)
+- [pfStaticMember](#pfstaticmember)
 
 ---
 
@@ -687,6 +696,92 @@ TJSDoRehash()が呼ばれているので特に気にする必要はありませ�
 **解説**
 
 (const)つき辞書／配列を安全に評価する
+
+---
+
+### stringFuzzySearch
+
+メソッド
+
+**引数**
+
+| 引数 | 既定値 | 説明 |
+| --- | --- | --- |
+| `text` | `&nbsp;` | 検索される文字列 |
+| `pattern` | `&nbsp;` | 探す文字列（63文字まで） |
+| `distance` | `&nbsp;` | 違っていてもよい文字数（0以上）。0なら完全に一致する場所だけを探す |
+| `bits` | `7` | 文字を見分けるのに使う、文字コードの下位ビット数（1～16） |
+
+**戻り値**
+
+最初に見つかった位置（0が先頭）。見つからなければ -1
+
+**解説**
+
+あいまいな文字列検索
+
+同じ長さの部分と比べて、違う文字が distance 個までの場所を探します。文字の抜けや余分には対応しません。
+bits より上のビットだけが違う文字は同じ文字とみなされます。日本語を正確に見分けるには 16 を指定してください。
+
+---
+
+### pfMemberEnsure
+
+定数
+
+値: `0x00000200`
+
+**解説**
+
+TJS_MEMBERENSURE
+
+---
+
+### pfMemberMustExist
+
+定数
+
+値: `0x00000400`
+
+**解説**
+
+TJS_MEMBERMUSTEXIST
+
+---
+
+### pfIgnoreProp
+
+定数
+
+値: `0x00000800`
+
+**解説**
+
+TJS_IGNOREPROP
+
+---
+
+### pfHiddenMember
+
+定数
+
+値: `0x00001000`
+
+**解説**
+
+TJS_HIDDENMEMBER
+
+---
+
+### pfStaticMember
+
+定数
+
+値: `0x00010000`
+
+**解説**
+
+TJS_STATICMEMBER
 
 ---
 

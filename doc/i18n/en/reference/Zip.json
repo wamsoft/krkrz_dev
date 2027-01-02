@@ -10,6 +10,42 @@
         "summary": "ZIP compression class"
       }
     },
+    "minizip:Zip.CompressionMethodStore": {
+      "hash": "346758399fbd",
+      "ja": {
+        "summary": "圧縮しない"
+      },
+      "tr": {
+        "summary": "No compression"
+      }
+    },
+    "minizip:Zip.CompressionMethodDeflate": {
+      "hash": "593e7c7a1ef6",
+      "ja": {
+        "summary": "DEFLATE 圧縮を行う (add の既定)"
+      },
+      "tr": {
+        "summary": "DEFLATE compression (the default of add)"
+      }
+    },
+    "minizip:Zip.CompressionMethodBzip2": {
+      "hash": "7addee5dc286",
+      "ja": {
+        "summary": "BZIP2 圧縮を行う"
+      },
+      "tr": {
+        "summary": "BZIP2 compression"
+      }
+    },
+    "minizip:Zip.CompressionMethodLzma": {
+      "hash": "6da7cb8bd79f",
+      "ja": {
+        "summary": "LZMA 圧縮を行う"
+      },
+      "tr": {
+        "summary": "LZMA compression"
+      }
+    },
     "minizip:Zip.Zip": {
       "hash": "b51e2be63271",
       "ja": {
@@ -37,16 +73,16 @@
       }
     },
     "minizip:Zip.add": {
-      "hash": "569691c436a8",
+      "hash": "5d8919543486",
       "ja": {
         "summary": "アーカイブにファイルを追加します",
         "returns": "追加に成功したら true",
         "params": {
           "srcfile": "追加するファイル（吉里吉里ストレージ名）",
           "destfile": "アーカイブ中での名前(アーカイブ内パス名）",
-          "deflateLevel": "圧縮レベル 0(無圧縮) ～ 9(最大圧縮) 省略時は 6になる",
+          "compressLevel": "圧縮レベル 0(無圧縮) ～ 9(最大圧縮) 省略時は 6になる",
           "password": "暗号化パスワード指定",
-          "compressionMethod": "圧縮メソッド",
+          "compressionMethod": "圧縮メソッド (CompressionMethodXXX)。圧縮レベルが 0 のときは無圧縮になる",
           "clearDate": "日付指定を空にする指定。デフォルトはファイルの日付を格納"
         }
       },
@@ -56,9 +92,9 @@
         "params": {
           "srcfile": "File to add (Kirikiri storage name).",
           "destfile": "Name in the archive (path within the archive).",
-          "deflateLevel": "Compression level, from 0 (no compression) to 9 (maximum compression). Defaults to 6.",
+          "compressLevel": "Compression level, from 0 (no compression) to 9 (maximum compression). Defaults to 6.",
           "password": "Encryption password.",
-          "compressionMethod": "Compression method.",
+          "compressionMethod": "Compression method (CompressionMethodXXX). If the compression level is 0, the file is stored without compression.",
           "clearDate": "Leaves the date empty. By default, the file's date is stored."
         }
       }

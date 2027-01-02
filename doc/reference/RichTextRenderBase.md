@@ -1,11 +1,10 @@
 # RichTextRenderBase
 
-TextRender 互換テキストレンダリングクラス
+エスケープ記法のテキストを描画するクラス
 
-../textrender の TextRender クラスと API 互換のインターフェースを提供します。
 内部では richtext ライブラリ（StyledLayout）を使用して描画を行います。
 
-TextRender のエスケープ記法入りテキストを受け取り、レイアウト結果を
+下記のエスケープ記法入りテキストを受け取り、レイアウト結果を
 文字情報・タイミング情報・リンク情報として返します。
 
 入力用特殊テキスト書式:
@@ -60,10 +59,10 @@ $xxx;       埋め込み指定（変数名）※onEval で処理
 
 使用フロー:
 clear() → setFont/setStyle → render() [複数回可] → done()
-→ getCharacters() / calcShowCount() / getKeyWait() 等で結果取得
+→ getCharacters() / calcShowCount() / getKeyWaits() 等で結果取得
 
 使用例:
-var tr = new TextRenderBase();
+var tr = new RichTextRenderBase();
 tr.setDefault(%[ face: "MSゴシック", fontsize: 24, color: 0xFFFFFF ]);
 tr.setRenderSize(400, 300);
 tr.clear();
@@ -74,6 +73,10 @@ var chars = tr.getCharacters(0, 0);  // 全文字情報取得
 var count = tr.calcShowCount(500);    // 500ms時点の表示文字数
 
 ## メンバー一覧
+
+### コンストラクタ
+
+- [RichTextRenderBase](#richtextrenderbase)
 
 ### プロパティ
 
@@ -108,7 +111,6 @@ var count = tr.calcShowCount(500);    // 500ms時点の表示文字数
 
 ### メソッド
 
-- [TextRenderBase](#textrenderbase)
 - [setOption](#setoption)
 - [setDefault](#setdefault)
 - [setRenderSize](#setrendersize)
@@ -123,7 +125,7 @@ var count = tr.calcShowCount(500);    // 500ms時点の表示文字数
 - [onEval](#oneval)
 - [onLabel](#onlabel)
 - [onGetGraphSize](#ongetgraphsize)
-- [getKeyWait](#getkeywait)
+- [getKeyWaits](#getkeywaits)
 - [calcShowCount](#calcshowcount)
 - [calcLineOffset](#calclineoffset)
 - [getCharacters](#getcharacters)
@@ -133,6 +135,16 @@ var count = tr.calcShowCount(500);    // 500ms時点の表示文字数
 - [isLinkContains](#islinkcontains)
 - [getLinkOfPosition](#getlinkofposition)
 - [drawToLayer](#drawtolayer)
+
+---
+
+### RichTextRenderBase
+
+コンストラクタ
+
+**解説**
+
+コンストラクタ
 
 ---
 
@@ -349,16 +361,6 @@ var count = tr.calcShowCount(500);    // 500ms時点の表示文字数
 **解説**
 
 レンダリング結果テキスト（エスケープ除去済み）
-
----
-
-### TextRenderBase
-
-メソッド
-
-**解説**
-
-コンストラクタ
 
 ---
 
@@ -633,7 +635,7 @@ tick値（ms）
 
 ---
 
-### getKeyWait
+### getKeyWaits
 
 メソッド
 

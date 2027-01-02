@@ -8,6 +8,10 @@ var shotPrefix = System.getArgument("-shot");
 if (shotPrefix === void) shotPrefix = System.exePath + "pocket_shot";
 var pkbName = System.getArgument("-pkb");
 if (pkbName === void) pkbName = "hello.pkb";
+// 押すボタンの中心 (サンプルごとに違う)
+var pressX = 320, pressY = 222;
+if (pkbName == "nihongo.pkb") { pressX = 125; pressY = 142; }
+if (pkbName == "overlay.pkb") { pressX = 494; pressY = 271; }
 // -transparent=yes: 背景を塗らずに下のレイヤへ重ねる (overlay.pkb で確認する)
 var transparentTest = System.getArgument("-transparent") == "yes";
 
@@ -57,9 +61,9 @@ class TestWindow extends Window {
 		if (frame == 52) ui.buttons = 0;
 		if (frame == 70) { uiLayer.saveLayerImage(shotPrefix + "_2.bmp", "bmp"); Debug.message("OK : shot 2"); }
 		// マウスで Config を押す
-		if (frame == 72) ui.setPointer(320, 222, false);
-		if (frame == 74) ui.setPointer(320, 222, true);
-		if (frame == 76) ui.setPointer(320, 222, false);
+		if (frame == 72) ui.setPointer(pressX, pressY, false);
+		if (frame == 74) ui.setPointer(pressX, pressY, true);
+		if (frame == 76) ui.setPointer(pressX, pressY, false);
 		var t0 = System.getTickCount();
 		if (!ui.tick()) { Debug.message("FAIL : tick"); System.exit(1); }
 		if (frame > 10) tickTotal += System.getTickCount() - t0;

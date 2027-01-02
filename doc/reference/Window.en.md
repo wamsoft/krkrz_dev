@@ -3294,6 +3294,7 @@ Root menu object
 
 The root menu object (an object of the Menu class).
 Menus registered as children of this root menu object appear in the menu bar.
+While the menu bar is shown, innerHeight is smaller by its height (the outer size of the window does not change).
 
 ---
 
@@ -3811,6 +3812,8 @@ New scripts should assume the engine versions.
 
 - [maximized](#maximized)
 - [minimized](#minimized)
+- [maximizeBox](#maximizebox)
+- [minimizeBox](#minimizebox)
 - [disableResize](#disableresize)
 - [exSystemMenu](#exsystemmenu)
 - [enableNCMouseEvent](#enablencmouseevent)
@@ -3860,6 +3863,7 @@ New scripts should assume the engine versions.
 - [onNcMouseDown](#onncmousedown)
 - [onNcMouseLeave](#onncmouseleave)
 - [ncHitTest](#nchittest)
+- [resetExSystemMenu](#resetexsystemmenu)
 - [onNonCapMouseEvent](#onnoncapmouseevent)
 - [focusMenuByKey](#focusmenubykey)
 - [onStartKeyMenu](#onstartkeymenu)
@@ -3917,6 +3921,26 @@ Property \ Access: `r/w`
 **Description**
 
 Gets whether the window is minimized
+
+---
+
+### maximizeBox
+
+Property \ Access: `r/w`
+
+**Description**
+
+Whether the maximize button on the title bar is enabled
+
+---
+
+### minimizeBox
+
+Property \ Access: `r/w`
+
+**Description**
+
+Whether the minimize button on the title bar is enabled
 
 ---
 
@@ -4626,6 +4650,19 @@ Area type (NCHITTEST constant)
 **Description**
 
 Examines the non-client area
+
+---
+
+### resetExSystemMenu
+
+Method
+
+**Description**
+
+Rebuilds the system menu
+
+Returns the system menu to its initial state, then adds the items set in exSystemMenu again.
+Call it after changing the contents of the array passed to exSystemMenu.
 
 ---
 

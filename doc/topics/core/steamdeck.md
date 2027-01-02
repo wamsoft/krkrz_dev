@@ -111,7 +111,7 @@ steamdev screenshot -o deck.png
 ```bash
 steamdev project -p . stage linux
 steamdev deploy --gameid krkrz_linux --dir .deckstage/linux --clean --start \
-    --command "./krkrz data -demotest -demotestcap=/home/deck/krkrz_demotest -loglevel=info"
+    --command "./krkrz data -demotest -demotestcap=/home/deck/krkrz_demotest -consolelog=info"
 # 終了待ち: steamdev exec -- "pgrep -x krkrz" が空になるまで
 steamdev exec -- "ls /home/deck/krkrz_demotest | wc -l"     # シーン数
 steamdev exec -- "grep -a '@demotest:' ~/.local/share/Steam/logs/console-linux.txt | tail -2"
@@ -121,7 +121,7 @@ steamdev project -p . deploy linux                            # 起動コマン�
 
 Steam から起動したアプリの標準出力は Deck の
 `~/.local/share/Steam/logs/console-linux.txt` に入ります ( バイナリが混ざるので
-`grep -a` )。読み込まれた .so は `/proc/$(pgrep -x krkrz)/maps` で確かめられます。
+`grep -a` )。本体のログは `-consolelog=info` を付けたときだけ出ます。読み込まれた .so は `/proc/$(pgrep -x krkrz)/maps` で確かめられます。
 
 ### 1-5. REPL で中身を確認する ( 任意 )
 

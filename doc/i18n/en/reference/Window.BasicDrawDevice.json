@@ -33,10 +33,10 @@
       }
     },
     "Window.BasicDrawDevice.captureWithOverlay": {
-      "hash": "8a5021868088",
+      "hash": "c20038302ebc",
       "ja": {
         "summary": "Elements の画面込みで画面を取り込む",
-        "description": "レイヤの合成結果に [ElementsDialog](ElementsDialog.md) などのオーバーレイを重ねた、今の画面を描いて読み戻し、\nゲーム画面の範囲を bitmap へ写します。写した画像の大きさはウィンドウ上の表示サイズです。\n\nレイヤだけを写す方法 ( Layer の画像のコピーや KAG の画面取り込み ) では Elements の画面が写らないため、\nセーブのサムネイルなどで Elements の画面も含めたい場合に使います。",
+        "description": "レイヤの合成結果に [ElementsDialog](ElementsDialog.md) などのオーバーレイを重ねた、今の画面を描いて読み戻し、\nゲーム画面の範囲を bitmap へ写します。写した画像の大きさはウィンドウ上の表示サイズです。\n\nレイヤだけを写す方法 ( Layer の画像のコピーなど ) では Elements の画面が写らないため、\nセーブのサムネイルなどで Elements の画面も含めたい場合に使います。",
         "returns": "成功したら true",
         "params": {
           "bitmap": "写し先の [Bitmap](Bitmap.md) オブジェクト。大きさは必要に応じて変わります。"
@@ -44,7 +44,7 @@
       },
       "tr": {
         "summary": "Captures the screen including Elements screens",
-        "description": "Draws the current screen, i.e. the layer compositing result with overlays such as [ElementsDialog](ElementsDialog.md) on top, reads it back,\nand copies the game screen area into bitmap. The captured image has the size displayed in the window.\n\nMethods that capture only layers (copying a Layer's image, or KAG's screen capture) do not include Elements screens,\nso use this when you want Elements screens included, e.g. in save thumbnails.",
+        "description": "Draws the current screen, i.e. the layer compositing result with overlays such as [ElementsDialog](ElementsDialog.md) on top, reads it back,\nand copies the game screen area into bitmap. The captured image has the size displayed in the window.\n\nMethods that capture only layers (such as copying a Layer's image) do not include Elements screens,\nso use this when you want Elements screens included, e.g. in save thumbnails.",
         "returns": "true on success",
         "params": {
           "bitmap": "Destination [Bitmap](Bitmap.md) object. It is resized as needed."

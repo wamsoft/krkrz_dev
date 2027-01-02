@@ -49,6 +49,12 @@ The rules are the same as psd:// in the psdfile plugin.
 - [check](#check)
 - [clearStorageCache](#clearstoragecache)
 
+### Constants
+
+- [image_mode_image](#image_mode_image)
+- [image_mode_mask](#image_mode_mask)
+- [image_mode_masked](#image_mode_masked)
+
 ---
 
 ### width
@@ -495,5 +501,41 @@ Method
 Clears the cache held for the storage
 
 A static method.
+
+---
+
+### image_mode_image
+
+Constant
+
+Value: `0`
+
+**Description**
+
+Pixel retrieval mode (mode of getLayerRegion)
+
+---
+
+### image_mode_mask
+
+Constant
+
+Value: `1`
+
+**Description**
+
+Mask only (gray)
+
+---
+
+### image_mode_masked
+
+Constant
+
+Value: `2`
+
+**Description**
+
+Image with the mask merged into alpha
 
 ---

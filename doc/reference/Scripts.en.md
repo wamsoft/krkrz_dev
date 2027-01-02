@@ -424,6 +424,15 @@ Note that the default value of option differs from that of Array/Dictionary (int
 - [propSet](#propset)
 - [propGet](#propget)
 - [safeEvalStorage](#safeevalstorage)
+- [stringFuzzySearch](#stringfuzzysearch)
+
+#### Constants
+
+- [pfMemberEnsure](#pfmemberensure)
+- [pfMemberMustExist](#pfmembermustexist)
+- [pfIgnoreProp](#pfignoreprop)
+- [pfHiddenMember](#pfhiddenmember)
+- [pfStaticMember](#pfstaticmember)
 
 ---
 
@@ -687,6 +696,92 @@ The evaluated data
 **Description**
 
 Safely evaluates a dictionary/array marked (const)
+
+---
+
+### stringFuzzySearch
+
+Method
+
+**Arguments**
+
+| Arguments | Default | Description |
+| --- | --- | --- |
+| `text` | `&nbsp;` | String to search in |
+| `pattern` | `&nbsp;` | String to look for (up to 63 characters) |
+| `distance` | `&nbsp;` | Number of characters allowed to differ (0 or more). 0 finds only exact matches |
+| `bits` | `7` | Number of low-order bits of the character code used to tell characters apart (1 to 16) |
+
+**Return value**
+
+First position found (0 is the start). -1 if not found
+
+**Description**
+
+Fuzzy string search
+
+Looks for a place where, compared with a part of the same length, no more than distance characters differ. Missing or extra characters are not handled.
+Characters that differ only in bits above bits are treated as the same character. Specify 16 to tell Japanese characters apart accurately.
+
+---
+
+### pfMemberEnsure
+
+Constant
+
+Value: `0x00000200`
+
+**Description**
+
+TJS_MEMBERENSURE
+
+---
+
+### pfMemberMustExist
+
+Constant
+
+Value: `0x00000400`
+
+**Description**
+
+TJS_MEMBERMUSTEXIST
+
+---
+
+### pfIgnoreProp
+
+Constant
+
+Value: `0x00000800`
+
+**Description**
+
+TJS_IGNOREPROP
+
+---
+
+### pfHiddenMember
+
+Constant
+
+Value: `0x00001000`
+
+**Description**
+
+TJS_HIDDENMEMBER
+
+---
+
+### pfStaticMember
+
+Constant
+
+Value: `0x00010000`
+
+**Description**
+
+TJS_STATICMEMBER
 
 ---
 

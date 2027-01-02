@@ -18,8 +18,8 @@ I18n.add(%[
                                      en : "layerExVector.dll not found" ],
     "vector_demo.noplugin2"    => %[ ja : "プラグインを exe の隣か plugin64/ に置いてください",
                                      en : "Put the plugin next to the exe or in plugin64/" ],
-    "vector_demo.info"         => %[ ja : "パネルで 線幅/回転/グラデ色相/画像効果 を変更   R: 再描画",
-                                     en : "Change pen width / rotation / gradient hue / effect in the panel   R: redraw" ],
+    "vector_demo.info"         => %[ ja : "設定 (P) で 線幅/回転/グラデ色相/画像効果 を変更   R: 再描画",
+                                     en : "Change pen width / rotation / gradient hue / effect in Settings (P)   R: redraw" ],
     "vector_demo.l.prim"       => %[ ja : "プリミティブ (drawRectangle / Ellipse / Polygon / Arc / Pie)",
                                      en : "Primitives (drawRectangle / Ellipse / Polygon / Arc / Pie)" ],
     "vector_demo.l.grad"       => %[ ja : "グラデーション (線形 / 放射) と多重ペン", en : "Gradients (linear / radial) and multiple pens" ],
@@ -27,8 +27,6 @@ I18n.add(%[
                                      en : "Paths (drawPath / drawLines)" ],
     "vector_demo.l.rot"        => %[ ja : "回転 %d°", en : "Rotate %d°" ],
     "vector_demo.l.text"       => %[ ja : "アウトライン文字 (drawString)", en : "Outline text (drawString)" ],
-    "vector_demo.l.nofont"     => %[ ja : "アウトライン文字: フォント未同梱 (font/ に .ttf を置くと表示)",
-                                     en : "Outline text: no font (put a .ttf in font/)" ],
     "vector_demo.panel.title"  => %[ ja : "ベクタ描画設定", en : "Vector drawing settings" ],
     "vector_demo.panel.pen"    => %[ ja : "線幅", en : "Pen width" ],
     "vector_demo.panel.rot"    => %[ ja : "回転", en : "Rotation" ],
@@ -41,7 +39,7 @@ class VectorScene extends DemoScene
 {
     var vec, fx, font;
     var effects;
-    var hasVector = false, hasImage = false, haveFont = false;
+    var hasVector = false, hasImage = false;
     var penWidth = 3, rotation = 0.0, gradHue = 0.0, effectIndex = 0;
     var W = 900, H = 640;
     var pendingDraw = false;
@@ -59,16 +57,12 @@ class VectorScene extends DemoScene
             %[ name:I18n.t("vector_demo.fx.colorize"), apply:function(lay) { lay.colorize(150, 200, 0.6); } ],
             %[ name:I18n.t("vector_demo.fx.noise"), apply:function(lay) { lay.noise(40); } ]
         ];
-        // 資材 (フォント) 検索パス。単体起動は project=vector_demo/ なので "font/"。
-        // 束ね起動 (data/ ランチャ) では launcher 側が "vector_demo/font/" を登録する。
-        Storages.addAutoPath("font/");
-
         vec = new Layer(window, stage);
         vec.setSize(W, H); vec.setPos(24, 20); vec.visible = true; window.add(vec);
         fx = new Layer(window, stage);
         fx.setSize(W, H); fx.setPos(24, 20); fx.visible = false; window.add(fx);
 
-        if (hasVector) { tryLoadFont(); redraw(); }
+        if (hasVector) { chooseFont(); redraw(); }
         else {
             stage.font.height = 28;
             stage.drawText(40, 40, I18n.t("vector_demo.noplugin1"), 0xd0a0a0, 255);
@@ -76,34 +70,13 @@ class VectorScene extends DemoScene
             stage.update();
         }
         setInfo(I18n.t("vector_demo.info"));
-        showPanelDict(panelDict());
     }
 
-    function tryLoadFont()
+    function chooseFont()
     {
-        // 同梱フォント (font/*.ttf) を優先し、無ければ本体リソースの
-        // フォントにフォールバックする。glyphware 統一後は本体側の
-        // フォント資材をそのまま layerExVector からも利用できる。
-        //
-        // リソースの実体パスはプラットフォームで違う (desktop = resource://./ 、
-        // wasm = file://./resource/)。System.resourcePath がその差を吸収するので
-        // 直書きせず必ず前置する。
-        var res = System.resourcePath;
-        var cand = ["NotoSansJP-VF.ttf", "NotoSans.ttf", "font.ttf",
-                    res + "notosansjp-regular.otf",
-                    res + "roboto-regular.ttf"];
-        for (var i = 0; i < cand.count; i++) {
-            // 想定外のパスで例外が出ても create() ごと巻き込まないよう握る
-            // (ここで抜けるとシーンが空のまま表示される)。
-            try {
-                if (!Storages.isExistentStorage(cand[i])) continue;
-                if (GdiPlus.loadFont(cand[i], "VecFont")) {
-                    font = new GdiPlus.Font("VecFont", 26);
-                    haveFont = true;
-                    return;
-                }
-            } catch {}
-        }
+        // 本体のフォントを名前で使う。並べた順に探し、どれも無ければ本体の既定のフォントになる。
+        // ファイルを直接使うときは GdiPlus.loadFont で名前を付けて読む。
+        font = new GdiPlus.Font("Noto Sans JP,Yu Gothic UI,Hiragino Sans", 26);
     }
 
     function redraw()
@@ -204,17 +177,13 @@ class VectorScene extends DemoScene
 
     function drawTextSection(y)
     {
-        if (haveFont) {
-            var a = new GdiPlus.Appearance();
-            a.addBrush(0xff203050);
-            vec.drawString(font, a, 24, y, "アウトライン文字 — layerExVector");
-            var o = new GdiPlus.Appearance();
-            o.addPen(0xffc03030, 2);
-            vec.drawString(font, o, 24, y + 40, "OUTLINE ABCDEF 0123");
-            label(I18n.t("vector_demo.l.text"), 24, y - 22);
-        } else {
-            label(I18n.t("vector_demo.l.nofont"), 24, y - 22);
-        }
+        var a = new GdiPlus.Appearance();
+        a.addBrush(0xff203050);
+        vec.drawString(font, a, 24, y, "アウトライン文字 — layerExVector");
+        var o = new GdiPlus.Appearance();
+        o.addPen(0xffc03030, 2);
+        vec.drawString(font, o, 24, y + 40, "OUTLINE ABCDEF 0123");
+        label(I18n.t("vector_demo.l.text"), 24, y - 22);
     }
 
     function label(text, x, y)
@@ -232,32 +201,17 @@ class VectorScene extends DemoScene
         fx.visible = true; vec.visible = false;
     }
 
-    function panelDict()
+    function settingsDict()
     {
         var effOpts = [];
         for (var i = 0; i < effects.count; i++) effOpts.add(effects[i].name);
-        return %[
-            size : [320, 320], background : [28, 30, 40, 236],
-            align : "top_right", margin : 14,
-            content : %[ type : "margin", padding : 14, child : %[ type : "vtile", children : [
-                %[ type : "vsize", height : 0, child : %[ type : "hspacer", width : 288 ] ],
-                %[ type : "align_center", child : %[ type : "label", text : I18n.t("vector_demo.panel.title"), size_scale : 1.2 ] ],
-                %[ type : "vspacer", height : 10 ],
-                %[ type : "labeled_row", label : I18n.t("vector_demo.panel.pen"), label_width : 90,
-                   child : %[ type : "slider_with_range", id : "pen", min : 1, max : 12, initial : penWidth ] ],
-                %[ type : "vspacer", height : 8 ],
-                %[ type : "labeled_row", label : I18n.t("vector_demo.panel.rot"), label_width : 90,
-                   child : %[ type : "slider", id : "rot", initial : rotation ] ],
-                %[ type : "vspacer", height : 8 ],
-                %[ type : "labeled_row", label : I18n.t("vector_demo.panel.hue"), label_width : 90,
-                   child : %[ type : "slider", id : "hue", initial : gradHue ] ],
-                %[ type : "vspacer", height : 8 ],
-                %[ type : "labeled_row", label : I18n.t("vector_demo.panel.fx"), label_width : 90,
-                   child : %[ type : "cycle_picker", id : "fx", options : effOpts, initial : effectIndex ] ],
-                %[ type : "vspacer", height : 12 ],
-                %[ type : "button", id : "redraw", text : I18n.t("vector_demo.panel.redraw") ]
-            ] ] ]
-        ];
+        return dlgPage(I18n.t("vector_demo.panel.title"), [
+            dlgSlider("pen", I18n.t("vector_demo.panel.pen"), 1, 12, 1, penWidth),
+            dlgSlider("rot", I18n.t("vector_demo.panel.rot"), 0, 1, 0.05, rotation),
+            dlgSlider("hue", I18n.t("vector_demo.panel.hue"), 0, 1, 0.05, gradHue),
+            dlgPicker("fx", I18n.t("vector_demo.panel.fx"), effOpts, effectIndex, 80),
+            dlgButtons(["redraw", I18n.t("vector_demo.panel.redraw")])
+        ]);
     }
 
     function onPanelAction(id, payload)
@@ -278,7 +232,7 @@ class VectorScene extends DemoScene
     function onDemoTest()
     {
         if (hasImage) { effectIndex = 3; redraw(); }
-        dm(@"@demotest:vector_demo vector=${hasVector ? 1 : 0} image=${hasImage ? 1 : 0} font=${haveFont ? 1 : 0}");
+        dm(@"@demotest:vector_demo vector=${hasVector ? 1 : 0} image=${hasImage ? 1 : 0}");
     }
 
     // --- 色ヘルパ (クラス内: グローバル名衝突回避) ---

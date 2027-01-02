@@ -1,5 +1,5 @@
 ---
-source_hash: 6a3045745fb9
+source_hash: d4e5724278ca
 ---
 
 # Debugging
@@ -15,7 +15,7 @@ Kirikiri has several features that help with debugging. This page explains how t
 Kirikiri provides several destinations for messages that help with debugging.
 
 - **[Console](Console.md)**
-  When launched from the command line, the various debug messages output by the Kirikiri system and by user scripts can be shown in the terminal.
+  When launched from the command line with `-consolelog=info` or `-repl`, the various debug messages output by the Kirikiri system and by user scripts can be shown in the terminal.
 
 In particular, the console shows the messages a user program outputs with [Debug.message](../reference/Debug.md#message). By calling the method anywhere in the program to display the contents of variables, you can see their values while the program runs.
 

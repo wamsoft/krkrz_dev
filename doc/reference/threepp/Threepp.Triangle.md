@@ -22,7 +22,6 @@
 - [getArea](#getarea)
 - [getMidpoint](#getmidpoint)
 - [getNormal](#getnormal)
-- [getPlane](#getplane)
 - [getBarycoord](#getbarycoord)
 - [containsPoint](#containspoint)
 - [isFrontFacing](#isfrontfacing)
@@ -150,16 +149,6 @@
 **解説**
 
 法線
-
----
-
-### getPlane
-
-メソッド
-
-**解説**
-
-三角形を含む平面
 
 ---
 

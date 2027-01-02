@@ -122,7 +122,7 @@
 - `layer_tree` — レイヤツリー / ヒットテスト / フォーカス連鎖
 - `window_multi` — 複数ウィンドウ / showModal / フルスクリーン / ズーム / DPI
 - `perf_stats` — renderStats / メモリ / キャッシュ計測
-- `softkey_ime` — 仮想キーボード / IME / クリップボード
+- `softkey_ime` — 文字入力 / IME / クリップボード
 - `pad_advanced` — 多パッド / 振動 / パッドオーバレイ (実パッドは要るが同梱資材は不要)
 - `webui` — WebServer + ブラウザ UI (HTML/JS はこちらで書く)
 - `system_debug` — System 情報 / Debug / Scripts.eval / 例外ハンドラ

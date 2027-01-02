@@ -18,7 +18,7 @@ Elements と同じく「画面は UI 側のデータで完結し、吉里吉里�
   - 日本語の折り返しに対応 (漢字かなは文字単位、英単語は空白で区切る)
   - 簡易な禁則に対応 (句読点・閉じ括弧・小書き仮名を行頭に、開き括弧を行末に置かない)
   - カラー絵文字 (BGRA グリフ) も描ける
-- **GPU モード (SDL_GPU) と OpenGL ES 版の本体では、DrawList を 2D メッシュとして Canvas へ直接描ける** (下の «GPU 版の描画部»)
+- **SDL_GPU 版と OpenGL ES 版の本体では、DrawList を 2D メッシュとして Canvas へ直接描ける** (下の «GPU 版の描画部»)
 
 ```tjs
 Plugins.link("krkrpocket.dll");
@@ -80,7 +80,7 @@ PocketJS の組み込みのうちエンジンに依らない部分 (ランタイ
 
 ## GPU 版の描画部
 
-本体が GPU モード (`KRKRZ_CANVAS_GPU`、SDL_GPU) か OpenGL ES 版 (`KRKRZ_USE_OPENGL`。本体 2026-12-10 以降) のとき、
+本体が SDL_GPU 版 (`KRKRZ_CANVAS_GPU`) か OpenGL ES 版 (`KRKRZ_USE_OPENGL`。本体 2026-12-10 以降) のとき、
 同じ DrawList を本体の 2D メッシュ描画 (`src/core/doc/CanvasGPU.md` の «2D メッシュの描画» / «OpenGL ES 版の本体での
 2D メッシュの描画») で Canvas へ描ける。
 
@@ -98,7 +98,7 @@ function onDraw() {
     canvas.clear(0xff203040);
     ui.drawGPU(x, y, 2.0);    // 論理 640x360 の UI を (x, y) に 2 倍で描く。Canvas の行列・クリップが効く
 }
-PocketUI.isGpuAvailable();    // 2D メッシュ描画を持つ本体か (GPU モード / OpenGL ES 版)
+PocketUI.isGpuAvailable();    // 2D メッシュ描画を持つ本体か (SDL_GPU 版 / OpenGL ES 版)
 ```
 
 - 仕組み: レンダラーの `Render` で DrawList の命令を複製して持ち、使われている画像をテクスチャに載せる
@@ -114,7 +114,7 @@ PocketUI.isGpuAvailable();    // 2D メッシュ描画を持つ本体か (GPU �
 - 角丸は core が焼いた円のテクスチャ (TEX_QUAD) で来るので、拡大すると角だけ少しぼける
   (論理解像度で焼いているため。core の `rasterDensity` を描く倍率に合わせれば直る見込み)
 
-確認 (Windows x64、GPU モードの本体、2026-12-10):
+確認 (Windows x64、SDL_GPU 版の本体、2026-12-10):
 
 | 項目 | 結果 |
 |---|---|
@@ -125,34 +125,31 @@ PocketUI.isGpuAvailable();    // 2D メッシュ描画を持つ本体か (GPU �
 | `drawGPU` の平均 (頂点の組み立て込み) | hello 0.08 ms / 日本語 0.21 ms |
 
 関数表経由に替えたあと、kzpocket へ切り出したあと (どちらも 2026-12-10) も、等倍の CPU 版との画素比較 (hello / 日本語 x 3 場面) と 2 倍の Vulkan・D3D12 比較は
-完全一致、毎フレーム描画は失敗 0。日本語サンプルの `received` は 1 件で FAIL と出るが、替える前のコードでも同じ (描画とは別の、
-試験のボタン押下位置の問題)。
+完全一致、毎フレーム描画は失敗 0。試験のボタンを押す位置はサンプルごとに決めてあり、`received` はどのサンプルも 2 件になる。
 
 OpenGL ES 版の本体 (Windows x64 の SDL 版、2026-12-10): 同じ DLL・同じ `gpu.tjs` で、等倍の画が CPU 版と
 **画素単位で完全一致** (日本語 x 3 場面)、毎フレーム描画 (2 倍、312 フレーム) は失敗 0。
 
 GPU 版は、layer に null を渡したときか `ui.gpuRecord = true` にしたときだけ動く (既定は CPU 版だけ)。
 
-GPU 版の残り: 家庭用ゲーム機の GPU モード・wasm / Android / iOS の OpenGL ES 版での確認、アトラスが溢れたときの扱い
+GPU 版の残り: 家庭用ゲーム機の SDL_GPU 版・wasm / Android / iOS の OpenGL ES 版での確認、アトラスが溢れたときの扱い
 (今は空にして組み立て直すだけ)、core の `rasterDensity` を描く倍率に合わせて角丸・画像も高解像度にすること。
 
 ## ビルド
 
-PocketJS の C SDK が別途要る (PocketJS を `krkrz_dev` と同じ階層に置く前提)。PocketJS は文字計測の口
-(`pocket_runtime_set_text_provider`、`engine/runtime` と `programs/sdk/archive` に計 116 行) を足した
-fork を使う。基点は upstream `bbe698f`。
+通常のプラグインと同じく `krkrz_plugin()` で作る。単体でも、本体と一緒でもビルドできる。kzpocket は
+`add_subdirectory` で取り込み、QuickJS-NG・PocketJS ゲスト・Rust アーカイブもそちらで作る。
 
-```bash
-git clone -b krkrz-text-provider https://github.com/wamsoft/pocketjs.git ../pocketjs
-cd ../pocketjs
-bun install
-bun tools/pocket.ts sdk build --triple x86_64-pc-windows-msvc --toolchain 1.98.1 \
-    --out .pocket-build/validation/sdk/win64-text
-```
+PocketJS の C SDK は kzpocket が用意する (公開済みのものを取り、無い環境では bun と cargo で作る。
+`KZPOCKET_SDK_SOURCE`)。PocketJS は文字計測の口 (`pocket_runtime_set_text_provider`) を足した fork
+([wamsoft/pocketjs](https://github.com/wamsoft/pocketjs) の `krkrz-text-provider`) を使い、その版は kzpocket が決める。
 
-プラグイン本体は通常のプラグインと同じく `krkrz_plugin()` で作る (`KRKRPOCKET_SDK_DIR` で SDK の場所、
-`KRKRPOCKET_KZPOCKET_DIR` で kzpocket の場所を変えられる)。kzpocket は `add_subdirectory` で取り込み、
-QuickJS-NG・PocketJS ゲスト・Rust アーカイブもそちらで作る。
+- `KRKRPOCKET_SDK_DIR`: 手元にある SDK を使うときだけ、その場所を渡す
+- `KRKRPOCKET_KZPOCKET_DIR`: kzpocket の場所 (既定は submodule `external/kzpocket`)
+- **本体と一緒にビルドするとき**: 本体の入力画面 (`-userconf` / `-about` / `PocketDialog`) も kzpocket を使う。
+  プラグインが先に取り込まれるので、このプラグインの kzpocket が両方に使われる。本体の `external/kzpocket` と
+  同じ版にそろえること (`kzpocket_dialog` の無い古い版だと、警告が出て本体の入力画面が無効になる)
+
 umbrella の `TVP_PLUGINS` にはまだ入れていない。
 
 ## 確認結果 (Windows x64 / SDL3 ビルド)

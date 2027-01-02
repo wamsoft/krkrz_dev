@@ -271,7 +271,7 @@ present fit の倍率・配置オフセットの逆変換)。描画側の presen
 `set_var_watcher()` (`include/elements_modal/modal.h`)。 **ホスト側のバインドを
 生やすだけ**で済むはず:
 
-- `tTJSNI_Dialog` に `SetVar` しか無い (`common/visual/elements/DialogIntf.cpp`)。
+- `tTJSNI_Dialog` に `SetVar` しか無い (`plugins/krkrelements/DialogIntf.cpp`)。
   `getVar(name)` を足す
 - 変化通知は `set_var_watcher` を `ElementsDialog.onVar(name, value)` へ流すか、
   画面 JSON の `"watch_vars": [...]` で対象を絞って通知する
@@ -761,7 +761,7 @@ pad テーマ)、 表示言語 (`SetLanguage`)、 `registerImage` の mem:// sto
 > ので、 **owner ごとに「この handler はまだ生きているか」の述語を登録する**
 > 形へ一般化する。
 
-**B. パネル本体** (`common/visual/elements/ElementsLayerPanel.h/.cpp`)
+**B. パネル本体** (`plugins/krkrelements/ElementsLayerPanel.h/.cpp`)
 
 ```
 class tTVPElementsLayerPanel : public tTVPContinuousEventCallbackIntf
@@ -814,7 +814,7 @@ class tTVPElementsLayerPanel : public tTVPContinuousEventCallbackIntf
 テーマの再適用 / 将来の `Agent.panels()`。 **z 順も入力の調停も持たない**
 (そこは krkrz のレイヤツリーの仕事)。
 
-**D. TJS の口** (`common/visual/elements/PanelIntf.h/.cpp`。 `DialogIntf` の写し)
+**D. TJS の口** (`plugins/krkrelements/PanelIntf.h/.cpp`。 `DialogIntf` の写し)
 
 ```
 tTJSNC_ElementsPanel / tTJSNI_ElementsPanel : iTVPDialogEventHandler

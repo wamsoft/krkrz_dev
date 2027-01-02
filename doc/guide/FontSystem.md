@@ -374,9 +374,11 @@ var r = layer.drawVerticalTextArea(20, 20, 400, 560, text, 0x000000,
   face とフォントのバイト列を本体と共有するため、`Layer.drawText` や Elements と
   **同じフォント・同じ見た目**になります ( 可変フォントの軸を使う場合だけは、
   共有 face の状態を汚さないよう専用の face が開かれます )。
-- **layerExVector プラグイン** (`GdiPlus.loadFont(storage, name)`) も同じ
-  エンジンを共有します。`resource://./roboto-regular.ttf` のように
-  本体埋め込みフォントや fonts.json の宣言名を指定できます。
+- **layerExVector プラグイン** も同じエンジンを共有します。`new GdiPlus.Font("名前", 大きさ)` には
+  `Layer.font.face` と同じ名前 ( fonts.json の宣言名、`Font.addFont` などで登録した名前、
+  OS のフォント名、`"名前#wght=700"` の可変軸、カンマ区切りの並び ) を指定できます。
+  どれも見つからなければ本体の既定のフォントで描きます。`GdiPlus.loadFont(storage, name)` で
+  フォントファイルに名前を付けて使うこともできます。
 - どの経路も同一フォントは FontStream の共有バッファ 1 部を使うため、
   複数箇所で同じフォントを使ってもメモリは増えません。
 
@@ -411,3 +413,4 @@ tp_stub にフォントサービス API (`TVPCreateFontStream` / `TVPFontAcquire
 - [ダイアログ (Elements)](ElementsDialog.md)
 - レンダリング済みフォント: [FontMaker](FontMaker.md)
 - エンジン内部実装 (開発者向け): `src/core/doc/FontEngine.md`
+- 動くサンプル: [text_font](../demos.md#text_font) / [text_emoji](../demos.md#text_emoji) / [text_glyphware](../demos.md#text_glyphware) / [text_vertical](../demos.md#text_vertical) / [text_rasterizer](../demos.md#text_rasterizer)

@@ -1,7 +1,7 @@
 // -*- mode:tjs2 -*-
 // ======================================================================
 //  transition_demo シーン (TransitionScene)
-//  標準トランジション + extrans + extNagano を Elements パネルで選択・実行。
+//  標準トランジション + extrans + extNagano を設定画面で選択・実行。
 //  横断デモ。単体起動は startup.tjs、束ね起動は data/ ランチャ。
 // ======================================================================
 
@@ -21,23 +21,18 @@ class TransBaseLayer extends Layer
     }
 }
 
-// パラメータ名・選択肢・説明も表から引く (パネル JSON は言語切替のたびに作り直される)
+// パラメータ名・選択肢・説明も表から引く (設定画面は開くたびに作り直される)
 I18n.add(%[
     "transition_demo.title"          => %[ ja : "トランジション (extrans / extNagano)",
                                            en : "Transitions (extrans / extNagano)" ],
-    "transition_demo.shell"          => %[ ja : "トランジション デモ (Elements UI)", en : "Transition demo (Elements UI)" ],
-    "transition_demo.info"           => %[ ja : "パネルの「種類」で選択 → [▶ 実行]   R:実行  ←→:種類切替  SPACE:再表示",
-                                           en : "Pick a \"Type\" in the panel → [▶ Run]   R:run  ←→:type  SPACE:show panel" ],
+    "transition_demo.shell"          => %[ ja : "トランジション デモ", en : "Transition demo" ],
+    "transition_demo.info"           => %[ ja : "P / SPACE:設定 (種類とパラメータ)   R:実行   ←→:種類切替",
+                                           en : "P / SPACE:settings (type and parameters)   R:run   ←→:type" ],
     "transition_demo.screenA"        => %[ ja : "画面 A", en : "Screen A" ],
     "transition_demo.screenB"        => %[ ja : "画面 B", en : "Screen B" ],
     "transition_demo.target"         => %[ ja : "${title} — トランジション対象", en : "${title} — transition target" ],
     "transition_demo.panel.title"    => %[ ja : "トランジション デモ", en : "Transition demo" ],
-    "transition_demo.panel.type"     => %[ ja : "種類", en : "Type" ],
-    "transition_demo.panel.params"   => %[ ja : "パラメータ", en : "Parameters" ],
     "transition_demo.panel.run"      => %[ ja : "▶ 実行", en : "▶ Run" ],
-    "transition_demo.panel.close"    => %[ ja : "閉じる", en : "Close" ],
-    "transition_demo.panel.keys"     => %[ ja : "R:実行  ←→:種類切替  SPACE:再表示  ESC:メニュー",
-                                           en : "R:run  ←→:type  SPACE:show panel  ESC:menu" ],
     "transition_demo.group.std"      => %[ ja : "標準", en : "Standard" ],
     "transition_demo.p.time"         => %[ ja : "所要時間ms", en : "Time ms" ],
     "transition_demo.p.vague"        => %[ ja : "あいまいさ", en : "Vagueness" ],
@@ -126,10 +121,10 @@ class TransitionScene extends DemoScene
 
     // --- パラメータ定義ヘルパ ---
     function P_int(key, label, mn, mx, dv) {
-        return %[ key:key, label:label+" ("+mn+"〜"+mx+")", kind:"int", min:mn, max:mx, def:dv ];
+        return %[ key:key, label:label, kind:"int", min:mn, max:mx, def:dv ];
     }
     function P_flt(key, label, mn, mx, dv) {
-        return %[ key:key, label:label+" ("+nf(mn)+"〜"+nf(mx)+")", kind:"float", min:mn, max:mx, def:dv ];
+        return %[ key:key, label:label, kind:"float", min:mn, max:mx, def:dv ];
     }
     function P_cho(key, label, options, dv) {
         return %[ key:key, label:label, kind:"choice", options:options, def:dv ];
@@ -227,7 +222,6 @@ class TransitionScene extends DemoScene
 
         selectByIndex(0);
         setInfo(I18n.t("transition_demo.info"));
-        showPanelJson(buildPanelJson());
     }
 
     // --- シーン (A/B) 描画 ---
@@ -279,7 +273,7 @@ class TransitionScene extends DemoScene
         if (pendingSelectIndex !== void) {
             var idx = pendingSelectIndex; pendingSelectIndex = void;
             selectByIndex(Math.floor(idx));
-            showPanelJson(buildPanelJson());
+            refreshSettings();      // 項目が種類ごとに違うので作り直す
         }
     }
 
@@ -296,7 +290,7 @@ class TransitionScene extends DemoScene
         if (p === void) return;
         switch (p.kind) {
         case "choice": paramState[key] = p.options[Math.floor(payload)].v; break;
-        case "float":  paramState[key] = p.min + (p.max - p.min) * payload; break;
+        case "float":  paramState[key] = payload;                            break;
         case "int":    paramState[key] = Math.floor(payload + 0.5);         break;
         default:       paramState[key] = payload;                            break;
         }
@@ -327,83 +321,50 @@ class TransitionScene extends DemoScene
 
     function onTransitionCompleted() { base1 <-> base2; }
 
-    // --- パネル JSON ---
-    // JSON 文字列リテラル化 (" と \ をエスケープ)
-    function jsonStr(v)
-    {
-        var t = "" + v, out = "";
-        for (var i = 0; i < t.length; i++) {
-            var c = t[i];
-            if (c == "\\" || c == "\"") out += "\\";
-            out += c;
-        }
-        return "\"" + out + "\"";
-    }
-    function buildPanelJson()
-    {
-        var titles = "";
-        for (var i = 0; i < availDefs.count; i++) {
-            if (i > 0) titles += ",";
-            titles += jsonStr(availDefs[i].title);
-        }
-        var rows = "";
-        var ps = currentDef.params;
-        for (var i = 0; i < ps.count; i++) {
-            if (i > 0) rows += ",";
-            rows += paramRowJson(ps[i]);
-        }
-        return
-        "{\"background\":[30,32,42,236],\"locale\":\"" + I18n.locale + "\"," +
-         "\"align\":\"top_right\",\"margin\":18," +
-         "\"content\":{\"type\":\"margin\",\"padding\":16,\"child\":{\"type\":\"vtile\",\"children\":[" +
-           "{\"type\":\"vsize\",\"height\":0,\"child\":{\"type\":\"hspacer\",\"width\":524}}," +
-           "{\"type\":\"align_center\",\"child\":{\"type\":\"label\",\"text\":\"" + I18n.t("transition_demo.panel.title") + "\",\"size_scale\":1.9}}," +
-           "{\"type\":\"vspacer\",\"height\":8}," +
-           "{\"type\":\"labeled_row\",\"label\":\"" + I18n.t("transition_demo.panel.type") + "\",\"label_width\":80,\"child\":" +
-             "{\"type\":\"framed_cycle_picker\",\"id\":\"trans\",\"options\":[" + titles + "],\"initial\":" + currentIndex + "}}," +
-           "{\"type\":\"vspacer\",\"height\":4}," +
-           "{\"type\":\"align_left\",\"child\":{\"type\":\"label\",\"text\":" + jsonStr(currentDef.desc) + ",\"color\":[150,200,255,255]}}," +
-           "{\"type\":\"vspacer\",\"height\":6}," +
-           "{\"type\":\"group\",\"title\":\"" + I18n.t("transition_demo.panel.params") + "\",\"child\":{\"type\":\"margin\",\"padding\":[10,40,10,10]," +
-             "\"child\":{\"type\":\"vtile\",\"children\":[" + rows + "]}}}," +
-           "{\"type\":\"vspacer\",\"height\":12}," +
-           "{\"type\":\"htile\",\"children\":[" +
-             "{\"type\":\"hsize\",\"width\":150,\"child\":{\"type\":\"button\",\"id\":\"run\",\"text\":\"" + I18n.t("transition_demo.panel.run") + "\"}}," +
-             "{\"type\":\"hspacer\",\"width\":12}," +
-             "{\"type\":\"hsize\",\"width\":120,\"child\":{\"type\":\"button\",\"id\":\"close\",\"text\":\"" + I18n.t("transition_demo.panel.close") + "\"}}" +
-           "]}," +
-           "{\"type\":\"vspacer\",\"height\":8}," +
-           "{\"type\":\"align_left\",\"child\":{\"type\":\"label\"," +
-             "\"text\":\"" + I18n.t("transition_demo.panel.keys") + "\",\"color\":[160,160,170,255]}}" +
-         "]}}}";
-    }
+    // キーで種類を替えたとき、下部バーに名前と説明を出す
+    function showCurrent() { setInfo(@"${currentIndex + 1}/${availDefs.count}  ${currentDef.title} — ${currentDef.desc}"); }
 
-    function paramRowJson(p)
+    // --- 設定画面 ---
+    // パラメータの行は、選んでいる種類の params から組み立てる
+    function settingsDict()
     {
-        var head = "{\"type\":\"labeled_row\",\"label\":" + jsonStr(p.label) + ",\"label_width\":200,\"child\":";
+        var titles = [];
+        for (var i = 0; i < availDefs.count; i++) titles.add(availDefs[i].title);
+        var rows = [
+            %[ type : "selection_menu", id : "trans", options : titles, initial : currentIndex, initial_focus : true ],
+            %[ type : "label", text : currentDef.desc, color : [150, 200, 255] ]
+        ];
+        for (var i = 0; i < currentDef.params.count; i++) rows.add(paramRow(currentDef.params[i]));
+        rows.add(%[ type : "button", id : "run", text : I18n.t("transition_demo.panel.run"), primary : true ]);
+        return dlgPage(I18n.t("transition_demo.panel.title"), rows, 400);
+    }
+    function paramRow(p)
+    {
+        var value = paramState[p.key];
         if (p.kind == "choice") {
-            var opts = "";
+            var names = [], index = 0;
             for (var i = 0; i < p.options.count; i++) {
-                if (i > 0) opts += ",";
-                opts += jsonStr(p.options[i].t);
+                names.add(p.options[i].t);
+                if (p.options[i].v == value) index = i;
             }
-            return head + "{\"type\":\"cycle_picker\",\"id\":\"" + p.key + "\",\"options\":[" + opts +
-                   "],\"initial\":" + p.def + "}}";
-        } else if (p.kind == "float") {
-            var pos = (p.def - p.min) / (p.max - p.min);
-            return head + "{\"type\":\"slider\",\"id\":\"" + p.key + "\",\"initial\":" + nf(pos) + "}}";
-        } else {
-            return head + "{\"type\":\"slider_with_range\",\"id\":\"" + p.key + "\",\"min\":" + p.min +
-                   ",\"max\":" + p.max + ",\"initial\":" + p.def + "}}";
+            return dlgPicker(p.key, p.label, names, index, 130);
         }
+        var step = p.kind == "float" ? (p.max - p.min) / 100 : 1;
+        return %[ type : "htile", gap : 8, children : [
+            %[ type : "hsize", width : 130, child : %[ type : "label", text : p.label ] ],
+            %[ type : "slider", id : p.key, min : p.min, max : p.max, step : step, initial : value, value_var : p.key ],
+            %[ type : "hsize", width : 50, child : %[ type : "label", text_var : p.key, bold : true ] ]
+        ] ];
     }
 
     function onPanelAction(id, payload)
     {
         switch (id) {
-        case "trans": requestSelectByIndex(payload); break;
+        case "trans":    // selection_menu の値は選んだ文字
+            for (var i = 0; i < availDefs.count; i++)
+                if (availDefs[i].title == payload) { requestSelectByIndex(i); break; }
+            break;
         case "run":   runCurrent();                  break;
-        case "close": closePanel();                  break;
         default:      setParam(id, payload);         break;
         }
     }
@@ -411,10 +372,10 @@ class TransitionScene extends DemoScene
     function onKeyDown(key, shift)
     {
         switch (key) {
-        case VK_SPACE: showPanelJson(buildPanelJson()); break;
+        case VK_SPACE: openSettings();                  break;
         case VK_R:     runCurrent();                    break;
-        case VK_LEFT:  selectByIndex(currentIndex-1); showPanelJson(buildPanelJson()); break;
-        case VK_RIGHT: selectByIndex(currentIndex+1); showPanelJson(buildPanelJson()); break;
+        case VK_LEFT:  selectByIndex(currentIndex-1); showCurrent(); break;
+        case VK_RIGHT: selectByIndex(currentIndex+1); showCurrent(); break;
         }
     }
 

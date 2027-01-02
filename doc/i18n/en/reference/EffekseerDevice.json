@@ -12,6 +12,24 @@
         "description": "Create one per OpenGL (ES) context."
       }
     },
+    "krkreffekseer:EffekseerDevice.EffekseerProjectionOrthographic": {
+      "hash": "2ed1b410d574",
+      "ja": {
+        "summary": "平行投影 (projectionMode の値)"
+      },
+      "tr": {
+        "summary": "Orthographic projection (value for projectionMode)"
+      }
+    },
+    "krkreffekseer:EffekseerDevice.EffekseerProjectionPerspective": {
+      "hash": "8d3a6c183587",
+      "ja": {
+        "summary": "透視投影 (projectionMode の値)"
+      },
+      "tr": {
+        "summary": "Perspective projection (value for projectionMode)"
+      }
+    },
     "krkreffekseer:EffekseerDevice.EffekseerDevice": {
       "hash": "f183ed8969bb",
       "ja": {
@@ -325,6 +343,30 @@
       },
       "tr": {
         "summary": "Read-only: all settings (dictionary)"
+      }
+    },
+    "krkreffekseer:EffekseerDevice.glState": {
+      "hash": "fd4b109f9a8e",
+      "ja": {
+        "summary": "現在の GL ステート (読み出し専用、調査用)",
+        "description": "エフェクトが動いているのに何も描かれないときの切り分けに使う辞書。\nframebuffer / viewportX / viewportY / viewportW / viewportH / scissorTest / scissorW / scissorH /\ndepthTest / stencilTest / cullFace / blend / colorMask / glError を持つ。\nSDL_GPU 版では void になる。"
+      },
+      "tr": {
+        "summary": "Current GL state (read-only, for investigation)",
+        "description": "A dictionary for narrowing down the cause when an effect is running but nothing is drawn.\nIt has framebuffer / viewportX / viewportY / viewportW / viewportH / scissorTest / scissorW / scissorH /\ndepthTest / stencilTest / cullFace / blend / colorMask / glError.\nIt is void in the SDL_GPU build."
+      }
+    },
+    "krkreffekseer:EffekseerDevice.probeFrameBuffer": {
+      "hash": "b5a0adf1c5ed",
+      "ja": {
+        "summary": "現在のフレームバッファを読み戻して内容を要約する (調査用)",
+        "description": "描いたものがフレームバッファに写っているかを確かめるのに使う。数十ラインだけを抜き取って調べる。",
+        "returns": "辞書。nonzero = 0 でない画素の数、maxLum = R+G+B の最大値、maxAlpha = アルファの最大値、\nglError = GL エラーコード。SDL_GPU 版では void"
+      },
+      "tr": {
+        "summary": "Reads back the current framebuffer and summarizes its contents (for investigation)",
+        "description": "Use it to check whether what was drawn reached the framebuffer. It samples only a few dozen lines.",
+        "returns": "A dictionary. nonzero = number of nonzero pixels, maxLum = maximum of R+G+B, maxAlpha = maximum alpha,\nglError = GL error code. void in the SDL_GPU build"
       }
     }
   }

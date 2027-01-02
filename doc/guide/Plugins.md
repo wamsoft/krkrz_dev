@@ -106,7 +106,7 @@ Takechin 氏作の画像ビューア「Susie32」用のプラグインを利用�
 | **extNagano** | 3duniversal / blurfade / scanline / zoomfade / rgbfade / spin / flutter / book / imagewipe / honeyturn / morphing / multiripple の追加トランジション 12 種を登録します。詳細は [トランジション](Transition.md) を参照してください。 |
 | **getSample** | 再生中サウンドのサンプル値を取得するメソッドを [WaveSoundBuffer](../reference/WaveSoundBuffer.md) に追加します。 |
 | **json** | JSON の読み書き ( evalJSON / saveJSON 等 ) を [Scripts](../reference/Scripts.md) に追加します。 |
-| **KAGParserEx** | KAG シナリオを解析する [KAGParser](../reference/KAGParser.md) クラスを追加します ( 本体組み込み版を拡張版で置き換えます )。 |
+| **KAGParserEx** | KAG シナリオを解析する [KAGParser](../reference/KAGParser.md) クラスを追加します ( 吉里吉里2 の本体にあったものの拡張版です )。 |
 | **krkr_richtext** | 多言語・装飾対応のリッチテキスト描画を行う [RichText](../reference/RichText.md) クラス群と [Layer](../reference/Layer.md) 拡張を追加します。 |
 | **layerExAreaAverage** | 面積平均法による高品質な縮小コピーを [Layer](../reference/Layer.md) に追加します。 |
 | **layerExBTOA** | 青成分をアルファ値へ変換するメソッドを [Layer](../reference/Layer.md) に追加します。 |
@@ -114,7 +114,7 @@ Takechin 氏作の画像ビューア「Susie32」用のプラグインを利用�
 | **layerExLongExposure** | 長時間露光 ( フレーム累積合成 ) 風の効果を [Layer](../reference/Layer.md) に追加します。 |
 | **layerExRaster** | ラスタスクロール効果を [Layer](../reference/Layer.md) に追加します。 |
 | **layerExSave** | レイヤ画像の非同期セーブ ( PNG / TLG5 ) を [Layer](../reference/Layer.md) / [Window](../reference/Window.md) に追加します。 |
-| **layerExVector** | thorvg による SVG などのベクター描画を [Layer](../reference/Layer.md) に追加します ( [GdiPlus](../reference/GdiPlus.md) 互換 API )。 |
+| **layerExVector** | thorvg による SVG などのベクター描画を [Layer](../reference/Layer.md) に追加します ( [GdiPlus](../reference/GdiPlus.md) 互換 API )。Lottie アニメーションを再生する [LottiePlayer](../reference/LottiePlayer.md) クラスも追加します。 |
 | **lineParser** | 行単位のテキスト解析を行う [LineParser](../reference/LineParser.md) クラスを追加します。 |
 | **minizip** | ZIP アーカイブの読み込み ( zip:// 自動検索パス ) と作成を行う [Zip](../reference/Zip.md) / [Unzip](../reference/Unzip.md) クラスを追加します。 |
 | **psdfile** | Photoshop PSD ファイルの読み込み・編集・保存を行う [PSD](../reference/PSD.md) クラスを追加します。`psd://` でレイヤ画像を直接ロードすることもできます。レイヤの状態からの合成 (調整レイヤ・レイヤー効果込み) やレイヤ単体の描画、シェイプ / パスのラスタライズも行えます。 |
@@ -132,6 +132,7 @@ GLES ( ANGLE/glad ) で描画するプラグイン群です。描画先の GL �
 | **krkreffekseer** | [Effekseer](https://effekseer.github.io/) のエフェクト ( .efk / .efkefc / .efkzip ) をホスト供給の GL コンテキストへ描画する `EffekseerDevice` / `EffekseerEffect` / `EffekseerPlayer` クラスを追加します。 |
 | **krkrlive2d** | Live2D Cubism モデルを再生・描画する `Live2DDevice` / `Live2DModel` / `Live2DPlayer` / `Live2DMatrix` クラスを追加します。**Live2D Cubism Core が必要なため、環境変数 `CUBISM_SDK_CORE` ( Cubism SDK の `Core` フォルダ ) が設定されているときのみビルドされます**。 |
 | **krkrthreepp** | 3D シーンと VRM モデルを表示する threepp 名前空間のクラス群を追加します ( [リファレンス](../reference/threepp/index.md) )。 |
+| **krkrlivliv** | [LivLiv](https://github.com/livliv-dev/player) 形式の 2.5D キャラクター ( `model.json` / `.livliv` ) を動かして描く [LivLivPlayer](../reference/LivLivPlayer.md) クラスを追加します。本体の 2D メッシュ描画口を使うため、OpenGL ES 版と SDL_GPU 版の本体で同じ DLL が動きます。モデルが求める透かしは必ず表示されます。 |
 | **krkrgles** | OpenGL ES ( ANGLE/EGL 経由 ) で描画した結果を [Layer](../reference/Layer.md) へ吸い上げる `GLESAdaptor` / `GLESTexture` クラスを追加します。GPU 上で完結するポストエフェクト機構を持ちます。**EGL/ANGLE コンテキストを `Window.HWND` から生成するため Windows 専用**です ( macOS / Linux では GL コンテキストは本体 `OGLDrawDevice` を利用してください )。 |
 
 ### Windows ( WINVER ビルド ) 専用
@@ -146,9 +147,10 @@ Win32 API に依存しているため、現時点では WINVER ビルドでの�
 | **fstat** | ファイルサイズや更新日時の取得などを [Storages](../reference/Storages.md) に追加します。基本的なファイル操作 ( `fstat` / `getTime` / `copyFile` / `dirlist` 等 ) は本体にもあり、どのビルドでも使えます。本プラグインを読み込むと `fstat` / `getTime` / `currentPath` / `dirlistEx` は作成・アクセス日時や属性まで返す版に置き換わり、属性の設定などの Win32 固有の操作が加わります。 |
 | **gamepad** | ゲームパッドを直接扱う [Pad](../reference/Pad.md) クラスを追加します。 |
 | **httprequest** | HTTP 通信を行う [HttpRequest](../reference/HttpRequest.md) クラスを追加します。 |
+| **krkrstove** | STOVE ストア ( PC ) の所有権確認・スタッツ・実績などを扱う [Stove](../reference/Stove.md) クラスを追加します。STOVE PC SDK 3.x が必要で、64bit 専用です。環境変数 `STOVE_PCSDK` に SDK の場所を設定したときだけビルドします。使い方は [プラグインのリポジトリ](https://github.com/wamsoft/krkrstove) の manual.tjs を参照してください。 |
 | **layerExDraw** | GDI+ による図形/テキスト描画を行う [GdiPlus](../reference/GdiPlus.md) クラス群を追加します。 |
 | **memfile** | メモリ上の仮想ファイル ( mem:// ) を [Storages](../reference/Storages.md) に追加します。 |
-| **menu** | ウィンドウメニューを構築する [MenuItem](../reference/MenuItem.md) クラスを追加します。 |
+| **menu** | ウィンドウメニューを構築する [MenuItem](../reference/MenuItem.md) クラスを追加します。SDL 版では同じ機能が本体に組み込まれていて、DLL なしで使えます ( [メニュー](Menu.md) )。 |
 | **messenger** | 外部プロセスとの WM_COPYDATA ベースのメッセージ交換を [Window](../reference/Window.md) に追加します。 |
 | **msgreceiver** | 外部制御の口 ( WM_COPYDATA 受信 ) を追加します ( 非推奨。messenger を利用してください )。 |
 | **process** | 外部プロセスの起動と監視を行う [Process](../reference/Process.md) クラスを追加します。 |

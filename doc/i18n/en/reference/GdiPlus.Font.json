@@ -111,40 +111,40 @@
       }
     },
     "layerExVector:GdiPlus.Font": {
-      "hash": "ce11605c1869",
+      "hash": "282d36c3c112",
       "ja": {
         "summary": "フォント情報",
-        "description": "loadFont() で登録したフォントを使用してテキストを描画するための設定を保持します"
+        "description": "テキストを描画するフォントと大きさを保持します。フォント名は次の順に探します。\n\n1. loadFont() で登録した名前 ( フォント自身のファミリー名でも可 )\n2. 本体のフォント。fonts.json の宣言名、Font.addFont / Font.registerFontFile で登録した名前、OS のフォント名、フォントファイルのパス\n3. 本体の既定のフォント ( `\"\"` を指定したとき、またはどれも見つからないとき )\n\n`\"名前#wght=700\"` のように可変フォントの軸を指定できます。カンマ区切りで複数書くと、前のフォントに無い文字を\n後ろのフォントで描きます。それでも無い文字は、loadFont() で登録したフォント、本体の既定のフォントの順に探します。\n\n```tjs\nvar font = new GdiPlus.Font(\"Noto Sans JP#wght=700\", 26);\n```\n\n2 と 3 は、本体が統一フォントエンジン ( glyphware ) を組み込んでいる場合に使えます ( 既定で組み込まれています )。"
       },
       "tr": {
         "summary": "Font information",
-        "description": "Holds settings for drawing text with a font registered by loadFont()."
+        "description": "Holds the font and the size used to draw text. The font name is looked up in this order.\n\n1. Names registered with loadFont() (the font's own family name also works)\n2. The engine's fonts: names declared in fonts.json, names registered with Font.addFont / Font.registerFontFile, OS font names, and font file paths\n3. The engine's default font (when `\"\"` is given, or when nothing else is found)\n\nVariable font axes can be given, as in `\"name#wght=700\"`. With several names separated by commas, characters missing from one font\nare drawn with the next. Characters still missing are looked up in the fonts registered with loadFont(), then in the engine's default font.\n\n```tjs\nvar font = new GdiPlus.Font(\"Noto Sans JP#wght=700\", 26);\n```\n\n2 and 3 are available when the engine includes the unified font engine (glyphware), which it does by default."
       }
     },
     "layerExVector:GdiPlus.Font.Font": {
-      "hash": "240fdf84758d",
+      "hash": "a5a4fa35b1d7",
       "ja": {
         "summary": "コンストラクタ",
         "params": {
-          "fontFamily": "フォントファミリー名（loadFont()で登録した名前）",
+          "fontFamily": "フォント名。カンマ区切りで複数指定できます",
           "fontSize": "フォントのサイズ"
         }
       },
       "tr": {
         "summary": "Constructor",
         "params": {
-          "fontFamily": "Font family name (the name registered with loadFont())",
+          "fontFamily": "Font name. Several names can be given, separated by commas",
           "fontSize": "Font size"
         }
       }
     },
     "layerExVector:GdiPlus.Font.fontFamily": {
-      "hash": "8f67542c855f",
+      "hash": "c6856c22c2e9",
       "ja": {
-        "summary": "フォントファミリー名（loadFont()で登録した名前）"
+        "summary": "フォント名"
       },
       "tr": {
-        "summary": "Font family name (the name registered with loadFont())"
+        "summary": "Font name"
       }
     },
     "layerExVector:GdiPlus.Font.fontSize": {

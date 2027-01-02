@@ -1,6 +1,6 @@
 # アクセシビリティ (スクリーンリーダー) 対応 設計 — 吉里吉里Z 接続
 
-状態: **Phase A / B 実装済み (2026-10-04)**。入力欄の文字・単語・行単位の読み上げ (Elements 側 Phase 5) も入っている。Windows (SDL3 / WINVER)・macOS・Linux の実機で確認した。iOS / Android (Phase D) は 2026-10-22 に追加 (iOS は Simulator、Android は実機で確認。計画と確認の記録はリポジトリ直下の `TODO-a11y-mobile.md`)。下の「使い方」が実際の口。以降の節は設計時の記録で、細部は実装と違うところがある (違いは「使い方」の下に列挙)。Elements 側の設計は `external/elements/docs/accessibility.md` にある (この文書では「本体設計」と呼ぶ)。この文書では、krkrz 側の接続と REPL / Agent の拡張だけを扱う。パスは `src/core/` 起点。
+状態: **Phase A / B 実装済み (2026-10-04)**。入力欄の文字・単語・行単位の読み上げ (Elements 側 Phase 5) も入っている。Windows (SDL3 / WINVER)・macOS・Linux の実機で確認した。iOS / Android (Phase D) は 2026-10-22 に追加 (iOS は Simulator、Android は実機で確認。計画と確認の記録はリポジトリの `doc/history/a11y-mobile.md`)。下の「使い方」が実際の口。以降の節は設計時の記録で、細部は実装と違うところがある (違いは「使い方」の下に列挙)。Elements 側の設計は `external/elements/docs/accessibility.md` にある (この文書では「本体設計」と呼ぶ)。この文書では、krkrz 側の接続と REPL / Agent の拡張だけを扱う。パスは `src/core/` 起点。
 
 使い方のガイド: [読み上げ (スクリーンリーダー)](../guide/Accessibility.md)。動く例はコアデモ `data/a11y`。
 
@@ -13,6 +13,9 @@ API リファレンス: [ElementsDialog](../reference/ElementsDialog.md) (`annou
 | ビルド | `KRKRZ_USE_A11Y` (Windows / macOS / Linux / iOS / Android の通常ビルドは既定 ON。外枠の設定で OFF にできる: krkrz_ios は `ios-config.json` の `"a11y": false`、krkrz_android は `cmake.plugins` から `"a11y"` を外す)。Elements の `elements_a11y_accesskit` をリンクし、`KRKRZ_HAS_A11Y` を立てる。OFF でもツリーの取得 / 操作 / 読み上げログは使える (OS へ出ないだけ) |
 | ウィンドウ | 最初の `PaintOverlay` (メインウィンドウのデバイス) でメインウィンドウに付く。SDL3 版は `accesskit_host::attach_sdl`、WINVER は HWND に `attach` (どちらも `SetWindowSubclass` / 表示後の後付け)。iOS は SDL のウィンドウの root view に付き、SDL が GL / Metal の view を作って差し替えたら付け直す (`SyncA11y` が毎フレーム `refresh_native_view`)。Android はウィンドウの代わりに外枠の描画面 View が UI スレッドで問い合わせを受け、`sdl3/environ/A11yAndroid.cpp` 経由で渡す。スクリーンリーダーが繋がるまでは何もしない |
 | ゲーム本体の slot | OS への口を開いた時点で置く (常設)。ダイアログより下で、モーダルなダイアログの表示中は隠れる。空の live region (status) を最初から置いておき、`announce` で中身を変える (文字の入った live region が後から現れると、スクリーンリーダーは読まないことがある) |
+| 実装 | 窓への接続・読み上げログ・ゲーム本体の slot・Layer の自動は `common/visual/A11yService.*` (Elements の有無によらない)。画面側は `ElementsDialogManager` と `common/base/PocketA11y.*` がそれぞれ slot を出す |
+| `PocketDialog` | `PocketDialog` の画面 (`System.confirm` などの画面も) がダイアログより手前の slot になる。下の `ElementsDialog.*` は `PocketDialog` の静的メンバとしても同じ名前で使え、状態は 1 つを共有する。イベントは `ElementsDialog`、`PocketDialog` の順に探し、先に見つかった 1 つだけを呼ぶ。Elements を外したビルドではこちらを使う |
+| 内蔵メニュー (`MenuItem` / `Window.menu`、SDL 版) | メインウィンドウのメニューのバーと開いている一覧が、`PocketDialog` の下・ほかの画面の上の slot になる。選んでいる間だけモーダル。スクリプト側の準備は要らない (`src/core/doc/Menu.md` の「読み上げソフト」) |
 | ダイアログ | `ElementsDialogManager` の各インスタンスが slot になる。重なり順・モーダル・位置 (`present_scale` / `present_off_x/y`) は `PaintOverlay` の末尾で同期する。画面 JSON の `"a11y"` (本体設計 §4) がそのまま効く |
 | `ElementsDialog.announce(text[, assertive])` | 読み上げさせる (最前面ダイアログの live region。ダイアログが無ければゲーム本体の slot の live region)。assertive=true は割り込みの指定 (読み上げ側がどう扱うかはスクリーンリーダー次第)。同じ文を続けて渡しても読む。スクリーンリーダーが繋がっていなくても受け付ける (繋がったら最新の状態が渡る) |
 | `ElementsDialog.setGameA11y(nodes[, focus])` | ゲーム本体 (Layer に描いた選択肢 / メニュー / 設定画面) を読み上げツリーに載せる。下の「ゲーム本体のノード」を参照 |
@@ -23,7 +26,7 @@ API リファレンス: [ElementsDialog](../reference/ElementsDialog.md) (`annou
 | `ElementsDialog.onA11yActiveChanged(active)` | `a11yActive` が変わったときに呼ばれる (スクリプトで関数を代入する。描画の外、WINVER の静止画面でも即時)。「繋がっていたら本文を読ませる」判定はキャッシュせず、これか読む直前の `a11yActive` で行う |
 | `ElementsDialog.a11yMode` | `"auto"` (既定) / `"off"` (OS へ出さない) |
 | `ElementsDialog.a11yLabel` | 読み上げツリーの根 (ウィンドウ) の名前。空なら最前面画面の名前 |
-| `Agent.a11yTree()` | 読み上げツリー (JSON 文字列)。`{"dialogs":[{"index","screen","modal","tree"}],"game":{"hidden","tree"}}`。`game` はゲーム本体の slot (無ければ `null`、`hidden` はモーダルなダイアログの下で隠れているか) |
+| `Agent.a11yTree()` | 読み上げツリー (JSON 文字列)。`{"dialogs":[{"index","screen","modal","tree"}],"game":{"hidden","tree"},"menu":…,"pocket":…}`。`menu` は内蔵メニュー、`pocket` は `PocketDialog` の画面 (無ければ `null`)。`game` はゲーム本体の slot (無ければ `null`、`hidden` はモーダルなダイアログの下で隠れているか) |
 | `Agent.a11yLog([since])` | 読み上げログ `%[lines, next]`。REPL が動いているときだけ溜まる。announce もここに残る |
 | `Agent.a11yAction(node, action[, arg])` | スクリーンリーダーと同じ経路で操作する (click / focus / increment / decrement / set_value)。最前面のダイアログから探し、モーダルなダイアログが無ければゲーム本体のノードも探す |
 | REPL | `.a11y` / `.a11ylog [N]` / `.a11ydo <node> <action> [arg]` / `.say <text>` (file / web / socket / console 共通) |
@@ -100,7 +103,7 @@ Layer に生やして使うメンバ (どれも任意):
 - TJS の口は新しい `Accessibility` クラスではなく、既存の `ElementsDialog` の静的メンバにした (`language` などと同じ形)。
 - WINVER も `TTVPWindowForm::Proc` を触らず、HWND を後からサブクラス化する (Elements 側の `accesskit_host::attach`)。
 - 座標: 描画面 (renderer の surface) の座標を、描画面とウィンドウの実寸の比で OS の単位へ換算する。macOS はポイント × `backingScaleFactor` (SDL のウィンドウが高解像度でなくても Retina なら 2。Elements の `accesskit_host::native_scale`)、Linux はウィンドウ座標。
-- Phase B のゲーム本体の source は 2 段にした。スクリプトがノードの表を渡す `setGameA11y` と、Layer のフォーカス連鎖を自動で読む `a11yLayers` (ElementsPanel を含む)。Phase C は未着手。KAG3 の拡張 (下の「KAG 連携」) は行わない (KAG3 自体を今後拡張しない方針のため。KAG 系の作品は、作品側のスクリプトから `setGameA11y` / `announce` を呼んで対応する)。
+- Phase B のゲーム本体の source は 2 段にした。スクリプトがノードの表を渡す `setGameA11y` と、Layer のフォーカス連鎖を自動で読む `a11yLayers` (ElementsPanel を含む)。Phase C は未着手。
 
 確認 (Layer の自動): Windows (SDL3 / WINVER) / macOS / Linux で、フォーカス連鎖の Layer、`a11yName` / `a11yRole` の上書き、`a11yHidden` と非表示の除外、ElementsPanel の中身、`setGameA11y` との併用 (並び順・focus の優先)、AT / `Agent.a11yAction` からの click (Enter) と `onA11yAction` を確認した。
 
@@ -110,7 +113,7 @@ Layer に生やして使うメンバ (どれも任意):
 
 - アクセシビリティ、UIA、TTS 関連のコードはない。どの WndProc も `WM_GETOBJECT` を処理せず、DefWindowProc に流している。
 - **Elements の UI はすべてオフスクリーン**で描かれる。
-  - `ElementsDialog` は `tTVPElementsDialogManager` が `overlay_session` を z 順に管理し、`PaintOverlay` (`common/visual/elements/ElementsDialogManager.cpp`) でゲームのフレームに合成する。
+  - `ElementsDialog` は `tTVPElementsDialogManager` が `overlay_session` を z 順に管理し、`PaintOverlay` (`plugins/krkrelements/ElementsDialogManager.cpp`) でゲームのフレームに合成する。
   - `ElementsPanel` は Layer のビットマップに描く。
   - 例外は `showModalJson(json,title,w,h)` だけで、これは専用の OS ウィンドウを作る (SDL: `SDLElementsModalRunner.cpp`、WINVER: `WinElementsModalRunner.cpp` の `ModalWndProc`)。
 - ネイティブウィンドウへの接続口:
@@ -119,7 +122,7 @@ Layer に生やして使うメンバ (どれも任意):
 - 既存の内部構造の観察 (introspection) は、ツリーの代わりとしては不足している。
   - `Agent.dialogs()` / `Agent.dialogTree(i)` は `overlay_session::list_widgets()` を使う。返るのは `id` を持つウィジェットの平坦な `(id,type,value)` だけで、名前・矩形・階層がない。
   - 本体設計の `a11y_snapshot()` で置き換える。
-- Layer には `focusable` / `joinFocusChain` / `focused` / `hint` / `onFocus` からなる完全なフォーカス連鎖がある。KAG の `ButtonLayer` / `MessageLayer` のリンク / `CheckBoxLayer` / `EditLayer` が使っている。ここは Phase B の対象にする。
+- Layer には `focusable` / `joinFocusChain` / `focused` / `hint` / `onFocus` からなる完全なフォーカス連鎖がある。ここは Phase B の対象にする。
 - REPL は `common/utils/REPL.cpp` の `tTVPReplThread::ProcessLine` で、file / web / socket / console の各チャネルに共通。`.dlg` / `.click` は `Agent.*` への文字列書き換えで実装されている。
 
 ## 2. 構成
@@ -172,16 +175,6 @@ class Accessibility  // static
 - ElementsDialog の JSON / Dictionary に書いた `"a11y"` キー (本体設計 §4.1) は、何もしなくてもそのまま効く。
 - `active` が false のときは、`announce` は読み上げログへの記録だけ行い、すぐ戻る。
 
-### KAG 連携 (opt-in スクリプト) — 行わない
-
-> 設計時の案。KAG3 は今後拡張しない方針になったので、`script/KAG3` には入れない。KAG 系の作品は、作品側のスクリプトで本文を `ElementsDialog.announce` に渡し、選択肢などを `setGameA11y` で載せる (実際にそうしている作品がある)。
-
-KAG 本体の .tjs は変更しない。拡張 `system/A11yKAG.tjs` を用意し、`kag.a11y.messages = true` で有効にする。
-
-- `MessageLayer` で 1 行または 1 ページの表示が終わったら、蓄積した文字列を `Accessibility.announce(name + "「" + text + "」")` に渡す。`HistoryLayer` に積む文字列と同じものを使うので、ルビとタグは除いた状態になる。
-- 選択肢 (リンク) にフォーカスが移ったら、その `hint` を読ませる。Phase B で Layer の連鎖を source にすれば自動で読むようになるので、それまでの暫定措置。
-- ボイスがある行は、設定によって読まない。`kag.a11y.skipVoiced`
-
 ## 6. REPL / Agent
 
 既存の `dialogTree` はそのまま残す。
@@ -201,8 +194,8 @@ KAG 本体の .tjs は変更しない。拡張 `system/A11yKAG.tjs` を用意し
 | Phase | 内容 |
 |---|---|
 | A (済) | SDL3 / WINVER のメインウィンドウへの接続、ElementsDialog の source 化、TJS の口 (`ElementsDialog` の静的メンバ)、REPL の追加 |
-| B (済) | ゲーム本体の source (`setGameA11y` と、Layer フォーカス連鎖 / `hint` / `focusedLayer` / `ElementsPanel` を読む `a11yLayers`)。KAG 拡張スクリプトは行わない |
+| B (済) | ゲーム本体の source (`setGameA11y` と、Layer フォーカス連鎖 / `hint` / `focusedLayer` / `ElementsPanel` を読む `a11yLayers`) |
 | C | `showModalJson` の専用ウィンドウ、複数 Window (macOS / Linux 実機での確認は A / B と一緒に済んだ) |
-| D (済) | iOS (VoiceOver) / Android (TalkBack) への接続 (2026-10-22)。計画と確認の記録はリポジトリ直下の `TODO-a11y-mobile.md` |
+| D (済) | iOS (VoiceOver) / Android (TalkBack) への接続 (2026-10-22)。計画と確認の記録はリポジトリの `doc/history/a11y-mobile.md` |
 
 入力欄の文字・単語・行単位の読み上げは Elements 側 (本体設計 §6.5) で済んでいる。IME の変換中文字列は扱わない方針 (上の「入力欄」)。残りは Phase C。索引は umbrella の `TODO.md`。

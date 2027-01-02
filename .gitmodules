@@ -198,3 +198,9 @@
 	path = src/plugins/krkrpocket/external/kzpocket
 	url = https://github.com/wamsoft/kzpocket.git
 	branch = main
+[submodule "src/plugins/krkrlivliv"]
+	path = src/plugins/krkrlivliv
+	url = https://github.com/wamsoft/krkrlivliv.git
+[submodule "src/plugins/krkrstove"]
+	path = src/plugins/krkrstove
+	url = https://github.com/wamsoft/krkrstove.git

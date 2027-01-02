@@ -8,7 +8,15 @@ Wave 再生は複数を同時再生でき、ストリーミング再生 (長い�
 
 ## WaveSoundBuffer で再生可能な形式
 
-[WaveSoundBuffer](../reference/WaveSoundBuffer.md) では、標準で無圧縮の RIFF Wave 形式 ( 拡張は .wav で、Windows 標準形式 ) を再生することができます。受け付けられる形式は以下の通りです。
+[WaveSoundBuffer](../reference/WaveSoundBuffer.md) では、標準で次の形式を再生できます。
+
+| 形式 | 拡張子 |
+|---|---|
+| 無圧縮の RIFF Wave ( Windows 標準形式 ) | .wav |
+| Ogg Vorbis | .ogg |
+| Opus | .opus |
+
+RIFF Wave で受け付けられる形式は以下の通りです。
 
 - WAVE_FORMAT_PCM 形式で、8bit 以上 32bit 以下の整数 PCM、かつチャンネル数が 1(モノラル)、2(ステレオ), 4(quadraphonic)、6(5.1ch) のもの
 - WAVE_FORMAT_IEEE_FLOAT 形式で、32bit の浮動小数点数 PCM、かつチャンネル数が 1(モノラル)、2(ステレオ), 4(quadraphonic)、6(5.1ch) のもの

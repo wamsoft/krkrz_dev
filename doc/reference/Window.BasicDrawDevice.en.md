@@ -139,7 +139,7 @@ Captures the screen including Elements screens
 Draws the current screen, i.e. the layer compositing result with overlays such as [ElementsDialog](ElementsDialog.md) on top, reads it back,
 and copies the game screen area into bitmap. The captured image has the size displayed in the window.
 
-Methods that capture only layers (copying a Layer's image, or KAG's screen capture) do not include Elements screens,
+Methods that capture only layers (such as copying a Layer's image) do not include Elements screens,
 so use this when you want Elements screens included, e.g. in save thumbnails.
 
 ---

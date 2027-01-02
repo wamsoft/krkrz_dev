@@ -518,6 +518,51 @@
         }
       }
     },
+    "scriptsEx:Scripts.pfMemberEnsure": {
+      "hash": "ab6259f76086",
+      "ja": {
+        "summary": "TJS_MEMBERENSURE"
+      },
+      "tr": {
+        "summary": "TJS_MEMBERENSURE"
+      }
+    },
+    "scriptsEx:Scripts.pfMemberMustExist": {
+      "hash": "924085342b72",
+      "ja": {
+        "summary": "TJS_MEMBERMUSTEXIST"
+      },
+      "tr": {
+        "summary": "TJS_MEMBERMUSTEXIST"
+      }
+    },
+    "scriptsEx:Scripts.pfIgnoreProp": {
+      "hash": "b98a5e8a2e91",
+      "ja": {
+        "summary": "TJS_IGNOREPROP"
+      },
+      "tr": {
+        "summary": "TJS_IGNOREPROP"
+      }
+    },
+    "scriptsEx:Scripts.pfHiddenMember": {
+      "hash": "5e1bf8b375b2",
+      "ja": {
+        "summary": "TJS_HIDDENMEMBER"
+      },
+      "tr": {
+        "summary": "TJS_HIDDENMEMBER"
+      }
+    },
+    "scriptsEx:Scripts.pfStaticMember": {
+      "hash": "d07970ad6362",
+      "ja": {
+        "summary": "TJS_STATICMEMBER"
+      },
+      "tr": {
+        "summary": "TJS_STATICMEMBER"
+      }
+    },
     "scriptsEx:Scripts.safeEvalStorage": {
       "hash": "e79227fe8a6a",
       "ja": {
@@ -536,6 +581,31 @@
           "storage": "Storage to evaluate (bytecode binaries are not allowed; intended for dictionaries/arrays saved by saveStruct with (const))",
           "mode": "Mode string",
           "context": "Execution context"
+        }
+      }
+    },
+    "scriptsEx:Scripts.stringFuzzySearch": {
+      "hash": "b8bdaf96d4ce",
+      "ja": {
+        "summary": "あいまいな文字列検索",
+        "description": "同じ長さの部分と比べて、違う文字が distance 個までの場所を探します。文字の抜けや余分には対応しません。\nbits より上のビットだけが違う文字は同じ文字とみなされます。日本語を正確に見分けるには 16 を指定してください。",
+        "returns": "最初に見つかった位置（0が先頭）。見つからなければ -1",
+        "params": {
+          "text": "検索される文字列",
+          "pattern": "探す文字列（63文字まで）",
+          "distance": "違っていてもよい文字数（0以上）。0なら完全に一致する場所だけを探す",
+          "bits": "文字を見分けるのに使う、文字コードの下位ビット数（1～16）"
+        }
+      },
+      "tr": {
+        "summary": "Fuzzy string search",
+        "description": "Looks for a place where, compared with a part of the same length, no more than distance characters differ. Missing or extra characters are not handled.\nCharacters that differ only in bits above bits are treated as the same character. Specify 16 to tell Japanese characters apart accurately.",
+        "returns": "First position found (0 is the start). -1 if not found",
+        "params": {
+          "text": "String to search in",
+          "pattern": "String to look for (up to 63 characters)",
+          "distance": "Number of characters allowed to differ (0 or more). 0 finds only exact matches",
+          "bits": "Number of low-order bits of the character code used to tell characters apart (1 to 16)"
         }
       }
     },

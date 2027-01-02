@@ -6,13 +6,16 @@
 
 対応しているのは Windows / macOS / Linux / iOS / Android の通常ビルドです。Windows は SDL3 版・Windows ネイティブ ( WINVER ) 版のどちらでも動きます。iOS は VoiceOver、Android は TalkBack に出ます ( 外枠 krkrz_ios / krkrz_android で既定 ON。設定で OFF にできます )。ブラウザ ( Web ) 版にはこの口がありません。
 
-スクリーンリーダーに渡す内容は、次の 3 つから集まります。
+スクリーンリーダーに渡す内容は、次のものから集まります。
 
 | 出どころ | 何もしなくても読まれるか | 使う口 |
 |---|---|---|
 | Elements のダイアログ / パネル | 読まれる | 画面 JSON の `"a11y"` キーで補う |
+| [PocketDialog](PocketDialog.md) の画面 | 読まれる | 定義の `a11y` で補う |
 | Layer に描いた UI ( 選択肢・メニュー・設定画面など ) | 読まれない | [ElementsDialog.setGameA11y](../reference/ElementsDialog.md#setgamea11y) か [ElementsDialog.a11yLayers](../reference/ElementsDialog.md#a11ylayers) |
 | 任意の文 ( 本文・結果の通知など ) | — | [ElementsDialog.announce](../reference/ElementsDialog.md#announce) |
+
+`ElementsDialog` の読み上げ用のメンバ ( `announce` / `setGameA11y` / `a11yLayers` など ) は、[PocketDialog](../reference/PocketDialog.md) にも同じ名前であります。設定は 1 つを共有するので、どちらから使っても同じです。Elements を組み込んでいないビルド ( `KRKRZ_USE_ELEMENTS=OFF` ) では、この文書の例の `ElementsDialog` を `PocketDialog` に読み替えてください。
 
 スクリーンリーダーが繋がるまでは何もしません。繋がっていない間の負荷はほぼありません。
 
@@ -153,11 +156,9 @@ ElementsDialog.announce("セーブしました");
 ElementsDialog.announce("体力が残りわずかです", true);   // 割り込み
 ```
 
-フォーカスの移動では読まれないこと ( 本文・操作の結果・状態の変化 ) を読ませます。最前面のダイアログか、ダイアログが無ければゲーム本体の読み上げ欄 ( live region ) に入ります。同じ文を続けて渡しても毎回読みます。
+フォーカスの移動では読まれないこと ( 本文・操作の結果・状態の変化 ) を読ませます。最前面の画面か、画面が出ていなければゲーム本体の読み上げ欄 ( live region ) に入ります。同じ文を続けて渡しても毎回読みます。
 
 本文を読ませるかどうかを、スクリーンリーダーが繋がっているかで切り替える場合は、[a11yActive](../reference/ElementsDialog.md#a11yactive) を読む直前に見るか、[onA11yActiveChanged](../reference/ElementsDialog.md#ona11yactivechanged) で受けてください。Windows では、ウィンドウが前面になるまで接続済みになりません。
-
-KAG3 には読み上げの拡張を入れていません。KAG 系の作品は、作品側のスクリプトでメッセージの本文を `announce` に渡し、選択肢を `setGameA11y` で載せて対応します。
 
 ## 確かめ方
 
@@ -195,5 +196,7 @@ KAG3 には読み上げの拡張を入れていません。KAG 系の作品は�
 ## 関連 API
 
 - [ElementsDialog](../reference/ElementsDialog.md): `announce` / `a11yActive` / `onA11yActiveChanged` / `a11yMode` / `a11yLabel` / `setGameA11y` / `clearGameA11y` / `onGameA11yAction` / `a11yLayers`
+- [PocketDialog](../reference/PocketDialog.md): 同上
 - [Layer](../reference/Layer.md): Layer に生やす読み上げ用のメンバ ( クラス説明 )
 - [Agent](../reference/Agent.md): `a11yTree` / `a11yLog` / `a11yAction`
+- 動くサンプル: [a11y](../demos.md#a11y)

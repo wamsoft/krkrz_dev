@@ -54,6 +54,28 @@
         "summary": "Screen height"
       }
     },
+    "krkrgles:GLESAdaptor.unpremultiply": {
+      "hash": "8d76a2a0f5b7",
+      "ja": {
+        "summary": "capture の結果を、乗算済みアルファから通常のアルファへ直すかどうか",
+        "description": "既定は false (そのまま格納) です。アンチエイリアスなどで縁が乗算済みアルファになる描画を\n通常のレイヤに重ねると縁が暗く見えるときに true にします。"
+      },
+      "tr": {
+        "summary": "Whether to convert the capture result from premultiplied alpha to straight alpha",
+        "description": "The default is false (stored as is). Set it to true when drawing whose edges become premultiplied alpha\n(for example through antialiasing) shows dark edges when placed over ordinary layers."
+      }
+    },
+    "krkrgles:GLESAdaptor.GLGetProcAddress": {
+      "hash": "2a66a78bf390",
+      "ja": {
+        "summary": "OpenGL ES の関数を引く関数のアドレス",
+        "description": "この GLESAdaptor に描画するプラグイン (krkrlive2d など) が使う値で、スクリプトから使う必要はありません。"
+      },
+      "tr": {
+        "summary": "Address of the function that looks up OpenGL ES functions",
+        "description": "Used by plugins that draw to this GLESAdaptor (such as krkrlive2d). Scripts do not need to use it."
+      }
+    },
     "krkrgles:GLESAdaptor.makeCurrent": {
       "hash": "2f19d2037c0d",
       "ja": {

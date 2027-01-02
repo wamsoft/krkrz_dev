@@ -7,7 +7,7 @@ description: 吉里吉里Z 上の Elements ベース汎用ダイアログ/画面
 
 # Elements ベース ダイアログ / 画面 UI (krkrz)
 
-吉里吉里Z に埋め込んだ [Elements](https://github.com/wamsoft/elements) (cycfi ベースの C++ GUI) で、**JSON / TJS Dictionary 定義のダイアログや画面**を出す仕組み。`ElementsDialog` クラス経由で使う。全デスクトップ変種 (SDL3 / WINVER / OGL) で動作する。
+吉里吉里Z に埋め込んだ [Elements](https://github.com/wamsoft/elements) (cycfi ベースの C++ GUI) で、**JSON / TJS Dictionary 定義のダイアログや画面**を出す仕組み。`ElementsDialog` クラス経由で使う。**標準の入力画面は `PocketDialog`** (skill `krkrz`) で、Elements は凝った UI が要るときに足す。デスクトップの本体には組み込まれていないので、先に `Plugins.link("krkrelements.dll")` する (無いと `ElementsDialog` クラス自体が無い。ほかの機種は `KRKRZ_USE_ELEMENTS=ON` のビルド)。全デスクトップ変種 (SDL3 / WINVER / OGL) で動作する。
 
 > **Win32 の `WIN32Dialog`(win32dialog プラグイン)とは別物**。あちらは Win32 ネイティブダイアログ。こちらは全 PF 共通の Elements UI。
 
@@ -62,7 +62,7 @@ dlg.showJson('{
 ```
 
 ### Dictionary で書く (`showDict`) — JSON 文字列を書かなくて済む
-`common/visual/elements/VariantJsonUtil.cpp` が Dictionary→JSON へ変換してから同じ経路に流す。JSON をエスケープせずに書けて可読性が高い。
+`plugins/krkrelements/VariantJsonUtil.cpp` が Dictionary→JSON へ変換してから同じ経路に流す。JSON をエスケープせずに書けて可読性が高い。
 
 ```tjs
 dlg.showDict(%[
@@ -288,8 +288,8 @@ GUI は `krkrz-repl` skill のファイルチャネル + Agent API で駆動・�
 ---
 
 ## 9. 実装場所 (深掘り時)
-- TJS `ElementsDialog` バインド: `common/visual/elements/DialogIntf.cpp`(showJson/showDict/showFlow/startFlow/close/onAction/onClose/setVar/registerFont/`active`/`defaultFontFamily`/`language`/`focusRing`/`renderCache`/`partialRedraw`/`renderScale`/`renderStats` 等)。
-- マネージャ: `common/visual/elements/`(`tTVPElementsDialogManager` = z-order インスタンスリスト)。
+- TJS `ElementsDialog` バインド: `plugins/krkrelements/DialogIntf.cpp`(showJson/showDict/showFlow/startFlow/close/onAction/onClose/setVar/registerFont/`active`/`defaultFontFamily`/`language`/`focusRing`/`renderCache`/`partialRedraw`/`renderScale`/`renderStats` 等)。
+- マネージャ: `plugins/krkrelements/`(`tTVPElementsDialogManager` = z-order インスタンスリスト)。
 - レンダラ提供口: `iTVPDialogRenderer`/`iTVPDialogRendererHost`(tp_stub 公開)。SDL=`SDLDialogRenderer` / OGL=`OGLDialogRenderer` / WINVER=`D3D11DialogRenderer` / 独立窓=`WinElementsModalRunner`。
 - JSON→UI: elements_modal(`json_layout.cpp` / `navigator` / `overlay_session`)。プラグイン向け C ABI: `tp_dialog_service.h`。
 - 関連 doc: `doc/Gamepad.md`(pad↔key)、`doc/D3D11Migration.md`(DestRect)、`external/elements/external/elements_modal/README.md`。

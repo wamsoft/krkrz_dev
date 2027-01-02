@@ -115,7 +115,7 @@ if (obj.name !== void) { ... }                          // 正しい
 | `Layer.imeMode` / `setAttentionPoint` | `imeMode` は SDL3 でも「`imDisable` かそれ以外か」だけは効く ( それ以外のレイヤにフォーカスがある間だけテキスト入力を受ける )。開閉や入力モードの細かい指定と `setAttentionPoint` が効くのは WINVER |
 | `Window.setZoom` | 2026-08-17 に両ビルドで挙動を統一済 ( 「レイヤサイズ × 倍率」をウィンドウの内側サイズにする )。それ以前の WINVER は倍率を覚えるだけだったので、古いエンジンも対象にするなら [Window.setInnerSize](../../reference/Window.md#setinnersize) を併用する |
 | `System.padButtonMapping` | SDL3 / 汎用ビルド限定。WINVER は XInput ベースで刻印が Xbox 系固定のため設定自体が不要 |
-| `Dialog` 系 / `WebServer` | ビルドオプション ( `KRKRZ_USE_ELEMENTS` / `KRKRZ_REPL_WEB` ) 次第 |
+| `ElementsDialog` 系 / `WebServer` | プラグイン `krkrelements.dll` の読み込み ( またはビルドオプション `KRKRZ_USE_ELEMENTS` ) / ビルドオプション `KRKRZ_REPL_WEB` 次第 |
 
 ---
 

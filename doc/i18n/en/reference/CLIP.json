@@ -12,6 +12,33 @@
         "description": "clipfile.dll: a plugin for reading and editing CLIP STUDIO PAINT (.clip) files\n\nCLIP file storage\nLayer images in a CLIP file can be loaded directly as files using the following paths:\n\nclip://CLIPfilename/root/foldername/.../layername.bmp\nclip://CLIPfilename/id/LayerId.bmp\n\n- The CLIP file name is the base name only, normalized to lowercase\n- Folder and layer names are all normalized to lowercase, and any \"/\" they contain is replaced with \"_\"\n- If names collide, the later one takes precedence\n- Layers without an image (folders, adjustment layers, empty layers) are not listed\n\nThe rules are the same as psd:// in the psdfile plugin."
       }
     },
+    "clipfile:CLIP.image_mode_image": {
+      "hash": "1c291577ba9b",
+      "ja": {
+        "summary": "画素取得モード (getLayerRegion の mode)"
+      },
+      "tr": {
+        "summary": "Pixel retrieval mode (mode of getLayerRegion)"
+      }
+    },
+    "clipfile:CLIP.image_mode_mask": {
+      "hash": "8dbcb798049a",
+      "ja": {
+        "summary": "マスクのみ(グレー)"
+      },
+      "tr": {
+        "summary": "Mask only (gray)"
+      }
+    },
+    "clipfile:CLIP.image_mode_masked": {
+      "hash": "087a1f2ed1e5",
+      "ja": {
+        "summary": "マスクをアルファに繰り込んだ画像"
+      },
+      "tr": {
+        "summary": "Image with the mask merged into alpha"
+      }
+    },
     "clipfile:CLIP.load": {
       "hash": "5c8b2f1b8bef",
       "ja": {

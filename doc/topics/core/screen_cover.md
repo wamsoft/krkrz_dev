@@ -8,7 +8,7 @@ API は [Window.screenCover](../../reference/Window.md#screencover) /
 
 ## 何が良いか
 
-- **Elements のダイアログ (overlay) より手前に重なります。** レイヤで作った覆い (KAG の `syscover` など) は
+- **Elements のダイアログ (overlay) より手前に重なります。** レイヤで作った覆いは
   Elements の overlay の奥になるので、Elements で作ったセーブ・ロード・環境設定などの画面は覆えません。
   スクリーンカバーはレイヤではないので、レイヤやダイアログの重なり順に関係なく画面全体を覆えます
 - **フェードはエンジンの時計で進みます。** スクリプトの処理が重くても、描画のたびにその時点の不透明度で
@@ -37,22 +37,6 @@ window.fadeScreenCover(0, 250);     // 終わると window.onScreenCoverDone(0)
 ```tjs
 window.screenCover = %[ color: 0x000000, opacity: 255 ];
 window.fadeScreenCover(0, 500);
-```
-
-### KAG3 でフェードの終わりを待つ
-
-完了イベント `onScreenCoverDone` でトリガを引けば、シナリオ側は `[waittrig]` で待てます。
-
-```
-[iscript]
-kag.onScreenCoverDone = function(opacity) { trigger("screencover"); } incontextof kag;
-[endscript]
-
-[eval exp="kag.fadeScreenCover(255, 250)"]
-[waittrig name="screencover"]
-; …ここで画面を切り替える…
-[eval exp="kag.fadeScreenCover(0, 250)"]
-[waittrig name="screencover"]
 ```
 
 ## クロスフェード (今の画面の静止画で覆う)

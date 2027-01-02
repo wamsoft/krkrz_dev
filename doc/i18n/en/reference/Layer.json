@@ -2818,6 +2818,39 @@
         "summary": "Extends Layer with methods that draw images reduced using the area-average method"
       }
     },
+    "layerExAreaAverage:Layer.stretchCopyAA": {
+      "hash": "d45ae34a59af",
+      "ja": {
+        "summary": "面積平均法による画像縮小描画.",
+        "description": "通常の拡大縮小ルーチンと違い、転送先サイズだけでなく転送元サイズによっても大きく描画速度が異なります。\n高精細ですが、ゲーム中の利用は難しいと思われます(ルーチンがタコなだけ……)。",
+        "params": {
+          "dleft": "転送先のX座標",
+          "dtop": "〃　のY座標",
+          "dwidth": "〃　の幅",
+          "dheight": "〃　の高さ",
+          "src": "転送元レイヤー",
+          "sleft": "〃　のX座標",
+          "stop": "〃　のY座標",
+          "swidth": "〃　の幅",
+          "sheight": "〃　の高さ"
+        }
+      },
+      "tr": {
+        "summary": "Draws a reduced image using area averaging.",
+        "description": "Unlike the usual scaling routines, the drawing speed varies greatly with the source size as well as the destination size.\nThe result is high quality, but it is probably too slow to use during a game.",
+        "params": {
+          "dleft": "X coordinate of the destination",
+          "dtop": "Y coordinate of the destination",
+          "dwidth": "Width of the destination",
+          "dheight": "Height of the destination",
+          "src": "Source layer",
+          "sleft": "X coordinate of the source",
+          "stop": "Y coordinate of the source",
+          "swidth": "Width of the source",
+          "sheight": "Height of the source"
+        }
+      }
+    },
     "layerExBTOA:Layer": {
       "hash": "dddaf5692ec0",
       "ja": {
@@ -3020,23 +3053,6 @@
       },
       "tr": {
         "summary": "Sets the transform used for drawing"
-      }
-    },
-    "layerExDraw:Layer.setResolution": {
-      "hash": "eb22cb14eecb",
-      "ja": {
-        "summary": "解像度指定",
-        "params": {
-          "resx": "横方向解像度 %指定",
-          "resy": "縦方向解像度 %指定"
-        }
-      },
-      "tr": {
-        "summary": "Sets the resolution",
-        "params": {
-          "resx": "Horizontal resolution, in percent",
-          "resy": "Vertical resolution, in percent"
-        }
       }
     },
     "layerExDraw:Layer.clear": {
@@ -3602,6 +3618,15 @@
         "summary": "Sets the transform used to display the recorded content"
       }
     },
+    "layerExDraw:Layer.redrawRecord": {
+      "hash": "83913b24237b",
+      "ja": {
+        "summary": "記録内容を再描画します"
+      },
+      "tr": {
+        "summary": "Redraws the recorded contents"
+      }
+    },
     "layerExDraw:Layer.saveRecord": {
       "hash": "4df81c3d8d0c",
       "ja": {
@@ -3805,6 +3830,21 @@
       },
       "tr": {
         "summary": "Generates noise (draws grayscale white noise, ignoring the original image; alpha information is kept)"
+      }
+    },
+    "layerExImage:Layer.gaussianBlur": {
+      "hash": "89c411eb006e",
+      "ja": {
+        "summary": "ガウスぼかし処理",
+        "params": {
+          "radius": "ぼかし度合い"
+        }
+      },
+      "tr": {
+        "summary": "Gaussian blur",
+        "params": {
+          "radius": "Strength of the blur"
+        }
       }
     },
     "layerExLongExposure:Layer": {
@@ -4172,12 +4212,14 @@
       }
     },
     "layerExVector:Layer.smoothingMode": {
-      "hash": "bdca336cd967",
+      "hash": "4297b44f4578",
       "ja": {
-        "summary": "描画のアンチエイリアス指定(互換性のため残されています)"
+        "summary": "描画のアンチエイリアス指定",
+        "description": "SmoothingMode定数で指定します。初期値は SmoothingModeAntiAlias です。\nSmoothingModeNone / SmoothingModeHighSpeed を指定すると、アンチエイリアスなしの見た目になります。"
       },
       "tr": {
-        "summary": "Antialiasing setting for drawing (kept for compatibility)"
+        "summary": "Antialiasing setting for drawing",
+        "description": "Specify it with a SmoothingMode constant. The initial value is SmoothingModeAntiAlias.\nSmoothingModeNone / SmoothingModeHighSpeed gives the look of drawing without antialiasing."
       }
     },
     "layerExVector:Layer.setViewTransform": {
@@ -4825,6 +4867,17 @@
         "params": {
           "ch": "Character code"
         }
+      }
+    },
+    "tftSave:Layer.glyphCharset": {
+      "hash": "41e33538334d",
+      "ja": {
+        "summary": "グリフの描画に使うフォントの文字セット",
+        "description": "drawGlyph / setGlyphInfo が作るフォントの文字セット（LOGFONT の lfCharSet）です。\n初期値は 1（DEFAULT_CHARSET）です。"
+      },
+      "tr": {
+        "summary": "Character set of the font used to draw glyphs",
+        "description": "The character set (lfCharSet of LOGFONT) of the font created by drawGlyph / setGlyphInfo.\nThe initial value is 1 (DEFAULT_CHARSET)."
       }
     }
   }

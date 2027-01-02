@@ -41,6 +41,38 @@ if (problems.count) Debug.message(problems.join("\n"));
 - [setSeed](#setseed)
 - [validate](#validate)
 
+### Constants
+
+- [composite_normal](#composite_normal)
+- [composite_darken](#composite_darken)
+- [composite_multiply](#composite_multiply)
+- [composite_color_burn](#composite_color_burn)
+- [composite_linear_burn](#composite_linear_burn)
+- [composite_subtract](#composite_subtract)
+- [composite_darker_color](#composite_darker_color)
+- [composite_lighten](#composite_lighten)
+- [composite_screen](#composite_screen)
+- [composite_color_dodge](#composite_color_dodge)
+- [composite_dodge_glow](#composite_dodge_glow)
+- [composite_add](#composite_add)
+- [composite_add_glow](#composite_add_glow)
+- [composite_lighter_color](#composite_lighter_color)
+- [composite_overlay](#composite_overlay)
+- [composite_soft_light](#composite_soft_light)
+- [composite_hard_light](#composite_hard_light)
+- [composite_vivid_light](#composite_vivid_light)
+- [composite_linear_light](#composite_linear_light)
+- [composite_pin_light](#composite_pin_light)
+- [composite_hard_mix](#composite_hard_mix)
+- [composite_difference](#composite_difference)
+- [composite_exclusion](#composite_exclusion)
+- [composite_hue](#composite_hue)
+- [composite_saturation](#composite_saturation)
+- [composite_color](#composite_color)
+- [composite_luminosity](#composite_luminosity)
+- [composite_pass_through](#composite_pass_through)
+- [composite_divide](#composite_divide)
+
 ---
 
 ### error
@@ -332,5 +364,353 @@ Checks referential integrity
 
 A static method. **Always run this before opening a file in CSP.**
 Checks mip level counts, cycles, orphan rows, storage types and references to deleted layers.
+
+---
+
+### composite_normal
+
+Constant
+
+Value: `0`
+
+**Description**
+
+Blend mode (value passed to composite of setLayerAttr; LayerComposite in CLIP)
+
+---
+
+### composite_darken
+
+Constant
+
+Value: `1`
+
+**Description**
+
+Darken
+
+---
+
+### composite_multiply
+
+Constant
+
+Value: `2`
+
+**Description**
+
+Multiply
+
+---
+
+### composite_color_burn
+
+Constant
+
+Value: `3`
+
+**Description**
+
+Color burn
+
+---
+
+### composite_linear_burn
+
+Constant
+
+Value: `4`
+
+**Description**
+
+Linear burn
+
+---
+
+### composite_subtract
+
+Constant
+
+Value: `5`
+
+**Description**
+
+Subtract
+
+---
+
+### composite_darker_color
+
+Constant
+
+Value: `6`
+
+**Description**
+
+Darker color
+
+---
+
+### composite_lighten
+
+Constant
+
+Value: `7`
+
+**Description**
+
+Lighten
+
+---
+
+### composite_screen
+
+Constant
+
+Value: `8`
+
+**Description**
+
+Screen
+
+---
+
+### composite_color_dodge
+
+Constant
+
+Value: `9`
+
+**Description**
+
+Color dodge
+
+---
+
+### composite_dodge_glow
+
+Constant
+
+Value: `10`
+
+**Description**
+
+Glow dodge
+
+---
+
+### composite_add
+
+Constant
+
+Value: `11`
+
+**Description**
+
+Add
+
+---
+
+### composite_add_glow
+
+Constant
+
+Value: `12`
+
+**Description**
+
+Add (Glow)
+
+---
+
+### composite_lighter_color
+
+Constant
+
+Value: `13`
+
+**Description**
+
+Lighter color
+
+---
+
+### composite_overlay
+
+Constant
+
+Value: `14`
+
+**Description**
+
+Overlay
+
+---
+
+### composite_soft_light
+
+Constant
+
+Value: `15`
+
+**Description**
+
+Soft light
+
+---
+
+### composite_hard_light
+
+Constant
+
+Value: `16`
+
+**Description**
+
+Hard light
+
+---
+
+### composite_vivid_light
+
+Constant
+
+Value: `17`
+
+**Description**
+
+Vivid light
+
+---
+
+### composite_linear_light
+
+Constant
+
+Value: `18`
+
+**Description**
+
+Linear light
+
+---
+
+### composite_pin_light
+
+Constant
+
+Value: `19`
+
+**Description**
+
+Pin light
+
+---
+
+### composite_hard_mix
+
+Constant
+
+Value: `20`
+
+**Description**
+
+Hard mix
+
+---
+
+### composite_difference
+
+Constant
+
+Value: `21`
+
+**Description**
+
+Difference
+
+---
+
+### composite_exclusion
+
+Constant
+
+Value: `22`
+
+**Description**
+
+Exclusion
+
+---
+
+### composite_hue
+
+Constant
+
+Value: `23`
+
+**Description**
+
+Hue
+
+---
+
+### composite_saturation
+
+Constant
+
+Value: `24`
+
+**Description**
+
+Saturation
+
+---
+
+### composite_color
+
+Constant
+
+Value: `25`
+
+**Description**
+
+Color
+
+---
+
+### composite_luminosity
+
+Constant
+
+Value: `26`
+
+**Description**
+
+Luminosity
+
+---
+
+### composite_pass_through
+
+Constant
+
+Value: `30`
+
+**Description**
+
+Pass through (folder)
+
+---
+
+### composite_divide
+
+Constant
+
+Value: `36`
+
+**Description**
+
+Divide
 
 ---

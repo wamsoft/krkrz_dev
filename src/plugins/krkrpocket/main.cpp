@@ -26,6 +26,7 @@
 // そのため GPU 版は明示したときだけ動かす (既定は CPU 版だけ)
 
 #include "ncbind.hpp"
+#include "krkrz_log.h"
 
 #include <kzpocket/PocketView.h>
 #include <kzpocket/PocketGpu.h>
@@ -55,7 +56,10 @@ static const kzgpu_host_api *PocketKrkrzGpuApi() {
 // kzpocket のログ → 吉里吉里のログ
 static void PocketKrkrzLog(int level, const char *message) {
 	ttstr line = PocketUtf8ToTtstr(message);
-	if (level <= 1) TVPAddImportantLog(line); else TVPAddLog(line);
+	// 0 = 致命, 1 = 重要, 2 以上 = 通常 (途中経過なので既定では出さない)
+	if (level <= 0) KRKRZ_LOG_ERROR(line);
+	else if (level == 1) KRKRZ_LOG_WARNING(line);
+	else KRKRZ_LOG_DEBUG(line);
 }
 
 class PocketUI {

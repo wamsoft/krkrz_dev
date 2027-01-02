@@ -41,6 +41,38 @@ if (problems.count) Debug.message(problems.join("\n"));
 - [setSeed](#setseed)
 - [validate](#validate)
 
+### 定数
+
+- [composite_normal](#composite_normal)
+- [composite_darken](#composite_darken)
+- [composite_multiply](#composite_multiply)
+- [composite_color_burn](#composite_color_burn)
+- [composite_linear_burn](#composite_linear_burn)
+- [composite_subtract](#composite_subtract)
+- [composite_darker_color](#composite_darker_color)
+- [composite_lighten](#composite_lighten)
+- [composite_screen](#composite_screen)
+- [composite_color_dodge](#composite_color_dodge)
+- [composite_dodge_glow](#composite_dodge_glow)
+- [composite_add](#composite_add)
+- [composite_add_glow](#composite_add_glow)
+- [composite_lighter_color](#composite_lighter_color)
+- [composite_overlay](#composite_overlay)
+- [composite_soft_light](#composite_soft_light)
+- [composite_hard_light](#composite_hard_light)
+- [composite_vivid_light](#composite_vivid_light)
+- [composite_linear_light](#composite_linear_light)
+- [composite_pin_light](#composite_pin_light)
+- [composite_hard_mix](#composite_hard_mix)
+- [composite_difference](#composite_difference)
+- [composite_exclusion](#composite_exclusion)
+- [composite_hue](#composite_hue)
+- [composite_saturation](#composite_saturation)
+- [composite_color](#composite_color)
+- [composite_luminosity](#composite_luminosity)
+- [composite_pass_through](#composite_pass_through)
+- [composite_divide](#composite_divide)
+
 ---
 
 ### error
@@ -332,5 +364,353 @@ setPixels / addLayer が内部で面倒を見るので通常は呼ぶ必要は�
 
 static メソッド。**CSP で開く前に必ず通すこと。**
 ミップ段数 / 閉路 / 孤児行 / 格納型 / 消えたレイヤへの参照を見ます。
+
+---
+
+### composite_normal
+
+定数
+
+値: `0`
+
+**解説**
+
+合成モード(setLayerAttr の composite に渡す値。CLIP の LayerComposite)
+
+---
+
+### composite_darken
+
+定数
+
+値: `1`
+
+**解説**
+
+比較(暗)
+
+---
+
+### composite_multiply
+
+定数
+
+値: `2`
+
+**解説**
+
+乗算
+
+---
+
+### composite_color_burn
+
+定数
+
+値: `3`
+
+**解説**
+
+焼き込みカラー
+
+---
+
+### composite_linear_burn
+
+定数
+
+値: `4`
+
+**解説**
+
+焼き込み(リニア)
+
+---
+
+### composite_subtract
+
+定数
+
+値: `5`
+
+**解説**
+
+減算
+
+---
+
+### composite_darker_color
+
+定数
+
+値: `6`
+
+**解説**
+
+暗い色
+
+---
+
+### composite_lighten
+
+定数
+
+値: `7`
+
+**解説**
+
+比較(明)
+
+---
+
+### composite_screen
+
+定数
+
+値: `8`
+
+**解説**
+
+スクリーン
+
+---
+
+### composite_color_dodge
+
+定数
+
+値: `9`
+
+**解説**
+
+覆い焼きカラー
+
+---
+
+### composite_dodge_glow
+
+定数
+
+値: `10`
+
+**解説**
+
+覆い焼き(発光)
+
+---
+
+### composite_add
+
+定数
+
+値: `11`
+
+**解説**
+
+加算
+
+---
+
+### composite_add_glow
+
+定数
+
+値: `12`
+
+**解説**
+
+加算(発光)
+
+---
+
+### composite_lighter_color
+
+定数
+
+値: `13`
+
+**解説**
+
+明るい色
+
+---
+
+### composite_overlay
+
+定数
+
+値: `14`
+
+**解説**
+
+オーバーレイ
+
+---
+
+### composite_soft_light
+
+定数
+
+値: `15`
+
+**解説**
+
+ソフトライト
+
+---
+
+### composite_hard_light
+
+定数
+
+値: `16`
+
+**解説**
+
+ハードライト
+
+---
+
+### composite_vivid_light
+
+定数
+
+値: `17`
+
+**解説**
+
+ビビッドライト
+
+---
+
+### composite_linear_light
+
+定数
+
+値: `18`
+
+**解説**
+
+リニアライト
+
+---
+
+### composite_pin_light
+
+定数
+
+値: `19`
+
+**解説**
+
+ピンライト
+
+---
+
+### composite_hard_mix
+
+定数
+
+値: `20`
+
+**解説**
+
+ハードミックス
+
+---
+
+### composite_difference
+
+定数
+
+値: `21`
+
+**解説**
+
+差の絶対値
+
+---
+
+### composite_exclusion
+
+定数
+
+値: `22`
+
+**解説**
+
+除外
+
+---
+
+### composite_hue
+
+定数
+
+値: `23`
+
+**解説**
+
+色相
+
+---
+
+### composite_saturation
+
+定数
+
+値: `24`
+
+**解説**
+
+彩度
+
+---
+
+### composite_color
+
+定数
+
+値: `25`
+
+**解説**
+
+カラー
+
+---
+
+### composite_luminosity
+
+定数
+
+値: `26`
+
+**解説**
+
+輝度
+
+---
+
+### composite_pass_through
+
+定数
+
+値: `30`
+
+**解説**
+
+通過(フォルダ)
+
+---
+
+### composite_divide
+
+定数
+
+値: `36`
+
+**解説**
+
+除算
 
 ---
