@@ -35,6 +35,7 @@ saveStruct
 scriptsEx
 shrinkCopy
 krkr_richtext
+krkr_jtypeset    # 日本語組版 (JTypeset) + TextRender 互換。文字組みをほかのプラグイン (krkrelements など) にも貸す
 extrans
 extNagano
 AlphaMovie
@@ -191,6 +192,8 @@ krkrz_merge_vcpkg_manifest(
     EXCLUDE
         "movie-player:glew"
         "movie-player:glfw3"
+        # HarfBuzz は cmake/CommonExternals.cmake が 1 つだけ作る (vcpkg からは入れない)
+        "harfbuzz"
 )
 set(VCPKG_MANIFEST_DIR "${CMAKE_BINARY_DIR}" CACHE PATH
     "vcpkg manifest directory (merged manifest written by krkrz_merge_vcpkg_manifest)" FORCE)
@@ -209,7 +212,7 @@ endif()
 # ----------------------------------------------------
 # 共通外部依存 (ICU / HarfBuzz)
 #
-# layerExVector / krkr_richtext / elements が各自抱えていた重複ビルドを
+# layerExVector / krkr_richtext / krkr_jtypeset / elements が各自抱えていた重複ビルドを
 # umbrella 1 箇所に集約する。各サブの CMakeLists.txt が
 # if(NOT TARGET <name>) ガードで自分のビルドをスキップする前提。
 # 詳細は cmake/CommonExternals.cmake のヘッダコメント参照。

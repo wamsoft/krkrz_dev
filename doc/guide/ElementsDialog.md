@@ -120,6 +120,29 @@ GPU ( OpenGL 描画 ) 側で同等のトランジションを行いたい場合�
 
 ⚠ 絶対座標で置く ( `floating` の `"at"` を使う ) 場合は、top-level に `"size": [w, h]` を明示してください。省略するとダイアログが内容の最小サイズまで縮み、絶対座標がその外に出て何も表示されません。
 
+## 縁取り・影などの付いた文字 ( text_style )
+
+`text_anchor` を付けた `label` とボタンの文字には、`text_style` で縁取り・影・長体などを付けられます。描くにはプラグイン **krkr_jtypeset** が要ります。
+
+```tjs
+Plugins.link("krkr_jtypeset.dll");
+```
+
+```json
+{ "type": "label", "at": [20, 80, 360, 60], "text": "ゲームを始める",
+  "size": 40, "color": [255, 255, 255, 255], "text_anchor": [0, 40],
+  "text_style": { "paints": [
+    { "type": "fill",   "offset": [4, 4], "color": [0, 0, 0, 140] },
+    { "type": "stroke", "width": 6, "color": [20, 40, 120, 255] },
+    { "type": "fill" }
+  ] } }
+```
+
+- `paints` は奥から順に重ねます。`color` を省くと文字自身の色です。`width` は線の太さの全体なので、外側に見えるのは半分です。
+- `"width": 80` で長体、`"bold"` / `"italic"` / `"underline"` で字の形、`"auto_space": 0.25` で和文と欧文の間の空きを指定します。
+- `"wrap": true` の文字に `"phrase_break": "on"` を付けると、文節の切れ目で折り返します。
+- プラグインが無いときは、縁取りなどの無い塗りだけの文字になります。読み込むのは画面を出した後でも構いません。
+
 ## ドラッグ操作 ( drag_at_var / onDrag )
 
 widget に `"drag_at_var"` を書くと、ドラッグ中の位置が `"x,y"` 形式でその変数へ書き込まれます。canvas の子の `"at_var"` に同じ変数を挿せば、TJS を介さずに**絵がドラッグへ追従**します ( エンジン内で完結するのでイベント配送の遅延を受けません )。可動域は `"drag_bounds": [x, y, w, h]` で制限できます。

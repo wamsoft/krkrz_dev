@@ -1,0 +1,496 @@
+{
+  "class": "TextRenderBase",
+  "entries": {
+    "krkr_jtypeset:TextRenderBase": {
+      "hash": "fb089de24ba7",
+      "ja": {
+        "summary": "テキストのレンダリング処理を行うためのクラス",
+        "description": "矩形内にテキストを敷き詰めてそのデータを返す機能を提供する\n注意事項\n・ルビは指定領域から上にはみ出た位置に配置されます。最大サイズの本文テキスト上端が0位置です\n\n入力用特殊テキスト書式\n\\n      改行\n\\t      タブ文字\n\\i      インデント開始(次行から)\n\\r      インデント解除(次行から)\n\\w      空白相当分表示位置を進める\n\\k      キー入力待ち情報を生成\n\\x      nul文字相当\n\\文字   エスケープ指定。特殊機能が無効\n[xxxx]  ルビ指定。次の文字にかかる\n[xxxx,数]  ルビ指定。次の (数+1) 文字にかかる (元の TextRender の動きのまま)\n\nフォント指定\n%f名前; フォントフェイス指定\n%bX     ボールド指定    0:off 1:on その他:デフォルト\n%iX     イタリック指定  0:off 1:on その他:デフォルト\n%sX     影指定          0:off 1:on その他:デフォルト\n%eX     エッジ指定      0:off 1:on その他:デフォルト\n%数値;  フォントサイズ指定(デフォルトに対するパーセント)\n%B      大サイズフォント\n%S      小サイズフォント\n#xxxxxx; 色指定(xxxは色を16進指定)\n%r      フォントリセット\n\nスタイル指定\n%C      センタリング (align=0)\n%R      右よせ (align=1)\n%L      左寄せ (align=-1)\n%p数値; ピッチ\n%n数値; スタイルとしての改行挿入(指定個数分入れる) ignore_xr で無視されます\n%k0     ワードブレーク解除\n%k1     ワードブレーク有効\n\n特殊指定\n%d数値;  文字あたり表示時間指定(1文字表示の時間に対するパーセント指定 100で標準速度)\n%a数値;  文字あたり表示時間指定 単位:ms\n%w数値;  時間待ち(1文字表示の時間に対するパーセント指定100で1文字分)\n%t数値;  時間待ち 単位:ms\n%D数値;  時間同期指定 指定した時間で表示同期指定 単位:ms\n%D$xxx;  時間同期指定 同期指定・ラベル指定(xxxはラベル名)\n\n$xxx;   埋め込み指定(xxxは変数名) ※onEval で処理されます\n&xxx;   グラフィック文字指定 (xxxは画像名)\n\nリンク指定\n%lリンク; リンク指定開始\n%l;       リンク指定解除\n※指定したリンク部分の領域に対するテキスト一覧が記録されて参照可能になる"
+      },
+      "tr": {
+        "summary": "Class that renders text",
+        "description": "Lays text out inside a rectangle and returns the resulting data\nNote\n- Ruby is placed above the given area. Position 0 is the top of the largest body text\n\nSpecial input codes\n\\n      line break\n\\t      tab\n\\i      starts an indent (from the next line)\n\\r      ends the indent (from the next line)\n\\w      advances by the width of a space\n\\k      generates key-wait information\n\\x      same as a nul character\n\\char   escape. Turns off any special meaning of the character\n[xxxx]  ruby. Applies to the next character\n[xxxx,n]  ruby. Applies to the next (n+1) characters (same behavior as the original TextRender)\n\nFont codes\n%fname; font face\n%bX     bold      0: off, 1: on, other: default\n%iX     italic    0: off, 1: on, other: default\n%sX     shadow    0: off, 1: on, other: default\n%eX     outline   0: off, 1: on, other: default\n%number; font size (percent of the default)\n%B      large font\n%S      small font\n#xxxxxx; color (xxx is the color in hexadecimal)\n%r      resets the font\n\nStyle codes\n%C      center (align=0)\n%R      right (align=1)\n%L      left (align=-1)\n%pnumber; letter spacing\n%nnumber; inserts that many line breaks as a style. Ignored with ignore_xr\n%k0     word wrapping off\n%k1     word wrapping on\n\nOther codes\n%dnumber;  display time per character (percent of the time for one character; 100 is the normal speed)\n%anumber;  display time per character, in ms\n%wnumber;  wait (percent of the time for one character; 100 is one character)\n%tnumber;  wait, in ms\n%Dnumber;  time sync. Syncs the display to the given time, in ms\n%D$xxx;  time sync by label (xxx is the label name)\n\n$xxx;   embedded value (xxx is a variable name), resolved by onEval\n&xxx;   graphic character (xxx is an image name)\n\nLink codes\n%lname; starts a link\n%l;     ends the link\nThe text inside each link is recorded and can be looked up later"
+      }
+    },
+    "krkr_jtypeset:TextRenderBase.TextRenderBase": {
+      "hash": "b51e2be63271",
+      "ja": {
+        "summary": "コンストラクタ"
+      },
+      "tr": {
+        "summary": "Constructor"
+      }
+    },
+    "krkr_jtypeset:TextRenderBase.setOption": {
+      "hash": "2dff2213d03e",
+      "ja": {
+        "summary": "レンダリングオプションの設定",
+        "description": "following 行頭禁則文字\nleading 行末禁則文字\nbegin 自動インデント開始括弧一覧\nend 自動インデント解除括弧一覧(beginと対応させる)\n\nvertical 縦書きモード指定。矩形領域の右端から左側にむけて描画する\n\nkinsoku_max 禁則文字数 デフォルト:1\nword_break 単語折り返しモード 0:折り返さない 1:折り返す ※deprecated style扱いになりました\nkeep_alnum 文字単位で折り返す時(word_break=1)に英数字の連なりを途中で分割しない デフォルト:0\nはみ出したら連なりごと次行に送る（行頭から続く長い連なりは文字単位で折り返す）\n英数字=半角/全角の英字・数字とラテン文字、連なりの途中の ' - . _ ’ は連なりに含める\nkeep_inseparable 分離禁止文字（… ‥ ― U+2014）が同じ文字で並んだところでは分割しない デフォルト:0\n※… ‥ を行頭禁則(following)に加えると「……」をまとめて送れる\nignore_color 色指定を無視\nignore_size サイズ指定を無視\nignore_type フォント種別指定を無視 (bold,italic,edge,shadow)\nignore_face フォントフェイス指定を無視\nignore_style スタイル指定を無視 (align,pitch)\nignore_ruby ルビ指定を無視\nignore_delay 時間指定を無視\nignore_over  行方向はみ出し無視\nignore_overx Xはみ出し無視\nignore_overy Yはみ出し無視\nignore_xr スタイル改行無視\nwidth_time_scale 文字幅による時間補正 0:しない 1:する\n\n以下は krkr_jtypeset で足したもの\nmeasure 文字サイズの測り方 デフォルト:\"script\"\n\"script\" onGetTextWidth / onGetTextHeight を呼ぶ (元の TextRender と同じ)\n\"native\" プラグインが face のフォントで測る。onGetTextWidth / onGetTextHeight は呼ばない\n1字ずつの送り幅の和で、小数になる。onGetGraphSize は呼ぶ\nlanguage 字形を選ぶ言語 (\"ja\" \"zh-Hans\" \"zh-Hant\" \"ko\" など)。\"native\" の計測と drawToLayer で使う デフォルト:\"ja\""
+      },
+      "tr": {
+        "summary": "Sets rendering options",
+        "description": "following: characters that may not start a line\nleading: characters that may not end a line\nbegin: opening brackets that start an automatic indent\nend: closing brackets that end the automatic indent (in the same order as begin)\n\nvertical: vertical text. Drawn from the right edge of the area toward the left\n\nkinsoku_max: maximum number of characters moved by the line-breaking rules. Default: 1\nword_break: word wrapping. 0: off, 1: on. Deprecated; this is now part of the style\nkeep_alnum: when wrapping by character (word_break=1), does not split a run of letters and digits. Default: 0\nA run that does not fit moves to the next line as a whole (a long run that starts a line is still wrapped by character)\nLetters and digits are half-width or full-width letters and digits and Latin characters. ' - . _ ’ inside a run belong to the run\nkeep_inseparable: does not split where the same inseparable character (… ‥ ― U+2014) is repeated. Default: 0\nIf … and ‥ are also added to following, \"……\" moves as a whole\nignore_color: ignores color codes\nignore_size: ignores size codes\nignore_type: ignores font type codes (bold, italic, edge, shadow)\nignore_face: ignores font face codes\nignore_style: ignores style codes (align, pitch)\nignore_ruby: ignores ruby\nignore_delay: ignores timing codes\nignore_over: ignores overflow in the line direction\nignore_overx: ignores overflow in X\nignore_overy: ignores overflow in Y\nignore_xr: ignores style line breaks\nwidth_time_scale: adjusts the time by the character width. 0: no, 1: yes\n\nThe following were added in krkr_jtypeset\nmeasure: how text is measured. Default: \"script\"\n\"script\": calls onGetTextWidth / onGetTextHeight (same as the original TextRender)\n\"native\": the plugin measures with the font of face. onGetTextWidth / onGetTextHeight are not called\nThe result is the sum of the advances of the characters, and can be fractional. onGetGraphSize is still called\nlanguage: language used to choose glyphs (\"ja\", \"zh-Hans\", \"zh-Hant\", \"ko\" and so on). Used by \"native\" measuring and drawToLayer. Default: \"ja\""
+      }
+    },
+    "krkr_jtypeset:TextRenderBase.setDefault": {
+      "hash": "0d5cfbf6e7ee",
+      "ja": {
+        "summary": "デフォルト値の設定",
+        "description": "bigfontsize 大サイズ文字サイズ\nsmallfontsize 小サイズ文字サイズ\n\nフォント\nface フェイス\nbold 太字\nfontsize フォントサイズ\nrubysize ルビサイズ\nrubyoffset ルビオフセット\ncolor 文字色\nshadow 影指定\nshadowcolor 影色\nedge 縁指定\nedgecolor 縁色\nedgesize 縁の太さ(px)。drawToLayer で使う。外側に見えるのは半分 デフォルト:4 (krkr_jtypeset で追加)\n\nスタイル\nlinespacing 行間\npitch 文字間\nlinesize 行サイズ\nalign 水平アライン -1:左 0:中央 1:右\nvalign 垂直アライン -1:上 0:中央 1:下\nwordbreak 単語折り返しモード 0:折り返さない 1:折り返す"
+      },
+      "tr": {
+        "summary": "Sets default values",
+        "description": "bigfontsize: size of large text\nsmallfontsize: size of small text\n\nFont\nface: font face\nbold: bold\nfontsize: font size\nrubysize: ruby size\nrubyoffset: ruby offset\ncolor: text color\nshadow: shadow on/off\nshadowcolor: shadow color\nedge: outline on/off\nedgecolor: outline color\nedgesize: outline width (px), used by drawToLayer. Only half shows outside the glyph. Default: 4 (added in krkr_jtypeset)\n\nStyle\nlinespacing: line spacing\npitch: letter spacing\nlinesize: line size\nalign: horizontal alignment. -1: left, 0: center, 1: right\nvalign: vertical alignment. -1: top, 0: middle, 1: bottom\nwordbreak: word wrapping. 0: off, 1: on"
+      }
+    },
+    "krkr_jtypeset:TextRenderBase.setRenderSize": {
+      "hash": "f5dd8cd6a94a",
+      "ja": {
+        "summary": "レンダリング領域のサイズ指定",
+        "params": {
+          "width": "レンダリング領域横幅",
+          "height": "レンダリング領域縦幅\n0の場合は終端をチェックしません"
+        }
+      },
+      "tr": {
+        "summary": "Sets the size of the rendering area",
+        "params": {
+          "width": "Width of the rendering area",
+          "height": "Height of the rendering area\nIf 0, the end is not checked"
+        }
+      }
+    },
+    "krkr_jtypeset:TextRenderBase.vertical": {
+      "hash": "a0f44d3f4876",
+      "ja": {
+        "summary": "縦書きモードかどうか"
+      },
+      "tr": {
+        "summary": "Whether to use vertical text"
+      }
+    },
+    "krkr_jtypeset:TextRenderBase.timeScale": {
+      "hash": "3e12fc3ff335",
+      "ja": {
+        "summary": "レンダリング時間補正"
+      },
+      "tr": {
+        "summary": "Rendering time scale"
+      }
+    },
+    "krkr_jtypeset:TextRenderBase.fontScale": {
+      "hash": "c7bcb91d0b30",
+      "ja": {
+        "summary": "フォントサイズ補正",
+        "description": "実際にレンダリングするフォントのサイズを指定の倍率に補正する"
+      },
+      "tr": {
+        "summary": "Font size correction",
+        "description": "Scales the size of the font actually rendered by the given factor"
+      }
+    },
+    "krkr_jtypeset:TextRenderBase.clear": {
+      "hash": "fecc02bc97db",
+      "ja": {
+        "summary": "レンダリング結果の消去"
+      },
+      "tr": {
+        "summary": "Clears the rendering result"
+      }
+    },
+    "krkr_jtypeset:TextRenderBase.setFont": {
+      "hash": "c604a0639dbf",
+      "ja": {
+        "summary": "フォント指定",
+        "description": "face フェイス\nbold 太字\nfontsize フォントサイズ\nrubysize ルビサイズ\nrubyoffset ルビオフセット\ncolor 文字色\nshadow 影指定\nshadowcolor 影色\nedge 縁指定\nedgecolor 縁色\nedgesize 縁の太さ(px)。drawToLayer で使う。外側に見えるのは半分 デフォルト:4 (krkr_jtypeset で追加)"
+      },
+      "tr": {
+        "summary": "Sets the font",
+        "description": "face: font face\nbold: bold\nfontsize: font size\nrubysize: ruby size\nrubyoffset: ruby offset\ncolor: text color\nshadow: shadow on/off\nshadowcolor: shadow color\nedge: outline on/off\nedgecolor: outline color\nedgesize: outline width (px), used by drawToLayer. Only half shows outside the glyph. Default: 4 (added in krkr_jtypeset)"
+      }
+    },
+    "krkr_jtypeset:TextRenderBase.resetFont": {
+      "hash": "5e10b3cc430e",
+      "ja": {
+        "summary": "フォント状態をデフォルトに戻す"
+      },
+      "tr": {
+        "summary": "Resets the font state to the defaults"
+      }
+    },
+    "krkr_jtypeset:TextRenderBase.setStyle": {
+      "hash": "23fe43a226f9",
+      "ja": {
+        "summary": "スタイル指定",
+        "description": "linespacing 行間\npitch 文字間\nlinesize 行サイズ\nalign 水平アライン -1:左 0:中央 1:右\nvalign 垂直アライン -1:上 0:中央 1:下\nwordbreak 単語折り返しモード 0:折り返さない 1:折り返す"
+      },
+      "tr": {
+        "summary": "Sets the style",
+        "description": "linespacing: line spacing\npitch: letter spacing\nlinesize: line size\nalign: horizontal alignment. -1: left, 0: center, 1: right\nvalign: vertical alignment. -1: top, 0: middle, 1: bottom\nwordbreak: word wrapping. 0: off, 1: on"
+      }
+    },
+    "krkr_jtypeset:TextRenderBase.resetStyle": {
+      "hash": "0d3d9ffa62d5",
+      "ja": {
+        "summary": "スタイル指定をデフォルトに戻す"
+      },
+      "tr": {
+        "summary": "Resets the style to the defaults"
+      }
+    },
+    "krkr_jtypeset:TextRenderBase.render": {
+      "hash": "9663facb3a74",
+      "ja": {
+        "summary": "テキストのレンダリング",
+        "returns": "はみ出ることなくレンダリングに成功したらtrue",
+        "params": {
+          "str": "レンダリングする文字列",
+          "autoIndent": "括弧により自動インデント指定 0:無効 1:有効 -1:行頭なら逆字下げ",
+          "diff": "一文字当たり表示時間を指定 単位:ms",
+          "all": "総時間指定(0は自動) 単位:ms",
+          "noResetDelay": "true だと以前のレンダリングの表示時間を維持する（同時表示になる）"
+        }
+      },
+      "tr": {
+        "summary": "Renders text",
+        "returns": "true if everything was rendered without overflowing",
+        "params": {
+          "str": "Text to render",
+          "autoIndent": "Automatic indent by brackets. 0: off, 1: on, -1: hanging indent when at the start of a line",
+          "diff": "Display time per character, in ms",
+          "all": "Total time, in ms (0: automatic)",
+          "noResetDelay": "If true, keeps the display time of the previous rendering (both appear at the same time)"
+        }
+      }
+    },
+    "krkr_jtypeset:TextRenderBase.newline": {
+      "hash": "8fb1fed71eba",
+      "ja": {
+        "summary": "新規行にする"
+      },
+      "tr": {
+        "summary": "Starts a new line"
+      }
+    },
+    "krkr_jtypeset:TextRenderBase.done": {
+      "hash": "5a3b1c3c9938",
+      "ja": {
+        "summary": "レンダリング完了"
+      },
+      "tr": {
+        "summary": "Finishes rendering"
+      }
+    },
+    "krkr_jtypeset:TextRenderBase.onEval": {
+      "hash": "cfa0c73475ca",
+      "ja": {
+        "summary": "レンダリング中の変数参照処理",
+        "returns": "変数値\n標準は Scripts.eval(name,,this) 相当。継承して上書き可能",
+        "params": {
+          "name": "変数名"
+        }
+      },
+      "tr": {
+        "summary": "Handles variable references during rendering",
+        "returns": "Value of the variable\nBy default the same as Scripts.eval(name,,this). Can be overridden in a subclass",
+        "params": {
+          "name": "Variable name"
+        }
+      }
+    },
+    "krkr_jtypeset:TextRenderBase.onLabel": {
+      "hash": "ddf115a1ee7e",
+      "ja": {
+        "summary": "レンダリング中のラベル参照処理 ※要実装",
+        "returns": "tick値",
+        "params": {
+          "name": "ラベル名"
+        }
+      },
+      "tr": {
+        "summary": "Resolves a label during rendering. Must be implemented",
+        "returns": "tick value",
+        "params": {
+          "name": "Label name"
+        }
+      }
+    },
+    "krkr_jtypeset:TextRenderBase.onFontChange": {
+      "hash": "e181aa50cea6",
+      "ja": {
+        "summary": "レンダリング中のフォント情報切り替わりの通知　※要実装",
+        "params": {
+          "elm": "フォント情報辞書\nface フェイス指定\nbold : bold 指定\nitalic : italic 指定"
+        }
+      },
+      "tr": {
+        "summary": "Notifies that the font changed during rendering. Must be implemented",
+        "params": {
+          "elm": "Dictionary of font information\nface: font face\nbold: bold\nitalic: italic"
+        }
+      }
+    },
+    "krkr_jtypeset:TextRenderBase.onGetTextWidth": {
+      "hash": "a4b7948b610a",
+      "ja": {
+        "summary": "レンダリング中の文字列情報の参照 ※要実装",
+        "params": {
+          "str": "文字列",
+          "size": "フォントサイズ"
+        }
+      },
+      "tr": {
+        "summary": "Returns information about a string during rendering. Must be implemented",
+        "params": {
+          "str": "Text",
+          "size": "Font size"
+        }
+      }
+    },
+    "krkr_jtypeset:TextRenderBase.onGetGraphSize": {
+      "hash": "0337d2b5ed09",
+      "ja": {
+        "summary": "レンダリング中のグラフィック文字のサイズ情報取得 ※要実装",
+        "returns": "%[width:横幅, height:縦幅];",
+        "params": {
+          "name": "名前"
+        }
+      },
+      "tr": {
+        "summary": "Returns the size of a graphic character during rendering. Must be implemented",
+        "returns": "%[width: width, height: height];",
+        "params": {
+          "name": "Name"
+        }
+      }
+    },
+    "krkr_jtypeset:TextRenderBase.renderOver": {
+      "hash": "553ba645bb8c",
+      "ja": {
+        "summary": "レンダリング結果が領域をはみ出ているかどうか"
+      },
+      "tr": {
+        "summary": "Whether the rendering result overflows the area"
+      }
+    },
+    "krkr_jtypeset:TextRenderBase.renderLines": {
+      "hash": "8916735fea4f",
+      "ja": {
+        "summary": "レンダリング結果の行数"
+      },
+      "tr": {
+        "summary": "Number of lines in the rendering result"
+      }
+    },
+    "krkr_jtypeset:TextRenderBase.renderCount": {
+      "hash": "e8ce2177c539",
+      "ja": {
+        "summary": "レンダリング結果の文字数"
+      },
+      "tr": {
+        "summary": "Number of characters in the rendering result"
+      }
+    },
+    "krkr_jtypeset:TextRenderBase.renderDelay": {
+      "hash": "e19e9c77d4e2",
+      "ja": {
+        "summary": "レンダリング結果の総表示時間"
+      },
+      "tr": {
+        "summary": "Total display time of the rendering result"
+      }
+    },
+    "krkr_jtypeset:TextRenderBase.renderLeft": {
+      "hash": "add0c8d3a479",
+      "ja": {
+        "summary": "レンダリング結果領域情報"
+      },
+      "tr": {
+        "summary": "Area of the rendering result"
+      }
+    },
+    "krkr_jtypeset:TextRenderBase.renderText": {
+      "hash": "3d37354c9cc2",
+      "ja": {
+        "summary": "レンダリング結果テキスト(アラインと改行のみ処理された状態)"
+      },
+      "tr": {
+        "summary": "Text of the rendering result (with only alignment and line breaks applied)"
+      }
+    },
+    "krkr_jtypeset:TextRenderBase.maxScrollOffset": {
+      "hash": "a5e1fcb783f0",
+      "ja": {
+        "summary": "最大までスクロールさせる場合のオフセット値"
+      },
+      "tr": {
+        "summary": "Offset when scrolled to the maximum"
+      }
+    },
+    "krkr_jtypeset:TextRenderBase.maxScrollLine": {
+      "hash": "28355ca4d22a",
+      "ja": {
+        "summary": "最大までスクロールさせる場合の行数"
+      },
+      "tr": {
+        "summary": "Number of lines when scrolled to the maximum"
+      }
+    },
+    "krkr_jtypeset:TextRenderBase.getKeyWait": {
+      "hash": "f5e4d7dff5bf",
+      "ja": {
+        "returns": "キー待ち情報の配列を返す\n[%[pos:文字位置, time:時間], ...]"
+      },
+      "tr": {
+        "returns": "Returns an array of key-wait information\n[%[pos: character position, time: time], ...]"
+      }
+    },
+    "krkr_jtypeset:TextRenderBase.calcShowCount": {
+      "hash": "658b762c5a4d",
+      "ja": {
+        "returns": "指定時間での表示文字数",
+        "params": {
+          "time": "時間指定"
+        }
+      },
+      "tr": {
+        "returns": "Number of characters shown at the given time",
+        "params": {
+          "time": "Time"
+        }
+      }
+    },
+    "krkr_jtypeset:TextRenderBase.calcLineOffset": {
+      "hash": "ecc1a4248c91",
+      "ja": {
+        "returns": "指定行のオフセット値",
+        "params": {
+          "lineno": "行番号"
+        }
+      },
+      "tr": {
+        "returns": "Offset of the given line",
+        "params": {
+          "lineno": "Line number."
+        }
+      }
+    },
+    "krkr_jtypeset:TextRenderBase.getCharacters": {
+      "hash": "c4e9361be5e4",
+      "ja": {
+        "summary": "レンダリング結果文字情報の取得",
+        "returns": "描画情報の配列\n\ngraph   グラフィック表示時の名前\ntext    表示するテキスト\nx       表示座標X\ny       表示座標Y\ncw      表示幅\nsize    フォントサイズ\nface    フォントフェイス\ncolor   表示色\nbold    BOLD指定\nitalic  ITALIC 指定\nshadow  影指定\nedge    縁指定\nshadowColor 影の色\nshadowDiff  影のずれ幅\nedgeColor   縁の色\nruby        ルビ\nvertical    縦書きかどうか\ndelay       表示タイミング(表示開始時からの経過時間)\nlink        リンク番号(無い場合は-1)\nlinkName    リンク名(無い場合はvoid)"
+      },
+      "tr": {
+        "summary": "Gets character information of the rendering result",
+        "returns": "Array of drawing information\n\ngraph   name, for a graphic character\ntext    text to show\nx       X position\ny       Y position\ncw      width\nsize    font size\nface    font face\ncolor   color\nbold    bold\nitalic  italic\nshadow  shadow on/off\nedge    outline on/off\nshadowColor shadow color\nshadowDiff  shadow offset\nedgeColor   outline color\nruby        ruby\nvertical    whether the text is vertical\ndelay       when to show it (time since the display started)\nlink        link number (-1 if none)\nlinkName    link name (void if none)"
+      }
+    },
+    "krkr_jtypeset:TextRenderBase.drawToLayer": {
+      "hash": "6630014261be",
+      "ja": {
+        "summary": "レンダリング結果をレイヤに描画する (krkr_jtypeset で追加)。done() の後に呼ぶ",
+        "description": "影・縁・ルビも描く。画像文字 (&xxx;) は描かない\n影・縁・塗りの順に全部の文字をまとめて重ねるので、隣の文字の縁が塗りに掛からない\n色の不透明度 (上位8bit) が 0 のものは不透明として扱う\nレイヤのクリップ矩形を守り、描いた範囲の update() も呼ぶ",
+        "returns": "描いた範囲 %[x, y, width, height]。何も描かなければ void",
+        "params": {
+          "layer": "描画先。type は ltOpaque か ltAlpha を想定",
+          "x": "原点X位置",
+          "y": "原点Y位置",
+          "maxChars": "先頭から描く文字数 (省略か負の数で全部)。calcShowCount() の値を渡せる"
+        }
+      },
+      "tr": {
+        "summary": "Draws the rendering result on a layer (added in krkr_jtypeset). Call it after done()",
+        "description": "Also draws shadows, outlines and ruby. Graphic characters (&xxx;) are not drawn\nAll shadows, then all outlines, then all fills are drawn, so the outline of a character never covers the fill of its neighbor\nColors whose opacity (upper 8 bits) is 0 are treated as opaque\nRespects the clip rectangle of the layer, and also calls update() for the drawn area",
+        "returns": "The drawn area %[x, y, width, height], or void if nothing was drawn",
+        "params": {
+          "layer": "Destination layer. Its type is expected to be ltOpaque or ltAlpha",
+          "x": "X of the origin",
+          "y": "Y of the origin",
+          "maxChars": "Number of characters to draw from the start (omitted or negative: all). The value of calcShowCount() can be passed"
+        }
+      }
+    },
+    "krkr_jtypeset:TextRenderBase.getLinkNames": {
+      "hash": "0c4dbe11769b",
+      "ja": {
+        "returns": "含まれるリンク名の一覧(重複する名前もそのまま列挙)"
+      },
+      "tr": {
+        "returns": "List of the link names contained (duplicate names are listed as they are)"
+      }
+    },
+    "krkr_jtypeset:TextRenderBase.getLinkRects": {
+      "hash": "1dd4dc3be0fe",
+      "ja": {
+        "summary": "リンクの領域情報の取得",
+        "params": {
+          "link": "リンク番号",
+          "リンクの領域情報の配列": "[%[left,top,width,height],%[left,top,width,height]] (※複数行ある場合があるので配列)"
+        }
+      },
+      "tr": {
+        "summary": "Returns the areas of a link",
+        "params": {
+          "link": "Link number",
+          "リンクの領域情報の配列": "[%[left,top,width,height],%[left,top,width,height]] (an array, because a link can span several lines)"
+        }
+      }
+    },
+    "krkr_jtypeset:TextRenderBase.getLinkCharacters": {
+      "hash": "383dfaede3e4",
+      "ja": {
+        "summary": "リンクに属するレンダリング結果文字情報の取得",
+        "returns": "描画情報の配列 void:なし",
+        "params": {
+          "link": "リンク番号"
+        }
+      },
+      "tr": {
+        "summary": "Returns the character information of the rendering result that belongs to a link",
+        "returns": "Array of drawing information. void: none",
+        "params": {
+          "link": "Link number"
+        }
+      }
+    },
+    "krkr_jtypeset:TextRenderBase.isLinkContains": {
+      "hash": "060b2920b095",
+      "ja": {
+        "summary": "リンク中に含まれるかどうかの判定",
+        "returns": "リンク中に含まれているなら true",
+        "params": {
+          "link": "リンク番号",
+          "x": "X位置",
+          "y": "Y位置"
+        }
+      },
+      "tr": {
+        "summary": "Checks whether a position is inside a link",
+        "returns": "true if the position is inside the link",
+        "params": {
+          "link": "Link number",
+          "x": "X position.",
+          "y": "Y position."
+        }
+      }
+    },
+    "krkr_jtypeset:TextRenderBase.getLinkOfPosition": {
+      "hash": "7c05fea2dcd5",
+      "ja": {
+        "returns": "指定位置のリンク番号を返す -1:なし",
+        "params": {
+          "x": "X位置",
+          "y": "Y位置"
+        }
+      },
+      "tr": {
+        "returns": "Returns the link number at the given position. -1: none",
+        "params": {
+          "x": "X position.",
+          "y": "Y position."
+        }
+      }
+    }
+  }
+}

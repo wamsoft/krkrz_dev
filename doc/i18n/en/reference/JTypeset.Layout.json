@@ -1,0 +1,112 @@
+{
+  "class": "JTypeset.Layout",
+  "entries": {
+    "krkr_jtypeset:JTypeset.Layout": {
+      "hash": "1d8e867af8ea",
+      "ja": {
+        "summary": "組んだ結果。座標は左上が (0, 0) (縦書きも左上)"
+      },
+      "tr": {
+        "summary": "A laid-out result. The origin (0, 0) is the top left (also for vertical text)"
+      }
+    },
+    "krkr_jtypeset:JTypeset.Layout.scale": {
+      "hash": "d21a8e42e1a2",
+      "ja": {
+        "summary": "大きさ。行送りの方向は行間も含む"
+      },
+      "tr": {
+        "summary": "Size. The line-progression direction includes the line spacing"
+      }
+    },
+    "krkr_jtypeset:JTypeset.Layout.complete": {
+      "hash": "fb0cde5859ba",
+      "ja": {
+        "summary": "最後まで入ったか"
+      },
+      "tr": {
+        "summary": "Whether all of the text fit"
+      }
+    },
+    "krkr_jtypeset:JTypeset.Layout.lines": {
+      "hash": "b67784cb69bc",
+      "ja": {
+        "summary": "[%[x, y, width, height, start, end, hyphenated, paragraphEnd]]"
+      },
+      "tr": {
+        "summary": "[%[x, y, width, height, start, end, hyphenated, paragraphEnd]]"
+      }
+    },
+    "krkr_jtypeset:JTypeset.Layout.characters": {
+      "hash": "64ba934c0a64",
+      "ja": {
+        "summary": "[%[x, y, width, height, index, line, text, size, placeholder]]"
+      },
+      "tr": {
+        "summary": "[%[x, y, width, height, index, line, text, size, placeholder]]"
+      }
+    },
+    "krkr_jtypeset:JTypeset.Layout.placeholders": {
+      "hash": "eb58f6a40e84",
+      "ja": {
+        "summary": "[%[x, y, width, height, id, index]]"
+      },
+      "tr": {
+        "summary": "[%[x, y, width, height, id, index]]"
+      }
+    },
+    "krkr_jtypeset:JTypeset.Layout.links": {
+      "hash": "d641db6f3e61",
+      "ja": {
+        "summary": "[%[name, start, end, rects]]"
+      },
+      "tr": {
+        "summary": "[%[name, start, end, rects]]"
+      }
+    },
+    "krkr_jtypeset:JTypeset.Layout.draw": {
+      "hash": "01874c3a9551",
+      "ja": {
+        "summary": "描く。クリップ矩形を守り、update() も呼ぶ",
+        "returns": "描き直した範囲 %[x, y, width, height] (字より少し広い)。何も描かなければ void",
+        "params": {
+          "maxChars": "この位置の手前の文字まで描く (-1 で全部)。折る場所は全文のときのまま"
+        }
+      },
+      "tr": {
+        "summary": "Draws the result. Respects the clip rectangle and also calls update()",
+        "returns": "The redrawn area %[x, y, width, height] (slightly larger than the glyphs), or void if nothing was drawn",
+        "params": {
+          "maxChars": "Draws the characters before this position (-1: all). Break positions stay as they are for the full text"
+        }
+      }
+    },
+    "krkr_jtypeset:JTypeset.Layout.getRects": {
+      "hash": "22e0edb3e3e2",
+      "ja": {
+        "summary": "範囲を覆う矩形の配列 (行ごとに 1 つ)"
+      },
+      "tr": {
+        "summary": "Array of rectangles covering the range (one per line)"
+      }
+    },
+    "krkr_jtypeset:JTypeset.Layout.getCaret": {
+      "hash": "768b3aa0dffe",
+      "ja": {
+        "summary": "その位置のキャレットの矩形。無ければ void"
+      },
+      "tr": {
+        "summary": "Caret rectangle at that position, or void if there is none"
+      }
+    },
+    "krkr_jtypeset:JTypeset.Layout.hitTest": {
+      "hash": "4b61bca46611",
+      "ja": {
+        "summary": "その位置の文字 %[index, line, inside, after, link]。行の外なら void。 inside が偽なら行の端に寄せた結果、after は文字の後ろ半分、link はリンクの上のときだけ付く"
+      },
+      "tr": {
+        "summary": "Character at that position, %[index, line, inside, after, link], or void if it is outside the lines. If inside is false, the result was snapped to the end of the line. after means the second half of the character. link is present only over a link"
+      }
+    }
+  }
+}

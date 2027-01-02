@@ -200,3 +200,6 @@
 [submodule "src/plugins/krkrstove"]
 	path = src/plugins/krkrstove
 	url = https://github.com/wamsoft/krkrstove.git
+[submodule "src/plugins/krkr_jtypeset"]
+	path = src/plugins/krkr_jtypeset
+	url = https://github.com/wamsoft/krkr_jtypeset.git
