@@ -52,10 +52,29 @@ krkrz_dev 全体の未対応課題をここに集約する。**詳細な SSOT �
 
 [Versioning.md](src/core/doc/Versioning.md) の「移行メモ」= サマリとタグメッセージの冒頭に置く一覧。 リリース枝へ反映するときに拾う。
 
-- Elements の拡大縮小・回転した画像: 2.7.0 で約 1 画素ずれて細い枠線が欠けていたのを直した (elements `4e6a94ad`)。等倍の画像は変わらない
-- ログ: `-loglevel` が `Debug.message` やプラグインの行も含む全てのログに効く。行の重さを見直したので、途中経過の多くは既定では出ない (見るには `-loglevel=debug`)。プラグインの行は `[プラグイン名] 本文` の形になる。ログを文字列で照合しているツールは見直しが要る
-- ログ: 端末へは既定では出ない。今までどおり出すには `-consolelog=info`
-- (2.7.0 の移行メモに書き漏れ) SDL 版 (Windows) の既定の書体: OS のフォントの `.ttc` の書体番号の修正 (core `faa0fb99`) で、フォントを宣言していないプロジェクトの既定が «Yu Gothic» から本来の «Yu Gothic UI» に変わり、Elements や drawShapedText の仮名の字幅が狭くなる。前の見た目に戻すには `-deffont=` かフォントの宣言で書体を指定する
+2.8.0 の分 (2027-01-02 に整理。サマリとタグへはこのまま載せる):
+
+- Elements (ElementsDialog / ElementsPanel、実験中の API): 標準では本体に入らなくなった。デスクトップで使うときは、
+  プラグイン krkrelements.dll を同梱して Plugins.link("krkrelements.dll") する。この DLL は同じビルドの本体専用なので、
+  本体を差し替えるときは一緒に差し替えること。Android / iOS などプラグインを読み込めない機種では、
+  CMake の KRKRZ_USE_ELEMENTS=ON で本体に組み込む (デスクトップでも同じ指定で組み込める)
+- System.inform / confirm / choice / inputString の画面: ゲームの窓に重ねる PocketDialog の画面になり、見た目が変わる
+  (WINVER 版の System.inform は今までどおり OS の画面)。confirm / choice / inputString で OS のダイアログを使うときは -osdialog=yes、Elements の画面を使うときは -stddialog=elements
+- 端末へのログ: 既定では出なくなった。標準出力でログを受けているツールは -consolelog=info を付けること
+  (-repl のときは今までどおり出る。ログファイルは変わらない)
+- ログの重さ: -loglevel が Debug.message やプラグインの行も含む全てのログに効く。行ごとの重さを見直したので、途中経過の
+  多くは既定では出ない (見るには -loglevel=debug)。プラグインの行は「[プラグイン名] 本文」の形になる。
+  ログを文字列で照合しているツールは見直すこと
+- -replweb: Windows では、使用中のポートを指定すると失敗するようになった (以前は起動でき、要求が先に起動した側へ届いていた)
+- WINVER 版の Window.setZoom: 最大化中は窓の大きさを変えず、表示の倍率だけを変える
+- OGLDrawDevice: 透けた部分に窓の後ろの色が出ていたのを、不透明にした
+- String.endsWith(""): 真を返す (startsWith("") と同じ)
+- Zip / Unzip (minizip プラグイン): zstd で圧縮した zip を扱えなくなった。Effekseer の .efkzip も同じ
+- macOS: 11.0 以降が必要 (以前はビルドした Mac の版に左右されていた)
+- Elements の拡大縮小・回転した画像: 2.7.0 で約 1 画素ずれて細い枠線が欠けていたのを直した。等倍の画像は変わらない
+- (2.7.0 の書き漏れ) SDL 版 (Windows) の既定の書体: フォントを宣言していないプロジェクトの既定が Yu Gothic から
+  Yu Gothic UI に変わり、仮名の字幅が狭くなっている。前の見た目に戻すには -deffont= かフォントの宣言で書体を指定する
+- ビルドする人向け: マクロ KRKRZ_HAS_ELEMENTS を廃止。プラグインを静的に組み込むときは、本体側の tp_stub を使うこと
 
 2.7.0 (2026-12-23) までの分は krkrz.git のサマリ `d54e9bb1` と タグ `v2.7.0` の「■ 移行メモ」へ載せた
 (Elements のスクロール量・GPU 描画・SVG の扱い / `-userconf`・`-about` の画面 / macOS の OS フォント / SDL 版の `-drawdevice=sdl` /
@@ -222,7 +241,7 @@ registerHotKey の WINVER 配線)。
 | ✅ | SDL 版に `-about` のダイアログが無い | **2026-10-27 対応** (src/core)。`-userconf` と同じ appserve でブラウザ (アプリ表示) にバージョン情報の画面 (`common/base/userconf_web/about.html`、版・ライセンス・環境情報、環境情報のコピー) を出す。`-about` は表示して閉じたら終了 (`-license` と同じくプラグイン登録後に判定、プロジェクト未指定でもフォルダ選択を出さない)。`System.showVersion()` も SDL 版に追加し、こちらはゲームを止めないよう別スレッドで開いてすぐ戻る (WINVER のダイアログは従来どおり)。開き方は `-userconfbrowser` を共用。gamescope (`GAMESCOPE_WAYLAND_DISPLAY`) やブラウザ起動に失敗した場合は `-about` は標準出力へ、`System.showVersion()` はログだけ。x64 SDL 版で、`-about` の表示と「閉じる」での終了 (rc=0)、実行中の `showVersion` 2 回呼び (止まらない)・コピー・閉じてもゲーム継続・開いたままの終了 (rc=0) を確認。WINVER x64 のビルドも確認。⚠ gamescope での標準出力への代替と、実際のアプリ表示の窓 (Edge / Chrome) は未確認。SSOT = [LicenseSystem.md](src/core/doc/LicenseSystem.md) «`-about` / `System.licenseText`» |
 | 低 | Effekseer 本家へ SDL_GPU 描画部を戻す | krkreffekseer の GPU 版が使う描画部 (`EffekseerRendererSDLGPU`、SDL3 と Effekseer だけに依存) は fork (wtnbgo/Effekseer の `sdlgpu` ブランチ) にあり、krkreffekseer はそこから取得している。**GPU 関連の作業がすべて終わった時点で着手する** (2026-12-05 決定)。残り: 本家の CMake (`BUILD_SDLGPU=ON`、warnerror 等込み) での単体ビルド確認、PR 本文。未対応で PR に書くもの: カスタムマテリアル・GPU パーティクル・機種専用形式のシェーダーを外から差し替える口。取り込まれたら krkreffekseer の取得元を本家へ戻す。SSOT = [CanvasGPU.md](src/core/doc/CanvasGPU.md) «Effekseer の GPU 版» |
 | 中 | リリースバイナリへの署名 (Authenticode) | 本体・プラグイン・標準ツールのリリースバイナリを定期的に作るようになったら、配布前に署名する手順が要る (2026-12-22 決定: 着手はそのとき)。今の署名は [krkrz_windows](https://github.com/wamsoft/krkrz_windows) の `sign` (Azure Artifact Signing 対応) だけで、対象はタイトルの配布パッケージの exe / dll とインストーラ。`make install` の出力 (`bin/<preset>/<config>`、`tools/`) は未署名。想定: 署名は install の後・zip にする前、対象の選び方 (Microsoft の署名は残す・自分が署名済みなら飛ばす) は krkrz_windows の `tools/krkrz_windows.py` のものを共用、CI で作るならサービスプリンシパルでログイン。決めること: 対象にする構成 (x86 / x64、WINVER / SDL)、月の署名回数 (Basic は 5,000 回、1 ファイル 1 回) に収まる頻度。アプリの配布者は、リリーサで exe を作り直した後に自分の署名へ置き換えられる。アカウント名などの組織固有の値はリポジトリに書かない |
-| 中 | ログレベルの改訂 (本体・プラグイン向けのログ関数・プラグイン) | **2.8.0 に入れる (2027-01-02 決定)**。段階 1 = 判定を 1 か所に集めて `-loglevel` を全ログに効かせる・環境情報を重さから切り離す・プラグイン向けの関数と `krkrz_log.h` を用意する (✅ 2027-01-02)。段階 2 = 本体の `TVPAddLog` / `TVPAddImportantLog` 約 460 箇所を、重さの基準に沿って振り分ける (✅ 2027-01-02、core `1f250dc1`。Windows の SDL 版 / WINVER で確認。Elements の共通部分 `elements_modal` が出す行は重さを渡す口が無いので、全て INFO のまま)。段階 3 = プラグインの約 110 箇所を `krkrz_log.h` へ移す (✅ 2027-01-02。共通部品の ncbind / simplebinder と 25 個。Windows の SDL 版 / WINVER で全プラグインの読み込みを確認。静的リンクでは本体側の `tp_stub` にも `krkrz_log.h` が要ることが分かり、core `21efebc6` で追加)。段階 4 = 公開文書 (日英) と全機種のビルド確認 (文書は ✅ 2027-01-02。ビルドは Windows の静的リンク / `MASTER`・Web・Android arm64・Xbox・家庭用機を確認済み。残りは macOS・iOS・Linux)。決めたこと: `-loglevel` を指定しなければ今までと同じ行が出る / 絞った行はどこにも残さない / `Debug.message` = INFO・`Debug.notice` = WARNING・スクリプトの例外 = ERROR / 旧関数は互換のため残す。重さの基準と関数の一覧は [Logging.md](src/core/doc/Logging.md) |
+| 中 | ログレベルの改訂 (本体・プラグイン向けのログ関数・プラグイン) | **2.8.0 に入れる (2027-01-02 決定)**。段階 1 = 判定を 1 か所に集めて `-loglevel` を全ログに効かせる・環境情報を重さから切り離す・プラグイン向けの関数と `krkrz_log.h` を用意する (✅ 2027-01-02)。段階 2 = 本体の `TVPAddLog` / `TVPAddImportantLog` 約 460 箇所を、重さの基準に沿って振り分ける (✅ 2027-01-02、core `1f250dc1`。Windows の SDL 版 / WINVER で確認。Elements の共通部分 `elements_modal` が出す行は重さを渡す口が無いので、全て INFO のまま)。段階 3 = プラグインの約 110 箇所を `krkrz_log.h` へ移す (✅ 2027-01-02。共通部品の ncbind / simplebinder と 25 個。Windows の SDL 版 / WINVER で全プラグインの読み込みを確認。静的リンクでは本体側の `tp_stub` にも `krkrz_log.h` が要ることが分かり、core `21efebc6` で追加)。段階 4 = 公開文書 (日英) と全機種のビルド確認 (文書は ✅ 2027-01-02。ビルドは Windows の静的リンク / `MASTER`・Web・Android arm64・Xbox・家庭用機・Linux・macOS (Intel / Apple シリコン) を確認済み。残りは iOS)。決めたこと: `-loglevel` を指定しなければ今までと同じ行が出る / 絞った行はどこにも残さない / `Debug.message` = INFO・`Debug.notice` = WARNING・スクリプトの例外 = ERROR / 旧関数は互換のため残す。重さの基準と関数の一覧は [Logging.md](src/core/doc/Logging.md) |
 | 中 | SDL ビルドの SEH 捕捉 | ゼロ除算・アクセス違反でログを残さず即死する。WINVER は translator + minidump あり |
 | 低 | WINVER モダン化の残 | F-3 (入力)、HW mixer の直描画 |
 | 低 | WINVER に繁体字のメッセージ文字列が無い | `messages.csv` の `cht` 列は SDL3/LIB へ `resource/messages-cht.json` として届くが、WINVER の PE 文字列テーブル (`win32/vcproj/string_table_*.rc`) は jp / en / chs の 3 種のみ。zh-Hant UI では PE リソースの言語解決でフォールバックする。`gen_messages.py` に `string_table_cht.rc` の出力を足し、`tvpwin32.rc` の Chinese (Traditional) ブロックへ `#include` すれば埋まる (設定ダイアログの文字列は既に繁体字あり)。→ `src/core/common/msg/text/README.md` |
