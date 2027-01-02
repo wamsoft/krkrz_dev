@@ -145,7 +145,7 @@ data ディレクトリを使うなら **絶対パス**で渡す。相対 `data/
 
 - **例外で即終了しない**: `TVPShowScriptException` は REPL 中、ネイティブ
   ダイアログ表示も `TVPTerminateSync` も行わず、例外メッセージ + trace を
-  `TVPAddImportantLog` でコンソールに出すだけ。修正して再 eval できる。
+  ERROR の重さのログとしてコンソールに出すだけ。修正して再 eval できる。
 - **System.inform → コンソール**: `TVPShowSimpleMessageBox` が REPL 中は
   `[dialog] caption: text` をログに出すだけで、ブロッキングな message box を
   出さない (既定応答で進む。応答取得は将来拡張)。
