@@ -46,13 +46,12 @@ WINVER の近代化 = [ModernizationRoadmap.md](src/core/doc/ModernizationRoadma
 
 | 優先 | 課題 | 残っていること |
 |---|---|---|
-| 中 | 固定長パスバッファ (`MAX_PATH`) の全体点検 | `common/utils/DebugIntf.cpp:533` に `tjs_char filename[MAX_PATH]` へ `Application->ExePath()` を長さ検査なしで `TJS_strcpy` している箇所がある (`TVPTJS2StartDump`)。Windows のパスは `MAX_PATH` を超えうるので、**同種の固定長バッファ + 無検査コピーが他にどれだけあるかを全体で洗い出し**、`tjs_string` / `ttstr` 化するか長さチェックを入れる。2026-08-19 の設定ファイル調査中に発見 (この件自体は今回の変更とは無関係の既存コード) |
 | 中 | Layer / Bitmap / ImageFunction の統合 | ImageFunction の API 二重化と、プラグインが Bitmap を扱えない問題 (Layer 参照 26 ファイル) の再整理。**方針決定済 = P1 (tp_stub 共通アクセス口) → P2 (Bitmap へメソッド追加・ImageFunction は shim 化) → P3 (プラグイン対応) → P4 で共通基底 `ImageBuffer` の要否を判断**。B案はプロトタイプ実測済み (パッチ同梱)。着手は後日。SSOT = [ImageBufferUnification.md](src/core/doc/ImageBufferUnification.md) |
 | 中 | DrawDevice overlay 描画口の汎用開放 | `PostRenderCallback` の tp_stub 公開 + WINVER 対応 (小) / dialog renderer の painter リスト化 (大) |
 | 中 | FreeType 側のフォント名指定を GDI と揃える | `Font.addFont` で足したフォントが、GDI では通る名前 (日本語名・Regular 以外の書体のファミリ名・フルネーム) で引けず、ゲーム側が GDI 用と FreeType 用の名前を持ち分けている。name テーブルの名前を別名として登録する案を軸に、同名ファミリの選び方と戻り値の互換を検討する。「フォントラスタライザを glyphware へ一本化」の前提。SSOT = [TODO-fontname.md](TODO-fontname.md) |
 | 中 | OS フォントの残り | (B-1) どのフォントにも無い文字を OS に問い合わせて補う (既定で入れるかを先に決める) / (B-2) iOS と Android で OS のフォントを名前で引けるようにする。[FontEngine.md](src/core/doc/FontEngine.md) 「OS のフォント」 |
 | 中 | フォントラスタライザを glyphware へ一本化 | 現状の既定は WINVER=GDI / 非 WINVER=旧 FreeType で、glyphware (`rasterizer=2`) はどちらでも既定ではない。可変軸・シェイピング・BiDi・カラー絵文字・フォールバックが既定で効くようにするには一本化が本筋だが、**全案件の文字描画の見た目が変わりうる**ためパリティ検証が前提。→ [FontEngine.md](src/core/doc/FontEngine.md) |
-| 中 | SDL ビルドの SEH 捕捉 | ゼロ除算・アクセス違反でログを残さず即死する。WINVER は translator + minidump あり |
+| 低 | 異常終了の記録: Linux / macOS の実機確認 | `krkr.crash.log` は Windows の両方の版 (WINVER / SDL) で確認済み。Linux / macOS の側は MSYS2 で処理だけを組んで確認した段階で、本体としてのビルドと、呼び出しの流れの表示は未確認 |
 | 低 | フォントエンジンの未対応 (計画) 4 件 | ①収録範囲を使った**言語別フォールバックの自動選択** (Elements は宣言式の `font_languages` で対応済みだが `Layer.drawText` / `Font.face` 側は未対応) ②圧縮 cmap/bitset による包含判定の最適化 ③`TVPGetAllFontList` へメタデータ名を合流 (設定 UI のフォント一覧反映) ④システムフォント全列挙 (`allowSystem`) の検索統合。SSOT = [FontEngine.md](src/core/doc/FontEngine.md) 「未対応 (計画)」 |
 | 低 | Elements の ThorVG 文字ブリッジを glyphware 共通のヘッダーへ乗せ替える | glyphware master `21dc2af` で、ThorVG の `TvgGwBridge` を glyphware で埋める処理がヘッダーのみの `include/glyphware/TvgGwBridge.h` になった (glyphware 本体は ThorVG に依存しない。中身は本体の `common/visual/elements/GlyphwareTvgBridge.cpp` と同じ作りで、pixel size = upem に固定し呼び出しごとに張り直す)。乗せ替えるには `external/glyphware` を更新し、`glyphware::TvgBridgeHost{ resolve, user }` の resolve を `TVPGlyphwareFaceForToken` の包みにして `installTvgBridge` / `makeTvgBridge` を使う。吉里吉里固有の部分 (`TVPSetFontTvgBridgePointer` でプラグインへ表を渡す口・インストーラ) は残す。ほかのエンジンでは乗せ替え済みで、乗せ替えの前と後で画面が一致することを確認済み。「本体から ThorVG を外す」を進めるならブリッジごと要らなくなる |
 | 低 | 縦組みの組版拡張 (ルビ / 縦中横 / 圏点 / 割注 / 字取り・段組・傍線) | `Layer.drawVerticalTextArea` の対応範囲は本文の組版のみ。ルビ等は行の中へ**入れ子の組版ボックス**を埋める話で、`LineItem` の拡張と入力マークアップ (本文文字列 1 本では表現できない) の設計がセットになる。段組は「入りきらない列を次へ渡す継続位置」、傍線は縦組み固有の位置決めが要る。必要になった時点で層から決める。SSOT = [FontEngine.md](src/core/doc/FontEngine.md) 「縦組み (drawVerticalTextArea) の未対応」 |
@@ -111,8 +110,6 @@ GLES3 経路 = SDL 版で 2026-10-06 に初めて有効になった経路 (src/c
 |---|---|
 | primary レイヤ直描き / primary 直下の非全画面レイヤ | primary へ直接 `drawText` するとグリフが崩れ、primary 直下の半透明 `ltAlpha` レイヤが白帯化する。`Layer.type` を明示設定した後の `drawText` も崩れる。CPU フラグ (`-cpuavx2=no` / `-cpusimd=no`) で症状が変わるが SIMD パリティテストは全合格なので、レイヤ種別ごとの関数選択・dispatch 経路が疑わしい。DrawDevice 非依存。**回避**: 描画は必ず「primary の全画面 opaque 子レイヤ (demolib の `base`/`stage`)」以下で行う。デモ全体に適用済み (`data/demolib/readme.txt` / `data/README.md` に注意書き) |
 | 非全画面の入れ子レイヤの `Layer.type` ブレンド | primary→stage→bg→sp のような**非全画面の孫レイヤ**に `Layer.type` でブレンドを設定すると、多くの型 (`ltOpaque` / `ltAlpha` / `ltMultiplicative` / `ltDodge` / `ltDarken` / `ltLighten`) でそのセルが真っ黒になる (`ltAdditive` / `ltSubtractive` / `ltScreen` は正常)。上と同じ合成器系統の別 facet の可能性。**回避**: ブレンド比較はレイヤツリー合成ではなく `Layer.operateRect` (CPU 合成) を使う。`layer_basic` デモはこの方式 |
-| WINVER: `windowEx.dll` を読み込むと例外 | 「メンバ "console" が見つかりません」。2.7.0 でも同じ (2026-12-23 のビルドで確認)。原因は未調査 |
-| WINVER: `layerExDraw.dll` の後に `layerExVector.dll` を読み込むと例外 | 「FAILED: get property value」。2.7.0 でも同じ。**回避**: `layerExVector.dll` を先に読み込む。原因は未調査 |
 | `Window.drawDevice` の代入が失敗すると窓が壊れる | `tTJSNI_BaseWindow::SetDrawDeviceObject` は古い DrawDevice を先に破棄してから新しい方の `SetWindowInterface` を呼ぶので、そこで例外になると (SDL3 ビルドを `-drawdevice=sdl` で起動して OpenGL 系へ切り替えた等) 戻す先が無く、そのまま続けるとクラッシュする。2026-11-09 に窓を OpenGL 無しで作る構成が Windows にも広がって表に出た (macOS は以前から)。**回避**: 切り替えられない起動のしかたでは代入しない (コアデモの `enableGLMode` は `-drawdevice=sdl` を見て GL シーンを飛ばす)。直すなら、新しい方の初期化が通ってから古い方を破棄する順にする |
 
 ## 低優先・保留

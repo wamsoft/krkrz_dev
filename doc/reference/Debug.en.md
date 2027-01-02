@@ -2,11 +2,11 @@
 
 The Debug class provides debugging features for Kirikiri. You cannot create objects of this class.
 
-Kirikiri's console log is named krkr.console.log. The file created when a hardware exception occurs is named hwexcept.log.
+Kirikiri's console log is named krkr.console.log. The file created when the engine terminates abnormally is named krkr.crash.log.
 
-By default these log files are written to the data folder (the -datapath command-line option). They are not written if the directory cannot be written to. hwexcept.log is created only by the native Windows build ( WINVER ).
+By default these log files are written to the data folder (the -datapath command-line option). They are not written if the directory cannot be written to. krkr.crash.log is created only on Windows / Linux / macOS.
 
-You can change where log files are written with the logLocation property.
+You can change where krkr.console.log is written with the logLocation property.
 
 ## Members
 

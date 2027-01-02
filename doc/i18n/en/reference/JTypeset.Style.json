@@ -1,0 +1,203 @@
+{
+  "class": "JTypeset.Style",
+  "entries": {
+    "krkr_jtypeset:JTypeset.Style": {
+      "hash": "51e31c59b27e",
+      "ja": {
+        "summary": "文字のスタイル。段落へ足すときに中身が写されるので、後で変えても足した文字は変わらない"
+      },
+      "tr": {
+        "summary": "Character style. Its contents are copied when text is added to a paragraph, so later changes do not affect text already added"
+      }
+    },
+    "krkr_jtypeset:JTypeset.Style.family": {
+      "hash": "04a826d91da2",
+      "ja": {
+        "summary": "フォント名の配列 (文字列 1 つも可)。足りない字は本体の標準フォントで補う"
+      },
+      "tr": {
+        "summary": "Array of font names (a single string is also accepted). Missing characters fall back to the engine's default font"
+      }
+    },
+    "krkr_jtypeset:JTypeset.Style.size": {
+      "hash": "942b6b6e0097",
+      "ja": {
+        "summary": "文字サイズ 既定 10"
+      },
+      "tr": {
+        "summary": "Font size. Default 10"
+      }
+    },
+    "krkr_jtypeset:JTypeset.Style.weight": {
+      "hash": "c09ac6ba03d0",
+      "ja": {
+        "summary": "太さ 既定 400"
+      },
+      "tr": {
+        "summary": "Weight. Default 400"
+      }
+    },
+    "krkr_jtypeset:JTypeset.Style.italic": {
+      "hash": "ce7c8e163af0",
+      "ja": {
+        "summary": "斜体"
+      },
+      "tr": {
+        "summary": "Italic"
+      }
+    },
+    "krkr_jtypeset:JTypeset.Style.fakeBold": {
+      "hash": "c4eea0ebec8c",
+      "ja": {
+        "summary": "字形を太らせる"
+      },
+      "tr": {
+        "summary": "Emboldens the glyphs"
+      }
+    },
+    "krkr_jtypeset:JTypeset.Style.fakeItalic": {
+      "hash": "fecbb0c06df2",
+      "ja": {
+        "summary": "字形を傾ける"
+      },
+      "tr": {
+        "summary": "Slants the glyphs"
+      }
+    },
+    "krkr_jtypeset:JTypeset.Style.color": {
+      "hash": "3d183c850800",
+      "ja": {
+        "summary": "色 既定 0xff000000。addFill / addStroke を使ったときは下線の色にだけ使う"
+      },
+      "tr": {
+        "summary": "Color. Default 0xff000000. When addFill / addStroke is used, only the underline uses it"
+      }
+    },
+    "krkr_jtypeset:JTypeset.Style.letterSpacing": {
+      "hash": "93a43f26c38c",
+      "ja": {
+        "summary": "字間 (em)"
+      },
+      "tr": {
+        "summary": "Letter spacing (em)"
+      }
+    },
+    "krkr_jtypeset:JTypeset.Style.scaleX": {
+      "hash": "2388fd0aa76d",
+      "ja": {
+        "summary": "横の倍率 (長体)"
+      },
+      "tr": {
+        "summary": "Horizontal scale (condensed text)"
+      }
+    },
+    "krkr_jtypeset:JTypeset.Style.scaleY": {
+      "hash": "47a027b67392",
+      "ja": {
+        "summary": "縦の倍率 (平体)"
+      },
+      "tr": {
+        "summary": "Vertical scale (flattened text)"
+      }
+    },
+    "krkr_jtypeset:JTypeset.Style.baselineShift": {
+      "hash": "c13ad7a64073",
+      "ja": {
+        "summary": "上へのずらし (em)"
+      },
+      "tr": {
+        "summary": "Upward shift (em)"
+      }
+    },
+    "krkr_jtypeset:JTypeset.Style.language": {
+      "hash": "d9195cdb6b2d",
+      "ja": {
+        "summary": "字形と文節を選ぶ言語 既定 \"ja\""
+      },
+      "tr": {
+        "summary": "Language used to choose glyphs and phrase breaks. Default \"ja\""
+      }
+    },
+    "krkr_jtypeset:JTypeset.Style.orientation": {
+      "hash": "a6e16d422675",
+      "ja": {
+        "summary": "縦書きでの向き \"mixed\" \"upright\" \"sideways\"。void で段落の指定に従う"
+      },
+      "tr": {
+        "summary": "Orientation in vertical text: \"mixed\", \"upright\" or \"sideways\". void follows the paragraph"
+      }
+    },
+    "krkr_jtypeset:JTypeset.Style.features": {
+      "hash": "b8edad046721",
+      "ja": {
+        "summary": "OpenType の機能の配列 ([\"palt\"] など)"
+      },
+      "tr": {
+        "summary": "Array of OpenType features (such as [\"palt\"])"
+      }
+    },
+    "krkr_jtypeset:JTypeset.Style.emoji": {
+      "hash": "3b489e0c0012",
+      "ja": {
+        "summary": "絵文字の形 \"auto\" \"text\" \"emoji\""
+      },
+      "tr": {
+        "summary": "Emoji presentation: \"auto\", \"text\" or \"emoji\""
+      }
+    },
+    "krkr_jtypeset:JTypeset.Style.setVariation": {
+      "hash": "fc7b8485512b",
+      "ja": {
+        "summary": "可変フォントの軸の値 setVariation(\"wdth\", 75)。void で消す"
+      },
+      "tr": {
+        "summary": "Variable font axis value, e.g. setVariation(\"wdth\", 75). void removes it"
+      }
+    },
+    "krkr_jtypeset:JTypeset.Style.addFill": {
+      "hash": "45356454e2b8",
+      "ja": {
+        "summary": "塗りを 1 枚重ねる。先に足したものが奥。x, y はずらし、blur はぼかし (影に使う)"
+      },
+      "tr": {
+        "summary": "Adds one fill layer. Layers added first are at the back. x and y are the offset, and blur is the blur amount (for shadows)"
+      }
+    },
+    "krkr_jtypeset:JTypeset.Style.addStroke": {
+      "hash": "bc5914755943",
+      "ja": {
+        "summary": "縁を 1 枚重ねる。width は線の太さで、外側に見えるのは半分。join は \"round\" \"miter\" \"bevel\""
+      },
+      "tr": {
+        "summary": "Adds one stroke layer. width is the line width, of which only half shows outside the glyph. join is \"round\", \"miter\" or \"bevel\""
+      }
+    },
+    "krkr_jtypeset:JTypeset.Style.clearLayers": {
+      "hash": "f0fd617b93f7",
+      "ja": {
+        "summary": "addFill / addStroke を全部消す"
+      },
+      "tr": {
+        "summary": "Removes everything added with addFill / addStroke"
+      }
+    },
+    "krkr_jtypeset:JTypeset.Style.setUnderline": {
+      "hash": "7c11d24f723a",
+      "ja": {
+        "summary": "下線・打消し線。on が偽なら消す。color が void なら文字の色、thickness が 0 ならフォントの情報から"
+      },
+      "tr": {
+        "summary": "Underline / strikethrough. A false on removes it. A void color uses the text color, and a thickness of 0 uses the value from the font"
+      }
+    },
+    "krkr_jtypeset:JTypeset.Style.clone": {
+      "hash": "be9f3d2fd511",
+      "ja": {
+        "summary": "同じ内容の Style を作る"
+      },
+      "tr": {
+        "summary": "Creates a Style with the same contents"
+      }
+    }
+  }
+}

@@ -1,5 +1,5 @@
 ---
-source_hash: 31dd3d50f0b6
+source_hash: b999ff27eb53
 ---
 
 # Files and Folders
@@ -50,8 +50,8 @@ It does not cover every file; it focuses on files that need particular attention
   Signature files output by the [key and signature tool](SignTool.md). They are referenced by the [file corruption check tool](FileChkTool.md) and others.
 - ***.**rpf****  
   Profiles for the [xp3 archive tool](Xp3Tool.md) (and the Kirikiri 2 Releaser). They record the settings used to create archives. You do not need to include them in the distribution for end users (they are excluded automatically when creating archives).
-- ****hwexcept.log****  
-  May be created in the location specified by the -datapath option when the Kirikiri engine crashes. Crashes come in many forms, but if this file was created, it was a very serious crash, so collect it from the end user and, if necessary, send it to the Kirikiri author. You do not need to include this file in the distribution for end users.
+- ****krkr.crash.log** and krkr.crash-\*.dmp**  
+  Created in the location specified by the -datapath option when the engine ( Windows / Linux / macOS ) terminates abnormally. The engine version, the cause, the location of the crash, the call stack and the most recent log lines are appended to krkr.crash.log. The .dmp file is a minidump created only on Windows; you can open it in Visual Studio and similar tools. When collecting files from end users, ask for both. You do not need to include these files in the distribution for end users. Some crashes leave no record, for example when abort is called inside a plugin.
 - ***.**console.log****  
   Log files of the Kirikiri console. They are usually created in the location specified by the -datapath option when, for example, Kirikiri crashes. In most cases, the logs recorded in this file are caused by mistakes in scripts. Use them for debugging during application development, or collect them from end users after distribution. You do not need to include this file in the distribution for end users.
 - ***.**dump.txt****  

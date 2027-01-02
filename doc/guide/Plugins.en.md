@@ -1,5 +1,5 @@
 ---
-source_hash: b6bb0d9ed017
+source_hash: 25c5864865f1
 ---
 
 # About Plugins
@@ -109,6 +109,7 @@ For plugins that add classes, see the page for each class in the reference; for 
 | **getSample** | Adds a method to [WaveSoundBuffer](../reference/WaveSoundBuffer.md) that gets the sample values of the sound being played. |
 | **json** | Adds JSON reading and writing ( evalJSON / saveJSON, etc. ) to [Scripts](../reference/Scripts.md). |
 | **KAGParserEx** | Adds the [KAGParser](../reference/KAGParser.md) class, which parses KAG scenarios ( an extended version of the one built into Kirikiri 2 ). |
+| **krkr_jtypeset** | Adds the [JTypeset](../reference/JTypeset.md) class for Japanese typesetting ( vertical writing, ruby, line-breaking rules, wrapping between phrases, justification, outlines ) and a [TextRenderBase](../reference/TextRenderBase.md) class that can replace the TextRender plugin. It also lends its typesetting to other plugins: krkrelements uses it to draw `text_style` ( outlines, shadows and so on ) in screens. Do not load it together with `textrender.dll`, which defines the same class name. |
 | **krkr_richtext** | Adds the [RichText](../reference/RichText.md) classes, which draw multilingual, styled rich text, and [Layer](../reference/Layer.md) extensions. |
 | **layerExAreaAverage** | Adds high-quality shrink copying using area averaging to [Layer](../reference/Layer.md). |
 | **layerExBTOA** | Adds a method to [Layer](../reference/Layer.md) that converts the blue component into alpha values. |
