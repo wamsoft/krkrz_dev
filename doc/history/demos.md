@@ -1,6 +1,6 @@
 # サンプルの再整備 — PocketJS を基本に、Elements は追加で
 
-**状態: ✅ 段階 1〜5 完了、公開済み (2026-12-31、`6388eb4`)。** 索引は [TODO.md](TODO.md)、デモ全体の長期計画は [data/ROADMAP.md](data/ROADMAP.md)。
+**状態: ✅ 段階 1〜5 完了、公開済み (2026-12-31、`6388eb4`)。** 索引は [TODO.md](../../TODO.md)、デモ全体の長期計画は [data/ROADMAP.md](../../data/ROADMAP.md)。
 
 ## 目標
 

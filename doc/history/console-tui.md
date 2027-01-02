@@ -1,8 +1,8 @@
 # 本体のコンソールをログ部と入力部に分ける (計画)
 
 `-repl` のコンソールでは、流れ続けるログと、入力中の行・評価結果が混ざる。端末制御を入れて
-**ログ部と入力部を分ける**計画。今の作りは [src/core/doc/REPL.md](src/core/doc/REPL.md) と
-[src/core/doc/Logging.md](src/core/doc/Logging.md)、索引は [TODO.md](TODO.md)。
+**ログ部と入力部を分ける**計画。今の作りは [src/core/doc/REPL.md](../../src/core/doc/REPL.md) と
+[src/core/doc/Logging.md](../../src/core/doc/Logging.md)、索引は [TODO.md](../../TODO.md)。
 
 **状態 (2026-12-31): 段階 0 は実装済み (§10。core `2cedc92f`)。段階 1〜4 も実装・Windows で確認済み (§11。core `7f09acb7`)。Linux / macOS では未確認。**
 

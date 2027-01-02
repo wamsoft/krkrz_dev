@@ -51,7 +51,7 @@ plugins:
       lang: ja
       separator: '[\s\-,:!=\[\]()"/]+|\.(?!\d)|&[lg]t;'
   # 英語版 (/en/)。訳は Foo.en.md (接尾辞方式)。未訳ページは日本語版をそのまま出す。
-  # 言語を増やすときは languages に 1 項目足す (方針 = TODO-i18n.md C)。
+  # 言語を増やすときは languages に 1 項目足す (方針 = doc/i18n/policy.md C)。
   - i18n:
       docs_structure: suffix
       fallback_to_default: true
@@ -216,6 +216,7 @@ exclude_docs: |
   _missing.md
   _inventory.json
   i18n/
+  history/
 
 nav:
   # index.md を nav に入れておかないと i18n プラグインがホームを見つけられない (strict で失敗)

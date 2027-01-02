@@ -1,6 +1,6 @@
 # アクセシビリティ (スクリーンリーダー) 対応 設計 — 吉里吉里Z 接続
 
-状態: **Phase A / B 実装済み (2026-10-04)**。入力欄の文字・単語・行単位の読み上げ (Elements 側 Phase 5) も入っている。Windows (SDL3 / WINVER)・macOS・Linux の実機で確認した。iOS / Android (Phase D) は 2026-10-22 に追加 (iOS は Simulator、Android は実機で確認。計画と確認の記録はリポジトリ直下の `TODO-a11y-mobile.md`)。下の「使い方」が実際の口。以降の節は設計時の記録で、細部は実装と違うところがある (違いは「使い方」の下に列挙)。Elements 側の設計は `external/elements/docs/accessibility.md` にある (この文書では「本体設計」と呼ぶ)。この文書では、krkrz 側の接続と REPL / Agent の拡張だけを扱う。パスは `src/core/` 起点。
+状態: **Phase A / B 実装済み (2026-10-04)**。入力欄の文字・単語・行単位の読み上げ (Elements 側 Phase 5) も入っている。Windows (SDL3 / WINVER)・macOS・Linux の実機で確認した。iOS / Android (Phase D) は 2026-10-22 に追加 (iOS は Simulator、Android は実機で確認。計画と確認の記録はリポジトリの `doc/history/a11y-mobile.md`)。下の「使い方」が実際の口。以降の節は設計時の記録で、細部は実装と違うところがある (違いは「使い方」の下に列挙)。Elements 側の設計は `external/elements/docs/accessibility.md` にある (この文書では「本体設計」と呼ぶ)。この文書では、krkrz 側の接続と REPL / Agent の拡張だけを扱う。パスは `src/core/` 起点。
 
 使い方のガイド: [読み上げ (スクリーンリーダー)](../guide/Accessibility.md)。動く例はコアデモ `data/a11y`。
 
@@ -196,6 +196,6 @@ class Accessibility  // static
 | A (済) | SDL3 / WINVER のメインウィンドウへの接続、ElementsDialog の source 化、TJS の口 (`ElementsDialog` の静的メンバ)、REPL の追加 |
 | B (済) | ゲーム本体の source (`setGameA11y` と、Layer フォーカス連鎖 / `hint` / `focusedLayer` / `ElementsPanel` を読む `a11yLayers`) |
 | C | `showModalJson` の専用ウィンドウ、複数 Window (macOS / Linux 実機での確認は A / B と一緒に済んだ) |
-| D (済) | iOS (VoiceOver) / Android (TalkBack) への接続 (2026-10-22)。計画と確認の記録はリポジトリ直下の `TODO-a11y-mobile.md` |
+| D (済) | iOS (VoiceOver) / Android (TalkBack) への接続 (2026-10-22)。計画と確認の記録はリポジトリの `doc/history/a11y-mobile.md` |
 
 入力欄の文字・単語・行単位の読み上げは Elements 側 (本体設計 §6.5) で済んでいる。IME の変換中文字列は扱わない方針 (上の「入力欄」)。残りは Phase C。索引は umbrella の `TODO.md`。

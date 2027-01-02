@@ -7,7 +7,7 @@
   バックログは「候補」であり、最初に全部作らない。よさそうなものから順次着手し、
   完了したらこのファイルのチェックを更新する。
 - 操作の画面は **PocketDialog** で作る (どの本体でも使える)。Elements のデモは、
-  使えるときだけ一覧に入れる。計画は [TODO-demos.md](../TODO-demos.md)。
+  使えるときだけ一覧に入れる。計画の記録は [demos.md](../doc/history/demos.md)。
 - **WIN 専用機能系 (menu / win32dialog / windowEx / layerExDraw / win32ole 等) は後回し**。
 
 ## 全体アーキテクチャ (3 層 + 束ね機構)
@@ -231,7 +231,7 @@ iTVPDialogRenderer / OGLDialogRenderer は既に中立):
       ※ demolib に onKeyPress フックを追加
 - [x] standard_dialogs / pocket_gallery / pocket_settings / menu_demo / elements_panel
       (2026-12-31)。確認・入力の標準画面、PocketDialog の部品と実用例、メニュー、
-      出したままの Elements のパネル。計画は [TODO-demos.md](../TODO-demos.md)
+      出したままの Elements のパネル。計画の記録は [demos.md](../doc/history/demos.md)
 - [x] a11y — 読み上げ (スクリーンリーダー対応) (2026-10-05)。Layer に描いた
       選択肢を ElementsDialog.setGameA11y で載せて onGameA11yAction で受ける、
       フォーカス連鎖の Layer を a11yLayers で自動で載せる (hint の名前 /

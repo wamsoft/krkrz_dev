@@ -1,4 +1,4 @@
-"""公開ドキュメントの翻訳の鮮度チェック。方針は TODO-i18n.md の C。
+"""公開ドキュメントの翻訳の鮮度チェック。方針は doc/i18n/policy.md の C。
 
 手書きページ: doc/**/Foo.md の訳は隣の Foo.<lang>.md。訳の front-matter に
 訳した時点の日本語原文のハッシュを持たせる:
@@ -62,7 +62,7 @@ def is_lang_file(p: Path):
 def source_pages():
     for p in sorted(DOC.rglob("*.md")):
         rel = p.relative_to(DOC).as_posix()
-        if rel.startswith("i18n/") or rel.startswith("_"):
+        if rel.startswith(("i18n/", "history/")) or rel.startswith("_"):
             continue
         if is_lang_file(p):
             continue

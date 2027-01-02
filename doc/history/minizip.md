@@ -1,7 +1,7 @@
 # minizip-ng を使うプラグインのサイズ削減 (計画)
 
 minizip-ng を使っているプラグインの DLL を、依存の絞り込みや zlib だけの読み込みへの差し替えで
-小さくする計画。索引は [TODO.md](TODO.md)。
+小さくする計画。索引は [TODO.md](../../TODO.md)。
 
 **状態 (2026-12-30): 段階 1 (zstd を外す。§11) と段階 2 (krkreffekseer の差し替え。§12) は済み。
 残りは Linux / Android での確認。** §2〜§5 は 2026-12-24 の調査時点の記録。
@@ -194,7 +194,7 @@ Linux / Android では OpenSSL ごと外せるので、サイズが問題にな�
      zlib は、ほかの zlib 利用プラグインと同じく本体側の表記に任せる
   2. `LicensesGen.cpp` を `src/core/licenses/gen_licenses_c.py --mode plugin` で再生成する (手で直さない)
   3. `doc/guide/BundledLicenses.md` と英語版を `--mode table` で再生成する。コマンドは
-     [LicenseSystem.md](src/core/doc/LicenseSystem.md) にある
+     [LicenseSystem.md](../../src/core/doc/LicenseSystem.md) にある
   4. `README.md` / `CLAUDE.md` の minizip-ng の記述と、`EffectZip` のコメントを直す
 - `minizip` のマニュアルの定数値 (§4-3) は `manual.tjs` を直し、`doc/reference/Zip.md` を生成し直す
 

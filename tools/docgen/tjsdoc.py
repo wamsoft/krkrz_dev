@@ -7,7 +7,7 @@ Usage:
   python tools/docgen/tjsdoc.py --in src/plugins/binaryStream/manual.tjs
   python tools/docgen/tjsdoc.py --in src/plugins --out doc/reference
 
-翻訳 (公開ドキュメントの他言語版。方針 = TODO-i18n.md C):
+翻訳 (公開ドキュメントの他言語版。方針 = doc/i18n/policy.md C):
   # 翻訳カタログ doc/i18n/<lang>/reference/<Class>.json を作成 / 更新
   python tools/docgen/tjsdoc.py --in doc/manual --in src/plugins --extract en
   # カタログの訳を当てて doc/reference/<Class>.<lang>.md を生成

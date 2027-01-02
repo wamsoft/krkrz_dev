@@ -1,10 +1,10 @@
 ---
-source_hash: 57fb3dd448d5
+source_hash: 4858eea3f926
 ---
 
 # Accessibility (Screen Reader) Support Design: Kirikiri Z Integration
 
-Status: **Phases A and B implemented (2026-10-04)**. Character-, word- and line-level reading of input fields (Elements Phase 5) is also in. Verified on real hardware on Windows (SDL3 / WINVER), macOS and Linux. iOS / Android (Phase D) were added on 2026-10-22 (iOS verified on the Simulator, Android on a device; the plan and verification record is `TODO-a11y-mobile.md` at the repository root, in Japanese). The "Usage" section below describes the actual interface. The sections after it are design-time records, and some details differ from the implementation (the differences are listed under "Usage"). The Elements-side design is in `external/elements/docs/accessibility.md` (referred to in this document as the "core design"). This document covers only the krkrz-side integration and the REPL / Agent extensions. Paths are relative to `src/core/`.
+Status: **Phases A and B implemented (2026-10-04)**. Character-, word- and line-level reading of input fields (Elements Phase 5) is also in. Verified on real hardware on Windows (SDL3 / WINVER), macOS and Linux. iOS / Android (Phase D) were added on 2026-10-22 (iOS verified on the Simulator, Android on a device; the plan and verification record is `doc/history/a11y-mobile.md` in the repository, in Japanese). The "Usage" section below describes the actual interface. The sections after it are design-time records, and some details differ from the implementation (the differences are listed under "Usage"). The Elements-side design is in `external/elements/docs/accessibility.md` (referred to in this document as the "core design"). This document covers only the krkrz-side integration and the REPL / Agent extensions. Paths are relative to `src/core/`.
 
 Usage guide: [Screen reader](../guide/Accessibility.md). A working example is the core demo `data/a11y`.
 
@@ -202,6 +202,6 @@ Unlike `Agent.dialogClick`, `Agent.a11yAction` executes without going through sy
 | A (done) | Attaching to the SDL3 / WINVER main window, making ElementsDialog a source, the TJS interface (static members of `ElementsDialog`), REPL additions |
 | B (done) | The game source (`setGameA11y`, and `a11yLayers`, which reads the Layer focus chain / `hint` / `focusedLayer` / `ElementsPanel`) |
 | C | The dedicated window of `showModalJson`, multiple Windows (verification on real macOS / Linux hardware was completed together with A / B) |
-| D (done) | Connecting to iOS (VoiceOver) / Android (TalkBack) (2026-10-22). The plan and verification record is `TODO-a11y-mobile.md` at the repository root (Japanese) |
+| D (done) | Connecting to iOS (VoiceOver) / Android (TalkBack) (2026-10-22). The plan and verification record is `doc/history/a11y-mobile.md` in the repository (Japanese) |
 
 Character-, word- and line-level reading of input fields is done on the Elements side (core design §6.5). IME composition strings are intentionally not handled (see "Input fields" above). What remains is Phase C. The index is the umbrella's `TODO.md`.

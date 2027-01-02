@@ -106,4 +106,4 @@ bash tools/skills/pack_chatgpt.sh --zip
   そこに 1 行足してください
 - **特定のタイトルや取引先の情報 (名前・リポジトリのパス・設定値) は書かない**でください。スキルは
   リポジトリをまたいで配られます
-- 今後の予定は [TODO-skills.md](TODO-skills.md) にあります
+- これまでの課題と対応の記録は [skills.md](../../doc/history/skills.md) にあります

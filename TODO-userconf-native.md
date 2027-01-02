@@ -3,7 +3,7 @@
 本体の `-userconf` (エンジン設定) と SDL 版の `-about` の画面を、ブラウザ (appserve) から
 [kzpocket](https://github.com/wamsoft/kzpocket) + PocketJS へ入れ替える計画。
 今の作りは [src/core/doc/UserConfig.md](src/core/doc/UserConfig.md)、標準ツール側の同じ作業は
-[TODO-tools-native.md](TODO-tools-native.md)、索引は [TODO.md](TODO.md)。
+[tools-native.md](doc/history/tools-native.md)、索引は [TODO.md](TODO.md)。
 
 **状態 (2026-12-22): 段階 5 まで済み。残りは段階 6 (家庭用機)。**
 

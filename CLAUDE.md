@@ -52,7 +52,7 @@ When you need to modify plugin code itself, remember each `src/plugins/<name>/` 
 
 ## Outstanding work
 
-`TODO.md` at the repo root is the index of open issues across the whole project (priority + one-liner + link to the detailed SSOT). Detailed lists live in their own files — `TODO-elements.md` (Elements layout/dialog bugs), `data/ROADMAP.md` (demos), `src/core/doc/*.md` (engine subsystems) — so keep `TODO.md` thin and link rather than duplicate. When an item is finished, mark it ✅ with the commit hash instead of deleting it.
+`TODO.md` at the repo root lists **open issues only** (priority + what is left + link to the detailed SSOT). Details live in their own files — `TODO-<topic>.md` at the root while a plan is in progress, `data/ROADMAP.md` (demos), `src/core/doc/*.md` (engine subsystems) — so keep `TODO.md` thin and link rather than duplicate. When an item is finished, do not delete it: move the row to `doc/history/done.md` with ✅, the date and the commit hash. When a `TODO-<topic>.md` plan is finished, move the file to `doc/history/` and leave any leftovers as one line in `TODO.md`. `doc/history/` is excluded from the public site (`exclude_docs` in `mkdocs.yml`).
 
 ## Class reference is generated
 
