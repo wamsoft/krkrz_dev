@@ -200,8 +200,9 @@ while (-not (Test-Path "$chan/modal")) { Start-Sleep -Milliseconds 30 }
 `modal` も見て、出たら種別に応じて答えること。
 
 スクリプト側から「いま REPL で駆動されているか」は `System.replActive` (読み取り専用) で分かる。
-⚠ WINVER では REPL が起動スクリプトの後に有効になるので、`startup.tjs` の実行中はまだ偽
-(SDL3 は起動時から真)。起動直後の判定は `System.getArgument("-replfile")` を併用する。
+`startup.tjs` の実行中から真 (SDL3 / WINVER とも)。⚠ 2.8.0 までの WINVER は REPL が起動スクリプトの後に
+有効になり、実行中は偽で、その間の例外はネイティブダイアログで止まった。古い exe を駆動するときは
+`System.getArgument("-replfile")` を併用する。
 
 ## ファイルチャネル駆動 (エージェント推奨)
 

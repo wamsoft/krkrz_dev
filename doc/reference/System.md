@@ -1255,8 +1255,8 @@ REPL ( `-repl` / `-replfile` / `-replweb` ) が有効なら真です。読み取
 [System.choice](System.md#choice) のモーダル応答チャネルを使う等 ) 判定に使います。
 REPL を含まないビルド ( MASTER 等 ) では常に偽です。
 
-WINVER ビルドでは REPL が起動スクリプトの後に有効になるため、`startup.tjs` の実行中は
-まだ偽です。起動直後に判定したい場合は `System.getArgument("-replfile")` 等を併用してください。
+REPL は起動スクリプトより先に始まるので、`startup.tjs` の実行中から真です
+( 2.8.0 までの WINVER ビルドは起動スクリプトの後に有効になり、実行中は偽でした )。
 
 ---
 

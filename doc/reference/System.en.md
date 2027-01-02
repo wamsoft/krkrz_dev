@@ -1251,8 +1251,8 @@ Use it to change behavior only while driven by an agent (for example, using the 
 [System.choice](System.md#choice) instead of a confirmation dialog).
 In builds without the REPL (MASTER, etc.) it is always false.
 
-In the WINVER build the REPL becomes active after the startup script, so it is still false while `startup.tjs`
-is running. To check right at startup, also use `System.getArgument("-replfile")` or similar.
+The REPL starts before the startup script, so this is already true while `startup.tjs` is running
+(up to 2.8.0 the WINVER build enabled the REPL after the startup script, so it was still false there).
 
 ---
 
