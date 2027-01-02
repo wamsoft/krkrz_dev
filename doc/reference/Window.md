@@ -3303,6 +3303,7 @@ TLG5/PNG 形式での画像の保存の開始
 
 ルートメニューオブジェクト ( Menu クラスのオブジェクト ) を表します。
 このルートメニューオブジェクトの子として登録されたメニューはメニューバーに並ぶことになります。
+メニューバーが出ると、そのぶん innerHeight が小さくなります (ウィンドウの外側の大きさは変わりません)。
 
 ---
 
@@ -3822,6 +3823,8 @@ getNormalRect)、disableResize / disableMove、registerExEvent / registerDeviceC
 
 - [maximized](#maximized)
 - [minimized](#minimized)
+- [maximizeBox](#maximizebox)
+- [minimizeBox](#minimizebox)
 - [disableResize](#disableresize)
 - [exSystemMenu](#exsystemmenu)
 - [enableNCMouseEvent](#enablencmouseevent)
@@ -3871,6 +3874,7 @@ getNormalRect)、disableResize / disableMove、registerExEvent / registerDeviceC
 - [onNcMouseDown](#onncmousedown)
 - [onNcMouseLeave](#onncmouseleave)
 - [ncHitTest](#nchittest)
+- [resetExSystemMenu](#resetexsystemmenu)
 - [onNonCapMouseEvent](#onnoncapmouseevent)
 - [focusMenuByKey](#focusmenubykey)
 - [onStartKeyMenu](#onstartkeymenu)
@@ -3928,6 +3932,26 @@ setterも一応あるが使わないことを推奨
 **解説**
 
 ウィンドウが最小化かどうか取得
+
+---
+
+### maximizeBox
+
+プロパティ \ アクセス: `r/w`
+
+**解説**
+
+タイトルバーの最大化ボタンが有効かどうか
+
+---
+
+### minimizeBox
+
+プロパティ \ アクセス: `r/w`
+
+**解説**
+
+タイトルバーの最小化ボタンが有効かどうか
 
 ---
 
@@ -4637,6 +4661,19 @@ WM_PAINT が発生すると画面が崩れる問題がある（後述の Overlay
 **解説**
 
 非クライアントエリア調査
+
+---
+
+### resetExSystemMenu
+
+メソッド
+
+**解説**
+
+システムメニューの作り直し
+
+システムメニューを初期状態に戻してから、exSystemMenu に設定した項目を追加し直す。
+exSystemMenu に渡した配列の中身を後から変えたときに呼ぶ
 
 ---
 

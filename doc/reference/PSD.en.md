@@ -110,6 +110,52 @@ psd://PSDfilename/id/layerID.bmp
 - [setThreads](#setthreads)
 - [getThreads](#getthreads)
 
+### Constants
+
+- [color_mode_bitmap](#color_mode_bitmap)
+- [color_mode_grayscale](#color_mode_grayscale)
+- [color_mode_indexed](#color_mode_indexed)
+- [color_mode_rgb](#color_mode_rgb)
+- [color_mode_cmyk](#color_mode_cmyk)
+- [color_mode_multichannel](#color_mode_multichannel)
+- [color_mode_duotone](#color_mode_duotone)
+- [color_mode_lab](#color_mode_lab)
+- [layer_type_normal](#layer_type_normal)
+- [layer_type_hidden](#layer_type_hidden)
+- [layer_type_folder](#layer_type_folder)
+- [layer_type_adjust](#layer_type_adjust)
+- [layer_type_fill](#layer_type_fill)
+- [layer_type_text](#layer_type_text)
+- [blend_mode_invalid](#blend_mode_invalid)
+- [blend_mode_normal](#blend_mode_normal)
+- [blend_mode_dissolve](#blend_mode_dissolve)
+- [blend_mode_darken](#blend_mode_darken)
+- [blend_mode_multiply](#blend_mode_multiply)
+- [blend_mode_color_burn](#blend_mode_color_burn)
+- [blend_mode_linear_burn](#blend_mode_linear_burn)
+- [blend_mode_lighten](#blend_mode_lighten)
+- [blend_mode_screen](#blend_mode_screen)
+- [blend_mode_color_dodge](#blend_mode_color_dodge)
+- [blend_mode_linear_dodge](#blend_mode_linear_dodge)
+- [blend_mode_overlay](#blend_mode_overlay)
+- [blend_mode_soft_light](#blend_mode_soft_light)
+- [blend_mode_hard_light](#blend_mode_hard_light)
+- [blend_mode_vivid_light](#blend_mode_vivid_light)
+- [blend_mode_linear_light](#blend_mode_linear_light)
+- [blend_mode_pin_light](#blend_mode_pin_light)
+- [blend_mode_hard_mix](#blend_mode_hard_mix)
+- [blend_mode_difference](#blend_mode_difference)
+- [blend_mode_exclusion](#blend_mode_exclusion)
+- [blend_mode_hue](#blend_mode_hue)
+- [blend_mode_saturation](#blend_mode_saturation)
+- [blend_mode_color](#blend_mode_color)
+- [blend_mode_luminosity](#blend_mode_luminosity)
+- [blend_mode_pass_through](#blend_mode_pass_through)
+- [blend_mode_darker_color](#blend_mode_darker_color)
+- [blend_mode_lighter_color](#blend_mode_lighter_color)
+- [blend_mode_subtract](#blend_mode_subtract)
+- [blend_mode_divide](#blend_mode_divide)
+
 ---
 
 ### width
@@ -2025,5 +2071,381 @@ Number of threads actually used for rendering.
 **Description**
 
 static method
+
+---
+
+### color_mode_bitmap
+
+Constant
+
+Value: `0`
+
+---
+
+### color_mode_grayscale
+
+Constant
+
+Value: `1`
+
+---
+
+### color_mode_indexed
+
+Constant
+
+Value: `2`
+
+---
+
+### color_mode_rgb
+
+Constant
+
+Value: `3`
+
+---
+
+### color_mode_cmyk
+
+Constant
+
+Value: `4`
+
+---
+
+### color_mode_multichannel
+
+Constant
+
+Value: `7`
+
+---
+
+### color_mode_duotone
+
+Constant
+
+Value: `8`
+
+---
+
+### color_mode_lab
+
+Constant
+
+Value: `9`
+
+---
+
+### layer_type_normal
+
+Constant
+
+Value: `0`
+
+**Description**
+
+Normal layer
+
+---
+
+### layer_type_hidden
+
+Constant
+
+Value: `1`
+
+**Description**
+
+Folder separator (a hidden layer for the internal structure; ignoring it is recommended)
+
+---
+
+### layer_type_folder
+
+Constant
+
+Value: `2`
+
+**Description**
+
+Folder layer
+
+---
+
+### layer_type_adjust
+
+Constant
+
+Value: `3`
+
+**Description**
+
+Adjustment layer
+
+---
+
+### layer_type_fill
+
+Constant
+
+Value: `4`
+
+**Description**
+
+Fill layer
+
+---
+
+### layer_type_text
+
+Constant
+
+Value: `5`
+
+**Description**
+
+Text layer
+
+---
+
+### blend_mode_invalid
+
+Constant
+
+Value: `-1`
+
+**Description**
+
+Unknown, or could not be obtained for some reason
+
+---
+
+### blend_mode_normal
+
+Constant
+
+Value: `0`
+
+---
+
+### blend_mode_dissolve
+
+Constant
+
+Value: `1`
+
+---
+
+### blend_mode_darken
+
+Constant
+
+Value: `2`
+
+---
+
+### blend_mode_multiply
+
+Constant
+
+Value: `3`
+
+---
+
+### blend_mode_color_burn
+
+Constant
+
+Value: `4`
+
+---
+
+### blend_mode_linear_burn
+
+Constant
+
+Value: `5`
+
+---
+
+### blend_mode_lighten
+
+Constant
+
+Value: `6`
+
+---
+
+### blend_mode_screen
+
+Constant
+
+Value: `7`
+
+---
+
+### blend_mode_color_dodge
+
+Constant
+
+Value: `8`
+
+---
+
+### blend_mode_linear_dodge
+
+Constant
+
+Value: `9`
+
+---
+
+### blend_mode_overlay
+
+Constant
+
+Value: `10`
+
+---
+
+### blend_mode_soft_light
+
+Constant
+
+Value: `11`
+
+---
+
+### blend_mode_hard_light
+
+Constant
+
+Value: `12`
+
+---
+
+### blend_mode_vivid_light
+
+Constant
+
+Value: `13`
+
+---
+
+### blend_mode_linear_light
+
+Constant
+
+Value: `14`
+
+---
+
+### blend_mode_pin_light
+
+Constant
+
+Value: `15`
+
+---
+
+### blend_mode_hard_mix
+
+Constant
+
+Value: `16`
+
+---
+
+### blend_mode_difference
+
+Constant
+
+Value: `17`
+
+---
+
+### blend_mode_exclusion
+
+Constant
+
+Value: `18`
+
+---
+
+### blend_mode_hue
+
+Constant
+
+Value: `19`
+
+---
+
+### blend_mode_saturation
+
+Constant
+
+Value: `20`
+
+---
+
+### blend_mode_color
+
+Constant
+
+Value: `21`
+
+---
+
+### blend_mode_luminosity
+
+Constant
+
+Value: `22`
+
+---
+
+### blend_mode_pass_through
+
+Constant
+
+Value: `23`
+
+---
+
+### blend_mode_darker_color
+
+Constant
+
+Value: `24`
+
+**Description**
+
+From here on, not compatible with the libpsd version (which does not have these)
+
+---
+
+### blend_mode_lighter_color
+
+Constant
+
+Value: `25`
+
+---
+
+### blend_mode_subtract
+
+Constant
+
+Value: `26`
+
+---
+
+### blend_mode_divide
+
+Constant
+
+Value: `27`
 
 ---

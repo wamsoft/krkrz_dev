@@ -26,10 +26,10 @@
 
 以下は本体コアから削除され、同梱の **Krkr2Compat** や個別プラグインで補完される要素です ( 詳細は [削除された機能](deleted.md) )。
 
-- `KAGParser` クラス → `KAGParser.dll` プラグインをリンクして利用
-- `Menu` クラス → `menu.dll`
+- `KAGParser` クラス → `KAGParserEx.dll` プラグインをリンクして利用
+- `Menu` クラス → Windows ネイティブ版は `menu.dll`。SDL 版は本体に組み込み ( [メニュー](../../guide/Menu.md) )
 - `Console` クラス / デバッグコンソール窓 ( `Debug.console` ) → Krkr2Compat
-- `Font.doUserSelect` ( フォント選択ダイアログ ) / `System.inputString` ( 1行入力 ) → Krkr2Compat
+- `Font.doUserSelect` ( フォント選択ダイアログ ) → Krkr2Compat
 - `Layer.hint`、および `affineBlend` / `affinePile` / `blendRect` / `pileRect` / `stretchBlend` / `stretchPile` 等の obsolete メソッド → `operateAffine` / `operateRect` / `operateStretch` で TJS 再実装可能
 
 ## 新規に追加された機能
@@ -42,16 +42,21 @@
 | OpenGL ES 描画パス | 遅延初期化される GPU 描画デバイス [OGLDrawDevice](../../reference/OGLDrawDevice.md) と、[Canvas](../../reference/Canvas.md) / [Texture](../../reference/Texture.md) / [ShaderProgram](../../reference/ShaderProgram.md) / [Offscreen](../../reference/Offscreen.md) / VertexBuffer / Matrix32 / Matrix44 等の GL クラス群 |
 | GLCompositor | 非 GL 描画デバイス下でも裏で OpenGL ES オフスクリーン合成し Layer へ書き戻すクラス ( [GLCompositor](../../reference/GLCompositor.md) ) |
 | Canvas トランジション描画 | `Canvas.drawTransition` による GPU ベースの画面遷移描画 |
-| Elements ベースの汎用ダイアログ | JSON / Dictionary 定義のクロスプラットフォーム UI ( [ElementsDialog](../../reference/ElementsDialog.md) クラス。詳細は [ダイアログ](../../guide/ElementsDialog.md) ) |
+| GPU 描画デバイス | Direct3D 12 / Vulkan / Metal を SDL_GPU 経由で使う [GPUDrawDevice](../../reference/GPUDrawDevice.md) ( [SDL_GPU 版](../../guide/Graphic3DSystem.md#sdl_gpu) の本体で使えます ) |
+| PocketDialog | 辞書で定義する入力画面 ( [PocketDialog](../../reference/PocketDialog.md) クラス )。本体に組み込み |
+| メッセージ・入力・選択のダイアログ | `System.inform` / `System.confirm` / `System.inputString` / `System.choice` を本体の画面で表示 ( [System](../../reference/System.md) ) |
+| Elements ベースの汎用ダイアログ | JSON / Dictionary 定義のクロスプラットフォーム UI ( [ElementsDialog](../../reference/ElementsDialog.md) クラス )。デスクトップでは `krkrelements.dll` をリンクして使う ( 詳細は [ダイアログ](../../guide/ElementsDialog.md) ) |
+| 読み上げ対応 | 画面の内容と操作を OS のスクリーンリーダーへ渡す ( `announce` / `setGameA11y` など。[PocketDialog](../../reference/PocketDialog.md) ) |
 | REPL ( 対話型 TJS シェル ) | `-repl` / `-replfile` によるスクリプト評価・検証 ( [REPL](../core/repl.md) ) |
 | WebServer | 組み込み HTTP + SSE サーバ ( `-replweb` )。TJS からエンドポイントを登録可能 ( [WebServer](../../reference/WebServer.md) ) |
 | Agent | 入力注入・画面キャプチャ・ダイアログ操作の自動化駆動 API ( [Agent](../../reference/Agent.md) ) |
 | FreeType カラー絵文字フォント | CBDT/COLR カラー絵文字のラスタライズ ( `Font.emojiMode` ) |
+| 可変フォントと OS のフォント | 太さなどの軸を指定できる可変フォントと、OS に入っているフォントの利用 ( [Font](../../reference/Font.md) ) |
 | フォントメタデータと遅延ロード | `fonts.json` で宣言し初回使用時に実ファイルをロード ( 実行ファイルサイズ削減 ) |
 | ゲームパッド マルチパッド再設計 | 複数パッド対応 ( 論理パッド 0 = 最後に操作されたパッド )、共有 `tTVPPadManager` |
 | 音声 3D 定位 ( spatializer ) | miniaudio ベースの位置/距離/ドップラー/指向性 ( [WaveSoundBuffer](../../reference/WaveSoundBuffer.md) の `use3D` 系、[SoundListener](../../reference/SoundListener.md) ) |
 | リップシンク / 音声解析 API | `getSoundLevel` / `getSoundSpectrum` / `getVowel` / `getVisBuffer` |
-| 3D / エフェクトプラグイン | threepp ( three.js 移植 ) / Effekseer / Live2D / GLES ヘルパ |
+| 3D / エフェクトプラグイン | threepp ( three.js 移植 ) / Effekseer / Live2D / LivLiv / Lottie / GLES ヘルパ ( [プラグイン](../../guide/Plugins.md) ) |
 | Media Foundation HW 動画 | `IMFMediaEngine` によるハードウェアデコード ( mp4/wmv 既定、`-mediaengine=no` で無効 ) |
 | オンスクリーンデバッグ表示 | ゲームパッド状態 ( PadOverlay )、メモリ観測、描画スレッド利用率 ( DrawStats ) |
 | DPI 対応 / ボーダレスフルスクリーン / 長いパス | PerMonitorV2 DPI 認識 ( 拡大率の異なるモニタへ移動しても描画領域のピクセルサイズは維持し、枠だけ描き直す )、`\\?\` 拡張パス対応 |

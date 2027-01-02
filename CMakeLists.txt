@@ -102,6 +102,12 @@ list(APPEND TVP_PLUGINS
 krkrthreepp
 )
 
+# krkrlivliv : LivLiv 形式の 2.5D キャラクターの再生。描画は本体の 2D メッシュ描画口だけを使うので、
+#              OpenGL ES 版と SDL_GPU 版の本体で同じものが動く (全PF対象)。
+list(APPEND TVP_PLUGINS
+krkrlivliv
+)
+
 # krkrgles は EGL/ANGLE を Window.HWND から生成する作りで Windows 専用
 # (macOS / Linux には HWND が無い)。非 Windows では krkreffekseer / krkrlive2d の
 # GL コンテキスト供給は本体 OGLDrawDevice を使うため krkrgles は不要。
@@ -130,6 +136,14 @@ endif()
 if(DEFINED ENV{STEAMWORKS_SDK})
 list(APPEND PLUGINS
 #	steam
+)
+endif()
+
+# krkrstove : STOVE PC SDK 3.x。SDK は同梱できないので、場所を環境変数 STOVE_PCSDK で
+#             渡したときだけビルドする。SDK が 64bit 版だけなので Windows x64 限定。
+if(CMAKE_HOST_WIN32 AND DEFINED ENV{STOVE_PCSDK} AND "${VCPKG_TARGET_ARCHITECTURE}" STREQUAL "x64")
+list(APPEND TVP_PLUGINS
+krkrstove
 )
 endif()
 
@@ -183,6 +197,7 @@ set(VCPKG_MANIFEST_DIR "${CMAKE_BINARY_DIR}" CACHE PATH
 
 project(${PROJECT_NAME} VERSION ${PROJECT_VERSION})
 krkrz_msvc_english_output()
+include(${CMAKE_CURRENT_SOURCE_DIR}/src/core/cmake/AppleHomePath.cmake)
 
 # macOS: src/core の sdl3/environ/macwindow.mm (Objective-C++)。 enable_language は
 # その言語を使うターゲットに共通する最上位で呼ぶ必要があり、 add_subdirectory 先の

@@ -1,5 +1,5 @@
 ---
-source_hash: 8a41e4c215b2
+source_hash: 0f24a48acc1f
 ---
 
 # Sound System
@@ -12,7 +12,15 @@ Multiple Wave sounds can play at the same time, and streaming playback (playing 
 
 ## Formats Playable by WaveSoundBuffer
 
-By default, [WaveSoundBuffer](../reference/WaveSoundBuffer.md) can play the uncompressed RIFF Wave format ( extension .wav, the standard Windows format ). The accepted formats are:
+By default, [WaveSoundBuffer](../reference/WaveSoundBuffer.md) can play the following formats.
+
+| Format | Extension |
+|---|---|
+| Uncompressed RIFF Wave ( the standard Windows format ) | .wav |
+| Ogg Vorbis | .ogg |
+| Opus | .opus |
+
+For RIFF Wave, the accepted formats are:
 
 - WAVE_FORMAT_PCM, integer PCM from 8 bit to 32 bit, with 1 (mono), 2 (stereo), 4 (quadraphonic), or 6 (5.1ch) channels
 - WAVE_FORMAT_IEEE_FLOAT, 32-bit floating-point PCM, with 1 (mono), 2 (stereo), 4 (quadraphonic), or 6 (5.1ch) channels

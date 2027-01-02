@@ -1,5 +1,5 @@
 ---
-source_hash: cada6ea3ee6f
+source_hash: 85f39744cb8a
 ---
 
 # Command-Line Options
@@ -142,7 +142,7 @@ The following options invoke only specific features of Kirikiri.
   
   Because the Kirikiri engine is a GUI application, simply running the Kirikiri executable with -printdatapath from the command prompt displays nothing. Use a pipe or redirection to capture the output.
 
-  Available in both the WINVER and SDL builds. The data storage folder is not created. Even if started without a project, the folder selection dialog is not shown. In the SDL build, the startup information log is written to the same standard output first, so take the data storage location from the last line of the output.
+  Available in both the WINVER and SDL builds. The data storage folder is not created. Even if started without a project, the folder selection dialog is not shown. If you turn on the engine log with `-consolelog`, the log is written to the same standard output as well.
 - **-**license** (print the bundled licenses)**  
   Prints the license information held by the engine, plugins, and project data to standard output, and exits.
 
@@ -156,7 +156,7 @@ The following options invoke only specific features of Kirikiri.
 
   Even if started without a project, the folder selection dialog is not shown (the license information is printed and the engine exits). If you start with a project, the entries in that project's `licenses` folder are also listed.
 
-  As with -printdatapath, because the Kirikiri engine is a GUI application, simply running it from the command prompt displays nothing. Use a pipe or redirection to capture the output. Note that the startup information log goes to the same standard output, so extract the license information part when processing it by machine.
+  As with -printdatapath, because the Kirikiri engine is a GUI application, simply running it from the command prompt displays nothing. Use a pipe or redirection to capture the output. If you turn on the engine log with `-consolelog`, the log is written to the same standard output as well.
 - **-**startup** (specify the startup script)**  
   Specifies the name of the script file to execute first.
   
@@ -431,7 +431,7 @@ A mechanism that **adds gain (volume) in dB** when decoding compressed audio. It
   - **primary**  
     Specifies the primary display.
   - **list**  
-    Only writes the list of displays to the log and does not select a display (`?` / `help` do the same). Use it to look up numbers and names.
+    Only writes the list of displays to the log and does not select a display (`?` / `help` do the same). Use it to look up numbers and names. To see it in the terminal, also add `-consolelog=info`.
 
   If no display matches, a warning and the list are written to the log, and the behavior is the same as when nothing is specified.
 
@@ -440,6 +440,18 @@ A mechanism that **adds gain (volume) in dB** when decoding compressed audio. It
   Fullscreen applies to the display the window is on, so the window goes fullscreen on the display specified by this option.
 
   This option is mainly intended for testing (checking behavior without disturbing work on the main display).
+- **-**osdialog** (use OS dialogs for prompts)**  
+  Sets whether `System.confirm` / `System.choice` / `System.inputString` use the dialogs of the OS.
+  
+  The value is **'no' (do not use)** or **'yes' (use)**; if this option is not specified, 'no' is assumed.
+  
+  With 'no', the prompts are shown on top of the game screen. The dialogs of the OS are still used while the game screen is not displayed yet, while another window is being operated, and so on. SDL3 builds have no OS dialog for text input, however, so there `System.inputString` shows nothing and returns void instead.
+- **-**stddialog** (style of the standard prompts)**  
+  Selects whether the screens of `System.inform` / `System.confirm` / `System.choice` / `System.inputString` are shown with [PocketDialog](../reference/PocketDialog.md) or with [Elements](../reference/ElementsDialog.md).
+  
+  The value is **'pocket' (PocketDialog)** or **'elements' (Elements)**; if this option is not specified, 'pocket' is assumed.
+  
+  'elements' takes effect in builds that include Elements, or after the plugin `krkrelements.dll` is loaded. When Elements is not available, the PocketDialog screens are used. In the WINVER build, `System.inform` is always the message box of the OS regardless of this option. `-osdialog=yes` takes precedence over this option.
 - **-**maximizebox** (enable/disable the window maximize button / SDL3 build on Windows only)**  
   Sets whether to show the maximize button in the title bar.
 
@@ -627,7 +639,7 @@ A mechanism that **adds gain (volume) in dB** when decoding compressed audio. It
   
   The value is **'yes' (default, draw on the GPU)** or **'no' (draw on the CPU)**.
   
-  Effective with the GPU mode's [GPUDrawDevice](../reference/GPUDrawDevice.md) and the OpenGL ES draw devices ( [SDLOGLDrawDevice](../reference/SDLOGLDrawDevice.md) / [OGLDrawDevice](../reference/OGLDrawDevice.md) ). With 'yes', text, shapes and images are drawn on the GPU into a texture per dialog, and only what cannot be drawn that way ( concave shapes, radial gradients, etc. ) is rendered on the CPU and pasted as an image. With 'no', everything is drawn on the CPU and then sent to the screen. Use it to compare the output, or to work around environments where the GPU path renders incorrectly. Shape edges may differ by about one pixel between the two.
+  Effective with the SDL_GPU build's [GPUDrawDevice](../reference/GPUDrawDevice.md) and the OpenGL ES draw devices ( [SDLOGLDrawDevice](../reference/SDLOGLDrawDevice.md) / [OGLDrawDevice](../reference/OGLDrawDevice.md) ). With 'yes', text, shapes and images are drawn on the GPU into a texture per dialog, and only what cannot be drawn that way ( concave shapes, radial gradients, etc. ) is rendered on the CPU and pasted as an image. With 'no', everything is drawn on the CPU and then sent to the screen. Use it to compare the output, or to work around environments where the GPU path renders incorrectly. Shape edges may differ by about one pixel between the two.
   
   The WINVER default draw device ( D3D11's BasicDrawDevice ) and [SDLDrawDevice](../reference/SDLDrawDevice.md) always draw on the CPU regardless of this option.
 - **-**dpiscaling** (follow the OS display scaling)**
@@ -718,9 +730,19 @@ The Kirikiri engine detects MMX / SSE to SSE4.2 / AVX / AVX2 / FMA3 (x86) and NE
 - **-**loglevel** (log output level)**  
   Overrides the log output level at startup.
   
-  The value is one of **'verbose'**, **'debug'**, **'info'**, **'warning'**, or **'error'** (case-insensitive). Only logs at or above the specified level are output. It takes effect only when given directly on the command line ( not from a .cf file or embedded options ) and is ignored in `MASTER` builds. Logs at the 'verbose' level are not included in default builds.
+  The value is one of **'verbose'**, **'debug'**, **'info'**, **'warning'**, **'error'**, **'critical'**, or **'off'** (case-insensitive). Only logs at or above the specified level are output. [Debug.message](../reference/Debug.md#message) counts as 'info' and [Debug.notice](../reference/Debug.md#notice) as 'warning'. Logs below the level are not kept in the log file or in [Debug.getLastLog](../reference/Debug.md#getlastlog) either. The environment information at the top of the log file is always kept. It takes effect only when given directly on the command line ( not from a .cf file or embedded options ) and is ignored in `MASTER` builds. Logs at the 'verbose' level are not included in default builds.
   
-  If not specified, the default is `warning` for `MASTER` builds, `info` for other Release builds, and `debug` for Debug builds. Use it to temporarily collect detailed logs from a distributed binary.
+  If not specified, the default is `debug` for Debug builds and `info` for all others ( `warning` for `MASTER` builds on mobile ). Use it to temporarily collect detailed logs from a distributed binary.
+- **-**consolelog** (log output to the console)**  
+  Sets the lowest severity of the engine log written to the console (standard output). The same setting applies to the log shown in the REPL ( `-repl` ) terminal.
+  
+  The value is one of **'off' (do not output)**, **'error' (errors only)**, **'warn' (warnings and above)**, **'info' (up to normal log)**, **'debug' (up to debug log)**, or **'all' (everything)**. 'no' means 'off', and 'yes' means 'info'.
+  
+  If this option is not specified, it is 'info' while `-repl` is in use and 'off' otherwise. In other words, the engine log does not appear on the console unless you ask for it. To receive the log through a pipe or a file on standard output, add `-consolelog=info`.
+  
+  With 'off', the engine log, including startup and shutdown information and [Debug.message](../reference/Debug.md#message), does not appear on the console. Script errors do not appear on the console either. Logging to a file ( `-forcelog` / `-logerror` ), logging handlers, and the browser display ( `-replweb` ) are not affected, and anything that plugins write directly to standard output still appears. Note that `-loglevel` filters at the source and applies to every destination, including files.
+  
+  Takes effect only when given directly on the command line ( it has no effect in .cf files or embedded options ). It is also available in `MASTER` builds. It has no effect on mobile.
 - **-**repl** (enable the interactive TJS shell / for `KRKRZ_REPL` builds)**  
   Enables the interactive TJS REPL ( Read-Eval-Print Loop ) at startup.
   
@@ -733,6 +755,10 @@ The Kirikiri engine detects MMX / SSE to SSE4.2 / AVX / AVX2 / FMA3 (x86) and NE
   Note that this exe uses the GUI ( windowed ) subsystem, so the console it allocates at run time is conhost regardless of the "Default terminal application" setting (it cannot be hosted in Windows Terminal). To work without terminal limitations, `-replweb` (browser viewer) below is convenient.
   
   For how to use the REPL and details of special commands such as `.help`, see the [REPL guide](../topics/core/repl.md). Ignored in executables built with `KRKRZ_REPL=OFF`.
+- **-**repltui** (separator line and log view on the REPL terminal screen)**  
+  Specifies whether the `-repl` terminal screen shows a separator line above the input line (with the warning and error counts) and a log view opened with the F2 key.
+  
+  The value is **'auto'** (show them if the terminal supports it) or **'no'** / **'off'** / **'false'** / **'0'** (do not show them). The default is **'auto'**. For how to use the screen, see the [REPL guide](../topics/core/repl.md).
 - **-**replfile** (enable the REPL file channel / for `KRKRZ_REPL` builds)**  
   For external agents / automated tests, enables a channel that accepts REPL commands through files instead of the console. TJS expressions can be executed through input/output files in the specified directory.
   
@@ -783,6 +809,10 @@ The Kirikiri engine detects MMX / SSE to SSE4.2 / AVX / AVX2 / FMA3 (x86) and NE
   While the REPL is running, modals such as `System.inputString` / `System.confirm` / file selection wait on the modal response channel (agent responses) instead of showing native dialogs. If no response arrives within the specified number of seconds, a catchable exception is thrown and propagated to the caller, preventing an infinite wait.
   
   The default is **30** (seconds). **0** waits forever (the old behavior).
+- **-**dap** (accept connections from debuggers such as VSCode)**  
+  Starts a server that accepts debugger connections ( Debug Adapter Protocol ).
+  
+  The value is **'yes'** (listen on port 6635), a port number, or **'no'** / **'off'** / **'false'** / **'0'** (disabled). Disabled if not specified. For how to connect a debugger, see [Debugging](Debug.md).
 - **-**memoverlay** (memory state overlay)**  
   Enables, from startup, an overlay in the upper-right corner of the screen that shows the engine's memory state in real time (usage of each allocator — File / Bitmap / Sound / Krkrz / SDL — plus process RSS / VSize, etc.).
   

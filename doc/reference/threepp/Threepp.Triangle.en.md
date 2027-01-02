@@ -22,7 +22,6 @@ Triangle class
 - [getArea](#getarea)
 - [getMidpoint](#getmidpoint)
 - [getNormal](#getnormal)
-- [getPlane](#getplane)
 - [getBarycoord](#getbarycoord)
 - [containsPoint](#containspoint)
 - [isFrontFacing](#isfrontfacing)
@@ -150,16 +149,6 @@ Method
 **Description**
 
 Normal
-
----
-
-### getPlane
-
-Method
-
-**Description**
-
-Plane containing the triangle
 
 ---
 

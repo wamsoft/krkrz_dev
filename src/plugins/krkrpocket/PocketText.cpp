@@ -3,11 +3,12 @@
 
 #include <cstring>
 #include <vector>
+#include "krkrz_log.h"
 
 PocketText::PocketText(const ttstr &fontNames) {
 	chain = TVPFontAcquireFaceChain(fontNames);
 	if (!chain || TVPFontChainCount(chain) <= 0)
-		TVPAddImportantLog(TJS_W("krkrpocket: no font face resolved for PocketJS text"));
+		KRKRZ_LOG_WARNING(TJS_W("no font face resolved for PocketJS text"));
 }
 
 PocketText::~PocketText() {

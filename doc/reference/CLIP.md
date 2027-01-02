@@ -49,6 +49,12 @@ psdfile プラグインの psd:// と同じ規則です。
 - [check](#check)
 - [clearStorageCache](#clearstoragecache)
 
+### 定数
+
+- [image_mode_image](#image_mode_image)
+- [image_mode_mask](#image_mode_mask)
+- [image_mode_masked](#image_mode_masked)
+
 ---
 
 ### width
@@ -495,5 +501,41 @@ CSP が保存した画そのものなので合成の計算が不要ですが、*
 ストレージとして保持されてるキャッシュをクリアする
 
 static メソッド。
+
+---
+
+### image_mode_image
+
+定数
+
+値: `0`
+
+**解説**
+
+画素取得モード (getLayerRegion の mode)
+
+---
+
+### image_mode_mask
+
+定数
+
+値: `1`
+
+**解説**
+
+マスクのみ(グレー)
+
+---
+
+### image_mode_masked
+
+定数
+
+値: `2`
+
+**解説**
+
+マスクをアルファに繰り込んだ画像
 
 ---

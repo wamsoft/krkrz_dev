@@ -1,20 +1,31 @@
 ---
-source_hash: 6eda16baac33
+source_hash: a31f82449604
 ---
 
 # Console
 
 The current Kirikiri Z has no separate console window.
-When launched from the command line, log messages are output **to that
-terminal (command line)**, and you can start a REPL as needed to evaluate
-TJS expressions interactively.
+When launched from the command line with `-consolelog=info` or `-repl`, log
+messages are output **to that terminal (command line)**. With `-repl`, you can
+also evaluate TJS expressions interactively.
 
 ## Message Display
 
-When launched from the command line, the debug messages output by the
-Kirikiri system and by user scripts through [Debug.message](../reference/Debug.md#message)
-and similar methods appear in the terminal you launched from. You can adjust
-the display level with `-loglevel=` in the [command-line options](CommandLine.md).
+When launched from the command line with `-consolelog=info`, the debug messages
+output by the Kirikiri system and by user scripts through
+[Debug.message](../reference/Debug.md#message) and similar methods appear in the
+terminal you launched from. **Without any option, nothing appears in the terminal**
+( with `-repl`, messages of `info` and above appear ).
+
+```
+krkrz64 data/ -consolelog=info     # Up to normal log
+krkrz64 data/ -consolelog=warn     # Warnings and errors only
+```
+
+`-consolelog=` sets the severity shown in the terminal, and `-loglevel=` sets the
+severity produced at the source ( it applies to every destination, including files ).
+To see debug information as well, specify both, as in `-loglevel=debug -consolelog=debug`.
+For details, see the [command-line options](CommandLine.md).
 
 The Windows builds (both WINVER and SDL) are GUI applications; when launched from
 `cmd.exe` / PowerShell, they use the console of the parent process.

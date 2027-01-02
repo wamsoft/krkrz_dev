@@ -710,6 +710,40 @@
         "summary": "Parameter property for buffer retrieval in the new method (see sampleValue)",
         "description": "The default is determined by setDefaultCounts/setDefaultAheads.\nNote: reading or writing this property implicitly sets useVisBuffer=true."
       }
+    },
+    "getSample:WaveSoundBuffer.setDefaultCounts": {
+      "hash": "0a81216f06f7",
+      "ja": {
+        "summary": "新方式のデフォルトのパラメータ設定用関数",
+        "description": "以降で生成されるWaveSoundBufferのインスタンスについて\nsampleCount/sampleAheadのデフォルト値を設定できます\n※未指定の場合の初期値は count=100, aheads=0 です\nクラスメソッドです ( WaveSoundBuffer.setDefaultCounts() のように呼びます )",
+        "params": {
+          "count": "sampleCount のデフォルト値"
+        }
+      },
+      "tr": {
+        "summary": "Sets the default parameters for the new method",
+        "description": "Sets the default values of sampleCount/sampleAhead for\nWaveSoundBuffer instances created afterward.\nIf not set, the initial values are count=100, aheads=0.\nThis is a class method ( call it as WaveSoundBuffer.setDefaultCounts() ).",
+        "params": {
+          "count": "Default value of sampleCount"
+        }
+      }
+    },
+    "getSample:WaveSoundBuffer.setDefaultAheads": {
+      "hash": "977a241d8282",
+      "ja": {
+        "summary": "sampleAhead のデフォルト値の設定",
+        "description": "以降で生成されるWaveSoundBufferのインスタンスについて設定します。\nクラスメソッドです ( WaveSoundBuffer.setDefaultAheads() のように呼びます )",
+        "params": {
+          "ahead": "sampleAhead のデフォルト値"
+        }
+      },
+      "tr": {
+        "summary": "Sets the default value of sampleAhead",
+        "description": "Applies to WaveSoundBuffer instances created afterward.\nThis is a class method ( call it as WaveSoundBuffer.setDefaultAheads() ).",
+        "params": {
+          "ahead": "Default value of sampleAhead"
+        }
+      }
     }
   }
 }

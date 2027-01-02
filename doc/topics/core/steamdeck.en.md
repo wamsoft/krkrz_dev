@@ -1,5 +1,5 @@
 ---
-source_hash: 399306d3cc00
+source_hash: 683affa4be91
 ---
 
 # Steam Deck hardware check (pre-release check)
@@ -119,7 +119,7 @@ at registration time, so restore them afterward with
 ```bash
 steamdev project -p . stage linux
 steamdev deploy --gameid krkrz_linux --dir .deckstage/linux --clean --start \
-    --command "./krkrz data -demotest -demotestcap=/home/deck/krkrz_demotest -loglevel=info"
+    --command "./krkrz data -demotest -demotestcap=/home/deck/krkrz_demotest -consolelog=info"
 # 終了待ち: steamdev exec -- "pgrep -x krkrz" が空になるまで
 steamdev exec -- "ls /home/deck/krkrz_demotest | wc -l"     # シーン数
 steamdev exec -- "grep -a '@demotest:' ~/.local/share/Steam/logs/console-linux.txt | tail -2"
@@ -129,7 +129,7 @@ steamdev project -p . deploy linux                            # 起動コマン�
 
 Standard output of apps launched from Steam goes to
 `~/.local/share/Steam/logs/console-linux.txt` on the Deck (it contains binary data,
-so use `grep -a`). Loaded .so files can be checked via `/proc/$(pgrep -x krkrz)/maps`.
+so use `grep -a`). The engine log appears there only with `-consolelog=info`. Loaded .so files can be checked via `/proc/$(pgrep -x krkrz)/maps`.
 
 ### 1-5. Inspecting internals with the REPL (optional)
 

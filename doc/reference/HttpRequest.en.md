@@ -27,13 +27,17 @@ Sending and receiving run in the background.
 - [open](#open)
 - [setRequestHeader](#setrequestheader)
 - [send](#send)
+- [sendSync](#sendsync)
 - [sendStorage](#sendstorage)
+- [sendStorageSync](#sendstoragesync)
 - [abort](#abort)
 - [getAllResponseHeaders](#getallresponseheaders)
 - [getResponseHeader](#getresponseheader)
 - [getResponseText](#getresponsetext)
 - [onReadyStateChange](#onreadystatechange)
 - [onProgress](#onprogress)
+- [encodeBase64](#encodebase64)
+- [decodeBase64](#decodebase64)
 
 ### Constants
 
@@ -205,6 +209,29 @@ No exception is thrown on errors; check readyState and status instead.
 
 ---
 
+### sendSync
+
+Method
+
+**Arguments**
+
+| Arguments | Default | Description |
+| --- | --- | --- |
+| `data` | `void` | Data to send. Same as send |
+| `storeStorage` | `void` | File to save the response to. Same as send |
+
+**Return value**
+
+HTTP status code (same value as status)
+
+**Description**
+
+Sends a request (synchronous version). Does not return until the transfer finishes.
+
+No exception is thrown on error, so check the return value or status.
+
+---
+
 ### sendStorage
 
 Method
@@ -221,6 +248,29 @@ Method
 Sends the request. Sending and receiving run asynchronously
 
 No exception is thrown on errors; check readyState and status instead.
+
+---
+
+### sendStorageSync
+
+Method
+
+**Arguments**
+
+| Arguments | Default | Description |
+| --- | --- | --- |
+| `storage` | `&nbsp;` | File data to send |
+| `storeStorage` | `void` | File to save the response to. Same as send |
+
+**Return value**
+
+HTTP status code (same value as status)
+
+**Description**
+
+Sends a request with a file (synchronous version). Does not return until the transfer finishes.
+
+No exception is thrown on error, so check the return value or status.
 
 ---
 
@@ -314,6 +364,47 @@ Method
 **Description**
 
 Data transfer event
+
+---
+
+### encodeBase64
+
+Method
+
+**Arguments**
+
+| Arguments | Default | Description |
+| --- | --- | --- |
+| `data` | `&nbsp;` | Data to encode. A string or an octet |
+| `encoding` | `void` | Name of the encoding used to convert a string to bytes |
+
+**Return value**
+
+Base64 string
+
+**Description**
+
+Encodes to Base64
+
+---
+
+### decodeBase64
+
+Method
+
+**Arguments**
+
+| Arguments | Default | Description |
+| --- | --- | --- |
+| `data` | `&nbsp;` | Base64 string or octet |
+
+**Return value**
+
+Decoded octet. void if it could not be decoded
+
+**Description**
+
+Decodes Base64
 
 ---
 

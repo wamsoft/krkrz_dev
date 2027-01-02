@@ -1,5 +1,5 @@
 ---
-source_hash: 45f3a8808141
+source_hash: dd09293f8371
 ---
 
 # 3D Graphic System
@@ -10,7 +10,7 @@ In addition to the regular layer drawing (BasicDrawDevice / SDLDrawDevice) descr
 
 These GL classes work only while [OGLDrawDevice](../reference/OGLDrawDevice.md) is active (set on a window). They are tied to the OpenGL context managed by OGLDrawDevice, so they cannot be used while a regular layer draw device (BasicDrawDevice / SDLDrawDevice) is in use.
 
-## SDL_GPU build (in development)
+## SDL_GPU build (in development) { #sdl_gpu }
 
 For environments without OpenGL, there is a build that runs the same classes on the SDL3 GPU API (SDL_GPU) (CMake option `KRKRZ_CANVAS_GPU=ON`; SDL3 builds only, mutually exclusive with the OpenGL version). The class names and APIs are the same as the OpenGL ES version, and the draw device is [GPUDrawDevice](../reference/GPUDrawDevice.md) (in this build it is also available under the name `OGLDrawDevice`, so scripts work unchanged). The differences are:
 

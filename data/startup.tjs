@@ -13,7 +13,8 @@
 //  操作: ↑↓ / クリックでデモ選択、Enter で起動、ESC でメニューへ戻る
 //        (メニュー上で ESC を押すと終了)。各デモ固有の操作はそのデモに届く。
 //
-//  ※ Elements パネルを使うデモは SDL3 ビルド + KRKRZ_USE_ELEMENTS=ON が必要。
+//  ※ Elements のサンプルは、使えるとき (組み込み済み、または demolib が
+//     プラグイン krkrelements を読めたとき) だけ一覧に入る。
 //     横断デモのプラグイン (layerExVector / layerExImage / extrans / extNagano)
 //     は canLink 判定で自動的に有無を吸収する (無ければ案内表示 or 項目除外)。
 // ======================================================================
@@ -80,47 +81,17 @@ Scripts.execStorage(demolibPath + "demo_common.tjs");
 // --- 横断デモ (data/) の資材検索パスを登録 -----------------------------
 // これらのデモは単体起動時は自分のフォルダを project にするが、この統合
 // ランチャでは project = data/ なので、サブフォルダ配下の資材を明示登録する。
-Storages.addAutoPath("vector_demo/font/");
 Storages.addAutoPath("transition_demo/image/");
 
-// --- シーン読み込みヘルパ ----------------------------------------------
+// --- シーンを読み込む --------------------------------------------------
+// コアデモの一覧は gallery/scenes.tjs (コアだけのギャラリーと共通)
+Scripts.execStorage(demolibPath + "../gallery/scenes.tjs");
 var scenes = [];
-function tryScene(path, ctor)
-{
-    if (!Storages.isExistentStorage(path)) { dm(@"scene skip (not found): ${path}"); return; }
-    try {
-        Scripts.execStorage(path);
-        scenes.add(ctor());
-    } catch (e) {
-        dm(@"scene load failed: ${path}: ${e.message}");
-    }
-}
-
-// コアデモ (src/core/data / Web 合成後は core/)。demolib と同階層基準で解決。
-var coreBase = demolibPath + "../";
-tryScene(coreBase + "sysinfo/scene.tjs",      function() { return new SysInfoScene(); });
-tryScene(coreBase + "text_font/scene.tjs",    function() { return new TextFontScene(); });
-tryScene(coreBase + "text_font/scene.tjs",    function() { return new TextVerticalScene(); });
-tryScene(coreBase + "image_ops/scene.tjs",    function() { return new ImageOpsScene(); });
-tryScene(coreBase + "layer_basic/scene.tjs",  function() { return new LayerBasicScene(); });
-tryScene(coreBase + "layer_tree/scene.tjs",   function() { return new LayerTreeScene(); });
-tryScene(coreBase + "window_multi/scene.tjs", function() { return new WindowMultiScene(); });
-tryScene(coreBase + "input/scene.tjs",        function() { return new InputScene(); });
-tryScene(coreBase + "timer_async/scene.tjs",  function() { return new TimerAsyncScene(); });
-tryScene(coreBase + "gl_canvas/scene.tjs",    function() { return new GLCanvasScene(); });
-tryScene(coreBase + "gl_particles/scene.tjs", function() { return new GLParticlesScene(); });
-tryScene(coreBase + "elements_gallery/scene.tjs", function() { return new ElementsGalleryScene(); });
-tryScene(coreBase + "elements_flow/scene.tjs", function() { return new ElementsFlowScene(); });
-tryScene(coreBase + "perf_stats/scene.tjs",    function() { return new PerfStatsScene(); });
-tryScene(coreBase + "system_debug/scene.tjs",  function() { return new SystemDebugScene(); });
-tryScene(coreBase + "webui/scene.tjs",         function() { return new WebUIScene(); });
-tryScene(coreBase + "softkey_ime/scene.tjs",   function() { return new SoftkeyImeScene(); });
-tryScene(coreBase + "pad_advanced/scene.tjs",  function() { return new PadAdvancedScene(); });
-tryScene(coreBase + "a11y/scene.tjs",          function() { return new A11yScene(); });
+addCoreScenes(scenes);
 
 // 横断デモ (data/ 直下、複数プラグイン)
-tryScene("vector_demo/scene.tjs",     function() { return new VectorScene(); });
-tryScene("transition_demo/scene.tjs", function() { return new TransitionScene(); });
+addScene(scenes, "plugin", "vector_demo/scene.tjs",     function() { return new VectorScene(); });
+addScene(scenes, "plugin", "transition_demo/scene.tjs", function() { return new TransitionScene(); });
 
 dm(@"gallery: ${scenes.count} scene(s)");
 if (scenes.count == 0) { System.inform("シーンが読み込めませんでした"); System.exit(1); }

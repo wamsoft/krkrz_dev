@@ -450,6 +450,7 @@
         "无法初始化 OpenGL",
         "无法初始化 glad EGL",
         "无法加载 glad GLES（无法解析 GL 函数）。\nOpenGL ES 上下文可能创建失败；请检查日志中之前的错误。\n在 Windows 上，当 OpenGL 驱动不支持 ES profile\n且找不到 ANGLE 的 libEGL.dll / libGLESv2.dll 时会发生\n",
+        "此窗口无法使用 OpenGL（在部分平台上，SDL 会将 SDLDrawDevice 使用过的窗口重建为非 OpenGL 窗口）。\n要使用基于 OpenGL 的 DrawDevice（OGLDrawDevice / SDLOGLDrawDevice）或 Canvas，请以 -drawdevice=sdlogl（默认）或 -drawdevice=ogl 启动",
         "未知的数据类型",
         "VertexBinder 为空",
         "无法获取 layerEventTargetInterface",
@@ -464,5 +465,12 @@
         "未实现: tTVPCharacterData::%1 (FullColored)",
         "内置组件许可证（%1 项）",
         "使用 -license=<名称> 启动可将许可证全文输出到标准输出。",
-        "未找到许可证信息：%1"
+        "未找到许可证信息：%1",
+        "无法启动",
+        "游戏无法启动。",
+        "错误代码：%1",
+        "请在联系我们时附上此错误代码。",
+        "无法初始化画面、音频或手柄中的某一项。\n关闭与画面相关的常驻软件（叠加层 / 录制 / 远程连接）\n或更新显卡驱动程序可能会解决此问题。",
+        "无法创建游戏窗口。\n关闭与画面相关的常驻软件（叠加层 / 录制 / 远程连接）\n或更新显卡驱动程序可能会解决此问题。",
+        "无法初始化画面绘制。\n停用显示叠加层的常驻软件（Steam / Discord / 录制工具等），\n或使用启动选项 -renderer=opengl 或 -renderer=software 启动，\n可能可以避免此问题。"
 ]

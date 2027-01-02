@@ -110,6 +110,52 @@ psd://PSDファイル名/id/レイヤID.bmp
 - [setThreads](#setthreads)
 - [getThreads](#getthreads)
 
+### 定数
+
+- [color_mode_bitmap](#color_mode_bitmap)
+- [color_mode_grayscale](#color_mode_grayscale)
+- [color_mode_indexed](#color_mode_indexed)
+- [color_mode_rgb](#color_mode_rgb)
+- [color_mode_cmyk](#color_mode_cmyk)
+- [color_mode_multichannel](#color_mode_multichannel)
+- [color_mode_duotone](#color_mode_duotone)
+- [color_mode_lab](#color_mode_lab)
+- [layer_type_normal](#layer_type_normal)
+- [layer_type_hidden](#layer_type_hidden)
+- [layer_type_folder](#layer_type_folder)
+- [layer_type_adjust](#layer_type_adjust)
+- [layer_type_fill](#layer_type_fill)
+- [layer_type_text](#layer_type_text)
+- [blend_mode_invalid](#blend_mode_invalid)
+- [blend_mode_normal](#blend_mode_normal)
+- [blend_mode_dissolve](#blend_mode_dissolve)
+- [blend_mode_darken](#blend_mode_darken)
+- [blend_mode_multiply](#blend_mode_multiply)
+- [blend_mode_color_burn](#blend_mode_color_burn)
+- [blend_mode_linear_burn](#blend_mode_linear_burn)
+- [blend_mode_lighten](#blend_mode_lighten)
+- [blend_mode_screen](#blend_mode_screen)
+- [blend_mode_color_dodge](#blend_mode_color_dodge)
+- [blend_mode_linear_dodge](#blend_mode_linear_dodge)
+- [blend_mode_overlay](#blend_mode_overlay)
+- [blend_mode_soft_light](#blend_mode_soft_light)
+- [blend_mode_hard_light](#blend_mode_hard_light)
+- [blend_mode_vivid_light](#blend_mode_vivid_light)
+- [blend_mode_linear_light](#blend_mode_linear_light)
+- [blend_mode_pin_light](#blend_mode_pin_light)
+- [blend_mode_hard_mix](#blend_mode_hard_mix)
+- [blend_mode_difference](#blend_mode_difference)
+- [blend_mode_exclusion](#blend_mode_exclusion)
+- [blend_mode_hue](#blend_mode_hue)
+- [blend_mode_saturation](#blend_mode_saturation)
+- [blend_mode_color](#blend_mode_color)
+- [blend_mode_luminosity](#blend_mode_luminosity)
+- [blend_mode_pass_through](#blend_mode_pass_through)
+- [blend_mode_darker_color](#blend_mode_darker_color)
+- [blend_mode_lighter_color](#blend_mode_lighter_color)
+- [blend_mode_subtract](#blend_mode_subtract)
+- [blend_mode_divide](#blend_mode_divide)
+
 ---
 
 ### width
@@ -2025,5 +2071,381 @@ static メソッド。
 **解説**
 
 static method
+
+---
+
+### color_mode_bitmap
+
+定数
+
+値: `0`
+
+---
+
+### color_mode_grayscale
+
+定数
+
+値: `1`
+
+---
+
+### color_mode_indexed
+
+定数
+
+値: `2`
+
+---
+
+### color_mode_rgb
+
+定数
+
+値: `3`
+
+---
+
+### color_mode_cmyk
+
+定数
+
+値: `4`
+
+---
+
+### color_mode_multichannel
+
+定数
+
+値: `7`
+
+---
+
+### color_mode_duotone
+
+定数
+
+値: `8`
+
+---
+
+### color_mode_lab
+
+定数
+
+値: `9`
+
+---
+
+### layer_type_normal
+
+定数
+
+値: `0`
+
+**解説**
+
+通常レイヤ
+
+---
+
+### layer_type_hidden
+
+定数
+
+値: `1`
+
+**解説**
+
+フォルダ区切り(内部構造用の隠しレイヤなので無視推奨)
+
+---
+
+### layer_type_folder
+
+定数
+
+値: `2`
+
+**解説**
+
+フォルダレイヤ
+
+---
+
+### layer_type_adjust
+
+定数
+
+値: `3`
+
+**解説**
+
+調整レイヤ
+
+---
+
+### layer_type_fill
+
+定数
+
+値: `4`
+
+**解説**
+
+塗りつぶしレイヤ
+
+---
+
+### layer_type_text
+
+定数
+
+値: `5`
+
+**解説**
+
+テキストレイヤ
+
+---
+
+### blend_mode_invalid
+
+定数
+
+値: `-1`
+
+**解説**
+
+未知、あるいは何らかの理由で取得出来なかったケース
+
+---
+
+### blend_mode_normal
+
+定数
+
+値: `0`
+
+---
+
+### blend_mode_dissolve
+
+定数
+
+値: `1`
+
+---
+
+### blend_mode_darken
+
+定数
+
+値: `2`
+
+---
+
+### blend_mode_multiply
+
+定数
+
+値: `3`
+
+---
+
+### blend_mode_color_burn
+
+定数
+
+値: `4`
+
+---
+
+### blend_mode_linear_burn
+
+定数
+
+値: `5`
+
+---
+
+### blend_mode_lighten
+
+定数
+
+値: `6`
+
+---
+
+### blend_mode_screen
+
+定数
+
+値: `7`
+
+---
+
+### blend_mode_color_dodge
+
+定数
+
+値: `8`
+
+---
+
+### blend_mode_linear_dodge
+
+定数
+
+値: `9`
+
+---
+
+### blend_mode_overlay
+
+定数
+
+値: `10`
+
+---
+
+### blend_mode_soft_light
+
+定数
+
+値: `11`
+
+---
+
+### blend_mode_hard_light
+
+定数
+
+値: `12`
+
+---
+
+### blend_mode_vivid_light
+
+定数
+
+値: `13`
+
+---
+
+### blend_mode_linear_light
+
+定数
+
+値: `14`
+
+---
+
+### blend_mode_pin_light
+
+定数
+
+値: `15`
+
+---
+
+### blend_mode_hard_mix
+
+定数
+
+値: `16`
+
+---
+
+### blend_mode_difference
+
+定数
+
+値: `17`
+
+---
+
+### blend_mode_exclusion
+
+定数
+
+値: `18`
+
+---
+
+### blend_mode_hue
+
+定数
+
+値: `19`
+
+---
+
+### blend_mode_saturation
+
+定数
+
+値: `20`
+
+---
+
+### blend_mode_color
+
+定数
+
+値: `21`
+
+---
+
+### blend_mode_luminosity
+
+定数
+
+値: `22`
+
+---
+
+### blend_mode_pass_through
+
+定数
+
+値: `23`
+
+---
+
+### blend_mode_darker_color
+
+定数
+
+値: `24`
+
+**解説**
+
+ここ以降はlibpsd版とは非互換(libpsd版にはない)
+
+---
+
+### blend_mode_lighter_color
+
+定数
+
+値: `25`
+
+---
+
+### blend_mode_subtract
+
+定数
+
+値: `26`
+
+---
+
+### blend_mode_divide
+
+定数
+
+値: `27`
 
 ---

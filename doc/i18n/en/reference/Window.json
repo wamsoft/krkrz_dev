@@ -2209,14 +2209,14 @@
       }
     },
     "menu:Window.menu": {
-      "hash": "c00374215eed",
+      "hash": "9d34bda29320",
       "ja": {
         "summary": "ルートメニューオブジェクト",
-        "description": "ルートメニューオブジェクト ( Menu クラスのオブジェクト ) を表します。\nこのルートメニューオブジェクトの子として登録されたメニューはメニューバーに並ぶことになります。"
+        "description": "ルートメニューオブジェクト ( Menu クラスのオブジェクト ) を表します。\nこのルートメニューオブジェクトの子として登録されたメニューはメニューバーに並ぶことになります。\nメニューバーが出ると、そのぶん innerHeight が小さくなります (ウィンドウの外側の大きさは変わりません)。"
       },
       "tr": {
         "summary": "Root menu object",
-        "description": "The root menu object (an object of the Menu class).\nMenus registered as children of this root menu object appear in the menu bar."
+        "description": "The root menu object (an object of the Menu class).\nMenus registered as children of this root menu object appear in the menu bar.\nWhile the menu bar is shown, innerHeight is smaller by its height (the outer size of the window does not change)."
       }
     },
     "messenger:Window": {
@@ -2717,6 +2717,24 @@
       },
       "tr": {
         "summary": "Restores the window from maximized / minimized"
+      }
+    },
+    "windowEx:Window.maximizeBox": {
+      "hash": "0fb6406b5ef3",
+      "ja": {
+        "summary": "タイトルバーの最大化ボタンが有効かどうか"
+      },
+      "tr": {
+        "summary": "Whether the maximize button on the title bar is enabled"
+      }
+    },
+    "windowEx:Window.minimizeBox": {
+      "hash": "391deea24582",
+      "ja": {
+        "summary": "タイトルバーの最小化ボタンが有効かどうか"
+      },
+      "tr": {
+        "summary": "Whether the minimize button on the title bar is enabled"
       }
     },
     "windowEx:Window.resetWindowIcon": {
@@ -3456,6 +3474,17 @@
       "tr": {
         "summary": "Adds items to the system menu",
         "description": "The setter throws an exception unless extended events have been registered with registerExEvent().\nSpecify an array of MenuItems or dictionaries.\nWhen one of these menu items is selected, the onExSystemMenuSelected(selected object) callback fires."
+      }
+    },
+    "windowEx:Window.resetExSystemMenu": {
+      "hash": "5319d5fc79cd",
+      "ja": {
+        "summary": "システムメニューの作り直し",
+        "description": "システムメニューを初期状態に戻してから、exSystemMenu に設定した項目を追加し直す。\nexSystemMenu に渡した配列の中身を後から変えたときに呼ぶ"
+      },
+      "tr": {
+        "summary": "Rebuilds the system menu",
+        "description": "Returns the system menu to its initial state, then adds the items set in exSystemMenu again.\nCall it after changing the contents of the array passed to exSystemMenu."
       }
     },
     "windowEx:Window.enableNCMouseEvent": {

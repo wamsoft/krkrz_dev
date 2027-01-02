@@ -1478,6 +1478,7 @@ Some GDI+-specific features have been removed.
 #### Constants
 
 - [BrushTypeSolidColor](#brushtypesolidcolor)
+- [BrushTypeTextureFill](#brushtypetexturefill)
 - [BrushTypePathGradient](#brushtypepathgradient)
 - [BrushTypeLinearGradient](#brushtypelineargradient)
 - [LineCapFlat](#linecapflat)
@@ -1490,6 +1491,49 @@ Some GDI+-specific features have been removed.
 - [LineJoinMiterClipped](#linejoinmiterclipped)
 - [MatrixOrderPrepend](#matrixorderprepend)
 - [MatrixOrderAppend](#matrixorderappend)
+- [SmoothingModeDefault](#smoothingmodedefault)
+- [SmoothingModeHighSpeed](#smoothingmodehighspeed)
+- [SmoothingModeHighQuality](#smoothingmodehighquality)
+- [SmoothingModeNone](#smoothingmodenone)
+- [SmoothingModeAntiAlias](#smoothingmodeantialias)
+- [SmoothingModeInvalid](#smoothingmodeinvalid)
+- [WrapModeTile](#wrapmodetile)
+- [WrapModeTileFlipX](#wrapmodetileflipx)
+- [WrapModeTileFlipY](#wrapmodetileflipy)
+- [WrapModeTileFlipXY](#wrapmodetileflipxy)
+- [WrapModeClamp](#wrapmodeclamp)
+- [LinearGradientModeHorizontal](#lineargradientmodehorizontal)
+- [LinearGradientModeVertical](#lineargradientmodevertical)
+- [LinearGradientModeForwardDiagonal](#lineargradientmodeforwarddiagonal)
+- [LinearGradientModeBackwardDiagonal](#lineargradientmodebackwarddiagonal)
+- [DashStyleSolid](#dashstylesolid)
+- [DashStyleDash](#dashstyledash)
+- [DashStyleDot](#dashstyledot)
+- [DashStyleDashDot](#dashstyledashdot)
+- [DashStyleDashDotDot](#dashstyledashdotdot)
+- [DashStyleCustom](#dashstylecustom)
+- [DashCapFlat](#dashcapflat)
+- [DashCapRound](#dashcapround)
+- [DashCapTriangle](#dashcaptriangle)
+- [LineCapNoAnchor](#linecapnoanchor)
+- [LineCapSquareAnchor](#linecapsquareanchor)
+- [LineCapRoundAnchor](#linecaproundanchor)
+- [LineCapDiamondAnchor](#linecapdiamondanchor)
+- [LineCapArrowAnchor](#linecaparrowanchor)
+- [PenAlignmentCenter](#penalignmentcenter)
+- [PenAlignmentInset](#penalignmentinset)
+- [FontStyleRegular](#fontstyleregular)
+- [FontStyleBold](#fontstylebold)
+- [FontStyleItalic](#fontstyleitalic)
+- [FontStyleBoldItalic](#fontstylebolditalic)
+- [FontStyleUnderline](#fontstyleunderline)
+- [FontStyleStrikeout](#fontstylestrikeout)
+- [TextRenderingHintSystemDefault](#textrenderinghintsystemdefault)
+- [TextRenderingHintSingleBitPerPixelGridFit](#textrenderinghintsinglebitperpixelgridfit)
+- [TextRenderingHintSingleBitPerPixel](#textrenderinghintsinglebitperpixel)
+- [TextRenderingHintAntiAliasGridFit](#textrenderinghintantialiasgridfit)
+- [TextRenderingHintAntiAlias](#textrenderinghintantialias)
+- [TextRenderingHintClearTypeGridFit](#textrenderinghintcleartypegridfit)
 
 ---
 
@@ -1523,6 +1567,14 @@ Method
 Constant
 
 Value: `0`
+
+---
+
+### BrushTypeTextureFill
+
+Constant
+
+Value: `2`
 
 ---
 
@@ -1619,5 +1671,405 @@ Value: `0`
 Constant
 
 Value: `1`
+
+---
+
+### SmoothingModeDefault
+
+Constant
+
+Value: `0`
+
+---
+
+### SmoothingModeHighSpeed
+
+Constant
+
+Value: `1`
+
+**Description**
+
+No antialiasing
+
+---
+
+### SmoothingModeHighQuality
+
+Constant
+
+Value: `2`
+
+---
+
+### SmoothingModeNone
+
+Constant
+
+Value: `3`
+
+**Description**
+
+No antialiasing
+
+---
+
+### SmoothingModeAntiAlias
+
+Constant
+
+Value: `4`
+
+**Description**
+
+Antialiasing (default)
+
+---
+
+### SmoothingModeInvalid
+
+Constant
+
+Value: `-1`
+
+---
+
+### WrapModeTile
+
+Constant
+
+Value: `0`
+
+**Description**
+
+Repeat
+
+---
+
+### WrapModeTileFlipX
+
+Constant
+
+Value: `1`
+
+**Description**
+
+Mirror (the axes are not distinguished)
+
+---
+
+### WrapModeTileFlipY
+
+Constant
+
+Value: `2`
+
+**Description**
+
+Mirror (the axes are not distinguished)
+
+---
+
+### WrapModeTileFlipXY
+
+Constant
+
+Value: `3`
+
+**Description**
+
+Mirror
+
+---
+
+### WrapModeClamp
+
+Constant
+
+Value: `4`
+
+**Description**
+
+Fill with the edge color
+
+---
+
+### LinearGradientModeHorizontal
+
+Constant
+
+Value: `0`
+
+**Description**
+
+LinearGradientMode definitions
+
+---
+
+### LinearGradientModeVertical
+
+Constant
+
+Value: `1`
+
+---
+
+### LinearGradientModeForwardDiagonal
+
+Constant
+
+Value: `2`
+
+---
+
+### LinearGradientModeBackwardDiagonal
+
+Constant
+
+Value: `3`
+
+---
+
+### DashStyleSolid
+
+Constant
+
+Value: `0`
+
+---
+
+### DashStyleDash
+
+Constant
+
+Value: `1`
+
+---
+
+### DashStyleDot
+
+Constant
+
+Value: `2`
+
+---
+
+### DashStyleDashDot
+
+Constant
+
+Value: `3`
+
+---
+
+### DashStyleDashDotDot
+
+Constant
+
+Value: `4`
+
+---
+
+### DashStyleCustom
+
+Constant
+
+Value: `5`
+
+**Description**
+
+Draws a solid line. For your own dash pattern, pass an array to dashStyle
+
+---
+
+### DashCapFlat
+
+Constant
+
+Value: `0`
+
+---
+
+### DashCapRound
+
+Constant
+
+Value: `2`
+
+---
+
+### DashCapTriangle
+
+Constant
+
+Value: `3`
+
+**Description**
+
+Same shape as DashCapFlat
+
+---
+
+### LineCapNoAnchor
+
+Constant
+
+Value: `16`
+
+**Description**
+
+LineCap definitions (arrows and so on). Defined for compatibility; these shapes are not drawn
+
+---
+
+### LineCapSquareAnchor
+
+Constant
+
+Value: `17`
+
+---
+
+### LineCapRoundAnchor
+
+Constant
+
+Value: `18`
+
+---
+
+### LineCapDiamondAnchor
+
+Constant
+
+Value: `19`
+
+---
+
+### LineCapArrowAnchor
+
+Constant
+
+Value: `20`
+
+---
+
+### PenAlignmentCenter
+
+Constant
+
+Value: `0`
+
+**Description**
+
+PenAlignment definitions. Defined for compatibility; lines are always drawn at the PenAlignmentCenter position
+
+---
+
+### PenAlignmentInset
+
+Constant
+
+Value: `1`
+
+---
+
+### FontStyleRegular
+
+Constant
+
+Value: `0`
+
+---
+
+### FontStyleBold
+
+Constant
+
+Value: `1`
+
+---
+
+### FontStyleItalic
+
+Constant
+
+Value: `2`
+
+---
+
+### FontStyleBoldItalic
+
+Constant
+
+Value: `3`
+
+---
+
+### FontStyleUnderline
+
+Constant
+
+Value: `4`
+
+---
+
+### FontStyleStrikeout
+
+Constant
+
+Value: `8`
+
+---
+
+### TextRenderingHintSystemDefault
+
+Constant
+
+Value: `0`
+
+**Description**
+
+TextRenderingHint definitions. Defined for compatibility; drawing does not change
+
+---
+
+### TextRenderingHintSingleBitPerPixelGridFit
+
+Constant
+
+Value: `1`
+
+---
+
+### TextRenderingHintSingleBitPerPixel
+
+Constant
+
+Value: `2`
+
+---
+
+### TextRenderingHintAntiAliasGridFit
+
+Constant
+
+Value: `3`
+
+---
+
+### TextRenderingHintAntiAlias
+
+Constant
+
+Value: `4`
+
+---
+
+### TextRenderingHintClearTypeGridFit
+
+Constant
+
+Value: `5`
 
 ---

@@ -964,6 +964,8 @@ Vorbis はフォーマットにゲイン概念が無いため、本体は出力 
 #### メソッド
 
 - [getSample](#getsample)
+- [setDefaultCounts](#setdefaultcounts)
+- [setDefaultAheads](#setdefaultaheads)
 
 ---
 
@@ -1021,5 +1023,45 @@ getVisBuffer(buf, sampleCount, 1, sampleAhead)でサンプルを取得し，
 
 現在の再生位置から指定数のサンプルを取得してその平均値を返します。
 値が負のサンプル値は無視されます。
+
+---
+
+### setDefaultCounts
+
+メソッド
+
+**引数**
+
+| 引数 | 既定値 | 説明 |
+| --- | --- | --- |
+| `count` | `&nbsp;` | sampleCount のデフォルト値 |
+
+**解説**
+
+新方式のデフォルトのパラメータ設定用関数
+
+以降で生成されるWaveSoundBufferのインスタンスについて
+sampleCount/sampleAheadのデフォルト値を設定できます
+※未指定の場合の初期値は count=100, aheads=0 です
+クラスメソッドです ( WaveSoundBuffer.setDefaultCounts() のように呼びます )
+
+---
+
+### setDefaultAheads
+
+メソッド
+
+**引数**
+
+| 引数 | 既定値 | 説明 |
+| --- | --- | --- |
+| `ahead` | `&nbsp;` | sampleAhead のデフォルト値 |
+
+**解説**
+
+sampleAhead のデフォルト値の設定
+
+以降で生成されるWaveSoundBufferのインスタンスについて設定します。
+クラスメソッドです ( WaveSoundBuffer.setDefaultAheads() のように呼びます )
 
 ---

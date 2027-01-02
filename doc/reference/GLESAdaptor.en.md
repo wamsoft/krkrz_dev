@@ -14,6 +14,8 @@ Objects used for drawing are expected to handle the context via EGL.
 
 - [screenWidth](#screenwidth)
 - [screenHeight](#screenheight)
+- [unpremultiply](#unpremultiply)
+- [GLGetProcAddress](#glgetprocaddress)
 - [blendMode](#blendmode)
 
 ### Methods
@@ -67,6 +69,31 @@ Property \ Access: `r/w`
 **Description**
 
 Screen height
+
+---
+
+### unpremultiply
+
+Property \ Access: `r/w`
+
+**Description**
+
+Whether to convert the capture result from premultiplied alpha to straight alpha
+
+The default is false (stored as is). Set it to true when drawing whose edges become premultiplied alpha
+(for example through antialiasing) shows dark edges when placed over ordinary layers.
+
+---
+
+### GLGetProcAddress
+
+Property \ Access: `r`
+
+**Description**
+
+Address of the function that looks up OpenGL ES functions
+
+Used by plugins that draw to this GLESAdaptor (such as krkrlive2d). Scripts do not need to use it.
 
 ---
 

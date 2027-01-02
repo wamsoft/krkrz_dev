@@ -14,6 +14,8 @@ OpenGL ES の描画コンテキストを保持できるアダプター (EGLベ�
 
 - [screenWidth](#screenwidth)
 - [screenHeight](#screenheight)
+- [unpremultiply](#unpremultiply)
+- [GLGetProcAddress](#glgetprocaddress)
 - [blendMode](#blendmode)
 
 ### メソッド
@@ -67,6 +69,31 @@ OpenGL ES の描画コンテキストを保持できるアダプター (EGLベ�
 **解説**
 
 スクリーン縦幅
+
+---
+
+### unpremultiply
+
+プロパティ \ アクセス: `r/w`
+
+**解説**
+
+capture の結果を、乗算済みアルファから通常のアルファへ直すかどうか
+
+既定は false (そのまま格納) です。アンチエイリアスなどで縁が乗算済みアルファになる描画を
+通常のレイヤに重ねると縁が暗く見えるときに true にします。
+
+---
+
+### GLGetProcAddress
+
+プロパティ \ アクセス: `r`
+
+**解説**
+
+OpenGL ES の関数を引く関数のアドレス
+
+この GLESAdaptor に描画するプラグイン (krkrlive2d など) が使う値で、スクリプトから使う必要はありません。
 
 ---
 

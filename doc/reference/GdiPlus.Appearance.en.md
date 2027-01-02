@@ -214,16 +214,40 @@ type: brush type, specified with BrushType
 For BrushTypeSolidColor (same as specifying an ARGB color directly)
 color: color (white if omitted)
 
-For BrushTypePathGradient (approximated with a RadialGradient)
+For BrushTypeTextureFill
+image: storage name of the image
+dstRect: area of the image to tile with [x,y,width,height] (the whole image if omitted)
+
+For BrushTypePathGradient
+points: array of points
+surroundColors: surrounding colors, as an array of colors (white if omitted)
+centerColor: center color (black if omitted)
+centerPoint: center point (the average of points if omitted)
+focusScales: focus scales [xScale,yScale]
+wrapMode: how to fill outside the area (WrapModeTile if omitted)
+If points is not specified, the result is a circular gradient
 centerPoint: center point
-centerColor: center color
+centerColor: center color (white if omitted)
 radius: radius (100 if omitted)
 
 For BrushTypeLinearGradient
-point1: start point
-point2: end point
 color1: start color
 color2: end color
+wrapMode: how to fill outside the area (WrapModeTile if omitted)
+Specifying by points
+point1: start point
+point2: end point
+Specifying by rectangle (when point1 is absent)
+rect: rectangle [x,y,width,height]
+angle: angle (degrees)
+isAngleScalable: whether to adjust the angle to the aspect ratio of the rectangle
+mode: direction, specified with LinearGradientMode (LinearGradientModeHorizontal if omitted). Takes effect when angle is absent
+
+Color distribution, available for both BrushTypePathGradient (when points is specified) and BrushTypeLinearGradient
+interpolationColors: color at each position [array of colors, array of positions (0 to 1)]
+blend: blend factor at each position [array of factors (0 to 1), array of positions (0 to 1)]
+blendTriangularShape: triangular distribution [focus, scale]
+blendBellShape: bell-shaped distribution [focus, scale]
 
 ---
 
@@ -247,10 +271,11 @@ Adds a pen
 Pen definition: if widthOrOption is a dictionary, it is a detailed definition.
 
 width: pen width
-startCap / endCap: cap style, specified with a LineCap constant. LineCapFlat if omitted
+startCap / endCap: cap style, specified with a LineCap constant. LineCapFlat if omitted. Both ends get the same shape; if both are given, startCap is used
 lineJoin: join style, specified with a LineJoin constant. LineJoinBevel if omitted
 miterLimit: miter limit (number)
-dashStyle: dash pattern, specified as a numeric array
+dashStyle: dash style, specified with a DashStyle constant or a numeric array
+dashCap: shape of the dash ends, specified with a DashCap constant. DashCapFlat if omitted
 dashOffset: dash offset; 0 if omitted
 
 ---

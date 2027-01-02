@@ -11,6 +11,10 @@ Live2DModel と同じインターフェースに加えて描画用メソッド�
 
 - [Live2DPlayer](#live2dplayer)
 
+### プロパティ
+
+- [device](#device)
+
 ### メソッド
 
 - [clear](#clear)
@@ -44,6 +48,16 @@ Live2DModel と同じインターフェースに加えて描画用メソッド�
 **解説**
 
 コンストラクタ
+
+---
+
+### device
+
+プロパティ \ アクセス: `r`
+
+**解説**
+
+コンストラクタに渡した Live2DDevice
 
 ---
 

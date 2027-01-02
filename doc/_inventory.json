@@ -170,6 +170,7 @@
     "methods": [
       "addLoggingHandler",
       "getLastLog",
+      "log",
       "logAsError",
       "message",
       "notice",
@@ -195,7 +196,7 @@
       "onScreenLeave",
       "onVar"
     ],
-    "file": "src/core/common/visual/elements/DialogIntf.cpp",
+    "file": "src/core/plugins/krkrelements/DialogIntf.cpp",
     "methods": [
       "activate",
       "announce",
@@ -275,7 +276,7 @@
       "onDrag",
       "onVar"
     ],
-    "file": "src/core/common/visual/elements/PanelIntf.cpp",
+    "file": "src/core/plugins/krkrelements/PanelIntf.cpp",
     "methods": [
       "activate",
       "close",
@@ -585,6 +586,36 @@
       "unlink"
     ],
     "properties": []
+  },
+  "PocketDialog": {
+    "events": [
+      "onA11yActiveChanged",
+      "onGameA11yAction"
+    ],
+    "file": "src/core/common/base/PocketDialog.cpp",
+    "methods": [
+      "announce",
+      "clearGameA11y",
+      "close",
+      "getSelected",
+      "getVar",
+      "onAction",
+      "onDrawItem",
+      "setFocus",
+      "setGameA11y",
+      "setImage",
+      "setOptions",
+      "setSelected",
+      "setVar",
+      "showModalDict"
+    ],
+    "properties": [
+      "a11yActive",
+      "a11yLabel",
+      "a11yLayers",
+      "a11yMode",
+      "active"
+    ]
   },
   "Rect": {
     "events": [],

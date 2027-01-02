@@ -94,9 +94,9 @@ class GpuTestWindow extends Window {
 		if (frame == 50) ui.buttons = PocketUI.BUTTON_CIRCLE;
 		if (frame == 52) ui.buttons = 0;
 		if (frame == 70 && !gpuOnly) shot(2);
-		if (frame == 72) ui.setPointer(320, 222, false);
-		if (frame == 74) ui.setPointer(320, 222, true);
-		if (frame == 76) ui.setPointer(320, 222, false);
+		if (frame == 72) ui.setPointer(pressX, pressY, false);
+		if (frame == 74) ui.setPointer(pressX, pressY, true);
+		if (frame == 76) ui.setPointer(pressX, pressY, false);
 		if (frame == 88 && !gpuOnly) shot(3);
 		if (frame == 300 && gpuOnly) System.captureScreen(shotPrefix + "_live.png");
 		if (frame == 90 && !gpuOnly) {

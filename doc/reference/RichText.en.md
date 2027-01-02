@@ -38,6 +38,9 @@ Features:
 - [VALIGN_TOP](#valign_top)
 - [VALIGN_MIDDLE](#valign_middle)
 - [VALIGN_BOTTOM](#valign_bottom)
+- [WRITING_HORIZONTAL](#writing_horizontal)
+- [WRITING_VERTICAL_RL](#writing_vertical_rl)
+- [WRITING_VERTICAL_LR](#writing_vertical_lr)
 - [BREAK_GREEDY](#break_greedy)
 - [BREAK_HIGH_QUALITY](#break_high_quality)
 - [BREAK_BALANCED](#break_balanced)
@@ -208,6 +211,42 @@ Value: `2`
 **Description**
 
 Bottom-aligned
+
+---
+
+### WRITING_HORIZONTAL
+
+Constant
+
+Value: `0`
+
+**Description**
+
+Horizontal writing
+
+---
+
+### WRITING_VERTICAL_RL
+
+Constant
+
+Value: `1`
+
+**Description**
+
+Vertical writing (columns run right to left)
+
+---
+
+### WRITING_VERTICAL_LR
+
+Constant
+
+Value: `2`
+
+**Description**
+
+Vertical writing (columns run left to right)
 
 ---
 

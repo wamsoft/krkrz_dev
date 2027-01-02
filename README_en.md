@@ -1,4 +1,4 @@
-<!-- source_hash: d0d44e7d6a99 -->
+<!-- source_hash: b4b11231b080 -->
 # krkrz_dev — Kirikiri Z integrated development repository
 
 [日本語](README.md) | English
@@ -22,7 +22,7 @@ Windows / Linux / macOS are built from this repository.
 | `src/core` | The engine (a submodule). Build details and internals are in [src/core/README.md](src/core/README.md) |
 | `src/plugins/*` | Plugins (each a submodule). The list is in [Plugins](https://wamsoft.github.io/krkrz_dev/en/guide/Plugins/) on the documentation site |
 | `src/tools/krkrz_tools` | The standard tools (a submodule, [krkrz_tools](https://github.com/wamsoft/krkrz_tools)) |
-| `script/*` | TJS2 script libraries (KAG3 / Krkr2Compat / samples / tests; each a submodule) |
+| `script/*` | TJS2 script libraries (Krkr2Compat / samples / tests; each a submodule) |
 | `data/` | Plugin / feature samples and the integrated demo gallery (`startup.tjs` at its root). The engine's core feature demos are in `src/core/data/` |
 | `doc/` | The source of the documentation site (mkdocs). How it is generated is described in [tools/docgen/README.md](tools/docgen/README.md) (in Japanese) |
 | `tools/` | Helper tools such as documentation generation and the Claude Code skills |
@@ -148,8 +148,9 @@ tuner, releaser) are built along with the engine and placed in `<install folder>
 
 - The tools are linked statically (`x64-windows-static` and so on) so each can ship as a single exe,
   so they are a separate build from the engine (`build/<preset>/krkrz_tools`, always Release; `cmake/KrkrzTools.cmake`)
-- The windows of the tools need [bun](https://bun.sh/) and Rust (`cargo`) to build. Without them, a warning is shown and
-  the tools are built for the command line only (`KRKRZ_TOOLS_GUI` = `AUTO` / `ON` / `OFF`; no windows on x86 / arm64 Windows)
+- The windows of the tools use the same PocketJS SDK as the engine (the published one is downloaded automatically).
+  Where it is not available, it is built with [bun](https://bun.sh/) and Rust (`cargo`); without those either, a warning is
+  shown and the tools are built for the command line only (`KRKRZ_TOOLS_GUI` = `AUTO` / `ON` / `OFF`; no windows on x86 / arm64 Windows)
 - The first time, building the static vcpkg libraries for the tools takes a while
 - Enabled by default on the desktop (Windows / Linux / macOS). `CMAKEOPT='-DKRKRZ_BUILD_TOOLS=OFF'` leaves them out
 

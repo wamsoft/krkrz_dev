@@ -37,15 +37,15 @@ kzpocket 本体と QuickJS-NG は C / C++ なので、どちらの場合も利�
 
 | 使う場面 | 用意のしかた |
 |---|---|
-| 普段の開発。家庭用機も扱う環境 | **自前ビルド**。全機種を同じ PocketJS の版から作る |
-| 公式リリースのビルド、bun / Rust の無い環境 | **作成済み**。kzpocket の GitHub Releases から取り、SHA-256 で照合する |
+| 作成済みの無い環境 (Android・iOS・Web・家庭用機)、PocketJS を直しているとき | **自前ビルド**。全機種を同じ PocketJS の版から作る |
+| デスクトップのビルド全般 (公式リリース、bun / Rust の無い環境を含む) | **作成済み**。kzpocket の GitHub Releases から取り、SHA-256 で照合する |
 
 - **作り方は 1 つ**。Releases に置くものも自前のものも、同じスクリプトで作る。出来上がりのフォルダ構成も同じで、使う側は区別しない
 - 切り替えは CMake の変数 `KZPOCKET_SDK_SOURCE`
 
 | 値 | 動き |
 |---|---|
-| `AUTO` (既定) | bun と cargo があれば自前ビルド、無ければ作成済みを取る |
+| `AUTO` (既定) | 作成済みがあればそれを取り、無い環境や取れないときは自前ビルド。作り方の変数を渡したときと、手元の PocketJS が求める版と違うときも自前ビルド |
 | `BUILD` | 必ず自前ビルド。作れなければ止める |
 | `PREBUILT` | 必ず作成済み。取れない・照合が合わなければ止める。公式リリースはこれに固定し、ビルドした PC によって中身が変わらないようにする |
 
@@ -89,14 +89,15 @@ kzpocket 本体と QuickJS-NG は C / C++ なので、どちらの場合も利�
 使う側に残ること:
 
 - 標準ツール: `cmake/KrtGui.cmake` が bun / cargo と SDK の場所を独自に確かめている。kzpocket の版を上げるときに外さないと、
-  `PREBUILT` と共通の置き場が使えない
+  `PREBUILT` と共通の置き場が使えない。それまでは `cmake/KrkrzTools.cmake` が、PocketJS の版が同じときだけ本体の SDK を
+  `KZPOCKET_SDK_DIR` で渡す
 - 移植側: nightly は日付つきの版で固定する
 
 ## 4. 本体側の作り
 
 ```
 common/base/UserConfigModel     項目の一覧・今の値・検査・.cfu の読み書き (今の UserConfigWeb.cpp から切り出す。画面を知らない)
-common/base/userconf_ui/        画面 (TSX) と、コミットする .pkb・pocket_profile.h。設定と «バージョン情報» で 1 つ
+external/kzpocket/dialog_ui/    画面 (TSX) と、コミットする .pkb・pocket_profile.h。設定と «バージョン情報» と PocketDialog で 1 つ
 common/base/PocketScreen        PocketView の持ち主。状態の JSON を送り、操作を受け取る。文字は本体の glyphware
 窓の口 (小さな抽象)               窓を開く・入力を渡す・RGBA の画面 1 枚を出す・閉じる
   sdl3/                         SDL の窓 (SDL 版と家庭用機)

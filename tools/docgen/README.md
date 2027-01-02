@@ -154,7 +154,11 @@ class Foo {
 公開クラスを追加するときは `scan_tjs.py` の `CLASSES` にも追記すること。
 
 意図的にドキュメントから外したいメンバは `EXCLUDED_MEMBERS` に
-`Class.member` を追加 (例: `System.isAndroid`)。
+`Class.member` を追加。
+
+複数のクラスが共有する登録関数 (例: 読み上げの `TVPAddA11yMembers`) は
+クラスのコンストラクタの外にあるため、`SHARED_MEMBER_FILES` に
+「ファイル → そのメンバを持つクラス名」を追加する。
 
 コンストラクタ／ファクトリは `TJS_BEGIN_NATIVE_*_DECL` マクロ越しでは
 登録されないため、scan_tjs は「クラス名と同名のメンバー」を検出できない。

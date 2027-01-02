@@ -1409,6 +1409,12 @@ Shows a confirmation message (Yes / No)
 Shows a modal window that asks the user "Yes / No"
 (the Yes/No version of [System.inform](System.md#inform)). Other windows cannot be used
 while it is shown.
+It is shown on top of the game screen. The dialog of the OS is used while the game screen is not displayed
+yet, or, in the WINVER build, while another window is being operated (including when one is given as window),
+and so on. With the startup option `-osdialog=yes`, the dialog of the OS is always used.
+The screens look the same as [PocketDialog](PocketDialog.md). With the startup option `-stddialog=elements`,
+the Elements screens are used when Elements is available.
+
 When driven through the REPL file channel (`-replfile`), no blocking dialog is
 shown; instead the agent's answer is received through the modal response channel
 (`yes` / `y` / `1` / `true` / `ok` mean true).
@@ -1439,9 +1445,9 @@ Inputs a string
 
 Shows a modal dialog that lets the user enter one line of text
 (Kirikiri 2 compatible).
-The WINVER build shows a native input dialog, and the SDL build shows an
-Elements-based input dialog. On some platforms it may be replaced by the OS
-software keyboard or similar (void in unsupported environments).
+It is shown on top of the game screen. In the WINVER build the dialog of the OS is used under the same
+conditions as [System.confirm](System.md#confirm). SDL3-family builds have no OS dialog for text input, so when the prompt cannot be shown on the screen
+(including when `-osdialog=yes` is specified), nothing is shown and void is returned.
 While driven by the REPL, no blocking dialog is shown; input is received through the REPL
 response channel (default is returned if there is no responder).
 
@@ -1475,8 +1481,8 @@ such as a three-way "Save / Don't Save / Cancel").
 var r = System.choice("確認", "変更を保存しますか?", ["保存", "保存しない", "キャンセル"], 2);
 if(r == 0) save(); else if(r == 2) return;
 ```
-The WINVER build uses a TaskDialog, and SDL3-family builds use an Elements dialog (or the OS
-message box if that is unavailable). Focus is placed on the default button, and closing with Esc or the close button
+It is shown on top of the game screen (the dialog of the OS is used under the same conditions as
+[System.confirm](System.md#confirm)). Focus is placed on the default button, and closing with Esc or the close button
 also returns the default number.
 
 When driven through the REPL file channel (`-replfile`), no dialog is shown; instead
@@ -3006,6 +3012,18 @@ Manual written as pseudo-code
 - [addDllDirectory](#adddlldirectory)
 - [removeDllDirectory](#removedlldirectory)
 
+#### Constants
+
+- [dacUnaware](#dacunaware)
+- [dacSystemAware](#dacsystemaware)
+- [dacPerMonitorAware](#dacpermonitoraware)
+- [dacPerMonitorAwareV2](#dacpermonitorawarev2)
+- [dacUnawareGdiScaled](#dacunawaregdiscaled)
+- [llsApplicationDir](#llsapplicationdir)
+- [llsDefaultDirs](#llsdefaultdirs)
+- [llsSystem32](#llssystem32)
+- [llsUserDirs](#llsuserdirs)
+
 ---
 
 ### writeRegValue
@@ -3367,6 +3385,102 @@ true on success
 
 ---
 
+### dacUnaware
+
+Constant
+
+Value: `-1`
+
+---
+
+### dacSystemAware
+
+Constant
+
+Value: `-2`
+
+---
+
+### dacPerMonitorAware
+
+Constant
+
+Value: `-3`
+
+---
+
+### dacPerMonitorAwareV2
+
+Constant
+
+Value: `-4`
+
+**Description**
+
+(Creators Update or later)
+
+---
+
+### dacUnawareGdiScaled
+
+Constant
+
+Value: `-5`
+
+**Description**
+
+(October 2018 update or later)
+
+---
+
+### llsApplicationDir
+
+Constant
+
+Value: `LOAD_LIBRARY_SEARCH_APPLICATION_DIR`
+
+**Description**
+
+0x00000200
+
+---
+
+### llsDefaultDirs
+
+Constant
+
+Value: `LOAD_LIBRARY_SEARCH_DEFAULT_DIRS`
+
+**Description**
+
+0x00001000
+
+---
+
+### llsSystem32
+
+Constant
+
+Value: `LOAD_LIBRARY_SEARCH_SYSTEM32`
+
+**Description**
+
+0x00000800
+
+---
+
+### llsUserDirs
+
+Constant
+
+Value: `LOAD_LIBRARY_SEARCH_USER_DIRS`
+
+**Description**
+
+0x00000400
+
+---
+
 ## Plugin extension: tftSave
 
 System extensions
@@ -3464,6 +3578,9 @@ Loading this plugin replaces them with the plugin versions.
 - [setIconicPreview](#seticonicpreview)
 - [breathe](#breathe)
 - [isBreathing](#isbreathing)
+- [clearGraphicCache](#cleargraphiccache)
+- [getAboutString](#getaboutstring)
+- [getCPUType](#getcputype)
 - [findWindowEx](#findwindowex)
 - [classLongPtr](#classlongptr)
 - [loadCursor](#loadcursor)
@@ -3778,6 +3895,44 @@ Wrapper for TVPBreathe and TVPGetBreathing
 ### isBreathing
 
 Method
+
+---
+
+### clearGraphicCache
+
+Method
+
+**Description**
+
+Empties the image cache (wrapper for TVPClearGraphicCache)
+
+---
+
+### getAboutString
+
+Method
+
+**Return value**
+
+Version information string
+
+**Description**
+
+Gets the version information string (wrapper for TVPGetAboutString)
+
+---
+
+### getCPUType
+
+Method
+
+**Return value**
+
+Combination of TVP_CPU_HAS_* bits (for the meaning of the values, see tvpgl_ia32_intf.h in the engine source)
+
+**Description**
+
+Gets flags representing CPU features (wrapper for TVPGetCPUType)
 
 ---
 

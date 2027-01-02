@@ -19,7 +19,7 @@ Class that handles matrix information
 - [OffsetX](#offsetx)
 - [OffsetY](#offsety)
 - [Equals](#equals)
-- [SetElemetns](#setelemetns)
+- [SetElements](#setelements)
 - [GetLastStatus](#getlaststatus)
 - [Invert](#invert)
 - [IsIdentity](#isidentity)
@@ -29,7 +29,7 @@ Class that handles matrix information
 - [Rotate](#rotate)
 - [RotateAt](#rotateat)
 - [Scale](#scale)
-- [Share](#share)
+- [Shear](#shear)
 - [Translate](#translate)
 
 ---
@@ -102,7 +102,7 @@ Method
 
 ---
 
-### SetElemetns
+### SetElements
 
 Method
 
@@ -162,7 +162,7 @@ Method
 
 ---
 
-### Share
+### Shear
 
 Method
 

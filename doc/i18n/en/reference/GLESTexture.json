@@ -13,16 +13,36 @@
       }
     },
     "krkrgles:GLESTexture.load": {
-      "hash": "cd88b198330f",
+      "hash": "f41552cafab5",
       "ja": {
+        "summary": "レイヤの内容を読み込む",
         "params": {
-          "layer": "れいや"
+          "layer": "レイヤ"
         }
       },
       "tr": {
+        "summary": "Loads the contents of a layer",
         "params": {
           "layer": "Layer"
         }
+      }
+    },
+    "krkrgles:GLESTexture.width": {
+      "hash": "123f4e1eb7fa",
+      "ja": {
+        "summary": "テクスチャの横幅"
+      },
+      "tr": {
+        "summary": "Texture width"
+      }
+    },
+    "krkrgles:GLESTexture.height": {
+      "hash": "4aeb30a73d20",
+      "ja": {
+        "summary": "テクスチャの縦幅"
+      },
+      "tr": {
+        "summary": "Texture height"
       }
     }
   }

@@ -1,5 +1,5 @@
 ---
-source_hash: aaa6ed7c646a
+source_hash: b6bb0d9ed017
 ---
 
 # About Plugins
@@ -108,7 +108,7 @@ For plugins that add classes, see the page for each class in the reference; for 
 | **extNagano** | Registers twelve additional transitions: 3duniversal / blurfade / scanline / zoomfade / rgbfade / spin / flutter / book / imagewipe / honeyturn / morphing / multiripple. For details, see [Transitions](Transition.md). |
 | **getSample** | Adds a method to [WaveSoundBuffer](../reference/WaveSoundBuffer.md) that gets the sample values of the sound being played. |
 | **json** | Adds JSON reading and writing ( evalJSON / saveJSON, etc. ) to [Scripts](../reference/Scripts.md). |
-| **KAGParserEx** | Adds the [KAGParser](../reference/KAGParser.md) class, which parses KAG scenarios ( replaces the built-in version with an extended one ). |
+| **KAGParserEx** | Adds the [KAGParser](../reference/KAGParser.md) class, which parses KAG scenarios ( an extended version of the one built into Kirikiri 2 ). |
 | **krkr_richtext** | Adds the [RichText](../reference/RichText.md) classes, which draw multilingual, styled rich text, and [Layer](../reference/Layer.md) extensions. |
 | **layerExAreaAverage** | Adds high-quality shrink copying using area averaging to [Layer](../reference/Layer.md). |
 | **layerExBTOA** | Adds a method to [Layer](../reference/Layer.md) that converts the blue component into alpha values. |
@@ -116,7 +116,7 @@ For plugins that add classes, see the page for each class in the reference; for 
 | **layerExLongExposure** | Adds a long-exposure-like effect ( accumulating frames ) to [Layer](../reference/Layer.md). |
 | **layerExRaster** | Adds a raster scroll effect to [Layer](../reference/Layer.md). |
 | **layerExSave** | Adds asynchronous saving of layer images ( PNG / TLG5 ) to [Layer](../reference/Layer.md) / [Window](../reference/Window.md). |
-| **layerExVector** | Adds vector drawing such as SVG via thorvg to [Layer](../reference/Layer.md) ( [GdiPlus](../reference/GdiPlus.md)-compatible API ). |
+| **layerExVector** | Adds vector drawing such as SVG via thorvg to [Layer](../reference/Layer.md) ( [GdiPlus](../reference/GdiPlus.md)-compatible API ). Also adds the [LottiePlayer](../reference/LottiePlayer.md) class, which plays Lottie animations. |
 | **lineParser** | Adds the [LineParser](../reference/LineParser.md) class, which parses text line by line. |
 | **minizip** | Adds the [Zip](../reference/Zip.md) / [Unzip](../reference/Unzip.md) classes, which read ZIP archives ( zip:// auto search path ) and create them. |
 | **psdfile** | Adds the [PSD](../reference/PSD.md) class, which loads, edits, and saves Photoshop PSD files. You can also load layer images directly with `psd://`. It can also composite from the layer states (including adjustment layers and layer effects), draw individual layers, and rasterize shapes / paths. |
@@ -134,6 +134,7 @@ Plugins that render with GLES ( ANGLE/glad ). The target GL context is supplied 
 | **krkreffekseer** | Adds the `EffekseerDevice` / `EffekseerEffect` / `EffekseerPlayer` classes, which draw [Effekseer](https://effekseer.github.io/) effects ( .efk / .efkefc / .efkzip ) to a host-supplied GL context. |
 | **krkrlive2d** | Adds the `Live2DDevice` / `Live2DModel` / `Live2DPlayer` / `Live2DMatrix` classes, which play and draw Live2D Cubism models. **Because it requires the Live2D Cubism Core, it is built only when the `CUBISM_SDK_CORE` environment variable ( the `Core` folder of the Cubism SDK ) is set**. |
 | **krkrthreepp** | Adds the classes of the threepp namespace, which display 3D scenes and VRM models ( [reference](../reference/threepp/index.md) ). |
+| **krkrlivliv** | Adds the [LivLivPlayer](../reference/LivLivPlayer.md) class, which animates and draws 2.5D characters in the [LivLiv](https://github.com/livliv-dev/player) format ( `model.json` / `.livliv` ). It draws through the engine's 2D mesh interface, so the same DLL works with both the OpenGL ES and the SDL_GPU builds of the engine. A watermark requested by the model is always shown. |
 | **krkrgles** | Adds the `GLESAdaptor` / `GLESTexture` classes, which pull the results rendered with OpenGL ES ( via ANGLE/EGL ) into a [Layer](../reference/Layer.md). It includes a post-effect mechanism that runs entirely on the GPU. **It creates the EGL/ANGLE context from `Window.HWND`, so it is Windows only** ( on macOS / Linux, use the engine's `OGLDrawDevice` for the GL context ). |
 
 ### Windows Only ( WINVER Build )
@@ -148,9 +149,10 @@ These depend on the Win32 API, so they are currently available only in the WINVE
 | **fstat** | Adds getting file sizes, modification times, etc. to [Storages](../reference/Storages.md). Basic file operations ( `fstat` / `getTime` / `copyFile` / `dirlist`, etc. ) are also in the engine and available in every build. Loading this plugin replaces `fstat` / `getTime` / `currentPath` / `dirlistEx` with versions that also return creation / access times and attributes, and adds Win32-specific operations such as setting attributes. |
 | **gamepad** | Adds the [Pad](../reference/Pad.md) class, which handles gamepads directly. |
 | **httprequest** | Adds the [HttpRequest](../reference/HttpRequest.md) class, which performs HTTP communication. |
+| **krkrstove** | Adds the [Stove](../reference/Stove.md) class for the STOVE store (PC): ownership check, stats, achievements and so on. It requires STOVE PC SDK 3.x, is 64-bit only, and is built only when the environment variable `STOVE_PCSDK` points to the SDK. See manual.tjs in the [plugin repository](https://github.com/wamsoft/krkrstove) for usage. |
 | **layerExDraw** | Adds the [GdiPlus](../reference/GdiPlus.md) classes, which draw shapes and text with GDI+. |
 | **memfile** | Adds in-memory virtual files ( mem:// ) to [Storages](../reference/Storages.md). |
-| **menu** | Adds the [MenuItem](../reference/MenuItem.md) class, which builds window menus. |
+| **menu** | Adds the [MenuItem](../reference/MenuItem.md) class, which builds window menus. In the SDL build the same feature is built into the engine and works without the DLL ( [Menus](Menu.md) ). |
 | **messenger** | Adds WM_COPYDATA-based message exchange with external processes to [Window](../reference/Window.md). |
 | **msgreceiver** | Adds an entry point for external control ( receiving WM_COPYDATA ) ( deprecated; use messenger instead ). |
 | **process** | Adds the [Process](../reference/Process.md) class, which launches and monitors external processes. |

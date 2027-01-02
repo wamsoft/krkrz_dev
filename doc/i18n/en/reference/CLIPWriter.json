@@ -12,6 +12,267 @@
         "description": "A separate class from the reader (CLIP). It reads the whole source file into memory (no mmap),\nso it can write back to the same path.\n\n**Run written files through validate() before opening them in CSP.**\nclipparse takes care of the kinds of mistakes that \"our reader accepts but CSP rejects\"\n(storage types, mip level counts, checksums, thumbnail generation numbers, CanvasPreview),\nbut broken referential integrity can only be detected by validate(). Files in such a state\ncrash CSP or show up fully transparent.\n\nExample:\nvar w = new CLIPWriter();\nw.load(\"in.clip\");\nw.setLayerAttr(5, %[ opacity: 128, composite: CLIPWriter.composite_multiply ]);\nw.save(\"out.clip\");\nvar problems = CLIPWriter.validate(\"out.clip\");\nif (problems.count) Debug.message(problems.join(\"\\n\"));"
       }
     },
+    "clipfile:CLIPWriter.composite_normal": {
+      "hash": "5364c5242999",
+      "ja": {
+        "summary": "合成モード(setLayerAttr の composite に渡す値。CLIP の LayerComposite)"
+      },
+      "tr": {
+        "summary": "Blend mode (value passed to composite of setLayerAttr; LayerComposite in CLIP)"
+      }
+    },
+    "clipfile:CLIPWriter.composite_darken": {
+      "hash": "f858665bdcf9",
+      "ja": {
+        "summary": "比較(暗)"
+      },
+      "tr": {
+        "summary": "Darken"
+      }
+    },
+    "clipfile:CLIPWriter.composite_multiply": {
+      "hash": "158cd6875be6",
+      "ja": {
+        "summary": "乗算"
+      },
+      "tr": {
+        "summary": "Multiply"
+      }
+    },
+    "clipfile:CLIPWriter.composite_color_burn": {
+      "hash": "a0c84f46bfbe",
+      "ja": {
+        "summary": "焼き込みカラー"
+      },
+      "tr": {
+        "summary": "Color burn"
+      }
+    },
+    "clipfile:CLIPWriter.composite_linear_burn": {
+      "hash": "61dedbe9ac7b",
+      "ja": {
+        "summary": "焼き込み(リニア)"
+      },
+      "tr": {
+        "summary": "Linear burn"
+      }
+    },
+    "clipfile:CLIPWriter.composite_subtract": {
+      "hash": "7875585e8f79",
+      "ja": {
+        "summary": "減算"
+      },
+      "tr": {
+        "summary": "Subtract"
+      }
+    },
+    "clipfile:CLIPWriter.composite_darker_color": {
+      "hash": "e2270e6e8156",
+      "ja": {
+        "summary": "暗い色"
+      },
+      "tr": {
+        "summary": "Darker color"
+      }
+    },
+    "clipfile:CLIPWriter.composite_lighten": {
+      "hash": "8240233574f2",
+      "ja": {
+        "summary": "比較(明)"
+      },
+      "tr": {
+        "summary": "Lighten"
+      }
+    },
+    "clipfile:CLIPWriter.composite_screen": {
+      "hash": "30e9294b09f7",
+      "ja": {
+        "summary": "スクリーン"
+      },
+      "tr": {
+        "summary": "Screen"
+      }
+    },
+    "clipfile:CLIPWriter.composite_color_dodge": {
+      "hash": "89339f27baa6",
+      "ja": {
+        "summary": "覆い焼きカラー"
+      },
+      "tr": {
+        "summary": "Color dodge"
+      }
+    },
+    "clipfile:CLIPWriter.composite_dodge_glow": {
+      "hash": "8a5d062c2051",
+      "ja": {
+        "summary": "覆い焼き(発光)"
+      },
+      "tr": {
+        "summary": "Glow dodge"
+      }
+    },
+    "clipfile:CLIPWriter.composite_add": {
+      "hash": "a1f4ade3df82",
+      "ja": {
+        "summary": "加算"
+      },
+      "tr": {
+        "summary": "Add"
+      }
+    },
+    "clipfile:CLIPWriter.composite_add_glow": {
+      "hash": "6e7b58eb270e",
+      "ja": {
+        "summary": "加算(発光)"
+      },
+      "tr": {
+        "summary": "Add (Glow)"
+      }
+    },
+    "clipfile:CLIPWriter.composite_lighter_color": {
+      "hash": "92705dd9136e",
+      "ja": {
+        "summary": "明るい色"
+      },
+      "tr": {
+        "summary": "Lighter color"
+      }
+    },
+    "clipfile:CLIPWriter.composite_overlay": {
+      "hash": "e150ff65256e",
+      "ja": {
+        "summary": "オーバーレイ"
+      },
+      "tr": {
+        "summary": "Overlay"
+      }
+    },
+    "clipfile:CLIPWriter.composite_soft_light": {
+      "hash": "f87800019c8d",
+      "ja": {
+        "summary": "ソフトライト"
+      },
+      "tr": {
+        "summary": "Soft light"
+      }
+    },
+    "clipfile:CLIPWriter.composite_hard_light": {
+      "hash": "5e5724ab101d",
+      "ja": {
+        "summary": "ハードライト"
+      },
+      "tr": {
+        "summary": "Hard light"
+      }
+    },
+    "clipfile:CLIPWriter.composite_vivid_light": {
+      "hash": "6c3693a732ce",
+      "ja": {
+        "summary": "ビビッドライト"
+      },
+      "tr": {
+        "summary": "Vivid light"
+      }
+    },
+    "clipfile:CLIPWriter.composite_linear_light": {
+      "hash": "e49f9eab0d1d",
+      "ja": {
+        "summary": "リニアライト"
+      },
+      "tr": {
+        "summary": "Linear light"
+      }
+    },
+    "clipfile:CLIPWriter.composite_pin_light": {
+      "hash": "fb1745f76e5d",
+      "ja": {
+        "summary": "ピンライト"
+      },
+      "tr": {
+        "summary": "Pin light"
+      }
+    },
+    "clipfile:CLIPWriter.composite_hard_mix": {
+      "hash": "c2314b26cd41",
+      "ja": {
+        "summary": "ハードミックス"
+      },
+      "tr": {
+        "summary": "Hard mix"
+      }
+    },
+    "clipfile:CLIPWriter.composite_difference": {
+      "hash": "f577d885f1eb",
+      "ja": {
+        "summary": "差の絶対値"
+      },
+      "tr": {
+        "summary": "Difference"
+      }
+    },
+    "clipfile:CLIPWriter.composite_exclusion": {
+      "hash": "3647ea444228",
+      "ja": {
+        "summary": "除外"
+      },
+      "tr": {
+        "summary": "Exclusion"
+      }
+    },
+    "clipfile:CLIPWriter.composite_hue": {
+      "hash": "18d17818b6dc",
+      "ja": {
+        "summary": "色相"
+      },
+      "tr": {
+        "summary": "Hue"
+      }
+    },
+    "clipfile:CLIPWriter.composite_saturation": {
+      "hash": "032a16225004",
+      "ja": {
+        "summary": "彩度"
+      },
+      "tr": {
+        "summary": "Saturation"
+      }
+    },
+    "clipfile:CLIPWriter.composite_color": {
+      "hash": "eace428a2da6",
+      "ja": {
+        "summary": "カラー"
+      },
+      "tr": {
+        "summary": "Color"
+      }
+    },
+    "clipfile:CLIPWriter.composite_luminosity": {
+      "hash": "96c97df0e293",
+      "ja": {
+        "summary": "輝度"
+      },
+      "tr": {
+        "summary": "Luminosity"
+      }
+    },
+    "clipfile:CLIPWriter.composite_pass_through": {
+      "hash": "514c673b6dc5",
+      "ja": {
+        "summary": "通過(フォルダ)"
+      },
+      "tr": {
+        "summary": "Pass through (folder)"
+      }
+    },
+    "clipfile:CLIPWriter.composite_divide": {
+      "hash": "0d63f570beb8",
+      "ja": {
+        "summary": "除算"
+      },
+      "tr": {
+        "summary": "Divide"
+      }
+    },
     "clipfile:CLIPWriter.load": {
       "hash": "fe72ecaab25f",
       "ja": {

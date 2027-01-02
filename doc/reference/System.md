@@ -1413,6 +1413,12 @@ Continuous ハンドラの削除
 ユーザに「はい / いいえ」を問うためのモーダルウィンドウを表示します
 ( [System.inform](System.md#inform) の Yes/No 版 )。表示中は他のウィンドウは
 操作できません。
+ゲームの画面に重ねて表示します。画面がまだ出ていないときや、WINVER ビルドで別の
+ウィンドウを操作しているとき ( window に指定したときを含む ) などは OS のダイアログになります。
+起動時オプション `-osdialog=yes` で、常に OS のダイアログにできます。
+見た目は [PocketDialog](PocketDialog.md) と同じです。起動時オプション `-stddialog=elements` を付けると、
+Elements が使えるときは Elements の画面になります。
+
 REPL のファイルチャネル ( `-replfile` ) で駆動中はブロッキングダイアログを
 表示せず、モーダル応答チャネルでエージェントの答えを受け取ります
 ( `yes` / `y` / `1` / `true` / `ok` が真 )。
@@ -1443,9 +1449,10 @@ REPL のファイルチャネル ( `-replfile` ) で駆動中はブロッキン�
 
 ユーザに 1 行のテキストを入力させるモーダルダイアログを表示します
 ( 吉里吉里2 互換 )。
-WINVER ビルドではネイティブの入力ダイアログを、SDL ビルドでは
-Elements ベースの入力ダイアログを表示します。プラットフォームによっては OS の
-ソフトウェアキーボード等に差し替えられる場合があります ( 未対応環境では void )。
+ゲームの画面に重ねて表示します。WINVER ビルドでは
+[System.confirm](System.md#confirm) と同じ条件で OS のダイアログになります。
+SDL3 系ビルドには文字を入力する OS のダイアログが無いので、画面に出せないとき
+( 起動時オプション `-osdialog=yes` を指定したときを含む ) は、何も表示せず void を返します。
 REPL 駆動中はブロッキングダイアログを出さず、REPL の応答チャネル経由で
 入力を受け取ります ( 応答口が無い場合は default を返します )。
 
@@ -1479,8 +1486,8 @@ REPL 駆動中はブロッキングダイアログを出さず、REPL の応答�
 var r = System.choice("確認", "変更を保存しますか?", ["保存", "保存しない", "キャンセル"], 2);
 if(r == 0) save(); else if(r == 2) return;
 ```
-WINVER ビルドは TaskDialog、SDL3 系ビルドは Elements のダイアログ ( 使えない場合は OS の
-メッセージボックス ) で表示します。既定のボタンにフォーカスが置かれ、Esc や閉じるボタンで
+ゲームの画面に重ねて表示します ( OS のダイアログになる条件は
+[System.confirm](System.md#confirm) と同じです )。既定のボタンにフォーカスが置かれ、Esc や閉じるボタンで
 閉じた場合も既定の番号が返ります。
 
 REPL のファイルチャネル ( `-replfile` ) で駆動中はダイアログを出さず、モーダル応答チャネルに
@@ -3014,6 +3021,18 @@ System クラスへの標準入出力拡張
 - [addDllDirectory](#adddlldirectory)
 - [removeDllDirectory](#removedlldirectory)
 
+#### 定数
+
+- [dacUnaware](#dacunaware)
+- [dacSystemAware](#dacsystemaware)
+- [dacPerMonitorAware](#dacpermonitoraware)
+- [dacPerMonitorAwareV2](#dacpermonitorawarev2)
+- [dacUnawareGdiScaled](#dacunawaregdiscaled)
+- [llsApplicationDir](#llsapplicationdir)
+- [llsDefaultDirs](#llsdefaultdirs)
+- [llsSystem32](#llssystem32)
+- [llsUserDirs](#llsuserdirs)
+
 ---
 
 ### writeRegValue
@@ -3375,6 +3394,102 @@ setDefaultDllDirectoriesでllsUserDirsフラグを立てておくこと
 
 ---
 
+### dacUnaware
+
+定数
+
+値: `-1`
+
+---
+
+### dacSystemAware
+
+定数
+
+値: `-2`
+
+---
+
+### dacPerMonitorAware
+
+定数
+
+値: `-3`
+
+---
+
+### dacPerMonitorAwareV2
+
+定数
+
+値: `-4`
+
+**解説**
+
+(Creators Update or later)
+
+---
+
+### dacUnawareGdiScaled
+
+定数
+
+値: `-5`
+
+**解説**
+
+(October 2018 update or later)
+
+---
+
+### llsApplicationDir
+
+定数
+
+値: `LOAD_LIBRARY_SEARCH_APPLICATION_DIR`
+
+**解説**
+
+0x00000200
+
+---
+
+### llsDefaultDirs
+
+定数
+
+値: `LOAD_LIBRARY_SEARCH_DEFAULT_DIRS`
+
+**解説**
+
+0x00001000
+
+---
+
+### llsSystem32
+
+定数
+
+値: `LOAD_LIBRARY_SEARCH_SYSTEM32`
+
+**解説**
+
+0x00000800
+
+---
+
+### llsUserDirs
+
+定数
+
+値: `LOAD_LIBRARY_SEARCH_USER_DIRS`
+
+**解説**
+
+0x00000400
+
+---
+
 ## プラグイン拡張: tftSave
 
 システム拡張
@@ -3472,6 +3587,9 @@ readEnvValue / expandEnvString (WINVER / SDL3 系) と getSystemMetrics (WINVER)
 - [setIconicPreview](#seticonicpreview)
 - [breathe](#breathe)
 - [isBreathing](#isbreathing)
+- [clearGraphicCache](#cleargraphiccache)
+- [getAboutString](#getaboutstring)
+- [getCPUType](#getcputype)
 - [findWindowEx](#findwindowex)
 - [classLongPtr](#classlongptr)
 - [loadCursor](#loadcursor)
@@ -3786,6 +3904,44 @@ TVPBreathe, TVPGetBreathing のラッパ
 ### isBreathing
 
 メソッド
+
+---
+
+### clearGraphicCache
+
+メソッド
+
+**解説**
+
+画像キャッシュを空にする（TVPClearGraphicCache のラッパ）
+
+---
+
+### getAboutString
+
+メソッド
+
+**戻り値**
+
+バージョン情報の文字列
+
+**解説**
+
+バージョン情報の文字列を取得（TVPGetAboutString のラッパ）
+
+---
+
+### getCPUType
+
+メソッド
+
+**戻り値**
+
+TVP_CPU_HAS_* のビットの組み合わせ（値の意味は本体のソースの tvpgl_ia32_intf.h を参照）
+
+**解説**
+
+CPU の機能を表すフラグを取得（TVPGetCPUType のラッパ）
 
 ---
 

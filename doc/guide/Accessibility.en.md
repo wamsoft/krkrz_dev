@@ -1,5 +1,5 @@
 ---
-source_hash: 159987b8d8da
+source_hash: e33b9f56825e
 ---
 
 # Screen Reader Support
@@ -10,13 +10,16 @@ Kirikiri Z game screens can be read by the OS screen reader (Narrator on Windows
 
 This is supported in regular builds for Windows / macOS / Linux / iOS / Android. On Windows it works in both the SDL3 build and the native Windows (WINVER) build. iOS exposes it to VoiceOver and Android to TalkBack (ON by default in the krkrz_ios / krkrz_android wrappers, and can be turned off in their settings). The browser (Web) build does not have this interface.
 
-What the screen reader receives comes from three sources:
+What the screen reader receives comes from the following sources:
 
 | Source | Read without extra work? | Interface |
 |---|---|---|
 | Elements dialogs / panels | Yes | Supplement with the `"a11y"` key in the screen JSON |
+| [PocketDialog](PocketDialog.md) screens | Yes | Supplement with `a11y` in the definition |
 | UI drawn on Layers (choices, menus, settings screens, etc.) | No | [ElementsDialog.setGameA11y](../reference/ElementsDialog.md#setgamea11y) or [ElementsDialog.a11yLayers](../reference/ElementsDialog.md#a11ylayers) |
 | Arbitrary text (story text, result notifications, etc.) | — | [ElementsDialog.announce](../reference/ElementsDialog.md#announce) |
+
+The screen reader members of `ElementsDialog` (`announce` / `setGameA11y` / `a11yLayers` and so on) also exist on [PocketDialog](../reference/PocketDialog.md) under the same names. They share one set of settings, so it makes no difference which class you use. In builds without Elements (`KRKRZ_USE_ELEMENTS=OFF`), read `ElementsDialog` in the examples on this page as `PocketDialog`.
 
 Nothing happens until a screen reader connects, so the overhead while none is connected is negligible.
 
@@ -157,11 +160,9 @@ ElementsDialog.announce("セーブしました");
 ElementsDialog.announce("体力が残りわずかです", true);   // 割り込み
 ```
 
-Use this for things that focus movement does not read (story text, results of actions, state changes). The text goes to the frontmost dialog, or, if there is no dialog, to the game's live region. Passing the same text repeatedly reads it every time.
+Use this for things that focus movement does not read (story text, results of actions, state changes). The text goes to the frontmost screen, or, if no screen is shown, to the game's live region. Passing the same text repeatedly reads it every time.
 
 To switch story-text reading depending on whether a screen reader is connected, check [a11yActive](../reference/ElementsDialog.md#a11yactive) right before reading, or handle [onA11yActiveChanged](../reference/ElementsDialog.md#ona11yactivechanged). On Windows, the connection is not established until the window comes to the foreground.
-
-KAG3 has no screen reader extension. For KAG-based titles, the title's own scripts pass message text to `announce` and expose choices with `setGameA11y`.
 
 ## How to check
 
@@ -199,5 +200,7 @@ The full specification and design notes are in [Accessibility (screen reader) su
 ## Related APIs
 
 - [ElementsDialog](../reference/ElementsDialog.md): `announce` / `a11yActive` / `onA11yActiveChanged` / `a11yMode` / `a11yLabel` / `setGameA11y` / `clearGameA11y` / `onGameA11yAction` / `a11yLayers`
+- [PocketDialog](../reference/PocketDialog.md): the same members
 - [Layer](../reference/Layer.md): screen reader members added to Layers (see the class description)
 - [Agent](../reference/Agent.md): `a11yTree` / `a11yLog` / `a11yAction`
+- Samples you can run: [a11y](../demos.md#a11y)

@@ -1478,6 +1478,7 @@ GDI+ ベースの LayerExDraw を thorvg で再実装したものです。
 #### 定数
 
 - [BrushTypeSolidColor](#brushtypesolidcolor)
+- [BrushTypeTextureFill](#brushtypetexturefill)
 - [BrushTypePathGradient](#brushtypepathgradient)
 - [BrushTypeLinearGradient](#brushtypelineargradient)
 - [LineCapFlat](#linecapflat)
@@ -1490,6 +1491,49 @@ GDI+ ベースの LayerExDraw を thorvg で再実装したものです。
 - [LineJoinMiterClipped](#linejoinmiterclipped)
 - [MatrixOrderPrepend](#matrixorderprepend)
 - [MatrixOrderAppend](#matrixorderappend)
+- [SmoothingModeDefault](#smoothingmodedefault)
+- [SmoothingModeHighSpeed](#smoothingmodehighspeed)
+- [SmoothingModeHighQuality](#smoothingmodehighquality)
+- [SmoothingModeNone](#smoothingmodenone)
+- [SmoothingModeAntiAlias](#smoothingmodeantialias)
+- [SmoothingModeInvalid](#smoothingmodeinvalid)
+- [WrapModeTile](#wrapmodetile)
+- [WrapModeTileFlipX](#wrapmodetileflipx)
+- [WrapModeTileFlipY](#wrapmodetileflipy)
+- [WrapModeTileFlipXY](#wrapmodetileflipxy)
+- [WrapModeClamp](#wrapmodeclamp)
+- [LinearGradientModeHorizontal](#lineargradientmodehorizontal)
+- [LinearGradientModeVertical](#lineargradientmodevertical)
+- [LinearGradientModeForwardDiagonal](#lineargradientmodeforwarddiagonal)
+- [LinearGradientModeBackwardDiagonal](#lineargradientmodebackwarddiagonal)
+- [DashStyleSolid](#dashstylesolid)
+- [DashStyleDash](#dashstyledash)
+- [DashStyleDot](#dashstyledot)
+- [DashStyleDashDot](#dashstyledashdot)
+- [DashStyleDashDotDot](#dashstyledashdotdot)
+- [DashStyleCustom](#dashstylecustom)
+- [DashCapFlat](#dashcapflat)
+- [DashCapRound](#dashcapround)
+- [DashCapTriangle](#dashcaptriangle)
+- [LineCapNoAnchor](#linecapnoanchor)
+- [LineCapSquareAnchor](#linecapsquareanchor)
+- [LineCapRoundAnchor](#linecaproundanchor)
+- [LineCapDiamondAnchor](#linecapdiamondanchor)
+- [LineCapArrowAnchor](#linecaparrowanchor)
+- [PenAlignmentCenter](#penalignmentcenter)
+- [PenAlignmentInset](#penalignmentinset)
+- [FontStyleRegular](#fontstyleregular)
+- [FontStyleBold](#fontstylebold)
+- [FontStyleItalic](#fontstyleitalic)
+- [FontStyleBoldItalic](#fontstylebolditalic)
+- [FontStyleUnderline](#fontstyleunderline)
+- [FontStyleStrikeout](#fontstylestrikeout)
+- [TextRenderingHintSystemDefault](#textrenderinghintsystemdefault)
+- [TextRenderingHintSingleBitPerPixelGridFit](#textrenderinghintsinglebitperpixelgridfit)
+- [TextRenderingHintSingleBitPerPixel](#textrenderinghintsinglebitperpixel)
+- [TextRenderingHintAntiAliasGridFit](#textrenderinghintantialiasgridfit)
+- [TextRenderingHintAntiAlias](#textrenderinghintantialias)
+- [TextRenderingHintClearTypeGridFit](#textrenderinghintcleartypegridfit)
 
 ---
 
@@ -1523,6 +1567,14 @@ GDI+ ベースの LayerExDraw を thorvg で再実装したものです。
 定数
 
 値: `0`
+
+---
+
+### BrushTypeTextureFill
+
+定数
+
+値: `2`
 
 ---
 
@@ -1619,5 +1671,405 @@ GDI+ ベースの LayerExDraw を thorvg で再実装したものです。
 定数
 
 値: `1`
+
+---
+
+### SmoothingModeDefault
+
+定数
+
+値: `0`
+
+---
+
+### SmoothingModeHighSpeed
+
+定数
+
+値: `1`
+
+**解説**
+
+アンチエイリアスなし
+
+---
+
+### SmoothingModeHighQuality
+
+定数
+
+値: `2`
+
+---
+
+### SmoothingModeNone
+
+定数
+
+値: `3`
+
+**解説**
+
+アンチエイリアスなし
+
+---
+
+### SmoothingModeAntiAlias
+
+定数
+
+値: `4`
+
+**解説**
+
+アンチエイリアスあり (既定)
+
+---
+
+### SmoothingModeInvalid
+
+定数
+
+値: `-1`
+
+---
+
+### WrapModeTile
+
+定数
+
+値: `0`
+
+**解説**
+
+繰り返し
+
+---
+
+### WrapModeTileFlipX
+
+定数
+
+値: `1`
+
+**解説**
+
+折り返し (軸は区別しません)
+
+---
+
+### WrapModeTileFlipY
+
+定数
+
+値: `2`
+
+**解説**
+
+折り返し (軸は区別しません)
+
+---
+
+### WrapModeTileFlipXY
+
+定数
+
+値: `3`
+
+**解説**
+
+折り返し
+
+---
+
+### WrapModeClamp
+
+定数
+
+値: `4`
+
+**解説**
+
+端の色で塗る
+
+---
+
+### LinearGradientModeHorizontal
+
+定数
+
+値: `0`
+
+**解説**
+
+LinearGradientMode 定義
+
+---
+
+### LinearGradientModeVertical
+
+定数
+
+値: `1`
+
+---
+
+### LinearGradientModeForwardDiagonal
+
+定数
+
+値: `2`
+
+---
+
+### LinearGradientModeBackwardDiagonal
+
+定数
+
+値: `3`
+
+---
+
+### DashStyleSolid
+
+定数
+
+値: `0`
+
+---
+
+### DashStyleDash
+
+定数
+
+値: `1`
+
+---
+
+### DashStyleDot
+
+定数
+
+値: `2`
+
+---
+
+### DashStyleDashDot
+
+定数
+
+値: `3`
+
+---
+
+### DashStyleDashDotDot
+
+定数
+
+値: `4`
+
+---
+
+### DashStyleCustom
+
+定数
+
+値: `5`
+
+**解説**
+
+実線になります。独自の破線は dashStyle に配列を渡します
+
+---
+
+### DashCapFlat
+
+定数
+
+値: `0`
+
+---
+
+### DashCapRound
+
+定数
+
+値: `2`
+
+---
+
+### DashCapTriangle
+
+定数
+
+値: `3`
+
+**解説**
+
+DashCapFlat と同じ形になります
+
+---
+
+### LineCapNoAnchor
+
+定数
+
+値: `16`
+
+**解説**
+
+LineCap 定義 (矢印など)。互換のための定義で、その形では描かれません
+
+---
+
+### LineCapSquareAnchor
+
+定数
+
+値: `17`
+
+---
+
+### LineCapRoundAnchor
+
+定数
+
+値: `18`
+
+---
+
+### LineCapDiamondAnchor
+
+定数
+
+値: `19`
+
+---
+
+### LineCapArrowAnchor
+
+定数
+
+値: `20`
+
+---
+
+### PenAlignmentCenter
+
+定数
+
+値: `0`
+
+**解説**
+
+PenAlignment 定義。互換のための定義で、常に PenAlignmentCenter の位置に描きます
+
+---
+
+### PenAlignmentInset
+
+定数
+
+値: `1`
+
+---
+
+### FontStyleRegular
+
+定数
+
+値: `0`
+
+---
+
+### FontStyleBold
+
+定数
+
+値: `1`
+
+---
+
+### FontStyleItalic
+
+定数
+
+値: `2`
+
+---
+
+### FontStyleBoldItalic
+
+定数
+
+値: `3`
+
+---
+
+### FontStyleUnderline
+
+定数
+
+値: `4`
+
+---
+
+### FontStyleStrikeout
+
+定数
+
+値: `8`
+
+---
+
+### TextRenderingHintSystemDefault
+
+定数
+
+値: `0`
+
+**解説**
+
+TextRenderingHint 定義。互換のための定義で、描画は変わりません
+
+---
+
+### TextRenderingHintSingleBitPerPixelGridFit
+
+定数
+
+値: `1`
+
+---
+
+### TextRenderingHintSingleBitPerPixel
+
+定数
+
+値: `2`
+
+---
+
+### TextRenderingHintAntiAliasGridFit
+
+定数
+
+値: `3`
+
+---
+
+### TextRenderingHintAntiAlias
+
+定数
+
+値: `4`
+
+---
+
+### TextRenderingHintClearTypeGridFit
+
+定数
+
+値: `5`
 
 ---

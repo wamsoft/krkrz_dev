@@ -14,7 +14,9 @@
 # (x64-linux / x64-osx などは vcpkg の既定で静的ライブラリなので、そのまま exe 1 本になる)。
 #
 # KRKRZ_TOOLS_GUI (AUTO / ON / OFF) … ツールに画面を入れるか (krkrz_tools の KRT_GUI へ渡す)。
-#   画面を作るには bun と cargo (Rust) か、作成済みの PocketJS SDK (KZPOCKET_SDK_DIR) が要る。
+#   画面を作るには PocketJS の SDK が要る。本体が用意したもの (既定では公開済みのもの) を渡し、
+#   PocketJS の版が違うときや本体に無いときは、bun と cargo (Rust) でツール側が作る。
+#   KZPOCKET_SDK_DIR を渡せば、それを使う。
 #   AUTO (既定) は、無ければ警告を出して CLI だけのツールを作る。ON は無ければ失敗させる (配布物用)。
 #
 # 初回は krkrz_tools 用の vcpkg ライブラリ (静的版) のビルドで時間がかかる。
@@ -65,12 +67,31 @@ set(_krkrz_tools_args
     "-DKRT_INSTALL_BINDIR=."
     "-DKRT_GUI=${KRKRZ_TOOLS_GUI}"
 )
-# 画面を作るための PocketJS の SDK (作成済み) とソース。無指定ならツール側が用意する
-foreach(_var KZPOCKET_SDK_DIR POCKETJS_DIR)
-    if(${_var})
-        list(APPEND _krkrz_tools_args "-D${_var}=${${_var}}")
+# 画面を作るための PocketJS の SDK とソース。SDK が無指定なら本体の kzpocket が用意したもの (KZPOCKET_SDK_RESOLVED) を、
+# ツールの kzpocket が求める PocketJS と同じ版のときだけ渡す。どちらも無ければツール側が用意する
+set(_krkrz_tools_sdk "${KZPOCKET_SDK_DIR}")
+if(NOT _krkrz_tools_sdk AND KZPOCKET_SDK_RESOLVED AND EXISTS "${KZPOCKET_SDK_RESOLVED}/sdk-manifest.json")
+    file(READ "${KZPOCKET_SDK_RESOLVED}/sdk-manifest.json" _krkrz_tools_json)
+    string(JSON _krkrz_tools_have ERROR_VARIABLE _krkrz_tools_err GET "${_krkrz_tools_json}" source revision)
+    set(_krkrz_tools_want "")
+    foreach(_file PocketSdk.cmake PocketSdkBuild.cmake)
+        if(EXISTS "${_KRKRZ_TOOLS_DIR}/external/kzpocket/cmake/${_file}")
+            file(STRINGS "${_KRKRZ_TOOLS_DIR}/external/kzpocket/cmake/${_file}" _line REGEX "^set\\(_kzp_default_rev ")
+            if(_line MATCHES "\"([0-9a-f]+)\"")
+                set(_krkrz_tools_want "${CMAKE_MATCH_1}")
+            endif()
+        endif()
+    endforeach()
+    if(_krkrz_tools_want AND _krkrz_tools_have STREQUAL _krkrz_tools_want)
+        set(_krkrz_tools_sdk "${KZPOCKET_SDK_RESOLVED}")
     endif()
-endforeach()
+endif()
+if(_krkrz_tools_sdk)
+    list(APPEND _krkrz_tools_args "-DKZPOCKET_SDK_DIR=${_krkrz_tools_sdk}")
+endif()
+if(POCKETJS_DIR)
+    list(APPEND _krkrz_tools_args "-DPOCKETJS_DIR=${POCKETJS_DIR}")
+endif()
 if(CMAKE_C_COMPILER)
     list(APPEND _krkrz_tools_args "-DCMAKE_C_COMPILER=${CMAKE_C_COMPILER}")
 endif()

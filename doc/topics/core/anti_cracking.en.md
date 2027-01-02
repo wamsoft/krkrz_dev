@@ -1,5 +1,5 @@
 ---
-source_hash: 4355deaaf35f
+source_hash: bda24312359c
 ---
 
 # Anti-Cracking Measures Specific to Kirikiri Z
@@ -28,7 +28,7 @@ TVPSystemSecurityOptions can also specify things such as forcing scripts to be l
 ## Preventing Plugin Replacement
 Renaming the original plugin and placing a plugin with the same name lets an attacker load any plugin they like, hijack the APIs that plugin exposes, or replace built-in APIs.  
 Replacing a DLL that reads files, such as krmovie.dll, makes it easy to capture the data passed to that DLL (from 1.3 onward krmovie.dll is built into the engine, so this problem no longer applies to krmovie.dll itself).  
-For krmovie.dll this means movie files; for the KAGParser.dll family, KAG scripts.  
+For krmovie.dll this means movie files; for KAGParserEx.dll, the scenario files loaded with KAGParser.  
 To prevent this, DLL tampering must be detected,  
 for example by checking the hash of each loaded DLL or verifying its digital signature.  
 However, a slow check affects execution, so the check must be fast.  
@@ -41,8 +41,8 @@ In Kirikiri Z, the controller, script editor, and watch expressions were removed
 Disable these features.  
 In Kirikiri Z, plugins can obtain console output, so suppress that as well.  
 Disabling console output itself probably makes things slightly faster.
-Building without TVP\_LOG\_TO\_COMMANDLINE\_CONSOLE stops logs from being written to the command line (the public binaries are built with it ON, so they do output logs).  
-If you disable console output, note that some plugins write their OSS licenses to the log; when using such plugins, you must ship a separate text file containing the license.
+Logs are written to the command line only when the program is launched with `-consolelog` or `-repl`. The WINVER version does not attach to the terminal it was launched from when it is built without TVP\_LOG\_TO\_COMMANDLINE\_CONSOLE.  
+Do not rely on the log for the license notices of the libraries you use; include them in your distribution ( → [Licenses](../../guide/Licenses.md) ).
 
 ## Bytecode Compilation
 TJS2 scripts stored as-is are easy to analyze, so compile them to bytecode.  

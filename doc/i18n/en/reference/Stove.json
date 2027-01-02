@@ -1,0 +1,282 @@
+{
+  "class": "Stove",
+  "entries": {
+    "krkrstove:Stove": {
+      "hash": "a92d0941c220",
+      "ja": {
+        "summary": "STOVE PC SDK 3.x (新 API) を吉里吉里Z から使うためのクラス (static)",
+        "description": "インスタンスは作らず、`Stove.init(...)` のように使います。\n\n- 要求 (request* / setStat) はすべて非同期で、結果はコールバック関数の第 1 引数に入ります。\n失敗したときは文字列 (エラーメッセージ) が渡されます。\n例: `function(result) { if (typeof result == \"String\") { 失敗 } else { 成功 } }`\n- init の結果が出る前に出した要求は溜めておき、初期化が済んでから順に発行します。\n初期化に失敗したときは、溜めた要求にも同じエラーメッセージを返します。\n- SDK の Stove_RunCallback は、プラグインが毎フレーム呼び出します。"
+      },
+      "tr": {
+        "summary": "Class for using STOVE PC SDK 3.x (the new API) from Kirikiri Z (static)",
+        "description": "Do not create instances; call it as `Stove.init(...)`.\n\n- All requests (request* / setStat) are asynchronous, and the result is passed as the first argument of the callback function.\nOn failure, a string (error message) is passed.\nExample: `function(result) { if (typeof result == \"String\") { failure } else { success } }`\n- Requests made before the result of init arrives are queued, and issued in order once initialization is done.\nIf initialization fails, the queued requests also receive the same error message.\n- The plugin calls Stove_RunCallback of the SDK every frame."
+      }
+    },
+    "krkrstove:Stove.init": {
+      "hash": "5e7eb7b712ca",
+      "ja": {
+        "summary": "ランチャからの起動かどうかを確認し、SDK を初期化する",
+        "returns": "受け付けたら true (初期化中・初期化済みなら false)",
+        "params": {
+          "config": "設定の辞書 (省略した項目は既定値)\n- env:            接続環境 \"LIVE\" / \"SANDBOX\" など (既定 \"LIVE\")\n- appKey:         アプリケーションキー (既定は DLL の文字列リソース 1)\n- gameId:         ゲーム ID (既定は DLL の文字列リソース 3)\n- waitTime:       ランチャの応答を待つ時間 (ミリ秒、既定 60000)\n- launchLauncher: ランチャが起動していなければ起動するか (既定 true)",
+          "cb": "完了時のコールバック関数 function(result)\n- STOVE_PC_INIT_COMPLETE: 初期化完了\n- STOVE_PC_INIT_RESTART:  ランチャ経由で起動し直される。すぐに終了すること\n- 文字列:                 失敗 (ランチャに接続できない、など)"
+        }
+      },
+      "tr": {
+        "summary": "Checks whether the game was started from the launcher, and initializes the SDK",
+        "returns": "true if accepted (false while initializing or when already initialized).",
+        "params": {
+          "config": "Dictionary of settings (omitted items take the default)\n- env:            environment to connect to, such as \"LIVE\" / \"SANDBOX\" (default \"LIVE\")\n- appKey:         application key (default: string resource 1 of the DLL)\n- gameId:         game ID (default: string resource 3 of the DLL)\n- waitTime:       time to wait for the launcher to respond (milliseconds, default 60000)\n- launchLauncher: whether to start the launcher if it is not running (default true)",
+          "cb": "Callback function called on completion, function(result)\n- STOVE_PC_INIT_COMPLETE: initialization completed\n- STOVE_PC_INIT_RESTART:  the game is being restarted through the launcher. Exit immediately\n- string:                 failure (cannot connect to the launcher, etc.)"
+        }
+      }
+    },
+    "krkrstove:Stove.uninit": {
+      "hash": "1dbf3eecc4be",
+      "ja": {
+        "summary": "SDK を終了する。以後、届いていない結果のコールバックは呼ばれない"
+      },
+      "tr": {
+        "summary": "Shuts down the SDK. Callbacks for results that have not arrived yet are no longer called."
+      }
+    },
+    "krkrstove:Stove.initState": {
+      "hash": "c9f9f6c8b55e",
+      "ja": {
+        "summary": "初期化状態"
+      },
+      "tr": {
+        "summary": "Initialization state"
+      }
+    },
+    "krkrstove:Stove.STOVE_PC_INIT_NONE": {
+      "hash": "eef52071d981",
+      "ja": {
+        "summary": "未初期化"
+      },
+      "tr": {
+        "summary": "Not initialized"
+      }
+    },
+    "krkrstove:Stove.STOVE_PC_INIT_PENDING": {
+      "hash": "d4abc73bb309",
+      "ja": {
+        "summary": "確認・初期化中"
+      },
+      "tr": {
+        "summary": "Checking / initializing"
+      }
+    },
+    "krkrstove:Stove.STOVE_PC_INIT_FAIL": {
+      "hash": "5ddbf4ec9e40",
+      "ja": {
+        "summary": "失敗 (init を呼び直せる)"
+      },
+      "tr": {
+        "summary": "Failed (init can be called again)"
+      }
+    },
+    "krkrstove:Stove.STOVE_PC_INIT_COMPLETE": {
+      "hash": "e655826df631",
+      "ja": {
+        "summary": "初期化完了"
+      },
+      "tr": {
+        "summary": "Initialization completed"
+      }
+    },
+    "krkrstove:Stove.STOVE_PC_INIT_RESTART": {
+      "hash": "21931f7798aa",
+      "ja": {
+        "summary": "ランチャ経由で起動し直し"
+      },
+      "tr": {
+        "summary": "Restarting through the launcher"
+      }
+    },
+    "krkrstove:Stove.gameId": {
+      "hash": "ee98489190ea",
+      "ja": {
+        "summary": "使用中のゲーム ID"
+      },
+      "tr": {
+        "summary": "Game ID in use"
+      }
+    },
+    "krkrstove:Stove.sdkVersion": {
+      "hash": "2c9c66b3e4dd",
+      "ja": {
+        "summary": "SDK の版"
+      },
+      "tr": {
+        "summary": "Version of the SDK"
+      }
+    },
+    "krkrstove:Stove.requestOwnership": {
+      "hash": "bc01ce90cf0c",
+      "ja": {
+        "summary": "実行中のゲームの所有権情報を取得する",
+        "params": {
+          "cb": "コールバック関数。成功時は次の辞書の配列\n%[ gameId, gameCode, ownershipCode, purchaseDate ]\n※所有しているのは ownershipCode == OWNERSHIP_ACQUIRE のものだけ\n(払い戻し済みなどは OWNERSHIP_LOSE で返る)"
+        }
+      },
+      "tr": {
+        "summary": "Gets the ownership information of the running game",
+        "params": {
+          "cb": "Callback function. On success, an array of the following dictionaries\n%[ gameId, gameCode, ownershipCode, purchaseDate ]\nNote: only the ones with ownershipCode == OWNERSHIP_ACQUIRE are owned\n(refunded ones and the like are returned as OWNERSHIP_LOSE)"
+        }
+      }
+    },
+    "krkrstove:Stove.OWNERSHIP_ACQUIRE": {
+      "hash": "d28a9641fcb8",
+      "ja": {
+        "summary": "所有している"
+      },
+      "tr": {
+        "summary": "Owned"
+      }
+    },
+    "krkrstove:Stove.OWNERSHIP_LOSE": {
+      "hash": "b1922971bc79",
+      "ja": {
+        "summary": "失効 (払い戻しなど)"
+      },
+      "tr": {
+        "summary": "Revoked (refunded, etc.)"
+      }
+    },
+    "krkrstove:Stove.GAMECODE_BASIC": {
+      "hash": "18b17c249661",
+      "ja": {
+        "summary": "本編"
+      },
+      "tr": {
+        "summary": "Main game"
+      }
+    },
+    "krkrstove:Stove.GAMECODE_DEMO": {
+      "hash": "3e39575a56d6",
+      "ja": {
+        "summary": "体験版"
+      },
+      "tr": {
+        "summary": "Demo"
+      }
+    },
+    "krkrstove:Stove.GAMECODE_DLC": {
+      "hash": "59113bc67fd3",
+      "ja": {
+        "summary": "DLC"
+      },
+      "tr": {
+        "summary": "DLC"
+      }
+    },
+    "krkrstove:Stove.requestStat": {
+      "hash": "ab032a8aadca",
+      "ja": {
+        "summary": "スタッツを取得する",
+        "params": {
+          "statId": "スタッツ ID (英大文字 / 数字 / _ / -)",
+          "cb": "成功時は %[ gameId, statId, currentValue, updatedAt ]"
+        }
+      },
+      "tr": {
+        "summary": "Gets a stat",
+        "params": {
+          "statId": "Stat ID (uppercase letters / digits / _ / -).",
+          "cb": "On success, %[ gameId, statId, currentValue, updatedAt ]"
+        }
+      }
+    },
+    "krkrstove:Stove.setStat": {
+      "hash": "754dcbdd0f1e",
+      "ja": {
+        "summary": "スタッツの値を設定する",
+        "params": {
+          "statId": "スタッツ ID",
+          "value": "値 (32bit 整数)",
+          "cb": "成功時は %[ currentValue, updated, errorMessage ]"
+        }
+      },
+      "tr": {
+        "summary": "Sets the value of a stat",
+        "params": {
+          "statId": "Stat ID.",
+          "value": "Value (32-bit integer).",
+          "cb": "On success, %[ currentValue, updated, errorMessage ]"
+        }
+      }
+    },
+    "krkrstove:Stove.requestAchievement": {
+      "hash": "ad512cc22bca",
+      "ja": {
+        "summary": "実績を 1 件取得する",
+        "params": {
+          "achievementId": "実績 ID",
+          "cb": "成功時は %[ achievementId, name, description, defaultImage, achievedImage,\ngoalValue, valueOperation, type, value, status ]\nstatus は \"ONGOING\" / \"ACHIEVED\""
+        }
+      },
+      "tr": {
+        "summary": "Gets one achievement",
+        "params": {
+          "achievementId": "Achievement ID.",
+          "cb": "On success, %[ achievementId, name, description, defaultImage, achievedImage,\ngoalValue, valueOperation, type, value, status ]\nstatus is \"ONGOING\" / \"ACHIEVED\""
+        }
+      }
+    },
+    "krkrstove:Stove.requestAllAchievement": {
+      "hash": "fa8dfde2d119",
+      "ja": {
+        "summary": "実績をすべて取得する",
+        "params": {
+          "cb": "成功時は requestAchievement と同じ辞書の配列"
+        }
+      },
+      "tr": {
+        "summary": "Gets all achievements",
+        "params": {
+          "cb": "On success, an array of the same dictionaries as requestAchievement"
+        }
+      }
+    },
+    "krkrstove:Stove.requestUser": {
+      "hash": "60d1ecc08cf4",
+      "ja": {
+        "summary": "ログイン中のユーザの情報を取得する",
+        "params": {
+          "cb": "成功時は %[ nickname, userId (整数), gameUserId (userId の文字列表記) ]"
+        }
+      },
+      "tr": {
+        "summary": "Gets the information of the logged-in user",
+        "params": {
+          "cb": "On success, %[ nickname, userId (integer), gameUserId (userId as a string) ]"
+        }
+      }
+    },
+    "krkrstove:Stove.requestRank": {
+      "hash": "ba596b354f8b",
+      "ja": {
+        "summary": "ランキングを取得する",
+        "params": {
+          "leaderboardId": "ランキング ID",
+          "pageIndex": "ページ番号 (1 起点)",
+          "pageSize": "1 ページの件数 (1～50)",
+          "includeMyRank": "自分の順位を先頭に含めるか",
+          "cb": "成功時は %[ totalCount, items:[ %[ score, rank, nickname, profileImage ], … ] ]"
+        }
+      },
+      "tr": {
+        "summary": "Gets a leaderboard",
+        "params": {
+          "leaderboardId": "Leaderboard ID.",
+          "pageIndex": "Page number (starting from 1).",
+          "pageSize": "Number of entries per page (1 to 50).",
+          "includeMyRank": "Whether to include your own rank at the top.",
+          "cb": "On success, %[ totalCount, items:[ %[ score, rank, nickname, profileImage ], … ] ]"
+        }
+      }
+    }
+  }
+}

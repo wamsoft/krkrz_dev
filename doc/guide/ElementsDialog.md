@@ -380,7 +380,17 @@ ElementsDialog.registerFont("MyFont-Medium", "fonts/MyFont-VF.ttf#wght=500");   
 
 ## ビルド構成
 
-ダイアログ機能は `KRKRZ_USE_ELEMENTS=ON` ( デフォルト ) でビルドされたエンジンで利用できます。SDL3 ビルドと WINVER ( Windows ネイティブ / D3D11 ) ビルドの両方に対応します。`KRKRZ_USE_ELEMENTS=OFF` でビルドした場合は [ElementsDialog](../reference/ElementsDialog.md) / [ElementsPanel](../reference/ElementsPanel.md) クラスは登録されず、ダイアログ関連のコードはリンクから除外されて実行ファイルサイズが削減されます。
+吉里吉里Z の標準の入力画面は [PocketDialog](PocketDialog.md) です。ゲームの見た目に合わせて画面を作り込みたいときに、Elements を足して使います。
+
+デスクトップ ( Windows / Linux / macOS ) の本体には Elements は組み込まれていませんが、プラグイン `krkrelements.dll` ( Linux は `libkrkrelements.so`、macOS は `libkrkrelements.dylib` ) を同梱して読み込めば、[ElementsDialog](../reference/ElementsDialog.md) / [ElementsPanel](../reference/ElementsPanel.md) クラスが使えるようになります。SDL3 ビルドと WINVER ( Windows ネイティブ / D3D11 ) ビルドの両方に対応します。
+
+置くだけでは読み込まれません。起動スクリプトの始めのほうでリンクします。スクリプトに書く名前はどの OS でも同じです。
+
+```tjs
+Plugins.link("krkrelements.dll");
+```
+
+読み込んだあとの使い方と見た目は、組み込んだ場合と同じです。DLL は同じビルドの本体専用なので、本体を更新するときは DLL も一緒に差し替えてください。組み合わせが違うと読み込みに失敗します。
 
 ## 全体像と設計方針
 
@@ -391,6 +401,7 @@ ElementsDialog.registerFont("MyFont-Medium", "fonts/MyFont-VF.ttf#wght=500");   
 
 ## 関連 API
 
+- [PocketDialog の画面定義](PocketDialog.md) — Elements を使わない、モーダルの入力画面
 - [ElementsDialog](../reference/ElementsDialog.md) — TJS バインディングクラス
 - [ElementsPanel](../reference/ElementsPanel.md) — ホストのレイヤへ描くパネル ( イベント / 変数 API は同形 )
 - [ElementsDialog.showJson](../reference/ElementsDialog.md#showjson) / [showFile](../reference/ElementsDialog.md#showfile) — 非モーダル
@@ -407,3 +418,4 @@ ElementsDialog.registerFont("MyFont-Medium", "fonts/MyFont-VF.ttf#wght=500");   
 - [ElementsDialog.registerImage](../reference/ElementsDialog.md#registerimage) / [registerLayerImage](../reference/ElementsDialog.md#registerlayerimage) / [unregisterImage](../reference/ElementsDialog.md#unregisterimage) / [clearImages](../reference/ElementsDialog.md#clearimages) — 実行時画像 ( `mem://`。registerLayerImage は Layer の画素をそのまま登録 )
 - [ElementsDialog.setAtlasImage](../reference/ElementsDialog.md#setatlasimage) / [swappableAtlases](../reference/ElementsDialog.md#swappableatlases) — 差し替え可能アトラス
 - [ElementsDialog.language](../reference/ElementsDialog.md#language) / [fontLanguages](../reference/ElementsDialog.md#fontlanguages) — i18n ( 表示言語と言語連動フォント置換 )
+- 動くサンプル: [elements_gallery](../demos.md#elements_gallery) / [elements_panel](../demos.md#elements_panel) / [elements_flow](../demos.md#elements_flow)

@@ -1,11 +1,10 @@
 # RichTextRenderBase
 
-TextRender-compatible text rendering class
+Class that draws text written in an escape notation
 
-Provides an interface API-compatible with the TextRender class in ../textrender.
 Internally it draws using the richtext library (StyledLayout).
 
-It accepts text with TextRender escape notation and returns the layout result
+It accepts text in the escape notation below and returns the layout result
 as character, timing, and link information.
 
 Special input text notation:
@@ -60,10 +59,10 @@ vertical text, rubyoffset, word-break control (%k0/%k1)
 
 Workflow:
 clear() → setFont/setStyle → render() [can be called multiple times] → done()
-→ get results with getCharacters() / calcShowCount() / getKeyWait(), etc.
+→ get results with getCharacters() / calcShowCount() / getKeyWaits(), etc.
 
 Example:
-var tr = new TextRenderBase();
+var tr = new RichTextRenderBase();
 tr.setDefault(%[ face: "MSゴシック", fontsize: 24, color: 0xFFFFFF ]);
 tr.setRenderSize(400, 300);
 tr.clear();
@@ -74,6 +73,10 @@ var chars = tr.getCharacters(0, 0);  // 全文字情報取得
 var count = tr.calcShowCount(500);    // 500ms時点の表示文字数
 
 ## Members
+
+### Constructors
+
+- [RichTextRenderBase](#richtextrenderbase)
 
 ### Properties
 
@@ -108,7 +111,6 @@ var count = tr.calcShowCount(500);    // 500ms時点の表示文字数
 
 ### Methods
 
-- [TextRenderBase](#textrenderbase)
 - [setOption](#setoption)
 - [setDefault](#setdefault)
 - [setRenderSize](#setrendersize)
@@ -123,7 +125,7 @@ var count = tr.calcShowCount(500);    // 500ms時点の表示文字数
 - [onEval](#oneval)
 - [onLabel](#onlabel)
 - [onGetGraphSize](#ongetgraphsize)
-- [getKeyWait](#getkeywait)
+- [getKeyWaits](#getkeywaits)
 - [calcShowCount](#calcshowcount)
 - [calcLineOffset](#calclineoffset)
 - [getCharacters](#getcharacters)
@@ -133,6 +135,16 @@ var count = tr.calcShowCount(500);    // 500ms時点の表示文字数
 - [isLinkContains](#islinkcontains)
 - [getLinkOfPosition](#getlinkofposition)
 - [drawToLayer](#drawtolayer)
+
+---
+
+### RichTextRenderBase
+
+Constructor
+
+**Description**
+
+Constructor
 
 ---
 
@@ -349,16 +361,6 @@ Property \ Access: `r/w`
 **Description**
 
 Text of the rendering result (escapes removed)
-
----
-
-### TextRenderBase
-
-Method
-
-**Description**
-
-Constructor
 
 ---
 
@@ -633,7 +635,7 @@ Called when referenced with the &xxx; notation.
 
 ---
 
-### getKeyWait
+### getKeyWaits
 
 Method
 

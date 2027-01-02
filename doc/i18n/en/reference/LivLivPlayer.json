@@ -1,0 +1,635 @@
+{
+  "class": "LivLivPlayer",
+  "entries": {
+    "krkrlivliv:LivLivPlayer": {
+      "hash": "9582553af160",
+      "ja": {
+        "summary": "LivLiv 形式の 2.5D キャラクターを動かして描く。",
+        "description": "座標は特に断りがない限り描画先 ( Canvas ) のピクセル座標で、左上が原点。\nモデルを読み込む前に、モデルが要るメソッドを呼ぶと例外になる。"
+      },
+      "tr": {
+        "summary": "Animates and draws a 2.5D character in the LivLiv format.",
+        "description": "Unless noted otherwise, coordinates are pixel coordinates of the drawing target ( Canvas ), with the origin at the top left.\nCalling a method that needs a model before one is loaded throws an exception."
+      }
+    },
+    "krkrlivliv:LivLivPlayer.LivLivPlayer": {
+      "hash": "b51e2be63271",
+      "ja": {
+        "summary": "コンストラクタ"
+      },
+      "tr": {
+        "summary": "Constructor"
+      }
+    },
+    "krkrlivliv:LivLivPlayer.available": {
+      "hash": "a43fbcb6b2f2",
+      "ja": {
+        "summary": "この本体で描画できるか ( OpenGL ES 版または SDL_GPU 版の本体で真 )"
+      },
+      "tr": {
+        "summary": "Whether this engine can draw characters ( true on the OpenGL ES and SDL_GPU builds of the engine )"
+      }
+    },
+    "krkrlivliv:LivLivPlayer.load": {
+      "hash": "726c6d64c637",
+      "ja": {
+        "summary": "モデルを読み込む。失敗すると例外になり、前のモデルはそのまま残る",
+        "params": {
+          "storage": "model.json または .livliv ( ZIP ) のストレージ名"
+        }
+      },
+      "tr": {
+        "summary": "Loads a model. On failure it throws an exception and the previous model is kept",
+        "params": {
+          "storage": "Storage name of a model.json or a .livliv ( ZIP ) file"
+        }
+      }
+    },
+    "krkrlivliv:LivLivPlayer.clear": {
+      "hash": "9cda466f9ec3",
+      "ja": {
+        "summary": "モデルを破棄する"
+      },
+      "tr": {
+        "summary": "Discards the model"
+      }
+    },
+    "krkrlivliv:LivLivPlayer.clone": {
+      "hash": "4f0bd6f8dd20",
+      "ja": {
+        "summary": "同じモデルの LivLivPlayer をもう 1 つ作る。画像は共有し、姿勢と表情は初めの状態になる",
+        "returns": "新しい LivLivPlayer"
+      },
+      "tr": {
+        "summary": "Creates another LivLivPlayer with the same model. The images are shared; the pose and expression start from the initial state",
+        "returns": "A new LivLivPlayer"
+      }
+    },
+    "krkrlivliv:LivLivPlayer.loaded": {
+      "hash": "193062dc2250",
+      "ja": {
+        "summary": "モデルを読み込んでいるか"
+      },
+      "tr": {
+        "summary": "Whether a model is loaded"
+      }
+    },
+    "krkrlivliv:LivLivPlayer.storage": {
+      "hash": "a30dd6bce66d",
+      "ja": {
+        "summary": "読み込んだストレージ名"
+      },
+      "tr": {
+        "summary": "Storage name that was loaded"
+      }
+    },
+    "krkrlivliv:LivLivPlayer.language": {
+      "hash": "500831b3d93f",
+      "ja": {
+        "summary": "表示名に使う言語 ( \"ja\" \"en\" など )。load の前に設定する。既定は \"ja\""
+      },
+      "tr": {
+        "summary": "Language used for display names ( \"ja\", \"en\", etc. ). Set it before load. The default is \"ja\""
+      }
+    },
+    "krkrlivliv:LivLivPlayer.name": {
+      "hash": "123d5bd17b84",
+      "ja": {
+        "summary": "モデルの名前"
+      },
+      "tr": {
+        "summary": "Name of the model"
+      }
+    },
+    "krkrlivliv:LivLivPlayer.author": {
+      "hash": "ad8b8b3e322a",
+      "ja": {
+        "summary": "モデルの作者"
+      },
+      "tr": {
+        "summary": "Author of the model"
+      }
+    },
+    "krkrlivliv:LivLivPlayer.license": {
+      "hash": "06c573f294ba",
+      "ja": {
+        "summary": "モデルのライセンス名"
+      },
+      "tr": {
+        "summary": "License name of the model"
+      }
+    },
+    "krkrlivliv:LivLivPlayer.licenseText": {
+      "hash": "d118db816fd3",
+      "ja": {
+        "summary": "モデルのライセンスの本文"
+      },
+      "tr": {
+        "summary": "License text of the model"
+      }
+    },
+    "krkrlivliv:LivLivPlayer.width": {
+      "hash": "05f6cbd7b9a9",
+      "ja": {
+        "summary": "モデルの原画の幅"
+      },
+      "tr": {
+        "summary": "Width of the model's original picture"
+      }
+    },
+    "krkrlivliv:LivLivPlayer.height": {
+      "hash": "7ff05bf89582",
+      "ja": {
+        "summary": "モデルの原画の高さ"
+      },
+      "tr": {
+        "summary": "Height of the model's original picture"
+      }
+    },
+    "krkrlivliv:LivLivPlayer.fullBody": {
+      "hash": "78a94e14c04a",
+      "ja": {
+        "summary": "全身のモデルか"
+      },
+      "tr": {
+        "summary": "Whether this is a full-body model"
+      }
+    },
+    "krkrlivliv:LivLivPlayer.warnings": {
+      "hash": "81a2a09b4882",
+      "ja": {
+        "summary": "読み込み時の警告 ( 文字列の配列 )"
+      },
+      "tr": {
+        "summary": "Warnings raised while loading ( array of strings )"
+      }
+    },
+    "krkrlivliv:LivLivPlayer.getFrame": {
+      "hash": "45690ba0ca78",
+      "ja": {
+        "summary": "モデルの座標での枠を得る",
+        "returns": "%[left, top, width, height]",
+        "params": {
+          "mode": "\"frame\" ( 既定 ) / \"whole\" ( 全身 ) / \"knee\" ( 膝上 )"
+        }
+      },
+      "tr": {
+        "summary": "Gets a frame in model coordinates",
+        "returns": "%[left, top, width, height]",
+        "params": {
+          "mode": "\"frame\" ( default ) / \"whole\" ( full body ) / \"knee\" ( above the knees )"
+        }
+      }
+    },
+    "krkrlivliv:LivLivPlayer.setMatrix": {
+      "hash": "a03d9d00ce96",
+      "ja": {
+        "summary": "モデルの座標から描画先への変換を設定する",
+        "description": "x' = m11*x + m12*y + m13、y' = m21*x + m22*y + m23"
+      },
+      "tr": {
+        "summary": "Sets the transform from model coordinates to the drawing target",
+        "description": "x' = m11*x + m12*y + m13, y' = m21*x + m22*y + m23"
+      }
+    },
+    "krkrlivliv:LivLivPlayer.fit": {
+      "hash": "557a59e27e0e",
+      "ja": {
+        "summary": "枠に収まる変換を設定する。縦横比は保ち、左右は中央、上下は下辺に揃える",
+        "params": {
+          "mode": "getFrame と同じ"
+        }
+      },
+      "tr": {
+        "summary": "Sets a transform that fits the model into a frame. The aspect ratio is kept; the model is centered horizontally and aligned to the bottom edge",
+        "params": {
+          "mode": "Same as getFrame"
+        }
+      }
+    },
+    "krkrlivliv:LivLivPlayer.setMove": {
+      "hash": "aef6d583ad2c",
+      "ja": {
+        "summary": "立ち位置のずれと大きさを設定する ( モデルの座標 )"
+      },
+      "tr": {
+        "summary": "Sets the offset of the standing position and the scale ( in model coordinates )"
+      }
+    },
+    "krkrlivliv:LivLivPlayer.progress": {
+      "hash": "8b9c2fe6ddcc",
+      "ja": {
+        "summary": "時間を進める",
+        "params": {
+          "tick": "ミリ秒。1 回で進むのは最大 1000"
+        }
+      },
+      "tr": {
+        "summary": "Advances time",
+        "params": {
+          "tick": "Milliseconds. One call advances at most 1000"
+        }
+      }
+    },
+    "krkrlivliv:LivLivPlayer.prepare": {
+      "hash": "6ccc7cdc3cec",
+      "ja": {
+        "summary": "画像を GPU へ送る。呼ばなければ最初の render で送る"
+      },
+      "tr": {
+        "summary": "Uploads the images to the GPU. If not called, they are uploaded on the first render"
+      }
+    },
+    "krkrlivliv:LivLivPlayer.restoreTextures": {
+      "hash": "92fe93d91fba",
+      "ja": {
+        "summary": "画像を GPU へ送り直す。描画デバイスを切り替えて中身が失われたときに呼ぶ"
+      },
+      "tr": {
+        "summary": "Uploads the images to the GPU again. Call it when their contents were lost because the draw device was switched"
+      }
+    },
+    "krkrlivliv:LivLivPlayer.render": {
+      "hash": "86986b5e51ee",
+      "ja": {
+        "summary": "いま描いている Canvas へ描く。",
+        "description": "描画デバイスの onDraw か GLCompositor.capture のコールバックの中で呼ぶ",
+        "returns": "描けたら真。描画中の Canvas が無ければ偽"
+      },
+      "tr": {
+        "summary": "Draws to the Canvas that is currently being drawn.",
+        "description": "Call it inside onDraw of the draw device or inside the callback of GLCompositor.capture",
+        "returns": "True if drawn, false if no Canvas is being drawn"
+      }
+    },
+    "krkrlivliv:LivLivPlayer.resetPhysics": {
+      "hash": "c198afebdcc1",
+      "ja": {
+        "summary": "髪などの揺れを止めて初めの状態に戻す"
+      },
+      "tr": {
+        "summary": "Stops the swaying of hair and other parts and returns them to the initial state"
+      }
+    },
+    "krkrlivliv:LivLivPlayer.parameters": {
+      "hash": "4b74bf1791ad",
+      "ja": {
+        "summary": "パラメータの一覧 ( %[name, min, max, value] の配列。value は既定値 )"
+      },
+      "tr": {
+        "summary": "List of parameters ( array of %[name, min, max, value]; value is the default )"
+      }
+    },
+    "krkrlivliv:LivLivPlayer.setParameter": {
+      "hash": "4b9c29966f61",
+      "ja": {
+        "summary": "パラメータの元の値を設定する。待機や動作の動きはこの値に足される。知らない名前は例外になる",
+        "params": {
+          "name": "angleX / eyeBallX / mouthOpen など ( parameters を参照 )"
+        }
+      },
+      "tr": {
+        "summary": "Sets the base value of a parameter. Idle motion and actions are added to this value. An unknown name throws an exception",
+        "params": {
+          "name": "angleX / eyeBallX / mouthOpen, etc. ( see parameters )"
+        }
+      }
+    },
+    "krkrlivliv:LivLivPlayer.getParameter": {
+      "hash": "a2fde47059eb",
+      "ja": {
+        "summary": "setParameter で設定した値を得る"
+      },
+      "tr": {
+        "summary": "Gets the value set with setParameter"
+      }
+    },
+    "krkrlivliv:LivLivPlayer.getShownParameter": {
+      "hash": "2a1da3cf389e",
+      "ja": {
+        "summary": "動きを足したあとの、実際に表示している値を得る"
+      },
+      "tr": {
+        "summary": "Gets the value actually shown, after motion has been added"
+      }
+    },
+    "krkrlivliv:LivLivPlayer.setTuning": {
+      "hash": "84cf0fd58731",
+      "ja": {
+        "summary": "動きや陰影の効き具合を設定する。value を省くとモデルの既定に戻る",
+        "returns": "名前が正しければ真",
+        "params": {
+          "name": "turn nod hair hairFront hairBack hairSway hairRest blink expr mouth breath gaze fringe\nparts partsEar partsCheek partsMass lashBounce shading bangsShadow relief fullBodyWave hairWave\ntalkCoupling eyeJelly eyeShine"
+        }
+      },
+      "tr": {
+        "summary": "Sets how strongly motion and shading take effect. Omitting value returns to the model's default",
+        "returns": "True if the name is valid",
+        "params": {
+          "name": "turn nod hair hairFront hairBack hairSway hairRest blink expr mouth breath gaze fringe\nparts partsEar partsCheek partsMass lashBounce shading bangsShadow relief fullBodyWave hairWave\ntalkCoupling eyeJelly eyeShine"
+        }
+      }
+    },
+    "krkrlivliv:LivLivPlayer.getTuning": {
+      "hash": "07a3c250be86",
+      "ja": {
+        "summary": "効き具合を得る。決まっていなければ void"
+      },
+      "tr": {
+        "summary": "Gets the strength of an effect, or void if it is not set"
+      }
+    },
+    "krkrlivliv:LivLivPlayer.expressions": {
+      "hash": "c25fc0e28d75",
+      "ja": {
+        "summary": "表情の一覧 ( %[id, label] の配列 )"
+      },
+      "tr": {
+        "summary": "List of expressions ( array of %[id, label] )"
+      }
+    },
+    "krkrlivliv:LivLivPlayer.setExpression": {
+      "hash": "75499dd99ec4",
+      "ja": {
+        "summary": "表情を変える",
+        "returns": "その表情があれば真",
+        "params": {
+          "id": "表情の id。void で元に戻す",
+          "weight": "強さ 0〜1",
+          "speed": "切り替えの速さの倍率",
+          "blink": "真なら瞬きに合わせて切り替える"
+        }
+      },
+      "tr": {
+        "summary": "Changes the expression",
+        "returns": "True if the expression exists",
+        "params": {
+          "id": "Id of the expression. void returns to the original face",
+          "weight": "Strength 0 to 1",
+          "speed": "Multiplier for the speed of the change",
+          "blink": "If true, changes in time with a blink"
+        }
+      }
+    },
+    "krkrlivliv:LivLivPlayer.expression": {
+      "hash": "ebb9c869ae9c",
+      "ja": {
+        "summary": "いまの表情の id"
+      },
+      "tr": {
+        "summary": "Id of the current expression"
+      }
+    },
+    "krkrlivliv:LivLivPlayer.actions": {
+      "hash": "73466fcb5157",
+      "ja": {
+        "summary": "動作の名前の配列"
+      },
+      "tr": {
+        "summary": "Array of action names"
+      }
+    },
+    "krkrlivliv:LivLivPlayer.act": {
+      "hash": "42c836954991",
+      "ja": {
+        "summary": "動作をさせる",
+        "returns": "その動作があれば真"
+      },
+      "tr": {
+        "summary": "Performs an action",
+        "returns": "True if the action exists"
+      }
+    },
+    "krkrlivliv:LivLivPlayer.acting": {
+      "hash": "85de652aab96",
+      "ja": {
+        "summary": "動作中か"
+      },
+      "tr": {
+        "summary": "Whether an action is in progress"
+      }
+    },
+    "krkrlivliv:LivLivPlayer.blink": {
+      "hash": "08cba4d6863d",
+      "ja": {
+        "summary": "瞬きをさせる"
+      },
+      "tr": {
+        "summary": "Makes the character blink"
+      }
+    },
+    "krkrlivliv:LivLivPlayer.toggles": {
+      "hash": "da74b46a6c6c",
+      "ja": {
+        "summary": "着せ替えなどの切り替えの一覧 ( %[id, group, label, on, initial] の配列 )"
+      },
+      "tr": {
+        "summary": "List of switches such as outfit changes ( array of %[id, group, label, on, initial] )"
+      }
+    },
+    "krkrlivliv:LivLivPlayer.setToggle": {
+      "hash": "fe437cf1d77d",
+      "ja": {
+        "summary": "切り替えを変える。同じ group の中では 1 つだけが有効になる",
+        "returns": "その id があれば真",
+        "params": {
+          "instant": "真なら徐々に変えず、すぐに変える"
+        }
+      },
+      "tr": {
+        "summary": "Changes a switch. Only one switch in the same group is on at a time",
+        "returns": "True if the id exists",
+        "params": {
+          "instant": "If true, changes at once instead of gradually"
+        }
+      }
+    },
+    "krkrlivliv:LivLivPlayer.layers": {
+      "hash": "c4c5177ece4e",
+      "ja": {
+        "summary": "部位の一覧 ( %[id, name, visible] の配列 )"
+      },
+      "tr": {
+        "summary": "List of parts ( array of %[id, name, visible] )"
+      }
+    },
+    "krkrlivliv:LivLivPlayer.setLayerVisible": {
+      "hash": "a0975d5590c9",
+      "ja": {
+        "summary": "部位の表示を変える"
+      },
+      "tr": {
+        "summary": "Shows or hides a part"
+      }
+    },
+    "krkrlivliv:LivLivPlayer.setMouth": {
+      "hash": "50662e5bc038",
+      "ja": {
+        "summary": "口の開きを渡す。話している間は毎フレーム呼ぶ",
+        "params": {
+          "open": "開き 0〜1",
+          "form": "形 -1 ( すぼめる ) 〜 1 ( 横に広げる )"
+        }
+      },
+      "tr": {
+        "summary": "Passes the mouth opening. Call it every frame while the character is speaking",
+        "params": {
+          "open": "Opening 0 to 1",
+          "form": "Shape, -1 ( puckered ) to 1 ( stretched wide )"
+        }
+      }
+    },
+    "krkrlivliv:LivLivPlayer.lookAt": {
+      "hash": "f8c6b430ec8a",
+      "ja": {
+        "summary": "指定した向きを見続ける",
+        "params": {
+          "x": "左右 -1〜1",
+          "y": "上下 -1〜1 ( 上が正 )"
+        }
+      },
+      "tr": {
+        "summary": "Keeps looking in the given direction",
+        "params": {
+          "x": "Horizontal, -1 to 1",
+          "y": "Vertical, -1 to 1 ( up is positive )"
+        }
+      }
+    },
+    "krkrlivliv:LivLivPlayer.pointer": {
+      "hash": "978c6d7dbea4",
+      "ja": {
+        "summary": "指定した点 ( マウスの位置など ) を見る"
+      },
+      "tr": {
+        "summary": "Looks at the given point ( such as the mouse position )"
+      }
+    },
+    "krkrlivliv:LivLivPlayer.lookAway": {
+      "hash": "4666992cf200",
+      "ja": {
+        "summary": "lookAt / pointer をやめる"
+      },
+      "tr": {
+        "summary": "Ends lookAt / pointer"
+      }
+    },
+    "krkrlivliv:LivLivPlayer.poke": {
+      "hash": "77d3390b1b42",
+      "ja": {
+        "summary": "髪の房などを突いて揺らす ( 揺れる房を持つモデルだけ )",
+        "returns": "揺れたものの数"
+      },
+      "tr": {
+        "summary": "Pokes locks of hair and other parts to make them sway ( only for models with swaying locks )",
+        "returns": "Number of parts that swayed"
+      }
+    },
+    "krkrlivliv:LivLivPlayer.touch": {
+      "hash": "f3d5625f14df",
+      "ja": {
+        "summary": "頬を押したり引いたりする ( 対応するモデルだけ )",
+        "returns": "頬をつかんでいれば真",
+        "params": {
+          "phase": "\"down\" / \"move\" / \"up\" / \"cancel\""
+        }
+      },
+      "tr": {
+        "summary": "Pushes or pulls the cheek ( only for models that support it )",
+        "returns": "True while the cheek is held",
+        "params": {
+          "phase": "\"down\" / \"move\" / \"up\" / \"cancel\""
+        }
+      }
+    },
+    "krkrlivliv:LivLivPlayer.hitTest": {
+      "hash": "675689d46fc7",
+      "ja": {
+        "summary": "その点にある部位の id の配列を、手前から順に得る"
+      },
+      "tr": {
+        "summary": "Gets an array of the ids of the parts at the point, from front to back"
+      }
+    },
+    "krkrlivliv:LivLivPlayer.getAnchor": {
+      "hash": "9dc6aa231a28",
+      "ja": {
+        "summary": "小物などを付ける位置を得る",
+        "returns": "%[x, y, angle ( 度 ), scale ( 基準の幅 )]。無ければ void",
+        "params": {
+          "name": "\"head\" / \"eyes\" / \"crown\" / \"body\""
+        }
+      },
+      "tr": {
+        "summary": "Gets the position for attaching accessories and the like",
+        "returns": "%[x, y, angle ( degrees ), scale ( reference width )], or void if there is none",
+        "params": {
+          "name": "\"head\" / \"eyes\" / \"crown\" / \"body\""
+        }
+      }
+    },
+    "krkrlivliv:LivLivPlayer.idle": {
+      "hash": "c2683076c65b",
+      "ja": {
+        "summary": "待機の動き ( 瞬き・呼吸・視線など ) をするか"
+      },
+      "tr": {
+        "summary": "Whether to perform idle motion ( blinking, breathing, gaze, etc. )"
+      }
+    },
+    "krkrlivliv:LivLivPlayer.away": {
+      "hash": "fb945375b6b2",
+      "ja": {
+        "summary": "目を閉じて休んでいるか"
+      },
+      "tr": {
+        "summary": "Whether the character is resting with closed eyes"
+      }
+    },
+    "krkrlivliv:LivLivPlayer.attend": {
+      "hash": "c02c6c15dda4",
+      "ja": {
+        "summary": "視線の追い方。真 ( 既定 ) なら目が先に動き頭は控えめ、偽なら頭ごと向く"
+      },
+      "tr": {
+        "summary": "How the gaze follows. If true ( default ), the eyes move first and the head moves modestly; if false, the whole head turns"
+      }
+    },
+    "krkrlivliv:LivLivPlayer.bodyMotion": {
+      "hash": "2f1d2af9442d",
+      "ja": {
+        "summary": "体の動きの量 0〜1"
+      },
+      "tr": {
+        "summary": "Amount of body motion, 0 to 1"
+      }
+    },
+    "krkrlivliv:LivLivPlayer.talkMotion": {
+      "hash": "a6770c3816ec",
+      "ja": {
+        "summary": "話しているときの頭の動きの量。0 で口だけ動く"
+      },
+      "tr": {
+        "summary": "Amount of head motion while speaking. With 0, only the mouth moves"
+      }
+    },
+    "krkrlivliv:LivLivPlayer.talkBounce": {
+      "hash": "1cebc62fac02",
+      "ja": {
+        "summary": "話しているときに体を弾ませるか"
+      },
+      "tr": {
+        "summary": "Whether the body bounces while speaking"
+      }
+    },
+    "krkrlivliv:LivLivPlayer.physicsScale": {
+      "hash": "f35c1a0ec5c8",
+      "ja": {
+        "summary": "揺れの量の倍率"
+      },
+      "tr": {
+        "summary": "Multiplier for the amount of swaying"
+      }
+    }
+  }
+}

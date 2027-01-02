@@ -1,5 +1,5 @@
 ---
-source_hash: 7117595a0ca4
+source_hash: 7e9a6004a002
 ---
 
 # Standard Tools
@@ -39,8 +39,9 @@ make install          # bin/<プリセット>/Release/tools/ にツールが入�
 
 - Each tool runs as a single executable (no DLLs or other files need to be placed alongside it)
 - To skip building the tools, run `make prebuild` with `CMAKEOPT='-DKRKRZ_BUILD_TOOLS=OFF'`
-- Building the tools' windows requires [bun](https://bun.sh/) and Rust (`cargo`). Without them, a warning is shown and
-  command-line-only tools are built (with `CMAKEOPT='-DKRKRZ_TOOLS_GUI=ON'`, the build stops instead). On x86 / arm64 Windows,
+- The tools' windows use the PocketJS SDK. When the tools are built together with the engine, the published SDK is downloaded
+  automatically. Where it is not available, the SDK is built with [bun](https://bun.sh/) and Rust (`cargo`); without those either,
+  a warning is shown and command-line-only tools are built (with `CMAKEOPT='-DKRKRZ_TOOLS_GUI=ON'`, the build stops instead). On x86 / arm64 Windows,
   the tools have no window
 - krkrz_tools can also be built on its own (see the krkrz_tools README for the steps)
 

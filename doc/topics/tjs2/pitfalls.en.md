@@ -1,5 +1,5 @@
 ---
-source_hash: 79ab1a80fa57
+source_hash: f88d2f3d1a62
 ---
 
 # Common Pitfalls (TJS2 / Engine API)
@@ -123,7 +123,7 @@ check that the following exist with `typeof` before using them.
 | `Layer.imeMode` / `setAttentionPoint` | In SDL3, `imeMode` only distinguishes "`imDisable` or anything else" (text input is accepted only while a layer with another mode has focus). Fine-grained open/close and input-mode settings, and `setAttentionPoint`, only take effect in WINVER |
 | `Window.setZoom` | Behavior unified across both builds on 2026-08-17 (sets the window's inner size to "layer size × factor"). Before that, WINVER only remembered the factor, so if you also target older engines, use [Window.setInnerSize](../../reference/Window.md#setinnersize) as well |
 | `System.padButtonMapping` | SDL3 / generic build only. WINVER is XInput-based with fixed Xbox-style labels, so the setting itself is unnecessary |
-| `Dialog` family / `WebServer` | Depends on build options (`KRKRZ_USE_ELEMENTS` / `KRKRZ_REPL_WEB`) |
+| `ElementsDialog` family / `WebServer` | Depends on loading the plugin `krkrelements.dll` (or the build option `KRKRZ_USE_ELEMENTS`) / the build option `KRKRZ_REPL_WEB` |
 
 ---
 

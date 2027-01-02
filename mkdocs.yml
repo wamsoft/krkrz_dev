@@ -69,7 +69,7 @@ plugins:
           site_description: Kirikiri Z (吉里吉里Z) TJS2 reference, guides and specifications
           nav_translations:
             "ホーム": "Home"
-            "デモ": "Demos"
+            "サンプル": "Samples"
             "吉里吉里Z": "Kirikiri Z"
             "入門・運用": "Getting started"
             "起動": "Startup"
@@ -90,6 +90,8 @@ plugins:
             "サウンドシステム": "Sound system"
             "ストレージシステム": "Storage system"
             "ダイアログ": "Dialogs"
+            "PocketDialog の画面定義": "PocketDialog screen definitions"
+            "メニュー": "Menus"
             "読み上げ (スクリーンリーダー)": "Screen reader support"
             "フォントシステム": "Font system"
             "トランジション": "Transitions"
@@ -218,7 +220,7 @@ exclude_docs: |
 nav:
   # index.md を nav に入れておかないと i18n プラグインがホームを見つけられない (strict で失敗)
   - ホーム: index.md
-  - デモ: demos.md
+  - サンプル: demos.md
   - 吉里吉里Z:
     - guide/about.md
     - 入門・運用:
@@ -240,6 +242,8 @@ nav:
       - サウンドシステム: guide/SoundSystem.md
       - ストレージシステム: guide/StorageSystem.md
       - ダイアログ: guide/ElementsDialog.md
+      - PocketDialog の画面定義: guide/PocketDialog.md
+      - メニュー: guide/Menu.md
       - 読み上げ (スクリーンリーダー): guide/Accessibility.md
       - フォントシステム: guide/FontSystem.md
       - トランジション: guide/Transition.md
@@ -298,6 +302,7 @@ nav:
       - reference/Font.md
       - reference/ImageFunction.md
       - reference/Layer.md
+      - reference/PocketDialog.md
       - reference/Rect.md
       - reference/SoundBuffer.md
       - reference/SoundListener.md
@@ -359,6 +364,7 @@ nav:
       - reference/PSD.md
       - reference/PreRenderedFontImage.md
       - reference/Steam.md
+      - reference/Stove.md
       - reference/TemporaryFiles.md
       - reference/Zip.md
       - reference/Unzip.md
@@ -376,6 +382,10 @@ nav:
         - reference/Live2DPlayer.md
       - 3D (krkrthreepp):
         - reference/threepp/index.md
+      - LivLiv (krkrlivliv):
+        - reference/LivLivPlayer.md
+      - Lottie (layerExVector):
+        - reference/LottiePlayer.md
       - 描画 (layerExDraw):
         - reference/GdiPlus.md
         - reference/GdiPlus.Appearance.md

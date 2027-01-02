@@ -126,8 +126,8 @@ showLicenseDialog(win);          // モーダル。閉じるまでブロック
 showLicenseDialog(win, false);   // 非モーダル ( 戻り値 = ElementsDialog )
 ```
 
-プロジェクトへコピーして改変してかまいません。ElementsDialog が無いビルド
-( `KRKRZ_USE_ELEMENTS=OFF` ) では何もせず void を返します。
+プロジェクトへコピーして改変してかまいません。ElementsDialog が使えない
+本体 ( Elements のプラグインを読み込んでいないときなど ) では何もせず void を返します。
 
 ## プロジェクトの資材を一覧に載せる
 

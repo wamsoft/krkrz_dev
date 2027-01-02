@@ -57,17 +57,13 @@ CLASSES = {
     "AsyncTrigger", "Plugins", "Rect", "Console", "VideoOverlay",
     "WaveSoundBuffer", "SoundBuffer", "SoundListener",
     "TextWriteStream", "TextReadStream", "BinaryStream",
-    "ElementsDialog", "ElementsPanel", "Agent", "WebServer",
+    "ElementsDialog", "ElementsPanel", "PocketDialog", "Agent", "WebServer",
 }
 
 # Members present in the C++ binding but intentionally excluded from the
 # documented surface — typically platform-specific things that the project
 # decided not to advertise. Keyed as "Class.member".
-EXCLUDED_MEMBERS = {
-    # Android はビルド対象外（multi_platform_design 由来の C++ は残るが
-    # ドキュメントには載せない方針）
-    "System.isAndroid",
-}
+EXCLUDED_MEMBERS: set[str] = set()
 
 CTOR_RE = re.compile(
     r"tTJSNC_(\w+)\s*::\s*tTJSNC_\1\s*\("
@@ -142,8 +138,17 @@ EVENT_SOURCE_FILES = {
     "sdl3/environ/form.cpp": "Window",
     # ElementsDialog のクラスへ代入された関数を呼ぶ static なイベント
     # (onA11yActiveChanged / onGameA11yAction)。
-    "common/visual/elements/ElementsDialogManager.cpp": "ElementsDialog",
+    "plugins/krkrelements/ElementsDialogManager.cpp": "ElementsDialog",
 }
+# 複数のクラスが共有する登録関数だけを持つファイル (src/core からの相対パス) →
+# そのメンバを持つクラス名。 クラスのコンストラクタが無いので scan_file では拾えない。
+SHARED_MEMBER_FILES = {
+    # TVPAddA11yMembers (読み上げ。 announce / a11yMode / setGameA11y など)
+    "common/visual/A11yService.cpp": ("ElementsDialog", "PocketDialog"),
+}
+SHARED_EVENT_RE = re.compile(
+    r'(?:CallClassEvent\(|PendingAction\s*\{)\s*TJS_W\(\s*"(on[A-Z]\w*)"\s*\)'
+)
 FIRE_EX_EVENT_RE = re.compile(r'FireExEvent(?:Rect)?\s*\(\s*TJS_W\(\s*"(on[A-Z]\w*)"\s*\)')
 EVNAME_RE = re.compile(
     r'static\s+ttstr\s+ev(?:ent)?name\s*\(\s*TJS_W\(\s*"(on[A-Z]\w*)"\s*\)\s*\)'
@@ -166,6 +171,17 @@ def scan_event_source(path: Path, cls: str) -> dict[str, dict]:
     if not names:
         return {}
     return {cls: {"file": None, "methods": [], "properties": [], "events": names}}
+
+
+def scan_shared_members(path: Path) -> dict[str, set[str]]:
+    """SHARED_MEMBER_FILES のファイルが登録するメンバとイベントを拾う。"""
+    text = _strip_define_blocks(path.read_text(encoding="utf-8", errors="ignore"))
+    return {
+        "methods": set(DECL_RES["method"].findall(text)),
+        "properties": set(DECL_RES["property"].findall(text)),
+        "events": set(DECL_RES["event"].findall(text)) | set(SHARED_EVENT_RE.findall(text)),
+    }
+
 
 def _strip_define_blocks(text: str) -> str:
     """Replace multi-line `#define ... \\` blocks with blanks of equal length.
@@ -275,6 +291,7 @@ def main() -> int:
 
     inventory: dict[str, dict] = {}
     pending_events: dict[str, set[str]] = {}
+    pending_shared: list[tuple[str, dict[str, set[str]]]] = []
     file_count = 0
     for p in root.rglob("*.cpp"):
         # skip external / generated / build output
@@ -287,6 +304,8 @@ def main() -> int:
             # しないよう、inventory の file はコンストラクタのある側に任せる
             for cls, info in scan_event_source(p, EVENT_SOURCE_FILES[rel]).items():
                 pending_events.setdefault(cls, set()).update(info["events"])
+        for cls in SHARED_MEMBER_FILES.get(rel, ()):
+            pending_shared.append((cls, scan_shared_members(p)))
         found = scan_file(p)
         if not found:
             continue
@@ -311,6 +330,12 @@ def main() -> int:
         for name in names:
             if name not in ev:
                 ev.append(name)
+
+    for cls, members in pending_shared:
+        if cls not in inventory:
+            continue
+        for k, names in members.items():
+            inventory[cls][k].extend(names - set(inventory[cls][k]))
 
     # sort member lists for stable diffs
     for info in inventory.values():
