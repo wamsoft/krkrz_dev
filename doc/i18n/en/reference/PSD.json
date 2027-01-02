@@ -12,6 +12,78 @@
         "description": "PSD file storage\nLayer images in a PSD file can be loaded directly as files using the following paths:\n\npsd://PSDfilename/root/foldername/.../layername.bmp\npsd://PSDfilename/id/layerID.bmp\n\n- The PSD file name is the base name only, normalized to lowercase\n- Folder and layer names are all normalized to lowercase, and any \"/\" they contain is replaced with \"_\"\n- If names collide, the later one takes precedence"
       }
     },
+    "psdfile:PSD.layer_type_normal": {
+      "hash": "51914476d4e2",
+      "ja": {
+        "summary": "通常レイヤ"
+      },
+      "tr": {
+        "summary": "Normal layer"
+      }
+    },
+    "psdfile:PSD.layer_type_hidden": {
+      "hash": "44e5aef2bad7",
+      "ja": {
+        "summary": "フォルダ区切り(内部構造用の隠しレイヤなので無視推奨)"
+      },
+      "tr": {
+        "summary": "Folder separator (a hidden layer for the internal structure; ignoring it is recommended)"
+      }
+    },
+    "psdfile:PSD.layer_type_folder": {
+      "hash": "64b3ae25afb8",
+      "ja": {
+        "summary": "フォルダレイヤ"
+      },
+      "tr": {
+        "summary": "Folder layer"
+      }
+    },
+    "psdfile:PSD.layer_type_adjust": {
+      "hash": "5698678c91be",
+      "ja": {
+        "summary": "調整レイヤ"
+      },
+      "tr": {
+        "summary": "Adjustment layer"
+      }
+    },
+    "psdfile:PSD.layer_type_fill": {
+      "hash": "024891c93695",
+      "ja": {
+        "summary": "塗りつぶしレイヤ"
+      },
+      "tr": {
+        "summary": "Fill layer"
+      }
+    },
+    "psdfile:PSD.layer_type_text": {
+      "hash": "a45117ee36b6",
+      "ja": {
+        "summary": "テキストレイヤ"
+      },
+      "tr": {
+        "summary": "Text layer"
+      }
+    },
+    "psdfile:PSD.blend_mode_invalid": {
+      "hash": "8059f5a510ed",
+      "ja": {
+        "summary": "未知、あるいは何らかの理由で取得出来なかったケース"
+      },
+      "tr": {
+        "summary": "Unknown, or could not be obtained for some reason"
+      }
+    },
+    "psdfile:PSD.blend_mode_darker_color": {
+      "hash": "66ce2aded8d1",
+      "ja": {
+        "summary": "ここ以降はlibpsd版とは非互換(libpsd版にはない)"
+      },
+      "tr": {
+        "summary": "From here on, not compatible with the libpsd version (which does not have these)"
+      }
+    },
     "psdfile:PSD.load": {
       "hash": "7bf1136c1040",
       "ja": {

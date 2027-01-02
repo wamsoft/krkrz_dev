@@ -4,7 +4,7 @@ The Debug class provides debugging features for Kirikiri. You cannot create obje
 
 Kirikiri's console log is named krkr.console.log. The file created when a hardware exception occurs is named hwexcept.log.
 
-By default these log files are written to the project directory. However, they are not written if the project directory cannot be written to, such as when it is an archive.
+By default these log files are written to the data folder (the -datapath command-line option). They are not written if the directory cannot be written to. hwexcept.log is created only by the native Windows build ( WINVER ).
 
 You can change where log files are written with the logLocation property.
 
@@ -20,6 +20,7 @@ You can change where log files are written with the logLocation property.
 
 - [message](#message)
 - [notice](#notice)
+- [log](#log)
 - [startLogToFile](#startlogtofile)
 - [logAsError](#logaserror)
 - [addLoggingHandler](#addlogginghandler)
@@ -41,7 +42,7 @@ Represents the directory log files are written to. This property can also be wri
 
 By default it is set to the data folder (the -datapath command-line option).
 
-After you change this value, subsequent logs are written as *.console.log under that directory.
+After you change this value, subsequent logs are written as krkr.console.log under that directory.
 
 ---
 
@@ -115,6 +116,34 @@ Writes a message to the **console**.
 Unlike [Debug.message](Debug.md#message), messages written here are always written to the log file, even if writing to the log file
 starts partway through (messages written with Debug.message are written only back to a certain point).
 Use it for important information that will be useful when log files are collected.
+
+---
+
+### log
+
+Method
+
+**Arguments**
+
+| Arguments | Default | Description |
+| --- | --- | --- |
+| `text` | `&nbsp;` | Specify the text to output. |
+| `level` | `"info"` | Specify the severity as one of "verbose", "debug", "info", "warn", "error", or "critical", or as the corresponding number from 0 to 5. Case is ignored. Any other value throws an exception. |
+| `source` | `""` | Specify the source ( e.g. "game" ). |
+| `category` | `""` | Specify the category ( e.g. "image" ). |
+| `location` | `""` | Specify the location ( e.g. "main.tjs:12" ). |
+
+**Description**
+
+Outputs a log line with a severity and source
+
+Outputs one log line with a severity and labels for its source, category, and location.
+
+If you pass source, the line takes the form `[source:category] location: text`. It arrives in this form at the console, the log file, and the handlers of [Debug.addLoggingHandler](Debug.md#addlogginghandler). In the browser REPL ( -replweb ), you can filter by each label.
+
+Scripts are free to decide what to put in source, category, and location. This method is not affected by filtering with the -loglevel command-line option.
+
+Older versions of Kirikiri Z do not have this method. In scripts that must run on both, check `typeof Debug.log != "undefined"` before calling it.
 
 ---
 

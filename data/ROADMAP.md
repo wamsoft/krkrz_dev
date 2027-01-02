@@ -288,7 +288,6 @@ iTVPDialogRenderer / OGLDialogRenderer は既に中立):
 - [ ] richtext_demo — krkr_richtext: リッチテキスト組版 + Elements スクロール
 - [ ] gl_plugin_mix — gl_particles + layerExVector で「ベクタ描画したスプライトを
       Canvas で大量アニメーション」(①GL 系と ③ベクタ系が揃ってから)
-- [ ] kag_mini — KAG3 最小シナリオ (script/KAG3 の動作確認を兼ねる)
 
 ### ② 個別プラグイン sample/ (各 plugin repo 内)
 

@@ -34,6 +34,8 @@ SDL 版では同じ機能が本体に組み込まれていて、DLL のファイ
 - [shortcut](#shortcut)
 - [visible](#visible)
 - [window](#window)
+- [textToKeycode](#texttokeycode)
+- [keycodeToText](#keycodetotext)
 
 #### メソッド
 
@@ -42,6 +44,7 @@ SDL 版では同じ機能が本体に組み込まれていて、DLL のファイ
 - [popup](#popup)
 - [openBar](#openbar)
 - [remove](#remove)
+- [fireClick](#fireclick)
 - [onClick](#onclick)
 
 ---
@@ -281,6 +284,31 @@ MenuItem.group にて同じグループ番号を持ち、かつ同じ親を持�
 
 ---
 
+### textToKeycode
+
+プロパティ \ アクセス: `r`
+
+**解説**
+
+キーの名前から仮想キーコードを引く辞書
+
+MenuItem.shortcut に書けるキーの名前をキー、仮想キーコードを値に持つ辞書です。クラスのプロパティで、MenuItem.textToKeycode と書きます。
+Windows ネイティブ版の menu.dll では、キーの名前は OS の言語によって変わります。SDL 版では英語の名前に固定です。
+
+---
+
+### keycodeToText
+
+プロパティ \ アクセス: `r`
+
+**解説**
+
+仮想キーコードからキーの名前を引く配列
+
+仮想キーコードを添字、キーの名前を値に持つ配列です。クラスのプロパティで、MenuItem.keycodeToText と書きます。
+
+---
+
 ### add
 
 メソッド
@@ -383,6 +411,19 @@ SDL 版の内蔵のメニューだけにあるメソッドで、Windows ネイ�
 子メニュー項目の削除
 
 指定された子メニュー項目をリストから削除します。
+
+---
+
+### fireClick
+
+メソッド
+
+**解説**
+
+メニュー項目を選んだことにする
+
+メニュー項目が選ばれたときと同じように MenuItem.onClick を発生させます。
+onClick は非同期に発生します。項目か親の項目が無効 ( MenuItem.enabled が偽 ) のときは発生しません。
 
 ---
 

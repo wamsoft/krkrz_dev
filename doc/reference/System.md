@@ -3021,6 +3021,18 @@ System クラスへの標準入出力拡張
 - [addDllDirectory](#adddlldirectory)
 - [removeDllDirectory](#removedlldirectory)
 
+#### 定数
+
+- [dacUnaware](#dacunaware)
+- [dacSystemAware](#dacsystemaware)
+- [dacPerMonitorAware](#dacpermonitoraware)
+- [dacPerMonitorAwareV2](#dacpermonitorawarev2)
+- [dacUnawareGdiScaled](#dacunawaregdiscaled)
+- [llsApplicationDir](#llsapplicationdir)
+- [llsDefaultDirs](#llsdefaultdirs)
+- [llsSystem32](#llssystem32)
+- [llsUserDirs](#llsuserdirs)
+
 ---
 
 ### writeRegValue
@@ -3382,6 +3394,102 @@ setDefaultDllDirectoriesでllsUserDirsフラグを立てておくこと
 
 ---
 
+### dacUnaware
+
+定数
+
+値: `-1`
+
+---
+
+### dacSystemAware
+
+定数
+
+値: `-2`
+
+---
+
+### dacPerMonitorAware
+
+定数
+
+値: `-3`
+
+---
+
+### dacPerMonitorAwareV2
+
+定数
+
+値: `-4`
+
+**解説**
+
+(Creators Update or later)
+
+---
+
+### dacUnawareGdiScaled
+
+定数
+
+値: `-5`
+
+**解説**
+
+(October 2018 update or later)
+
+---
+
+### llsApplicationDir
+
+定数
+
+値: `LOAD_LIBRARY_SEARCH_APPLICATION_DIR`
+
+**解説**
+
+0x00000200
+
+---
+
+### llsDefaultDirs
+
+定数
+
+値: `LOAD_LIBRARY_SEARCH_DEFAULT_DIRS`
+
+**解説**
+
+0x00001000
+
+---
+
+### llsSystem32
+
+定数
+
+値: `LOAD_LIBRARY_SEARCH_SYSTEM32`
+
+**解説**
+
+0x00000800
+
+---
+
+### llsUserDirs
+
+定数
+
+値: `LOAD_LIBRARY_SEARCH_USER_DIRS`
+
+**解説**
+
+0x00000400
+
+---
+
 ## プラグイン拡張: tftSave
 
 システム拡張
@@ -3479,6 +3587,9 @@ readEnvValue / expandEnvString (WINVER / SDL3 系) と getSystemMetrics (WINVER)
 - [setIconicPreview](#seticonicpreview)
 - [breathe](#breathe)
 - [isBreathing](#isbreathing)
+- [clearGraphicCache](#cleargraphiccache)
+- [getAboutString](#getaboutstring)
+- [getCPUType](#getcputype)
 - [findWindowEx](#findwindowex)
 - [classLongPtr](#classlongptr)
 - [loadCursor](#loadcursor)
@@ -3793,6 +3904,44 @@ TVPBreathe, TVPGetBreathing のラッパ
 ### isBreathing
 
 メソッド
+
+---
+
+### clearGraphicCache
+
+メソッド
+
+**解説**
+
+画像キャッシュを空にする（TVPClearGraphicCache のラッパ）
+
+---
+
+### getAboutString
+
+メソッド
+
+**戻り値**
+
+バージョン情報の文字列
+
+**解説**
+
+バージョン情報の文字列を取得（TVPGetAboutString のラッパ）
+
+---
+
+### getCPUType
+
+メソッド
+
+**戻り値**
+
+TVP_CPU_HAS_* のビットの組み合わせ（値の意味は本体のソースの tvpgl_ia32_intf.h を参照）
+
+**解説**
+
+CPU の機能を表すフラグを取得（TVPGetCPUType のラッパ）
 
 ---
 

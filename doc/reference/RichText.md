@@ -38,6 +38,9 @@ minikin (Android テキストレイアウトエンジン) による組版と、�
 - [VALIGN_TOP](#valign_top)
 - [VALIGN_MIDDLE](#valign_middle)
 - [VALIGN_BOTTOM](#valign_bottom)
+- [WRITING_HORIZONTAL](#writing_horizontal)
+- [WRITING_VERTICAL_RL](#writing_vertical_rl)
+- [WRITING_VERTICAL_LR](#writing_vertical_lr)
 - [BREAK_GREEDY](#break_greedy)
 - [BREAK_HIGH_QUALITY](#break_high_quality)
 - [BREAK_BALANCED](#break_balanced)
@@ -208,6 +211,42 @@ minikin (Android テキストレイアウトエンジン) による組版と、�
 **解説**
 
 下揃え
+
+---
+
+### WRITING_HORIZONTAL
+
+定数
+
+値: `0`
+
+**解説**
+
+横組み
+
+---
+
+### WRITING_VERTICAL_RL
+
+定数
+
+値: `1`
+
+**解説**
+
+縦組み (列は右から左へ並ぶ)
+
+---
+
+### WRITING_VERTICAL_LR
+
+定数
+
+値: `2`
+
+**解説**
+
+縦組み (列は左から右へ並ぶ)
 
 ---
 

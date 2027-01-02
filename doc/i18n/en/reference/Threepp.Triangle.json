@@ -110,15 +110,6 @@
         "summary": "Normal"
       }
     },
-    "krkrthreepp:Threepp.Triangle.getPlane": {
-      "hash": "65e0024dd4f4",
-      "ja": {
-        "summary": "三角形を含む平面"
-      },
-      "tr": {
-        "summary": "Plane containing the triangle"
-      }
-    },
     "krkrthreepp:Threepp.Triangle.getBarycoord": {
       "hash": "7e99321ae040",
       "ja": {

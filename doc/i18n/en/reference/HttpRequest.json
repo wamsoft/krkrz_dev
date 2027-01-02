@@ -90,6 +90,27 @@
         }
       }
     },
+    "httprequest:HttpRequest.sendSync": {
+      "hash": "c097e096fceb",
+      "ja": {
+        "summary": "リクエストの送信 (同期版)。送受信が終わるまで戻りません。",
+        "description": "エラー時も例外は発生しませんので、返り値か status で判定してください。",
+        "returns": "HTTPステータスコード (status と同じ値)",
+        "params": {
+          "data": "送信するデータ。send と同じです",
+          "storeStorage": "レスポンス保存先ファイル。send と同じです"
+        }
+      },
+      "tr": {
+        "summary": "Sends a request (synchronous version). Does not return until the transfer finishes.",
+        "description": "No exception is thrown on error, so check the return value or status.",
+        "returns": "HTTP status code (same value as status)",
+        "params": {
+          "data": "Data to send. Same as send",
+          "storeStorage": "File to save the response to. Same as send"
+        }
+      }
+    },
     "httprequest:HttpRequest.sendStorage": {
       "hash": "190dd478be93",
       "ja": {
@@ -106,6 +127,27 @@
         "params": {
           "storage": "File data to send.",
           "storeStrorage": "File to save the response to. If given, the response property is not set."
+        }
+      }
+    },
+    "httprequest:HttpRequest.sendStorageSync": {
+      "hash": "920d1ad5ed86",
+      "ja": {
+        "summary": "ファイルを送信するリクエスト (同期版)。送受信が終わるまで戻りません。",
+        "description": "エラー時も例外は発生しませんので、返り値か status で判定してください。",
+        "returns": "HTTPステータスコード (status と同じ値)",
+        "params": {
+          "storage": "送信するファイルデータ",
+          "storeStorage": "レスポンス保存先ファイル。send と同じです"
+        }
+      },
+      "tr": {
+        "summary": "Sends a request with a file (synchronous version). Does not return until the transfer finishes.",
+        "description": "No exception is thrown on error, so check the return value or status.",
+        "returns": "HTTP status code (same value as status)",
+        "params": {
+          "storage": "File data to send",
+          "storeStorage": "File to save the response to. Same as send"
         }
       }
     },
@@ -321,6 +363,42 @@
         "params": {
           "upload": "true while sending.",
           "percent": "Progress (0 to 100%)."
+        }
+      }
+    },
+    "httprequest:HttpRequest.encodeBase64": {
+      "hash": "2f660412125a",
+      "ja": {
+        "summary": "Base64 へのエンコード",
+        "returns": "Base64 の文字列",
+        "params": {
+          "data": "エンコードするデータ。文字列か octet",
+          "encoding": "文字列を渡したときに、バイト列へ直すのに使うエンコード名"
+        }
+      },
+      "tr": {
+        "summary": "Encodes to Base64",
+        "returns": "Base64 string",
+        "params": {
+          "data": "Data to encode. A string or an octet",
+          "encoding": "Name of the encoding used to convert a string to bytes"
+        }
+      }
+    },
+    "httprequest:HttpRequest.decodeBase64": {
+      "hash": "4e6c5e8ba920",
+      "ja": {
+        "summary": "Base64 のデコード",
+        "returns": "デコードした octet。デコードできなかったときは void",
+        "params": {
+          "data": "Base64 の文字列か octet"
+        }
+      },
+      "tr": {
+        "summary": "Decodes Base64",
+        "returns": "Decoded octet. void if it could not be decoded",
+        "params": {
+          "data": "Base64 string or octet"
         }
       }
     }

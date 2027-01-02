@@ -1,12 +1,12 @@
 ---
-source_hash: 8143383f04c6
+source_hash: 6571ba5bb4ca
 ---
 
 # Features Removed in Kirikiri Z
 Features removed from the Kirikiri Z engine can still be used by adding plugins and the like.
 
 ## KagParser class
-Available by linking KAGParser.dll, which ships with the Kirikiri Z repository.
+Available by linking KAGParserEx.dll, which ships with the Kirikiri Z repository.
 
 ## Menu class
 Available by linking menu.dll, which ships with the Kirikiri Z repository (built into the engine in the SDL build; see [Menus](../../guide/Menu.md)).
@@ -24,7 +24,7 @@ Available by loading Krkr2Compat, which ships with the Kirikiri Z repository.
 Available by loading Krkr2Compat, which ships with the Kirikiri Z repository.
 
 ## Single-line input dialog (System.inputString)
-Available by loading Krkr2Compat, which ships with the Kirikiri Z repository.
+Built into the engine, so it is available as is ([System.inputString](../../reference/System.md#inputstring)).
 
 ## Layer.hint
 Can be implemented in TJS. See [Showing Tooltips](./tooltip.md) for details.

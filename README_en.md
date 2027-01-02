@@ -1,4 +1,4 @@
-<!-- source_hash: 0dec1ac2bb91 -->
+<!-- source_hash: b4b11231b080 -->
 # krkrz_dev — Kirikiri Z integrated development repository
 
 [日本語](README.md) | English
@@ -22,7 +22,7 @@ Windows / Linux / macOS are built from this repository.
 | `src/core` | The engine (a submodule). Build details and internals are in [src/core/README.md](src/core/README.md) |
 | `src/plugins/*` | Plugins (each a submodule). The list is in [Plugins](https://wamsoft.github.io/krkrz_dev/en/guide/Plugins/) on the documentation site |
 | `src/tools/krkrz_tools` | The standard tools (a submodule, [krkrz_tools](https://github.com/wamsoft/krkrz_tools)) |
-| `script/*` | TJS2 script libraries (KAG3 / Krkr2Compat / samples / tests; each a submodule) |
+| `script/*` | TJS2 script libraries (Krkr2Compat / samples / tests; each a submodule) |
 | `data/` | Plugin / feature samples and the integrated demo gallery (`startup.tjs` at its root). The engine's core feature demos are in `src/core/data/` |
 | `doc/` | The source of the documentation site (mkdocs). How it is generated is described in [tools/docgen/README.md](tools/docgen/README.md) (in Japanese) |
 | `tools/` | Helper tools such as documentation generation and the Claude Code skills |

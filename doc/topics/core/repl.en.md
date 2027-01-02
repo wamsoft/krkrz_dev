@@ -1,5 +1,5 @@
 ---
-source_hash: 38fbce897b54
+source_hash: ed9464a4214e
 ---
 
 # REPL (Read-Eval-Print Loop)
@@ -41,6 +41,7 @@ independent and can be combined.
 |---|---|---|
 | `-repl[=yes\|no\|new]` | Off | Console REPL. `new` forces a new console |
 | `-consolelog=<off\|error\|warn\|info\|debug\|all>` | `info` with `-repl` | Lowest severity of the log shown in the terminal. Without `-repl`, the default is `off` |
+| `-repltui=auto\|no` | `auto` | Whether the terminal screen shows the separator line and the log view |
 | `-replfile=<dir>` | Off | File channel (**the primary choice for agent-driven use**) |
 | `-replsocket=<name>` | Off | Abstract Unix socket channel (Linux-family systems) |
 | `-replweb[=[host:]port]` | Off | HTTP + SSE server + browser UI (default 127.0.0.1:8899) |
@@ -52,6 +53,37 @@ independent and can be combined.
 
 `-nostartup` (do not run startup.tjs) and `-loglevel=` are not REPL-specific, but
 they are often used together with agent-driven sessions.
+
+---
+
+## Terminal screen
+
+When you use `-repl` in a terminal, a separator line appears just above the input line.
+The log and evaluation results scroll above it, so log output never mixes into the line you are typing.
+(The engine shows this screen's labels in Japanese.)
+
+```
+22:06:45 line 4
+22:06:45 ! boom
+──────────────────────────── 警告 1  エラー 0 ── F2 ログ表示 ──
+krkrz> var abc =
+```
+
+The numbers on the separator line are the warning (警告) and error (エラー) counts since startup.
+Press **F2** to switch to the log view, where you can scroll back through the latest 5000 lines.
+
+| Key (log view) | Action |
+|---|---|
+| `↑` `↓` `PgUp` `PgDn` `Home` `End` | Scroll. `End` returns to the end |
+| `/` | Enter a search term |
+| `n` / `N` | Next / previous match |
+| `a` / `w` / `e` | Show all / warnings and above / errors and above |
+| `f` | Toggle following the end of the log |
+| `q` / `Esc` / `F2` | Return |
+
+The separator line and log view appear on terminals that support screen control and are at least 5 lines high.
+They do not appear with `-repltui=no` or when the `NO_COLOR` environment variable is set.
+Use `-consolelog` to change the severity of the log shown.
 
 ---
 
@@ -78,8 +110,12 @@ expressions and statements directly; history is saved to `.krkrz_history`.
 | `.imagecache` | Dump all TVPGraphicCache (decode layer) entries to the log |
 | `.cap [path]` | Save the actual screen of the next frame (including overlays) as PNG |
 | `.dlg` | List active dialogs |
-| `.dlgclose` | Close the frontmost dialog |
+| `.dlgclose` | Close all dialogs |
 | `.click X Y` | Inject a mouse click at (X,Y) (`Agent.click`) |
+| `.a11y` | Show the accessibility tree (what the screen reader sees) (`Agent.a11yTree`) |
+| `.a11ylog [N]` | Show the screen reader log from line N on (`Agent.a11yLog`) |
+| `.a11ydo <node> <action> [arg]` | Operate through the same path as a screen reader (`Agent.a11yAction`). action is click / focus / increment / decrement / set_value |
+| `.say <text>` | Have the screen reader read out the text |
 | `.watch` | List watch expressions as `id: expr = value` (all are evaluated before display) |
 | `.watch add EXPR` | Add a watch expression and evaluate it immediately |
 | `.watch rm ID` / `.watch rm all` | Remove a watch expression / remove all |

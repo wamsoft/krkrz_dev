@@ -19,7 +19,7 @@
 - [OffsetX](#offsetx)
 - [OffsetY](#offsety)
 - [Equals](#equals)
-- [SetElemetns](#setelemetns)
+- [SetElements](#setelements)
 - [GetLastStatus](#getlaststatus)
 - [Invert](#invert)
 - [IsIdentity](#isidentity)
@@ -29,7 +29,7 @@
 - [Rotate](#rotate)
 - [RotateAt](#rotateat)
 - [Scale](#scale)
-- [Share](#share)
+- [Shear](#shear)
 - [Translate](#translate)
 
 ---
@@ -102,7 +102,7 @@
 
 ---
 
-### SetElemetns
+### SetElements
 
 メソッド
 
@@ -162,7 +162,7 @@
 
 ---
 
-### Share
+### Shear
 
 メソッド
 

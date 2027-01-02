@@ -160,8 +160,6 @@ ElementsDialog.announce("体力が残りわずかです", true);   // 割り込�
 
 本文を読ませるかどうかを、スクリーンリーダーが繋がっているかで切り替える場合は、[a11yActive](../reference/ElementsDialog.md#a11yactive) を読む直前に見るか、[onA11yActiveChanged](../reference/ElementsDialog.md#ona11yactivechanged) で受けてください。Windows では、ウィンドウが前面になるまで接続済みになりません。
 
-KAG3 には読み上げの拡張を入れていません。KAG 系の作品は、作品側のスクリプトでメッセージの本文を `announce` に渡し、選択肢を `setGameA11y` で載せて対応します。
-
 ## 確かめ方
 
 - **実際に聞く**: ゲームを起動してからナレーター ( Windows は Win + Ctrl + Enter ) などを起動し、ウィンドウを前面にします。

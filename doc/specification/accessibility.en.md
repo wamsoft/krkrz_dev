@@ -1,5 +1,5 @@
 ---
-source_hash: 4e32f4ed0571
+source_hash: 57fb3dd448d5
 ---
 
 # Accessibility (Screen Reader) Support Design: Kirikiri Z Integration
@@ -107,7 +107,7 @@ Changes since the design:
 - The TJS interface is not a new `Accessibility` class but static members of the existing `ElementsDialog` (in the same form as `language` and others).
 - WINVER also leaves `TTVPWindowForm::Proc` untouched and subclasses the HWND afterward (Elements' `accesskit_host::attach`).
 - Coordinates: coordinates on the drawing surface (the renderer's surface) are converted to OS units by the ratio between the surface and the window's actual size. On macOS this is points × `backingScaleFactor` (2 on Retina even if the SDL window is not high-DPI; Elements' `accesskit_host::native_scale`); on Linux, window coordinates.
-- The Phase B game source was split into two: `setGameA11y`, where the script passes a node table, and `a11yLayers`, which reads the Layer focus chain automatically (including ElementsPanel). Phase C has not been started. The KAG3 extension ("KAG integration" below) will not be done (because KAG3 itself is not going to be extended further; KAG-based titles support accessibility by calling `setGameA11y` / `announce` from their own scripts).
+- The Phase B game source was split into two: `setGameA11y`, where the script passes a node table, and `a11yLayers`, which reads the Layer focus chain automatically (including ElementsPanel). Phase C has not been started.
 
 Verified (automatic Layers): on Windows (SDL3 / WINVER) / macOS / Linux, we verified focus-chain Layers, overriding with `a11yName` / `a11yRole`, exclusion via `a11yHidden` and invisibility, ElementsPanel contents, combined use with `setGameA11y` (ordering and focus precedence), and click (Enter) and `onA11yAction` from the AT / `Agent.a11yAction`.
 
@@ -126,7 +126,7 @@ Verified: on both the SDL3 and WINVER builds, we opened `data/elements_gallery` 
 - The existing introspection of internal structures is insufficient as a substitute for a tree.
   - `Agent.dialogs()` / `Agent.dialogTree(i)` use `overlay_session::list_widgets()`. They return only a flat `(id,type,value)` for widgets that have an `id`, with no names, rectangles or hierarchy.
   - To be replaced by the core design's `a11y_snapshot()`.
-- Layers have a complete focus chain consisting of `focusable` / `joinFocusChain` / `focused` / `hint` / `onFocus`. KAG's `ButtonLayer` / `MessageLayer` links / `CheckBoxLayer` / `EditLayer` use it. This is in scope for Phase B.
+- Layers have a complete focus chain consisting of `focusable` / `joinFocusChain` / `focused` / `hint` / `onFocus`. This is in scope for Phase B.
 - The REPL is `tTVPReplThread::ProcessLine` in `common/utils/REPL.cpp`, shared by the file / web / socket / console channels. `.dlg` / `.click` are implemented by rewriting the input into `Agent.*` calls.
 
 ## 2. Architecture
@@ -181,16 +181,6 @@ class Accessibility  // static
 - An `"a11y"` key written in ElementsDialog JSON / Dictionary (core design §4.1) takes effect as is, with no extra work.
 - When `active` is false, `announce` only records to the speech log and returns immediately.
 
-### KAG integration (opt-in script): not done
-
-> This was a design-time proposal. Since KAG3 is no longer going to be extended, it will not be added to `script/KAG3`. KAG-based titles pass the text to `ElementsDialog.announce` and expose choices and the like via `setGameA11y` from their own scripts (some titles actually do this).
-
-KAG's own .tjs files are not modified. An extension `system/A11yKAG.tjs` is provided and enabled with `kag.a11y.messages = true`.
-
-- When `MessageLayer` finishes displaying a line or a page, the accumulated text is passed to `Accessibility.announce(name + "「" + text + "」")`. It uses the same text that is pushed to `HistoryLayer`, so ruby and tags are already removed.
-- When the focus moves to a choice (link), its `hint` is read. Once the Layer chain becomes a source in Phase B it will be read automatically, so this is a stopgap until then.
-- Lines with voice can be skipped depending on a setting: `kag.a11y.skipVoiced`
-
 ## 6. REPL / Agent
 
 The existing `dialogTree` is kept as is.
@@ -210,7 +200,7 @@ Unlike `Agent.dialogClick`, `Agent.a11yAction` executes without going through sy
 | Phase | Content |
 |---|---|
 | A (done) | Attaching to the SDL3 / WINVER main window, making ElementsDialog a source, the TJS interface (static members of `ElementsDialog`), REPL additions |
-| B (done) | The game source (`setGameA11y`, and `a11yLayers`, which reads the Layer focus chain / `hint` / `focusedLayer` / `ElementsPanel`). The KAG extension script will not be done |
+| B (done) | The game source (`setGameA11y`, and `a11yLayers`, which reads the Layer focus chain / `hint` / `focusedLayer` / `ElementsPanel`) |
 | C | The dedicated window of `showModalJson`, multiple Windows (verification on real macOS / Linux hardware was completed together with A / B) |
 | D (done) | Connecting to iOS (VoiceOver) / Android (TalkBack) (2026-10-22). The plan and verification record is `TODO-a11y-mobile.md` at the repository root (Japanese) |
 

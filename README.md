@@ -20,7 +20,7 @@ Windows / Linux / macOS のデスクトップ版はこのリポジトリでビ�
 | `src/core` | エンジン本体 (submodule)。ビルドの詳細・内部構造は [src/core/README.md](src/core/README.md) |
 | `src/plugins/*` | プラグイン (それぞれ submodule)。一覧は公開サイトの [プラグイン](https://wamsoft.github.io/krkrz_dev/guide/Plugins/) |
 | `src/tools/krkrz_tools` | 標準ツール (submodule、[krkrz_tools](https://github.com/wamsoft/krkrz_tools)) |
-| `script/*` | TJS2 スクリプトライブラリ (KAG3 / Krkr2Compat / サンプル / テスト。それぞれ submodule) |
+| `script/*` | TJS2 スクリプトライブラリ (Krkr2Compat / サンプル / テスト。それぞれ submodule) |
 | `data/` | プラグイン / 機能のサンプル集と、統合デモギャラリー (直下の `startup.tjs`)。エンジンのコア機能のデモは `src/core/data/` |
 | `doc/` | 公開サイトのソース (mkdocs)。生成の仕組みは [tools/docgen/README.md](tools/docgen/README.md) |
 | `tools/` | ドキュメント生成・Claude Code 用スキルなどの補助ツール |

@@ -1994,6 +1994,24 @@
         }
       }
     },
+    "systemEx:System.dacPerMonitorAwareV2": {
+      "hash": "14335745b564",
+      "ja": {
+        "summary": "(Creators Update or later)"
+      },
+      "tr": {
+        "summary": "(Creators Update or later)"
+      }
+    },
+    "systemEx:System.dacUnawareGdiScaled": {
+      "hash": "37122fd03a11",
+      "ja": {
+        "summary": "(October 2018 update or later)"
+      },
+      "tr": {
+        "summary": "(October 2018 update or later)"
+      }
+    },
     "systemEx:System.getOSVersion": {
       "hash": "025d25c13cb3",
       "ja": {
@@ -2065,6 +2083,42 @@
         "params": {
           "flags": "Combination of lls* flags"
         }
+      }
+    },
+    "systemEx:System.llsApplicationDir": {
+      "hash": "dc994a3aa65f",
+      "ja": {
+        "summary": "0x00000200"
+      },
+      "tr": {
+        "summary": "0x00000200"
+      }
+    },
+    "systemEx:System.llsDefaultDirs": {
+      "hash": "eb944ef15a64",
+      "ja": {
+        "summary": "0x00001000"
+      },
+      "tr": {
+        "summary": "0x00001000"
+      }
+    },
+    "systemEx:System.llsSystem32": {
+      "hash": "5aa80b6f681d",
+      "ja": {
+        "summary": "0x00000800"
+      },
+      "tr": {
+        "summary": "0x00000800"
+      }
+    },
+    "systemEx:System.llsUserDirs": {
+      "hash": "28311178356e",
+      "ja": {
+        "summary": "0x00000400"
+      },
+      "tr": {
+        "summary": "0x00000400"
       }
     },
     "systemEx:System.addDllDirectory": {
@@ -2408,6 +2462,37 @@
       },
       "tr": {
         "summary": "Wrapper for TVPBreathe and TVPGetBreathing"
+      }
+    },
+    "windowEx:System.clearGraphicCache": {
+      "hash": "439412eea04d",
+      "ja": {
+        "summary": "画像キャッシュを空にする（TVPClearGraphicCache のラッパ）"
+      },
+      "tr": {
+        "summary": "Empties the image cache (wrapper for TVPClearGraphicCache)"
+      }
+    },
+    "windowEx:System.getAboutString": {
+      "hash": "81b931ddcb6c",
+      "ja": {
+        "summary": "バージョン情報の文字列を取得（TVPGetAboutString のラッパ）",
+        "returns": "バージョン情報の文字列"
+      },
+      "tr": {
+        "summary": "Gets the version information string (wrapper for TVPGetAboutString)",
+        "returns": "Version information string"
+      }
+    },
+    "windowEx:System.getCPUType": {
+      "hash": "22bd01e12323",
+      "ja": {
+        "summary": "CPU の機能を表すフラグを取得（TVPGetCPUType のラッパ）",
+        "returns": "TVP_CPU_HAS_* のビットの組み合わせ（値の意味は本体のソースの tvpgl_ia32_intf.h を参照）"
+      },
+      "tr": {
+        "summary": "Gets flags representing CPU features (wrapper for TVPGetCPUType)",
+        "returns": "Combination of TVP_CPU_HAS_* bits (for the meaning of the values, see tvpgl_ia32_intf.h in the engine source)"
       }
     },
     "windowEx:System.findWindowEx": {

@@ -11,6 +11,10 @@ Requires a Live2DDevice to create.
 
 - [Live2DPlayer](#live2dplayer)
 
+### Properties
+
+- [device](#device)
+
 ### Methods
 
 - [clear](#clear)
@@ -44,6 +48,16 @@ Constructor
 **Description**
 
 Constructor
+
+---
+
+### device
+
+Property \ Access: `r`
+
+**Description**
+
+The Live2DDevice passed to the constructor
 
 ---
 

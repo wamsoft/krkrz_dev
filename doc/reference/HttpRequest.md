@@ -27,13 +27,17 @@ HTTP/HTTPS による非同期通信機能を提供します。
 - [open](#open)
 - [setRequestHeader](#setrequestheader)
 - [send](#send)
+- [sendSync](#sendsync)
 - [sendStorage](#sendstorage)
+- [sendStorageSync](#sendstoragesync)
 - [abort](#abort)
 - [getAllResponseHeaders](#getallresponseheaders)
 - [getResponseHeader](#getresponseheader)
 - [getResponseText](#getresponsetext)
 - [onReadyStateChange](#onreadystatechange)
 - [onProgress](#onprogress)
+- [encodeBase64](#encodebase64)
+- [decodeBase64](#decodebase64)
 
 ### 定数
 
@@ -205,6 +209,29 @@ HTTP/HTTPS による非同期通信機能を提供します。
 
 ---
 
+### sendSync
+
+メソッド
+
+**引数**
+
+| 引数 | 既定値 | 説明 |
+| --- | --- | --- |
+| `data` | `void` | 送信するデータ。send と同じです |
+| `storeStorage` | `void` | レスポンス保存先ファイル。send と同じです |
+
+**戻り値**
+
+HTTPステータスコード (status と同じ値)
+
+**解説**
+
+リクエストの送信 (同期版)。送受信が終わるまで戻りません。
+
+エラー時も例外は発生しませんので、返り値か status で判定してください。
+
+---
+
 ### sendStorage
 
 メソッド
@@ -221,6 +248,29 @@ HTTP/HTTPS による非同期通信機能を提供します。
 リクエストの送信。送受信は非同期実行されます。
 
 エラー時も例外は発生しませんので、readyState と status で判定してください。
+
+---
+
+### sendStorageSync
+
+メソッド
+
+**引数**
+
+| 引数 | 既定値 | 説明 |
+| --- | --- | --- |
+| `storage` | `&nbsp;` | 送信するファイルデータ |
+| `storeStorage` | `void` | レスポンス保存先ファイル。send と同じです |
+
+**戻り値**
+
+HTTPステータスコード (status と同じ値)
+
+**解説**
+
+ファイルを送信するリクエスト (同期版)。送受信が終わるまで戻りません。
+
+エラー時も例外は発生しませんので、返り値か status で判定してください。
 
 ---
 
@@ -314,6 +364,47 @@ readyState が変化した場合のイベント
 **解説**
 
 データ送受信イベント
+
+---
+
+### encodeBase64
+
+メソッド
+
+**引数**
+
+| 引数 | 既定値 | 説明 |
+| --- | --- | --- |
+| `data` | `&nbsp;` | エンコードするデータ。文字列か octet |
+| `encoding` | `void` | 文字列を渡したときに、バイト列へ直すのに使うエンコード名 |
+
+**戻り値**
+
+Base64 の文字列
+
+**解説**
+
+Base64 へのエンコード
+
+---
+
+### decodeBase64
+
+メソッド
+
+**引数**
+
+| 引数 | 既定値 | 説明 |
+| --- | --- | --- |
+| `data` | `&nbsp;` | Base64 の文字列か octet |
+
+**戻り値**
+
+デコードした octet。デコードできなかったときは void
+
+**解説**
+
+Base64 のデコード
 
 ---
 

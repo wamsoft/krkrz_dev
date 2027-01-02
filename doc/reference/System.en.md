@@ -3012,6 +3012,18 @@ Manual written as pseudo-code
 - [addDllDirectory](#adddlldirectory)
 - [removeDllDirectory](#removedlldirectory)
 
+#### Constants
+
+- [dacUnaware](#dacunaware)
+- [dacSystemAware](#dacsystemaware)
+- [dacPerMonitorAware](#dacpermonitoraware)
+- [dacPerMonitorAwareV2](#dacpermonitorawarev2)
+- [dacUnawareGdiScaled](#dacunawaregdiscaled)
+- [llsApplicationDir](#llsapplicationdir)
+- [llsDefaultDirs](#llsdefaultdirs)
+- [llsSystem32](#llssystem32)
+- [llsUserDirs](#llsuserdirs)
+
 ---
 
 ### writeRegValue
@@ -3373,6 +3385,102 @@ true on success
 
 ---
 
+### dacUnaware
+
+Constant
+
+Value: `-1`
+
+---
+
+### dacSystemAware
+
+Constant
+
+Value: `-2`
+
+---
+
+### dacPerMonitorAware
+
+Constant
+
+Value: `-3`
+
+---
+
+### dacPerMonitorAwareV2
+
+Constant
+
+Value: `-4`
+
+**Description**
+
+(Creators Update or later)
+
+---
+
+### dacUnawareGdiScaled
+
+Constant
+
+Value: `-5`
+
+**Description**
+
+(October 2018 update or later)
+
+---
+
+### llsApplicationDir
+
+Constant
+
+Value: `LOAD_LIBRARY_SEARCH_APPLICATION_DIR`
+
+**Description**
+
+0x00000200
+
+---
+
+### llsDefaultDirs
+
+Constant
+
+Value: `LOAD_LIBRARY_SEARCH_DEFAULT_DIRS`
+
+**Description**
+
+0x00001000
+
+---
+
+### llsSystem32
+
+Constant
+
+Value: `LOAD_LIBRARY_SEARCH_SYSTEM32`
+
+**Description**
+
+0x00000800
+
+---
+
+### llsUserDirs
+
+Constant
+
+Value: `LOAD_LIBRARY_SEARCH_USER_DIRS`
+
+**Description**
+
+0x00000400
+
+---
+
 ## Plugin extension: tftSave
 
 System extensions
@@ -3470,6 +3578,9 @@ Loading this plugin replaces them with the plugin versions.
 - [setIconicPreview](#seticonicpreview)
 - [breathe](#breathe)
 - [isBreathing](#isbreathing)
+- [clearGraphicCache](#cleargraphiccache)
+- [getAboutString](#getaboutstring)
+- [getCPUType](#getcputype)
 - [findWindowEx](#findwindowex)
 - [classLongPtr](#classlongptr)
 - [loadCursor](#loadcursor)
@@ -3784,6 +3895,44 @@ Wrapper for TVPBreathe and TVPGetBreathing
 ### isBreathing
 
 Method
+
+---
+
+### clearGraphicCache
+
+Method
+
+**Description**
+
+Empties the image cache (wrapper for TVPClearGraphicCache)
+
+---
+
+### getAboutString
+
+Method
+
+**Return value**
+
+Version information string
+
+**Description**
+
+Gets the version information string (wrapper for TVPGetAboutString)
+
+---
+
+### getCPUType
+
+Method
+
+**Return value**
+
+Combination of TVP_CPU_HAS_* bits (for the meaning of the values, see tvpgl_ia32_intf.h in the engine source)
+
+**Description**
+
+Gets flags representing CPU features (wrapper for TVPGetCPUType)
 
 ---
 

@@ -79,6 +79,132 @@
         "summary": "Manual in pseudo-code",
         "description": "A vector drawing plugin based on ThorVG.\nIt reimplements the GDI+-based LayerExDraw with ThorVG.\nSome GDI+-specific features have been removed."
       }
+    },
+    "layerExVector:GdiPlus.SmoothingModeHighSpeed": {
+      "hash": "4d3ac3a9c513",
+      "ja": {
+        "summary": "アンチエイリアスなし"
+      },
+      "tr": {
+        "summary": "No antialiasing"
+      }
+    },
+    "layerExVector:GdiPlus.SmoothingModeNone": {
+      "hash": "4d3ac3a9c513",
+      "ja": {
+        "summary": "アンチエイリアスなし"
+      },
+      "tr": {
+        "summary": "No antialiasing"
+      }
+    },
+    "layerExVector:GdiPlus.SmoothingModeAntiAlias": {
+      "hash": "2aec64f65a43",
+      "ja": {
+        "summary": "アンチエイリアスあり (既定)"
+      },
+      "tr": {
+        "summary": "Antialiasing (default)"
+      }
+    },
+    "layerExVector:GdiPlus.WrapModeTile": {
+      "hash": "c1a4ccac60c9",
+      "ja": {
+        "summary": "繰り返し"
+      },
+      "tr": {
+        "summary": "Repeat"
+      }
+    },
+    "layerExVector:GdiPlus.WrapModeTileFlipX": {
+      "hash": "5911b259a320",
+      "ja": {
+        "summary": "折り返し (軸は区別しません)"
+      },
+      "tr": {
+        "summary": "Mirror (the axes are not distinguished)"
+      }
+    },
+    "layerExVector:GdiPlus.WrapModeTileFlipY": {
+      "hash": "5911b259a320",
+      "ja": {
+        "summary": "折り返し (軸は区別しません)"
+      },
+      "tr": {
+        "summary": "Mirror (the axes are not distinguished)"
+      }
+    },
+    "layerExVector:GdiPlus.WrapModeTileFlipXY": {
+      "hash": "a46d4abc85e0",
+      "ja": {
+        "summary": "折り返し"
+      },
+      "tr": {
+        "summary": "Mirror"
+      }
+    },
+    "layerExVector:GdiPlus.WrapModeClamp": {
+      "hash": "dd714e7a6150",
+      "ja": {
+        "summary": "端の色で塗る"
+      },
+      "tr": {
+        "summary": "Fill with the edge color"
+      }
+    },
+    "layerExVector:GdiPlus.LinearGradientModeHorizontal": {
+      "hash": "ff245af2fb3e",
+      "ja": {
+        "summary": "LinearGradientMode 定義"
+      },
+      "tr": {
+        "summary": "LinearGradientMode definitions"
+      }
+    },
+    "layerExVector:GdiPlus.DashStyleCustom": {
+      "hash": "8ead29ea1e1c",
+      "ja": {
+        "summary": "実線になります。独自の破線は dashStyle に配列を渡します"
+      },
+      "tr": {
+        "summary": "Draws a solid line. For your own dash pattern, pass an array to dashStyle"
+      }
+    },
+    "layerExVector:GdiPlus.DashCapTriangle": {
+      "hash": "d9da60b99776",
+      "ja": {
+        "summary": "DashCapFlat と同じ形になります"
+      },
+      "tr": {
+        "summary": "Same shape as DashCapFlat"
+      }
+    },
+    "layerExVector:GdiPlus.LineCapNoAnchor": {
+      "hash": "c243d18c9809",
+      "ja": {
+        "summary": "LineCap 定義 (矢印など)。互換のための定義で、その形では描かれません"
+      },
+      "tr": {
+        "summary": "LineCap definitions (arrows and so on). Defined for compatibility; these shapes are not drawn"
+      }
+    },
+    "layerExVector:GdiPlus.PenAlignmentCenter": {
+      "hash": "0191f95da844",
+      "ja": {
+        "summary": "PenAlignment 定義。互換のための定義で、常に PenAlignmentCenter の位置に描きます"
+      },
+      "tr": {
+        "summary": "PenAlignment definitions. Defined for compatibility; lines are always drawn at the PenAlignmentCenter position"
+      }
+    },
+    "layerExVector:GdiPlus.TextRenderingHintSystemDefault": {
+      "hash": "2c767784c93f",
+      "ja": {
+        "summary": "TextRenderingHint 定義。互換のための定義で、描画は変わりません"
+      },
+      "tr": {
+        "summary": "TextRenderingHint definitions. Defined for compatibility; drawing does not change"
+      }
     }
   }
 }

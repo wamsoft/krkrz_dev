@@ -1,5 +1,5 @@
 ---
-source_hash: 2781e99340e0
+source_hash: 8f05d5bb1a58
 ---
 
 # Overview of the Elements UI System
@@ -67,7 +67,7 @@ the widgets. Shapes and images use elements' CPU rasterizer and text uses glyph 
 supplied by ③. Depending on the DrawDevice, the result reaches the screen in one of
 two ways:
 
-- **Drawn on the GPU** (default on the GPU mode and the OpenGL ES DrawDevices): ③ receives ①'s drawing
+- **Drawn on the GPU** (default on the SDL_GPU build and the OpenGL ES DrawDevices): ③ receives ①'s drawing
   commands and draws them as 2D meshes on the GPU into a texture per dialog. Only shapes that cannot be
   drawn that way are rendered on the CPU and pasted as images
 - **Drawn on the CPU** (D3D11 / SDL_Renderer DrawDevices, or `-elementsgpu=no`): ② draws into a pixel

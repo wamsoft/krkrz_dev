@@ -1,13 +1,13 @@
 # Threepp.GPURenderer
 
-SDL_GPU renderer (for GPU mode, prototype)
+SDL_GPU renderer (for the SDL_GPU build, prototype)
 
-Draws VRM / glTF with SDL_GPU when the engine is in GPU mode (a build with the SDL_GPU Canvas).
+Draws VRM / glTF with SDL_GPU when the engine is the SDL_GPU build (which runs Canvas on SDL_GPU).
 It is called the same way as GLRenderer: call onBeginScene / render / onEndScene inside a GLCompositor.capture
 callback (onBeginScene / onEndScene do nothing).
 The renderer is aimed at VRM / glTF display and supports MToon (including outlines), skinning, morphs, expression UV offsets,
 and multiply colors. Materials other than MToon are drawn in a simplified way with only color, map, and emissive under a fixed light;
-scene lights, shadows, and PBR are not used. It cannot be created on an engine that is not in GPU mode (throws an exception).
+scene lights, shadows, and PBR are not used. It cannot be created on an engine that is not the SDL_GPU build (throws an exception).
 
 ## Members
 

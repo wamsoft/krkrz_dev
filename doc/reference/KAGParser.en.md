@@ -5,12 +5,13 @@ Manual written as pseudo-code
 Kirikiri Z KAGParserEx plugin.
 
 Provides the KAGParser class, which parses KAG scenario files.
-Linking it with Plugins.link("KAGParserEx.dll") replaces the KAGParser class with
-this plugin's extended version (unlinking restores the original).
+Linking it with Plugins.link("KAGParserEx.dll") makes the KAGParser class
+available. If another KAGParser class already exists, this plugin's version replaces it, and unlinking
+restores the original.
 
 KAGParser is a lexer that interprets a KAG scenario from the beginning (or from a given label)
 and returns the "next tag" as a dictionary on each call to getNextTag().
-It does not display text or execute tags itself (the caller, such as KAG3's MainWindow,
+It does not display text or execute tags itself (the calling script
 interprets and executes the tags returned by getNextTag()).
 
 Example:
@@ -35,7 +36,7 @@ pmacro / erasepmacro (registering and deleting parameter macros),
 jump / call / return (jumps and calls within the scenario),
 emb (embedding the result of an expression).
 
-Extensions over the original KAGParser (the version built into Kirikiri Z):
+Extensions over the original KAGParser (the version built into Kirikiri 2):
 - Tags can span multiple lines via the multiLineTagEnabled property
 (put " \" at the end of a line and start the next line with ";")
 - The value returned by getNextTag() has a taglist member (an array of the tag names
@@ -75,6 +76,7 @@ remain in effect (in the original they are overwritten and lost)
 
 - [loadScenario](#loadscenario)
 - [goToLabel](#gotolabel)
+- [hasLabel](#haslabel)
 - [callLabel](#calllabel)
 - [getNextTag](#getnexttag)
 - [assign](#assign)
@@ -282,6 +284,30 @@ Method
 Moves to the given label
 
 Moves the parse position to the given label in the current scenario file.
+
+---
+
+### hasLabel
+
+Method
+
+**Arguments**
+
+| Arguments | Default | Description |
+| --- | --- | --- |
+| `label` | `&nbsp;` | Label name to check. Specify it with a leading *, as in "*labelname" |
+
+**Return value**
+
+True if the loaded scenario file has the label, false if not.
+Also false when no scenario is loaded
+
+**Description**
+
+Checks whether the specified label exists
+
+The parsing position does not change. Unlike checking with goToLabel inside try / catch,
+no exception is thrown when the label does not exist.
 
 ---
 

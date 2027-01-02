@@ -27,6 +27,15 @@
         }
       }
     },
+    "krkrlive2d:Live2DPlayer.device": {
+      "hash": "8ee2ee4dda32",
+      "ja": {
+        "summary": "コンストラクタに渡した Live2DDevice"
+      },
+      "tr": {
+        "summary": "The Live2DDevice passed to the constructor"
+      }
+    },
     "krkrlive2d:Live2DPlayer.clear": {
       "hash": "e95412471a62",
       "ja": {

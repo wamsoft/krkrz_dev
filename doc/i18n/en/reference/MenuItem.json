@@ -285,6 +285,39 @@
         "description": "The owner window (an object of the Window class) that holds this menu item."
       }
     },
+    "menu:MenuItem.textToKeycode": {
+      "hash": "ed6f4c95eb02",
+      "ja": {
+        "summary": "キーの名前から仮想キーコードを引く辞書",
+        "description": "MenuItem.shortcut に書けるキーの名前をキー、仮想キーコードを値に持つ辞書です。クラスのプロパティで、MenuItem.textToKeycode と書きます。\nWindows ネイティブ版の menu.dll では、キーの名前は OS の言語によって変わります。SDL 版では英語の名前に固定です。"
+      },
+      "tr": {
+        "summary": "Dictionary for looking up a virtual key code from a key name",
+        "description": "A dictionary whose keys are the key names usable in MenuItem.shortcut and whose values are virtual key codes. It is a property of the class; write MenuItem.textToKeycode.\nIn menu.dll for the native Windows build, key names depend on the OS language. In the SDL build they are always the English names."
+      }
+    },
+    "menu:MenuItem.keycodeToText": {
+      "hash": "25ea6ab19002",
+      "ja": {
+        "summary": "仮想キーコードからキーの名前を引く配列",
+        "description": "仮想キーコードを添字、キーの名前を値に持つ配列です。クラスのプロパティで、MenuItem.keycodeToText と書きます。"
+      },
+      "tr": {
+        "summary": "Array for looking up a key name from a virtual key code",
+        "description": "An array indexed by virtual key code whose values are key names. It is a property of the class; write MenuItem.keycodeToText."
+      }
+    },
+    "menu:MenuItem.fireClick": {
+      "hash": "44e1d9375b8d",
+      "ja": {
+        "summary": "メニュー項目を選んだことにする",
+        "description": "メニュー項目が選ばれたときと同じように MenuItem.onClick を発生させます。\nonClick は非同期に発生します。項目か親の項目が無効 ( MenuItem.enabled が偽 ) のときは発生しません。"
+      },
+      "tr": {
+        "summary": "Acts as if the menu item had been selected",
+        "description": "Triggers MenuItem.onClick in the same way as when the menu item is selected.\nonClick occurs asynchronously. It does not occur if the item or a parent item is disabled ( MenuItem.enabled is false )."
+      }
+    },
     "menu:MenuItem.onClick": {
       "hash": "2274c97782d3",
       "ja": {

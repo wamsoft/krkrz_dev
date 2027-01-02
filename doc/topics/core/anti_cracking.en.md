@@ -1,5 +1,5 @@
 ---
-source_hash: 4355deaaf35f
+source_hash: 697e1f0f6a0c
 ---
 
 # Anti-Cracking Measures Specific to Kirikiri Z
@@ -28,7 +28,7 @@ TVPSystemSecurityOptions can also specify things such as forcing scripts to be l
 ## Preventing Plugin Replacement
 Renaming the original plugin and placing a plugin with the same name lets an attacker load any plugin they like, hijack the APIs that plugin exposes, or replace built-in APIs.  
 Replacing a DLL that reads files, such as krmovie.dll, makes it easy to capture the data passed to that DLL (from 1.3 onward krmovie.dll is built into the engine, so this problem no longer applies to krmovie.dll itself).  
-For krmovie.dll this means movie files; for the KAGParser.dll family, KAG scripts.  
+For krmovie.dll this means movie files; for KAGParserEx.dll, the scenario files loaded with KAGParser.  
 To prevent this, DLL tampering must be detected,  
 for example by checking the hash of each loaded DLL or verifying its digital signature.  
 However, a slow check affects execution, so the check must be fast.  

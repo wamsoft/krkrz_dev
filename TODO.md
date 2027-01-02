@@ -261,7 +261,7 @@ registerHotKey の WINVER 配線)。
 `sound` / `sound_3d` / `video` / `storage` / `ui_flow` /
 `data_parse` / `net_demo` / `movie_alpha` / `archive_demo` / `richtext_demo` の 10 本
 (多くは資材待ち。資材一覧は [data/DEMO-ASSETS.md](data/DEMO-ASSETS.md))。
-ROADMAP にはほかに、複合デモ `gl_plugin_mix` / `kag_mini`、elements_gallery への
+ROADMAP にはほかに、複合デモ `gl_plugin_mix`、elements_gallery への
 «データ側で完結» 4 点の追加、個別プラグインの sample/ 整理、WIN 専用プラグインのデモ (後回し) が残っている。
 資材不要のデモは全て実装済み (残りは資材待ち)。
 ほかに krkrz_web のランチャ起動トークン (スラッシュ入り) 対応が残っている。

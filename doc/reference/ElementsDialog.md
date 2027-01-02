@@ -1317,7 +1317,7 @@ image ウィジェットがあれば、再登録した時点で再デコード�
 Layer の画素を実行時画像として登録する
 
 layer の画像 ( メイン画像 ) の画素を、エンコードもファイルも介さずに name で実行時画像
-ストアへ登録します。TJS で描いた絵 ( TextRender でメッセージ窓と同じ書体で描いた文字など )
+ストアへ登録します。TJS で描いた絵 ( Layer に描いた文字や図形など )
 を、一覧の送りのたびに渡すような用途向けです。参照のしかた ( `"mem://<name>"` )、
 再登録で表示中の image がその場で差し替わること、[unregisterImage](#unregisterimage)
 で消せることは [registerImage](#registerimage) と同じです。1 つの name に入るのは

@@ -52,7 +52,7 @@ API は [ElementsDialog クラスリファレンス](../../reference/ElementsDia
 ① が部品を描きます。図形と画像は elements の CPU ラスタ、文字は ③ が渡す glyphware の
 グリフ画像です。出し方は DrawDevice で 2 通りあります。
 
-- **GPU で描く** ( GPU モードと OpenGL ES の DrawDevice の既定 ): ① の描画命令を ③ が受け取り、
+- **GPU で描く** ( SDL_GPU 版と OpenGL ES の DrawDevice の既定 ): ① の描画命令を ③ が受け取り、
   ダイアログごとのテクスチャへ 2D メッシュとして GPU で描きます。描けない形だけ CPU で画像に
   して貼ります
 - **CPU で描く** ( D3D11 / SDL_Renderer の DrawDevice、または `-elementsgpu=no` ): ② が

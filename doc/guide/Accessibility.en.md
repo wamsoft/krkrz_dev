@@ -1,5 +1,5 @@
 ---
-source_hash: d1efeab88b17
+source_hash: e33b9f56825e
 ---
 
 # Screen Reader Support
@@ -163,8 +163,6 @@ ElementsDialog.announce("体力が残りわずかです", true);   // 割り込�
 Use this for things that focus movement does not read (story text, results of actions, state changes). The text goes to the frontmost screen, or, if no screen is shown, to the game's live region. Passing the same text repeatedly reads it every time.
 
 To switch story-text reading depending on whether a screen reader is connected, check [a11yActive](../reference/ElementsDialog.md#a11yactive) right before reading, or handle [onA11yActiveChanged](../reference/ElementsDialog.md#ona11yactivechanged). On Windows, the connection is not established until the window comes to the foreground.
-
-KAG3 has no screen reader extension. For KAG-based titles, the title's own scripts pass message text to `announce` and expose choices with `setGameA11y`.
 
 ## How to check
 

@@ -3896,6 +3896,37 @@ layer.drawRectEx(10, 10, 200, 100, 0, 0xFF000000, 2);  // 黒枠のみ
 
 ### メンバー一覧
 
+#### メソッド
+
+- [stretchCopyAA](#stretchcopyaa)
+
+---
+
+### stretchCopyAA
+
+メソッド
+
+**引数**
+
+| 引数 | 既定値 | 説明 |
+| --- | --- | --- |
+| `dleft` | `&nbsp;` | 転送先のX座標 |
+| `dtop` | `&nbsp;` | 〃　のY座標 |
+| `dwidth` | `&nbsp;` | 〃　の幅 |
+| `dheight` | `&nbsp;` | 〃　の高さ |
+| `src` | `&nbsp;` | 転送元レイヤー |
+| `sleft` | `&nbsp;` | 〃　のX座標 |
+| `stop` | `&nbsp;` | 〃　のY座標 |
+| `swidth` | `&nbsp;` | 〃　の幅 |
+| `sheight` | `&nbsp;` | 〃　の高さ |
+
+**解説**
+
+面積平均法による画像縮小描画.
+
+通常の拡大縮小ルーチンと違い、転送先サイズだけでなく転送元サイズによっても大きく描画速度が異なります。
+高精細ですが、ゲーム中の利用は難しいと思われます(ルーチンがタコなだけ……)。
+
 ---
 
 ## プラグイン拡張: layerExBTOA
@@ -4072,7 +4103,6 @@ layer.drawRectEx(10, 10, 200, 100, 0, 0xFF000000, 2);  // 黒枠のみ
 - [rotateTransform](#rotatetransform)
 - [scaleTransform](#scaletransform)
 - [translateTransform](#translatetransform)
-- [setResolution](#setresolution)
 - [clear](#clear)
 - [drawPath](#drawpath)
 - [drawArc](#drawarc)
@@ -4103,6 +4133,7 @@ layer.drawRectEx(10, 10, 200, 100, 0, 0xFF000000, 2);  // 黒枠のみ
 - [rotateViewTransform](#rotateviewtransform)
 - [scaleViewTransform](#scaleviewtransform)
 - [translateViewTransform](#translateviewtransform)
+- [redrawRecord](#redrawrecord)
 - [saveRecord](#saverecord)
 - [loadRecord](#loadrecord)
 - [getRecordImage](#getrecordimage)
@@ -4234,23 +4265,6 @@ record = true の状態の場合、viewTransform を指定すると
 | --- | --- | --- |
 | `dx` | `&nbsp;` |  |
 | `dy` | `&nbsp;` |  |
-
----
-
-### setResolution
-
-メソッド
-
-**引数**
-
-| 引数 | 既定値 | 説明 |
-| --- | --- | --- |
-| `resx` | `&nbsp;` | 横方向解像度 %指定 |
-| `resy` | `&nbsp;` | 縦方向解像度 %指定 |
-
-**解説**
-
-解像度指定
 
 ---
 
@@ -4894,6 +4908,16 @@ cardinal spline の描画
 
 ---
 
+### redrawRecord
+
+メソッド
+
+**解説**
+
+記録内容を再描画します
+
+---
+
 ### saveRecord
 
 メソッド
@@ -5111,6 +5135,7 @@ transform用
 - [modulate](#modulate)
 - [noise](#noise)
 - [generateWhiteNoise](#generatewhitenoise)
+- [gaussianBlur](#gaussianblur)
 
 ---
 
@@ -5190,6 +5215,22 @@ transform用
 **解説**
 
 ノイズ生成（元の画像を無視してグレースケールのホワイトノイズを描画／α情報は維持）
+
+---
+
+### gaussianBlur
+
+メソッド
+
+**引数**
+
+| 引数 | 既定値 | 説明 |
+| --- | --- | --- |
+| `radius` | `&nbsp;` | ぼかし度合い |
+
+**解説**
+
+ガウスぼかし処理
 
 ---
 
@@ -5678,7 +5719,10 @@ Province画像がない場合は例外（一度もdfProvinceに描画してい�
 
 **解説**
 
-描画のアンチエイリアス指定(互換性のため残されています)
+描画のアンチエイリアス指定
+
+SmoothingMode定数で指定します。初期値は SmoothingModeAntiAlias です。
+SmoothingModeNone / SmoothingModeHighSpeed を指定すると、アンチエイリアスなしの見た目になります。
 
 ---
 
@@ -6417,11 +6461,28 @@ stretchCopyと違い Layer.face, holdAlpha は無視。
 
 ### メンバー一覧
 
+#### プロパティ
+
+- [glyphCharset](#glyphcharset)
+
 #### メソッド
 
 - [drawGlyph](#drawglyph)
 - [renderGlyph](#renderglyph)
 - [setGlyphInfo](#setglyphinfo)
+
+---
+
+### glyphCharset
+
+プロパティ \ アクセス: `r/w`
+
+**解説**
+
+グリフの描画に使うフォントの文字セット
+
+drawGlyph / setGlyphInfo が作るフォントの文字セット（LOGFONT の lfCharSet）です。
+初期値は 1（DEFAULT_CHARSET）です。
 
 ---
 

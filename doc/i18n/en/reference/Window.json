@@ -2719,6 +2719,24 @@
         "summary": "Restores the window from maximized / minimized"
       }
     },
+    "windowEx:Window.maximizeBox": {
+      "hash": "0fb6406b5ef3",
+      "ja": {
+        "summary": "タイトルバーの最大化ボタンが有効かどうか"
+      },
+      "tr": {
+        "summary": "Whether the maximize button on the title bar is enabled"
+      }
+    },
+    "windowEx:Window.minimizeBox": {
+      "hash": "391deea24582",
+      "ja": {
+        "summary": "タイトルバーの最小化ボタンが有効かどうか"
+      },
+      "tr": {
+        "summary": "Whether the minimize button on the title bar is enabled"
+      }
+    },
     "windowEx:Window.resetWindowIcon": {
       "hash": "3bac1a62bee1",
       "ja": {
@@ -3456,6 +3474,17 @@
       "tr": {
         "summary": "Adds items to the system menu",
         "description": "The setter throws an exception unless extended events have been registered with registerExEvent().\nSpecify an array of MenuItems or dictionaries.\nWhen one of these menu items is selected, the onExSystemMenuSelected(selected object) callback fires."
+      }
+    },
+    "windowEx:Window.resetExSystemMenu": {
+      "hash": "5319d5fc79cd",
+      "ja": {
+        "summary": "システムメニューの作り直し",
+        "description": "システムメニューを初期状態に戻してから、exSystemMenu に設定した項目を追加し直す。\nexSystemMenu に渡した配列の中身を後から変えたときに呼ぶ"
+      },
+      "tr": {
+        "summary": "Rebuilds the system menu",
+        "description": "Returns the system menu to its initial state, then adds the items set in exSystemMenu again.\nCall it after changing the contents of the array passed to exSystemMenu."
       }
     },
     "windowEx:Window.enableNCMouseEvent": {

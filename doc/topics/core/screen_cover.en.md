@@ -1,5 +1,5 @@
 ---
-source_hash: 40e58e320d86
+source_hash: 22226012cc66
 ---
 
 # Fades and crossfades over the whole screen (screen cover)
@@ -12,7 +12,7 @@ or a crossfade when switching screens. The API is [Window.screenCover](../../ref
 
 ## Why use it
 
-- **It is drawn in front of the Elements dialogs (overlay).** A cover made of layers (such as KAG's `syscover`) sits
+- **It is drawn in front of the Elements dialogs (overlay).** A cover made of layers sits
   behind the Elements overlay, so it cannot cover save, load or settings screens built with Elements. The screen cover
   is not a layer, so it covers the whole screen regardless of the stacking order of layers and dialogs
 - **Fades run on the engine's clock.** Each frame is drawn with the opacity of that moment even when scripts are busy,
@@ -41,22 +41,6 @@ window.fadeScreenCover(0, 250);     // window.onScreenCoverDone(0) when it ends
 ```tjs
 window.screenCover = %[ color: 0x000000, opacity: 255 ];
 window.fadeScreenCover(0, 500);
-```
-
-### Waiting for the end of the fade in KAG3
-
-Pull a trigger in the completion event `onScreenCoverDone`, and the scenario can wait with `[waittrig]`.
-
-```
-[iscript]
-kag.onScreenCoverDone = function(opacity) { trigger("screencover"); } incontextof kag;
-[endscript]
-
-[eval exp="kag.fadeScreenCover(255, 250)"]
-[waittrig name="screencover"]
-; …switch the screen here…
-[eval exp="kag.fadeScreenCover(0, 250)"]
-[waittrig name="screencover"]
 ```
 
 ## Crossfade (covering with a still image of the current screen)

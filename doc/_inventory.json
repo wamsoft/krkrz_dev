@@ -186,9 +186,11 @@
   },
   "ElementsDialog": {
     "events": [
+      "onA11yActiveChanged",
       "onAction",
       "onClose",
       "onDrag",
+      "onGameA11yAction",
       "onKeyCapture",
       "onScreen",
       "onScreenLeave",
@@ -197,7 +199,9 @@
     "file": "src/core/plugins/krkrelements/DialogIntf.cpp",
     "methods": [
       "activate",
+      "announce",
       "beginKeyCapture",
+      "clearGameA11y",
       "clearHotKeys",
       "clearImages",
       "clearSharedVars",
@@ -220,6 +224,7 @@
       "registerLayerImage",
       "renderStatsReset",
       "setAtlasImage",
+      "setGameA11y",
       "setPadIconAlias",
       "setPadIconBase",
       "setPadTheme",
@@ -241,6 +246,10 @@
       "unregisterImage"
     ],
     "properties": [
+      "a11yActive",
+      "a11yLabel",
+      "a11yLayers",
+      "a11yMode",
       "active",
       "atlasCacheBudget",
       "atlasCacheStats",
@@ -579,15 +588,21 @@
     "properties": []
   },
   "PocketDialog": {
-    "events": [],
+    "events": [
+      "onA11yActiveChanged",
+      "onGameA11yAction"
+    ],
     "file": "src/core/common/base/PocketDialog.cpp",
     "methods": [
+      "announce",
+      "clearGameA11y",
       "close",
       "getSelected",
       "getVar",
       "onAction",
       "onDrawItem",
       "setFocus",
+      "setGameA11y",
       "setImage",
       "setOptions",
       "setSelected",
@@ -595,6 +610,10 @@
       "showModalDict"
     ],
     "properties": [
+      "a11yActive",
+      "a11yLabel",
+      "a11yLayers",
+      "a11yMode",
       "active"
     ]
   },

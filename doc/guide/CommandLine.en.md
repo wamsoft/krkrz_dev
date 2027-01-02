@@ -1,5 +1,5 @@
 ---
-source_hash: 73043c450ec7
+source_hash: 44e364c6c5fb
 ---
 
 # Command-Line Options
@@ -639,7 +639,7 @@ A mechanism that **adds gain (volume) in dB** when decoding compressed audio. It
   
   The value is **'yes' (default, draw on the GPU)** or **'no' (draw on the CPU)**.
   
-  Effective with the GPU mode's [GPUDrawDevice](../reference/GPUDrawDevice.md) and the OpenGL ES draw devices ( [SDLOGLDrawDevice](../reference/SDLOGLDrawDevice.md) / [OGLDrawDevice](../reference/OGLDrawDevice.md) ). With 'yes', text, shapes and images are drawn on the GPU into a texture per dialog, and only what cannot be drawn that way ( concave shapes, radial gradients, etc. ) is rendered on the CPU and pasted as an image. With 'no', everything is drawn on the CPU and then sent to the screen. Use it to compare the output, or to work around environments where the GPU path renders incorrectly. Shape edges may differ by about one pixel between the two.
+  Effective with the SDL_GPU build's [GPUDrawDevice](../reference/GPUDrawDevice.md) and the OpenGL ES draw devices ( [SDLOGLDrawDevice](../reference/SDLOGLDrawDevice.md) / [OGLDrawDevice](../reference/OGLDrawDevice.md) ). With 'yes', text, shapes and images are drawn on the GPU into a texture per dialog, and only what cannot be drawn that way ( concave shapes, radial gradients, etc. ) is rendered on the CPU and pasted as an image. With 'no', everything is drawn on the CPU and then sent to the screen. Use it to compare the output, or to work around environments where the GPU path renders incorrectly. Shape edges may differ by about one pixel between the two.
   
   The WINVER default draw device ( D3D11's BasicDrawDevice ) and [SDLDrawDevice](../reference/SDLDrawDevice.md) always draw on the CPU regardless of this option.
 - **-**dpiscaling** (follow the OS display scaling)**
@@ -755,6 +755,10 @@ The Kirikiri engine detects MMX / SSE to SSE4.2 / AVX / AVX2 / FMA3 (x86) and NE
   Note that this exe uses the GUI ( windowed ) subsystem, so the console it allocates at run time is conhost regardless of the "Default terminal application" setting (it cannot be hosted in Windows Terminal). To work without terminal limitations, `-replweb` (browser viewer) below is convenient.
   
   For how to use the REPL and details of special commands such as `.help`, see the [REPL guide](../topics/core/repl.md). Ignored in executables built with `KRKRZ_REPL=OFF`.
+- **-**repltui** (separator line and log view on the REPL terminal screen)**  
+  Specifies whether the `-repl` terminal screen shows a separator line above the input line (with the warning and error counts) and a log view opened with the F2 key.
+  
+  The value is **'auto'** (show them if the terminal supports it) or **'no'** / **'off'** / **'false'** / **'0'** (do not show them). The default is **'auto'**. For how to use the screen, see the [REPL guide](../topics/core/repl.md).
 - **-**replfile** (enable the REPL file channel / for `KRKRZ_REPL` builds)**  
   For external agents / automated tests, enables a channel that accepts REPL commands through files instead of the console. TJS expressions can be executed through input/output files in the specified directory.
   
@@ -805,6 +809,10 @@ The Kirikiri engine detects MMX / SSE to SSE4.2 / AVX / AVX2 / FMA3 (x86) and NE
   While the REPL is running, modals such as `System.inputString` / `System.confirm` / file selection wait on the modal response channel (agent responses) instead of showing native dialogs. If no response arrives within the specified number of seconds, a catchable exception is thrown and propagated to the caller, preventing an infinite wait.
   
   The default is **30** (seconds). **0** waits forever (the old behavior).
+- **-**dap** (accept connections from debuggers such as VSCode)**  
+  Starts a server that accepts debugger connections ( Debug Adapter Protocol ).
+  
+  The value is **'yes'** (listen on port 6635), a port number, or **'no'** / **'off'** / **'false'** / **'0'** (disabled). Disabled if not specified. For how to connect a debugger, see [Debugging](Debug.md).
 - **-**memoverlay** (memory state overlay)**  
   Enables, from startup, an overlay in the upper-right corner of the screen that shows the engine's memory state in real time (usage of each allocator — File / Bitmap / Sound / Krkrz / SDL — plus process RSS / VSize, etc.).
   

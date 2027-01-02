@@ -1,5 +1,5 @@
 ---
-source_hash: fb4f4bb53ea0
+source_hash: b6bb0d9ed017
 ---
 
 # About Plugins
@@ -108,7 +108,7 @@ For plugins that add classes, see the page for each class in the reference; for 
 | **extNagano** | Registers twelve additional transitions: 3duniversal / blurfade / scanline / zoomfade / rgbfade / spin / flutter / book / imagewipe / honeyturn / morphing / multiripple. For details, see [Transitions](Transition.md). |
 | **getSample** | Adds a method to [WaveSoundBuffer](../reference/WaveSoundBuffer.md) that gets the sample values of the sound being played. |
 | **json** | Adds JSON reading and writing ( evalJSON / saveJSON, etc. ) to [Scripts](../reference/Scripts.md). |
-| **KAGParserEx** | Adds the [KAGParser](../reference/KAGParser.md) class, which parses KAG scenarios ( replaces the built-in version with an extended one ). |
+| **KAGParserEx** | Adds the [KAGParser](../reference/KAGParser.md) class, which parses KAG scenarios ( an extended version of the one built into Kirikiri 2 ). |
 | **krkr_richtext** | Adds the [RichText](../reference/RichText.md) classes, which draw multilingual, styled rich text, and [Layer](../reference/Layer.md) extensions. |
 | **layerExAreaAverage** | Adds high-quality shrink copying using area averaging to [Layer](../reference/Layer.md). |
 | **layerExBTOA** | Adds a method to [Layer](../reference/Layer.md) that converts the blue component into alpha values. |

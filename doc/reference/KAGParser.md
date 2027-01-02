@@ -5,13 +5,14 @@
 吉里吉里Z KAGParserEx プラグイン。
 
 KAG シナリオファイルを解析する KAGParser クラスを提供します。
-Plugins.link("KAGParserEx.dll") でリンクすると、KAGParser クラスが本プラグ
-インの拡張版に置き換わります ( アンリンクすると元に戻ります )。
+Plugins.link("KAGParserEx.dll") でリンクすると KAGParser クラスが使えるよう
+になります。すでに別の KAGParser クラスがあるときは本プラグインのものに置き
+換わり、アンリンクすると元に戻ります。
 
 KAGParser は KAG シナリオを先頭 ( または指定ラベル ) から解釈し、
 getNextTag() を呼ぶたびに「次のタグ」を辞書として返す字句解析器です。
-文字の表示やタグの実行そのものは行いません ( KAG3 の MainWindow などの
-利用側が getNextTag() の返すタグを解釈して実行します )。
+文字の表示やタグの実行そのものは行いません ( 利用側の
+スクリプトが getNextTag() の返すタグを解釈して実行します )。
 
 使用例:
 var parser = new KAGParser();
@@ -35,7 +36,7 @@ pmacro / erasepmacro ( パラメータマクロの登録・削除 )、
 jump / call / return ( シナリオ内ジャンプ・呼び出し )、
 emb ( 式の評価結果の埋め込み )。
 
-オリジナルの KAGParser ( 吉里吉里Z 本体組み込み版 ) からの拡張点:
+オリジナルの KAGParser ( 吉里吉里2 の本体にあったもの ) からの拡張点:
 - multiLineTagEnabled プロパティによるタグの複数行記述
 ( 行末に " \" を置き、次の行の先頭を ";" で始める )
 - getNextTag() の返り値に taglist メンバ ( タグ名を記載順に格納した
@@ -75,6 +76,7 @@ erasepmacro システムタグ )。登録済みのパラメータ名がタグ中
 
 - [loadScenario](#loadscenario)
 - [goToLabel](#gotolabel)
+- [hasLabel](#haslabel)
 - [callLabel](#calllabel)
 - [getNextTag](#getnexttag)
 - [assign](#assign)
@@ -282,6 +284,30 @@ callLabel() による呼び出しスタックの深さ（読み取り専用）
 指定ラベルへ移動する
 
 現在のシナリオファイル内の指定ラベル位置へ解析位置を移動します。
+
+---
+
+### hasLabel
+
+メソッド
+
+**引数**
+
+| 引数 | 既定値 | 説明 |
+| --- | --- | --- |
+| `label` | `&nbsp;` | 調べるラベル名。"*ラベル名" のように先頭に * を付けて指定 |
+
+**戻り値**
+
+読み込み済みのシナリオファイルにラベルがあれば真、無ければ偽。
+シナリオを読み込んでいないときも偽
+
+**解説**
+
+指定ラベルがあるかどうかを調べる
+
+解析位置は変わりません。goToLabel を try / catch で囲んで
+調べるのと違い、ラベルが無くても例外は発生しません。
 
 ---
 

@@ -214,16 +214,40 @@ type: ブラシ種別 BrushType で指定
 BrushTypeSolidColor の場合 ※直接ARGBで色指定した場合と同じです
 color: 色指定(未指定時は白)
 
-BrushTypePathGradient の場合 (RadialGradient として近似実装)
+BrushTypeTextureFill の場合
+image: 画像のストレージ名
+dstRect: 画像のうち、敷き詰めるのに使う範囲 [x,y,width,height] (未指定時は画像全部)
+
+BrushTypePathGradient の場合
+points: 点指定の配列
+surroundColors: 周囲色指定。色の配列 (未指定時は白)
+centerColor: 中心色 (未指定時は黒)
+centerPoint: 中心点 (未指定時は points の平均)
+focusScales: focus scales 指定 [xScale,yScale]
+wrapMode: 範囲の外の塗り方 (未指定時は WrapModeTile)
+points を指定しないときは、円形のグラデーションになります
 centerPoint: 中心点
-centerColor: 中心色
-radius: 半径(未指定時は100)
+centerColor: 中心色 (未指定時は白)
+radius: 半径 (未指定時は100)
 
 BrushTypeLinearGradient の場合
-point1: 開始点
-point2: 終了点
 color1: 開始色指定
 color2: 終了色指定
+wrapMode: 範囲の外の塗り方 (未指定時は WrapModeTile)
+点で指定
+point1: 開始点
+point2: 終了点
+矩形で指定 (point1 が無いとき)
+rect: 矩形 [x,y,width,height]
+angle: 角度 (度)
+isAngleScalable: 角度を矩形の縦横比に合わせるかどうか
+mode: 方向。LinearGradientMode で指定 (未指定時は LinearGradientModeHorizontal)。angle が無いときに有効
+
+BrushTypePathGradient (points を指定したとき) と BrushTypeLinearGradient の両方で使える、色の配分の指定
+interpolationColors: 位置ごとの色 [色の配列, 位置(0～1)の配列]
+blend: 位置ごとの混ぜ具合 [係数(0～1)の配列, 位置(0～1)の配列]
+blendTriangularShape: 三角形の配分 [focus, scale]
+blendBellShape: 釣鐘形の配分 [focus, scale]
 
 ---
 
@@ -247,10 +271,11 @@ color2: 終了色指定
 ペン情報定義: widthOrOption が辞書の場合は詳細情報定義になります
 
 width: ペン幅指定
-startCap / endCap: cap style の指定。LineCap定数で指定。省略時は LineCapFlat
+startCap / endCap: cap style の指定。LineCap定数で指定。省略時は LineCapFlat。両端は同じ形になり、両方を書くと startCap が使われます
 lineJoin: 結合形状指定。LineJoin定数で指定。省略時は LineJoinBevel
 miterLimit: miter limit 指定（数値)
-dashStyle: ダッシュパターン。数値の配列で指定
+dashStyle: ダッシュスタイル。DashStyle定数か、数値の配列で指定
+dashCap: ダッシュの端の形。DashCap定数で指定。省略時は DashCapFlat
 dashOffset: ダッシュのオフセット指定。省略時は0
 
 ---

@@ -18,7 +18,7 @@ Elements と同じく「画面は UI 側のデータで完結し、吉里吉里�
   - 日本語の折り返しに対応 (漢字かなは文字単位、英単語は空白で区切る)
   - 簡易な禁則に対応 (句読点・閉じ括弧・小書き仮名を行頭に、開き括弧を行末に置かない)
   - カラー絵文字 (BGRA グリフ) も描ける
-- **GPU モード (SDL_GPU) と OpenGL ES 版の本体では、DrawList を 2D メッシュとして Canvas へ直接描ける** (下の «GPU 版の描画部»)
+- **SDL_GPU 版と OpenGL ES 版の本体では、DrawList を 2D メッシュとして Canvas へ直接描ける** (下の «GPU 版の描画部»)
 
 ```tjs
 Plugins.link("krkrpocket.dll");
@@ -80,7 +80,7 @@ PocketJS の組み込みのうちエンジンに依らない部分 (ランタイ
 
 ## GPU 版の描画部
 
-本体が GPU モード (`KRKRZ_CANVAS_GPU`、SDL_GPU) か OpenGL ES 版 (`KRKRZ_USE_OPENGL`。本体 2026-12-10 以降) のとき、
+本体が SDL_GPU 版 (`KRKRZ_CANVAS_GPU`) か OpenGL ES 版 (`KRKRZ_USE_OPENGL`。本体 2026-12-10 以降) のとき、
 同じ DrawList を本体の 2D メッシュ描画 (`src/core/doc/CanvasGPU.md` の «2D メッシュの描画» / «OpenGL ES 版の本体での
 2D メッシュの描画») で Canvas へ描ける。
 
@@ -98,7 +98,7 @@ function onDraw() {
     canvas.clear(0xff203040);
     ui.drawGPU(x, y, 2.0);    // 論理 640x360 の UI を (x, y) に 2 倍で描く。Canvas の行列・クリップが効く
 }
-PocketUI.isGpuAvailable();    // 2D メッシュ描画を持つ本体か (GPU モード / OpenGL ES 版)
+PocketUI.isGpuAvailable();    // 2D メッシュ描画を持つ本体か (SDL_GPU 版 / OpenGL ES 版)
 ```
 
 - 仕組み: レンダラーの `Render` で DrawList の命令を複製して持ち、使われている画像をテクスチャに載せる
@@ -114,7 +114,7 @@ PocketUI.isGpuAvailable();    // 2D メッシュ描画を持つ本体か (GPU �
 - 角丸は core が焼いた円のテクスチャ (TEX_QUAD) で来るので、拡大すると角だけ少しぼける
   (論理解像度で焼いているため。core の `rasterDensity` を描く倍率に合わせれば直る見込み)
 
-確認 (Windows x64、GPU モードの本体、2026-12-10):
+確認 (Windows x64、SDL_GPU 版の本体、2026-12-10):
 
 | 項目 | 結果 |
 |---|---|
@@ -132,7 +132,7 @@ OpenGL ES 版の本体 (Windows x64 の SDL 版、2026-12-10): 同じ DLL・同�
 
 GPU 版は、layer に null を渡したときか `ui.gpuRecord = true` にしたときだけ動く (既定は CPU 版だけ)。
 
-GPU 版の残り: 家庭用ゲーム機の GPU モード・wasm / Android / iOS の OpenGL ES 版での確認、アトラスが溢れたときの扱い
+GPU 版の残り: 家庭用ゲーム機の SDL_GPU 版・wasm / Android / iOS の OpenGL ES 版での確認、アトラスが溢れたときの扱い
 (今は空にして組み立て直すだけ)、core の `rasterDensity` を描く倍率に合わせて角丸・画像も高解像度にすること。
 
 ## ビルド

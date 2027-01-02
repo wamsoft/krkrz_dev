@@ -26,6 +26,7 @@ Create one per OpenGL (ES) context.
 - [drawCallCount](#drawcallcount)
 - [drawVertexCount](#drawvertexcount)
 - [deviceInfo](#deviceinfo)
+- [glState](#glstate)
 
 ### Methods
 
@@ -43,6 +44,12 @@ Create one per OpenGL (ES) context.
 - [setCamera](#setcamera)
 - [resetCamera](#resetcamera)
 - [getGLError](#getglerror)
+- [probeFrameBuffer](#probeframebuffer)
+
+### Constants
+
+- [EffekseerProjectionOrthographic](#effekseerprojectionorthographic)
+- [EffekseerProjectionPerspective](#effekseerprojectionperspective)
 
 ---
 
@@ -217,6 +224,21 @@ Property \ Access: `r/w`
 **Description**
 
 Read-only: all settings (dictionary)
+
+---
+
+### glState
+
+Property \ Access: `r/w`
+
+**Description**
+
+Current GL state (read-only, for investigation)
+
+A dictionary for narrowing down the cause when an effect is running but nothing is drawn.
+It has framebuffer / viewportX / viewportY / viewportW / viewportH / scissorTest / scissorW / scissorH /
+depthTest / stencilTest / cullFace / blend / colorMask / glError.
+It is void in the SDL_GPU build.
 
 ---
 
@@ -407,5 +429,46 @@ Method
 **Description**
 
 Gets the most recent GL error code (cleared on read; 0 means no error)
+
+---
+
+### probeFrameBuffer
+
+Method
+
+**Return value**
+
+A dictionary. nonzero = number of nonzero pixels, maxLum = maximum of R+G+B, maxAlpha = maximum alpha,
+glError = GL error code. void in the SDL_GPU build
+
+**Description**
+
+Reads back the current framebuffer and summarizes its contents (for investigation)
+
+Use it to check whether what was drawn reached the framebuffer. It samples only a few dozen lines.
+
+---
+
+### EffekseerProjectionOrthographic
+
+Constant
+
+Value: `0`
+
+**Description**
+
+Orthographic projection (value for projectionMode)
+
+---
+
+### EffekseerProjectionPerspective
+
+Constant
+
+Value: `1`
+
+**Description**
+
+Perspective projection (value for projectionMode)
 
 ---

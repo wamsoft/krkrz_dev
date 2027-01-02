@@ -6,7 +6,7 @@
 
 これらの GL 系クラスは、[OGLDrawDevice](../reference/OGLDrawDevice.md) がアクティブな ( ウィンドウにセットされている ) 間のみ機能します。OGLDrawDevice が管理する OpenGL コンテキストに紐付いているためで、通常のレイヤ描画デバイス ( BasicDrawDevice / SDLDrawDevice ) が使われている状態では利用できません。
 
-## SDL_GPU 版 ( 開発中 )
+## SDL_GPU 版 ( 開発中 ) { #sdl_gpu }
 
 OpenGL の無い環境向けに、同じクラス群を SDL3 の GPU API ( SDL_GPU ) で動かすビルド ( CMake オプション `KRKRZ_CANVAS_GPU=ON`、SDL3 ビルドのみ・OpenGL 版とは排他 ) があります。クラス名と API は OpenGL ES 版と同じで、描画デバイスは [GPUDrawDevice](../reference/GPUDrawDevice.md) ( このビルドでは `OGLDrawDevice` の名前でも使えるので、スクリプトはそのまま動きます ) です。違いは次のとおりです。
 

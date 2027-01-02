@@ -2,7 +2,7 @@
 吉里吉里Z本体からは削除された機能でもプラグインなどを入れると使用できる。
 
 ## KagParser クラス
-吉里吉里Zリポジトリに同梱されている KAGParser.dll をリンクすると利用可能。
+吉里吉里Zリポジトリに同梱されている KAGParserEx.dll をリンクすると利用可能。
 
 ## Menu クラス
 吉里吉里Zリポジトリに同梱されている menu.dll をリンクすると利用可能 ( SDL 版では本体に組み込まれている。[メニュー](../../guide/Menu.md) )。
@@ -20,7 +20,7 @@
 吉里吉里Zリポジトリに同梱されている Krkr2Compat を読み込むと利用可能。
 
 ## 1行入力ダイアログ(System.inputString)
-吉里吉里Zリポジトリに同梱されている Krkr2Compat を読み込むと利用可能。
+本体に組み込まれているので、そのまま利用可能 ( [System.inputString](../../reference/System.md#inputstring) )。
 
 ## Layer.hint
 TJS で実装可能。詳しくは[ツールチップの表示方法](./tooltip.md)を参照。

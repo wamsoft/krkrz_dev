@@ -75,6 +75,33 @@
         "summary": "Bottom-aligned"
       }
     },
+    "krkr_richtext:RichText.WRITING_HORIZONTAL": {
+      "hash": "606b92eab830",
+      "ja": {
+        "summary": "横組み"
+      },
+      "tr": {
+        "summary": "Horizontal writing"
+      }
+    },
+    "krkr_richtext:RichText.WRITING_VERTICAL_RL": {
+      "hash": "8d682e4f9ad5",
+      "ja": {
+        "summary": "縦組み (列は右から左へ並ぶ)"
+      },
+      "tr": {
+        "summary": "Vertical writing (columns run right to left)"
+      }
+    },
+    "krkr_richtext:RichText.WRITING_VERTICAL_LR": {
+      "hash": "0a76a2041aad",
+      "ja": {
+        "summary": "縦組み (列は左から右へ並ぶ)"
+      },
+      "tr": {
+        "summary": "Vertical writing (columns run left to right)"
+      }
+    },
     "krkr_richtext:RichText.BREAK_GREEDY": {
       "hash": "b500ba3f4831",
       "ja": {

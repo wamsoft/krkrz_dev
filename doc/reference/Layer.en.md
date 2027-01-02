@@ -3858,6 +3858,37 @@ Extends Layer with methods that draw images reduced using the area-average metho
 
 ### Members
 
+#### Methods
+
+- [stretchCopyAA](#stretchcopyaa)
+
+---
+
+### stretchCopyAA
+
+Method
+
+**Arguments**
+
+| Arguments | Default | Description |
+| --- | --- | --- |
+| `dleft` | `&nbsp;` | X coordinate of the destination |
+| `dtop` | `&nbsp;` | Y coordinate of the destination |
+| `dwidth` | `&nbsp;` | Width of the destination |
+| `dheight` | `&nbsp;` | Height of the destination |
+| `src` | `&nbsp;` | Source layer |
+| `sleft` | `&nbsp;` | X coordinate of the source |
+| `stop` | `&nbsp;` | Y coordinate of the source |
+| `swidth` | `&nbsp;` | Width of the source |
+| `sheight` | `&nbsp;` | Height of the source |
+
+**Description**
+
+Draws a reduced image using area averaging.
+
+Unlike the usual scaling routines, the drawing speed varies greatly with the source size as well as the destination size.
+The result is high quality, but it is probably too slow to use during a game.
+
 ---
 
 ## Plugin extension: layerExBTOA
@@ -4034,7 +4065,6 @@ Extends Layer with vector drawing methods
 - [rotateTransform](#rotatetransform)
 - [scaleTransform](#scaletransform)
 - [translateTransform](#translatetransform)
-- [setResolution](#setresolution)
 - [clear](#clear)
 - [drawPath](#drawpath)
 - [drawArc](#drawarc)
@@ -4065,6 +4095,7 @@ Extends Layer with vector drawing methods
 - [rotateViewTransform](#rotateviewtransform)
 - [scaleViewTransform](#scaleviewtransform)
 - [translateViewTransform](#translateviewtransform)
+- [redrawRecord](#redrawrecord)
 - [saveRecord](#saverecord)
 - [loadRecord](#loadrecord)
 - [getRecordImage](#getrecordimage)
@@ -4196,23 +4227,6 @@ Method
 | --- | --- | --- |
 | `dx` | `&nbsp;` |  |
 | `dy` | `&nbsp;` |  |
-
----
-
-### setResolution
-
-Method
-
-**Arguments**
-
-| Arguments | Default | Description |
-| --- | --- | --- |
-| `resx` | `&nbsp;` | Horizontal resolution, in percent |
-| `resy` | `&nbsp;` | Vertical resolution, in percent |
-
-**Description**
-
-Sets the resolution
 
 ---
 
@@ -4856,6 +4870,16 @@ Method
 
 ---
 
+### redrawRecord
+
+Method
+
+**Description**
+
+Redraws the recorded contents
+
+---
+
 ### saveRecord
 
 Method
@@ -5073,6 +5097,7 @@ Constant
 - [modulate](#modulate)
 - [noise](#noise)
 - [generateWhiteNoise](#generatewhitenoise)
+- [gaussianBlur](#gaussianblur)
 
 ---
 
@@ -5152,6 +5177,22 @@ Method
 **Description**
 
 Generates noise (draws grayscale white noise, ignoring the original image; alpha information is kept)
+
+---
+
+### gaussianBlur
+
+Method
+
+**Arguments**
+
+| Arguments | Default | Description |
+| --- | --- | --- |
+| `radius` | `&nbsp;` | Strength of the blur |
+
+**Description**
+
+Gaussian blur
 
 ---
 
@@ -5640,7 +5681,10 @@ Property \ Access: `r/w`
 
 **Description**
 
-Antialiasing setting for drawing (kept for compatibility)
+Antialiasing setting for drawing
+
+Specify it with a SmoothingMode constant. The initial value is SmoothingModeAntiAlias.
+SmoothingModeNone / SmoothingModeHighSpeed gives the look of drawing without antialiasing.
 
 ---
 
@@ -6379,11 +6423,28 @@ Layer extension
 
 ### Members
 
+#### Properties
+
+- [glyphCharset](#glyphcharset)
+
 #### Methods
 
 - [drawGlyph](#drawglyph)
 - [renderGlyph](#renderglyph)
 - [setGlyphInfo](#setglyphinfo)
+
+---
+
+### glyphCharset
+
+Property \ Access: `r/w`
+
+**Description**
+
+Character set of the font used to draw glyphs
+
+The character set (lfCharSet of LOGFONT) of the font created by drawGlyph / setGlyphInfo.
+The initial value is 1 (DEFAULT_CHARSET).
 
 ---
 

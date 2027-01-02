@@ -34,6 +34,8 @@ For how to use it, see "Menus" (doc/guide/Menu.md).
 - [shortcut](#shortcut)
 - [visible](#visible)
 - [window](#window)
+- [textToKeycode](#texttokeycode)
+- [keycodeToText](#keycodetotext)
 
 #### Methods
 
@@ -42,6 +44,7 @@ For how to use it, see "Menus" (doc/guide/Menu.md).
 - [popup](#popup)
 - [openBar](#openbar)
 - [remove](#remove)
+- [fireClick](#fireclick)
 - [onClick](#onclick)
 
 ---
@@ -281,6 +284,31 @@ The owner window (an object of the Window class) that holds this menu item.
 
 ---
 
+### textToKeycode
+
+Property \ Access: `r`
+
+**Description**
+
+Dictionary for looking up a virtual key code from a key name
+
+A dictionary whose keys are the key names usable in MenuItem.shortcut and whose values are virtual key codes. It is a property of the class; write MenuItem.textToKeycode.
+In menu.dll for the native Windows build, key names depend on the OS language. In the SDL build they are always the English names.
+
+---
+
+### keycodeToText
+
+Property \ Access: `r`
+
+**Description**
+
+Array for looking up a key name from a virtual key code
+
+An array indexed by virtual key code whose values are key names. It is a property of the class; write MenuItem.keycodeToText.
+
+---
+
 ### add
 
 Method
@@ -383,6 +411,19 @@ Method
 Removes a child menu item
 
 Removes the given child menu item from the list.
+
+---
+
+### fireClick
+
+Method
+
+**Description**
+
+Acts as if the menu item had been selected
+
+Triggers MenuItem.onClick in the same way as when the menu item is selected.
+onClick occurs asynchronously. It does not occur if the item or a parent item is disabled ( MenuItem.enabled is false ).
 
 ---
 

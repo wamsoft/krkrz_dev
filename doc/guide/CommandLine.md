@@ -635,7 +635,7 @@ tool.exe -replfile=D:/ch -datapath=D:/ch/sd -- -batch a.mmo
   
   設定可能な値は **'yes' (既定, GPU で描く)** または **'no' (CPU で描く)** です。
   
-  GPU モードの [GPUDrawDevice](../reference/GPUDrawDevice.md) と、OpenGL ES の描画デバイス ( [SDLOGLDrawDevice](../reference/SDLOGLDrawDevice.md) / [OGLDrawDevice](../reference/OGLDrawDevice.md) ) で働きます。'yes' では文字・図形・画像をダイアログごとのテクスチャへ GPU で描き、描けないもの ( 凹んだ形・放射グラデーションなど ) だけ CPU で画像にして貼ります。'no' では全部を CPU で描いてから画面へ送ります。表示を見比べるときや、GPU 側で表示が乱れる環境の回避に使います。図形の縁は両者で 1 画素ほど違うことがあります。
+  SDL_GPU 版の [GPUDrawDevice](../reference/GPUDrawDevice.md) と、OpenGL ES の描画デバイス ( [SDLOGLDrawDevice](../reference/SDLOGLDrawDevice.md) / [OGLDrawDevice](../reference/OGLDrawDevice.md) ) で働きます。'yes' では文字・図形・画像をダイアログごとのテクスチャへ GPU で描き、描けないもの ( 凹んだ形・放射グラデーションなど ) だけ CPU で画像にして貼ります。'no' では全部を CPU で描いてから画面へ送ります。表示を見比べるときや、GPU 側で表示が乱れる環境の回避に使います。図形の縁は両者で 1 画素ほど違うことがあります。
   
   WINVER の既定の描画デバイス ( D3D11 の BasicDrawDevice ) と [SDLDrawDevice](../reference/SDLDrawDevice.md) は、この指定によらず CPU で描きます。
 - **-**dpiscaling** (OS の拡大率に合わせた表示)**
@@ -751,6 +751,10 @@ CPU の認識トラブルが起こった場合に 'no' に設定するとその�
   なお本 exe は GUI ( windowed ) subsystem のため、実行中に確保するコンソールは「既定のターミナル アプリ」設定に関わらず conhost になります ( Windows Terminal には載せられません )。端末の制約を受けずに操作したい場合は下記 `-replweb` ( ブラウザビューワー ) が便利です。
   
   REPL の操作方法や `.help` 等の特殊コマンドの詳細は [REPL ガイド](../topics/core/repl.md) を参照してください。`KRKRZ_REPL=OFF` でビルドされた exe では無視されます。
+- **-**repltui** (REPL の端末画面の区切り線とログ表示)**  
+  `-repl` の端末画面に、入力行の上の区切り線 ( 警告とエラーの件数を表示 ) と、F2 キーで開くログ表示を出すかどうかを指定します。
+  
+  設定可能な値は **'auto'** ( 使える端末なら出す ) または **'no'** / **'off'** / **'false'** / **'0'** ( 出さない ) で、指定しないと **'auto'** です。画面の使い方は [REPL ガイド](../topics/core/repl.md) を参照してください。
 - **-**replfile** (REPL ファイルチャネルの有効化 / `KRKRZ_REPL` ビルド向け)**  
   外部エージェント / 自動テスト向けに、コンソール経由ではなくファイル経由で REPL コマンドを受け付けるチャネルを有効化します。指定したディレクトリ内の入出力ファイルを介して TJS 式を実行できます。
   
@@ -801,6 +805,10 @@ CPU の認識トラブルが起こった場合に 'no' に設定するとその�
   REPL 稼働中は `System.inputString` / `System.confirm` / ファイル選択などのモーダルが、ネイティブダイアログではなく modal 応答チャネル ( エージェント応答 ) 待ちになります。応答が来ないまま指定秒数を過ぎると、catch 可能な例外を投げて呼び出し元へ伝播し、無限待ちを防ぎます。
   
   既定は **30** ( 秒 )。**0** を指定すると無限待ち ( 従来動作 ) になります。
+- **-**dap** (VSCode などのデバッガから接続できるようにする)**  
+  デバッガの接続を受け付けるサーバ ( Debug Adapter Protocol ) を起動します。
+  
+  設定可能な値は **'yes'** ( ポート 6635 で待ち受ける )、ポート番号、**'no'** / **'off'** / **'false'** / **'0'** ( 無効 ) のいずれかで、指定しないと無効です。デバッガのつなぎ方は [デバッグ](Debug.md) を参照してください。
 - **-**memoverlay** (メモリ状態オーバレイ表示)**  
   起動時から画面右上にエンジンのメモリ状態 ( File / Bitmap / Sound / Krkrz / SDL 各アロケータの使用量とプロセス RSS / VSize 等 ) をリアルタイム表示するオーバレイを有効にします。
   
