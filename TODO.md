@@ -112,7 +112,7 @@ GLES3 経路 = SDL 版で 2026-10-06 に初めて有効になった経路 (src/c
 | primary レイヤ直描き / primary 直下の非全画面レイヤ | primary へ直接 `drawText` するとグリフが崩れ、primary 直下の半透明 `ltAlpha` レイヤが白帯化する。`Layer.type` を明示設定した後の `drawText` も崩れる。CPU フラグ (`-cpuavx2=no` / `-cpusimd=no`) で症状が変わるが SIMD パリティテストは全合格なので、レイヤ種別ごとの関数選択・dispatch 経路が疑わしい。DrawDevice 非依存。**回避**: 描画は必ず「primary の全画面 opaque 子レイヤ (demolib の `base`/`stage`)」以下で行う。デモ全体に適用済み (`data/demolib/readme.txt` / `data/README.md` に注意書き) |
 | 非全画面の入れ子レイヤの `Layer.type` ブレンド | primary→stage→bg→sp のような**非全画面の孫レイヤ**に `Layer.type` でブレンドを設定すると、多くの型 (`ltOpaque` / `ltAlpha` / `ltMultiplicative` / `ltDodge` / `ltDarken` / `ltLighten`) でそのセルが真っ黒になる (`ltAdditive` / `ltSubtractive` / `ltScreen` は正常)。上と同じ合成器系統の別 facet の可能性。**回避**: ブレンド比較はレイヤツリー合成ではなく `Layer.operateRect` (CPU 合成) を使う。`layer_basic` デモはこの方式 |
 | WINVER: `windowEx.dll` を読み込むと例外 | 「メンバ "console" が見つかりません」。2.7.0 でも同じ (2026-12-23 のビルドで確認)。原因は未調査 |
-| WINVER: `layerExDraw.dll` の後に `layerExVector.dll` を読み込むと例外 | 「FAILED: get property value」。2.7.0 でも同じ。**回避**: `layerExVector.dll` を先に読み込む。原因は未調査 |
+| WINVER: `layerExDraw.dll` と `layerExVector.dll` を両方読み込むと例外 | 「FAILED: get property value」。後から読んだほうが失敗する (順番を逆にしても同じ)。2.7.0 でも同じ。**回避**: どちらか片方だけを使う。原因は未調査 |
 | `Window.drawDevice` の代入が失敗すると窓が壊れる | `tTJSNI_BaseWindow::SetDrawDeviceObject` は古い DrawDevice を先に破棄してから新しい方の `SetWindowInterface` を呼ぶので、そこで例外になると (SDL3 ビルドを `-drawdevice=sdl` で起動して OpenGL 系へ切り替えた等) 戻す先が無く、そのまま続けるとクラッシュする。2026-11-09 に窓を OpenGL 無しで作る構成が Windows にも広がって表に出た (macOS は以前から)。**回避**: 切り替えられない起動のしかたでは代入しない (コアデモの `enableGLMode` は `-drawdevice=sdl` を見て GL シーンを飛ばす)。直すなら、新しい方の初期化が通ってから古い方を破棄する順にする |
 
 ## 低優先・保留
