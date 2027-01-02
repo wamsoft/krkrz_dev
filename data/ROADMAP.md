@@ -52,7 +52,7 @@ readme.txt 推奨、資材自己完結、canLink ガード) に加えて:
 - [x] `demolib/` 共通ヘルパ整備 (It.1)。SSOT は `src/core/data/demolib/`
       (core 単体でも自己完結)。umbrella 側からは相対パス探索で読む
       (方式は demolib/readme.txt)。**描画は DemoWindow.stage に行う規約**
-      (primary 直描き / primary 直下 ltAlpha はエンジン既知問題を踏む)
+      (primary は背景だけにする)
 - [x] 再起動なしシーン切替 (2026-07-20)。demolib に DemoShell/DemoScene を追加し、
       ベース Window を共有して各デモをシーンとして束ね、PgUp/PgDn で切替。各デモは
       scene.tjs (DemoScene) + 薄い startup.tjs (単体起動) に分離。`gallery` デモが

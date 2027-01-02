@@ -699,7 +699,7 @@ The default is false.
 
 In Kirikiri 2.23 beta 1 and earlier, each drawing method had a parameter called hda that behaved like this property; since 2.23 beta 2 it has been separated out as a property.
 
-For some drawing operations, when the [Layer.face](Layer.md#face) property is **dfOpaque**, this property specifies whether the image's alpha channel (mask image) is kept. For many methods, drawing is faster with this property set to false. If [Layer.type](Layer.md#type) is neither **ltAlpha** nor **ltAddAlpha**, the image's alpha channel is not used, so setting this property to false causes no problems. Note, however, that the alpha channel is destroyed when this property is false.
+For some drawing operations, when the [Layer.face](Layer.md#face) property is **dfOpaque**, this property specifies whether the image's alpha channel (mask image) is kept. For many methods, drawing is faster with this property set to false. If [Layer.type](Layer.md#type) is neither **ltAlpha** nor **ltAddAlpha**, the image's alpha channel is not used, so setting this property to false causes no problems. Note, however, that when this property is false the alpha channel is destroyed and its values in the drawn areas are not guaranteed (they may become 0). Set it to true if you save the image of an opaque layer with alpha, or copy it together with its mask to a layer that uses alpha.
 
 The following methods are not affected by this property.
 
@@ -1935,7 +1935,7 @@ Draws text
 
 Draws text on the layer. Drawing is possible only when [Layer.face](Layer.md#face) is dfAlpha (or dfBoth), dfAddAlpha, or dfOpaque (or dfMain).
 
-With dfOpaque (or dfMain), whether the destination mask is destroyed or preserved depends on the [Layer.holdAlpha](Layer.md#holdalpha) property.
+With dfOpaque (or dfMain), whether the destination mask is destroyed or preserved depends on the [Layer.holdAlpha](Layer.md#holdalpha) property. With the default (false), the mask values inside the rectangles where the characters were drawn are not guaranteed.
 
 The font specified by [Layer.font](Layer.md#font) is used.
 
@@ -2864,6 +2864,8 @@ Saves the image
 Saves the image to the storage (file) specified by name, in the image format specified by type.
 
 The layer's image is saved; the province image cannot be saved.
+
+For an opaque layer ([Layer.type](Layer.md#type) is ltOpaque or similar), the values of the alpha channel (mask) are not guaranteed. If you save it in a format that also stores alpha (such as "png" or "bmp"), areas where text or other content was drawn may look transparent. To save the image as it appears, use a format that does not store alpha, such as "png24" or "bmp24". The same applies when saving the result of [Layer.piledCopy](Layer.md#piledcopy).
 
 ---
 

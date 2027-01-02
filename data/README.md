@@ -59,9 +59,8 @@
   API は [src/core/data/demolib/readme.txt](../src/core/data/demolib/readme.txt)
   を参照。
 - **描画は primary レイヤに直接行わない** — フルサイズの opaque 子レイヤ
-  (demolib では `DemoWindow.stage`) に描きます。primary への直接 drawText と
-  primary 直下の半透明 ltAlpha レイヤは、現行エンジンの既知の描画問題を
-  踏みます (2026-07-20 時点)。
+  (demolib では `DemoWindow.stage`) に描きます。primary は背景だけにして、
+  シーンの切り替えや説明帯との重なりを demolib が管理できるようにするためです。
 
 ## 実行方法
 

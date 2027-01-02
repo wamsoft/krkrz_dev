@@ -104,12 +104,9 @@ GLES3 経路 = SDL 版で 2026-10-06 に初めて有効になった経路 (src/c
 
 ## 未修正の既知バグ (回避策で運用中)
 
-レイヤ合成の 2 件は**エンジン側のバグの可能性が高く未調査**。直したら回避規約を外せる。
-
 | 課題 | 症状と回避 |
 |---|---|
-| primary レイヤ直描き / primary 直下の非全画面レイヤ | primary へ直接 `drawText` するとグリフが崩れ、primary 直下の半透明 `ltAlpha` レイヤが白帯化する。`Layer.type` を明示設定した後の `drawText` も崩れる。CPU フラグ (`-cpuavx2=no` / `-cpusimd=no`) で症状が変わるが SIMD パリティテストは全合格なので、レイヤ種別ごとの関数選択・dispatch 経路が疑わしい。DrawDevice 非依存。**回避**: 描画は必ず「primary の全画面 opaque 子レイヤ (demolib の `base`/`stage`)」以下で行う。デモ全体に適用済み (`data/demolib/readme.txt` / `data/README.md` に注意書き) |
-| 非全画面の入れ子レイヤの `Layer.type` ブレンド | primary→stage→bg→sp のような**非全画面の孫レイヤ**に `Layer.type` でブレンドを設定すると、多くの型 (`ltOpaque` / `ltAlpha` / `ltMultiplicative` / `ltDodge` / `ltDarken` / `ltLighten`) でそのセルが真っ黒になる (`ltAdditive` / `ltSubtractive` / `ltScreen` は正常)。上と同じ合成器系統の別 facet の可能性。**回避**: ブレンド比較はレイヤツリー合成ではなく `Layer.operateRect` (CPU 合成) を使う。`layer_basic` デモはこの方式 |
+| ltAlpha の親の中にある ltOpaque のレイヤへ、乗算などの子を重ねると抜ける | «ltAlpha のレイヤ > ltOpaque のレイヤ > `Layer.type` が `ltMultiplicative` / `ltDodge` の子» と重ねると、子の部分が透明になり後ろが見える (後ろが黒なら黒くなる)。SDL 版・WINVER 版とも同じで、`-cpusimd=no` では `ltAlpha` の子でも起きる (2027-01-02 に画面の色で確認)。子を重ねた ltOpaque のレイヤのアルファが 0 になり (不透明のレイヤのアルファは保証されない)、それを ltAlpha の親へそのまま写すためと見ている (合成の箇所は未調査)。親が ltOpaque か、間のレイヤも ltAlpha なら正常。**回避**: 親を ltOpaque にするか、`Layer.operateRect` で重ねる (`layer_basic` デモはこの方式) |
 | `Window.drawDevice` の代入が失敗すると窓が壊れる | `tTJSNI_BaseWindow::SetDrawDeviceObject` は古い DrawDevice を先に破棄してから新しい方の `SetWindowInterface` を呼ぶので、そこで例外になると (SDL3 ビルドを `-drawdevice=sdl` で起動して OpenGL 系へ切り替えた等) 戻す先が無く、そのまま続けるとクラッシュする。2026-11-09 に窓を OpenGL 無しで作る構成が Windows にも広がって表に出た (macOS は以前から)。**回避**: 切り替えられない起動のしかたでは代入しない (コアデモの `enableGLMode` は `-drawdevice=sdl` を見て GL シーンを飛ばす)。直すなら、新しい方の初期化が通ってから古い方を破棄する順にする |
 
 ## 低優先・保留
