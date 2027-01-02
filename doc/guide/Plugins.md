@@ -107,6 +107,7 @@ Takechin 氏作の画像ビューア「Susie32」用のプラグインを利用�
 | **getSample** | 再生中サウンドのサンプル値を取得するメソッドを [WaveSoundBuffer](../reference/WaveSoundBuffer.md) に追加します。 |
 | **json** | JSON の読み書き ( evalJSON / saveJSON 等 ) を [Scripts](../reference/Scripts.md) に追加します。 |
 | **KAGParserEx** | KAG シナリオを解析する [KAGParser](../reference/KAGParser.md) クラスを追加します ( 吉里吉里2 の本体にあったものの拡張版です )。 |
+| **krkr_jtypeset** | 日本語組版 ( 縦書き・ルビ・禁則・文節での折り返し・両端揃え・縁取りなど ) を行う [JTypeset](../reference/JTypeset.md) クラスと、TextRender プラグインと差し替えられる [TextRenderBase](../reference/TextRenderBase.md) クラスを追加します。文字組みをほかのプラグインにも貸し出し、krkrelements は画面の `text_style` ( 縁取り・影など ) をこれで描きます。`textrender.dll` とはクラス名が同じなので、同時には読み込まないでください。 |
 | **krkr_richtext** | 多言語・装飾対応のリッチテキスト描画を行う [RichText](../reference/RichText.md) クラス群と [Layer](../reference/Layer.md) 拡張を追加します。 |
 | **layerExAreaAverage** | 面積平均法による高品質な縮小コピーを [Layer](../reference/Layer.md) に追加します。 |
 | **layerExBTOA** | 青成分をアルファ値へ変換するメソッドを [Layer](../reference/Layer.md) に追加します。 |

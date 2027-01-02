@@ -1,0 +1,32 @@
+{
+  "class": "JTypeset",
+  "entries": {
+    "krkr_jtypeset:JTypeset.registerFont": {
+      "hash": "6b97eef3b5a4",
+      "ja": {
+        "summary": "フォントのファイルを名前で登録する。以後その名前を family や TextRenderBase の face で使える",
+        "description": "本体が知っているフォントは、登録しなくても名前で使える",
+        "params": {
+          "name": "名前。同じ名前で太さの違うものを重ねて登録できる",
+          "storage": "ファイル",
+          "weight": "太さ 100～900 (0 でフォントの情報から)",
+          "italic": "斜体か (void でフォントの情報から)",
+          "faceIndex": ".ttc の中の番号",
+          "languages": "この言語の文字で先に使う (\"ja\" などの文字列か、その配列)"
+        }
+      },
+      "tr": {
+        "summary": "Registers a font file under a name. The name can then be used in family and as the face of TextRenderBase",
+        "description": "Fonts the engine already knows can be used by name without registering them",
+        "params": {
+          "name": "Name. Files of different weights can be registered under the same name",
+          "storage": "File",
+          "weight": "Weight, 100 to 900 (0: taken from the font)",
+          "italic": "Whether it is italic (void: taken from the font)",
+          "faceIndex": "Index inside a .ttc",
+          "languages": "Languages whose text should use this font first (a string such as \"ja\", or an array of them)"
+        }
+      }
+    }
+  }
+}

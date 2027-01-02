@@ -1,5 +1,5 @@
 ---
-source_hash: b0bbc46aebce
+source_hash: f3029febfc8d
 ---
 
 # Dialogs
@@ -123,6 +123,29 @@ For pouring text into a fixed rectangle and revealing it character by character,
 - The existing `text_box` is kept as is for compatibility (simple word wrapping, no kinsoku). Line breaks on existing screens do not change.
 
 ⚠ When placing elements at absolute coordinates (using `"at"` in `floating`), specify `"size": [w, h]` explicitly at the top level. If omitted, the dialog shrinks to the minimum size of its content, the absolute coordinates fall outside it, and nothing is shown.
+
+## Text with outlines and shadows (text_style)
+
+`text_style` gives outlines, shadows, condensed glyphs and so on to the text of a `label` or a button that has a `text_anchor`. Drawing it needs the plugin **krkr_jtypeset**.
+
+```tjs
+Plugins.link("krkr_jtypeset.dll");
+```
+
+```json
+{ "type": "label", "at": [20, 80, 360, 60], "text": "Start the game",
+  "size": 40, "color": [255, 255, 255, 255], "text_anchor": [0, 40],
+  "text_style": { "paints": [
+    { "type": "fill",   "offset": [4, 4], "color": [0, 0, 0, 140] },
+    { "type": "stroke", "width": 6, "color": [20, 40, 120, 255] },
+    { "type": "fill" }
+  ] } }
+```
+
+- `paints` are layered from back to front. Without `color`, a layer uses the color of the text itself. `width` is the full line width, so half of it shows outside the glyphs.
+- `"width": 80` condenses the glyphs, `"bold"` / `"italic"` / `"underline"` change their shape, and `"auto_space": 0.25` sets the gap between Japanese and Latin text.
+- `"phrase_break": "on"` on a text with `"wrap": true` breaks lines between phrases.
+- Without the plugin, the text is drawn as a plain fill, without outlines and so on. The plugin may be loaded after the screen is shown.
 
 ## Dragging (drag_at_var / onDrag)
 

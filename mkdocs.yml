@@ -155,6 +155,7 @@ plugins:
             "プラグイン拡張クラス": "Plugin classes"
             "GLES 描画 (krkrgles)": "GLES drawing (krkrgles)"
             "描画 (layerExDraw)": "Drawing (layerExDraw)"
+            "日本語組版 (krkr_jtypeset)": "Japanese typesetting (krkr_jtypeset)"
             "リッチテキスト (krkr_richtext)": "Rich text (krkr_richtext)"
             "リソース (resourceRW)": "Resources (resourceRW)"
             "TJS 組み込み拡張": "TJS built-in extensions"
@@ -396,6 +397,12 @@ nav:
         - reference/GdiPlus.Path.md
         - reference/GdiPlus.PointF.md
         - reference/GdiPlus.RectF.md
+      - 日本語組版 (krkr_jtypeset):
+        - reference/JTypeset.md
+        - reference/JTypeset.Style.md
+        - reference/JTypeset.Paragraph.md
+        - reference/JTypeset.Layout.md
+        - reference/TextRenderBase.md
       - リッチテキスト (krkr_richtext):
         - reference/RichText.md
         - reference/RichText.Style.md

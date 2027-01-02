@@ -1,0 +1,342 @@
+{
+  "class": "JTypeset.Paragraph",
+  "entries": {
+    "krkr_jtypeset:JTypeset.Paragraph": {
+      "hash": "18e1ed1b8757",
+      "ja": {
+        "summary": "段落"
+      },
+      "tr": {
+        "summary": "Paragraph"
+      }
+    },
+    "krkr_jtypeset:JTypeset.Paragraph.writingMode": {
+      "hash": "99eebee3e537",
+      "ja": {
+        "summary": "\"horizontal-tb\"(既定) \"vertical-rl\" \"vertical-lr\""
+      },
+      "tr": {
+        "summary": "\"horizontal-tb\" (default), \"vertical-rl\" or \"vertical-lr\""
+      }
+    },
+    "krkr_jtypeset:JTypeset.Paragraph.align": {
+      "hash": "f5f279c4022b",
+      "ja": {
+        "summary": "\"justify\"(既定) \"start\" \"end\" \"center\""
+      },
+      "tr": {
+        "summary": "\"justify\" (default), \"start\", \"end\" or \"center\""
+      }
+    },
+    "krkr_jtypeset:JTypeset.Paragraph.direction": {
+      "hash": "59ec8c1a8ec4",
+      "ja": {
+        "summary": "\"auto\"(既定) \"ltr\" \"rtl\""
+      },
+      "tr": {
+        "summary": "\"auto\" (default), \"ltr\" or \"rtl\""
+      }
+    },
+    "krkr_jtypeset:JTypeset.Paragraph.orientation": {
+      "hash": "f483d8960d56",
+      "ja": {
+        "summary": "縦書きでの向き \"mixed\"(既定) \"upright\" \"sideways\""
+      },
+      "tr": {
+        "summary": "Orientation in vertical text: \"mixed\" (default), \"upright\" or \"sideways\""
+      }
+    },
+    "krkr_jtypeset:JTypeset.Paragraph.firstLineIndent": {
+      "hash": "65781055576b",
+      "ja": {
+        "summary": "最初の行の字下げ (em)"
+      },
+      "tr": {
+        "summary": "Indent of the first line (em)"
+      }
+    },
+    "krkr_jtypeset:JTypeset.Paragraph.hangingIndent": {
+      "hash": "d8cd0da00caa",
+      "ja": {
+        "summary": "2 行目からの字下げ (em)"
+      },
+      "tr": {
+        "summary": "Indent of the second and later lines (em)"
+      }
+    },
+    "krkr_jtypeset:JTypeset.Paragraph.lineHeight": {
+      "hash": "fa7e73cfcd30",
+      "ja": {
+        "summary": "行送り (文字サイズの倍率) 既定 1.7"
+      },
+      "tr": {
+        "summary": "Line pitch as a multiple of the font size. Default 1.7"
+      }
+    },
+    "krkr_jtypeset:JTypeset.Paragraph.linePitch": {
+      "hash": "510d0bc42b96",
+      "ja": {
+        "summary": "行送り (px)。0 なら lineHeight を使う"
+      },
+      "tr": {
+        "summary": "Line pitch (px). 0 uses lineHeight"
+      }
+    },
+    "krkr_jtypeset:JTypeset.Paragraph.ellipsis": {
+      "hash": "dd260a6d6063",
+      "ja": {
+        "summary": "行数の上限で切れたとき末尾に置く文字"
+      },
+      "tr": {
+        "summary": "Text placed at the end when the line limit cuts the text off"
+      }
+    },
+    "krkr_jtypeset:JTypeset.Paragraph.strategy": {
+      "hash": "4804683a271a",
+      "ja": {
+        "summary": "折る場所の決め方 \"greedy\"(既定) \"knuth-plass\"(段落全体で整える)"
+      },
+      "tr": {
+        "summary": "How break positions are chosen: \"greedy\" (default) or \"knuth-plass\" (optimizes the whole paragraph)"
+      }
+    },
+    "krkr_jtypeset:JTypeset.Paragraph.wrap": {
+      "hash": "42e4e0da9a2b",
+      "ja": {
+        "summary": "\"mixed\"(既定) \"char\"(欧文の語の途中でも折る) \"word\"(語でだけ折る) \"none\""
+      },
+      "tr": {
+        "summary": "\"mixed\" (default), \"char\" (also breaks inside Western words), \"word\" (breaks only between words) or \"none\""
+      }
+    },
+    "krkr_jtypeset:JTypeset.Paragraph.phrase": {
+      "hash": "848b20818b94",
+      "ja": {
+        "summary": "文節で折る \"auto\"(既定。タイ語だけ) \"on\"(日本語・中国語も) \"off\""
+      },
+      "tr": {
+        "summary": "Breaks at phrase boundaries: \"auto\" (default; Thai only), \"on\" (also Japanese and Chinese) or \"off\""
+      }
+    },
+    "krkr_jtypeset:JTypeset.Paragraph.squeeze": {
+      "hash": "c0c98f97e4ff",
+      "ja": {
+        "summary": "両端揃え以外でも、約物の空きを詰めて行に収める"
+      },
+      "tr": {
+        "summary": "Also tightens the space around punctuation to fit a line when the text is not justified"
+      }
+    },
+    "krkr_jtypeset:JTypeset.Paragraph.kinsoku": {
+      "hash": "c89315f05ac8",
+      "ja": {
+        "summary": "禁則の強さ \"strict\"(既定) \"normal\" \"loose\""
+      },
+      "tr": {
+        "summary": "Strictness of the line-breaking rules (kinsoku): \"strict\" (default), \"normal\" or \"loose\""
+      }
+    },
+    "krkr_jtypeset:JTypeset.Paragraph.punctuationSpacing": {
+      "hash": "18dbd1e620b8",
+      "ja": {
+        "summary": "行末に置かない文字を足す・外す"
+      },
+      "tr": {
+        "summary": "Adds or removes characters that may not end a line"
+      }
+    },
+    "krkr_jtypeset:JTypeset.Paragraph.hangingPunctuation": {
+      "hash": "13a45c894e7c",
+      "ja": {
+        "summary": "行末の句読点をぶら下げる 既定 false"
+      },
+      "tr": {
+        "summary": "Hangs punctuation at the end of a line. Default false"
+      }
+    },
+    "krkr_jtypeset:JTypeset.Paragraph.latinGap": {
+      "hash": "b3dcd24ffe83",
+      "ja": {
+        "summary": "和文と欧文の間を空ける 既定 true"
+      },
+      "tr": {
+        "summary": "Adds space between Japanese and Western text. Default true"
+      }
+    },
+    "krkr_jtypeset:JTypeset.Paragraph.latinGapEm": {
+      "hash": "ff037518329a",
+      "ja": {
+        "summary": "その量 (em) 既定 0.25"
+      },
+      "tr": {
+        "summary": "Its amount (em). Default 0.25"
+      }
+    },
+    "krkr_jtypeset:JTypeset.Paragraph.preserveSpaces": {
+      "hash": "afada0c00f0b",
+      "ja": {
+        "summary": "揃えるときに和字の間を伸ばせる・縮められる量 (em)"
+      },
+      "tr": {
+        "summary": "How much the gaps between Japanese characters may stretch or shrink when justifying (em)"
+      }
+    },
+    "krkr_jtypeset:JTypeset.Paragraph.tabWidth": {
+      "hash": "b2d6a9af13d5",
+      "ja": {
+        "summary": "そのときのタブの桁数"
+      },
+      "tr": {
+        "summary": "Number of columns of a tab in that case"
+      }
+    },
+    "krkr_jtypeset:JTypeset.Paragraph.text": {
+      "hash": "d4c41489e03e",
+      "ja": {
+        "summary": "足した文字 (読み取りのみ)。プレースホルダは U+FFFC 1 文字"
+      },
+      "tr": {
+        "summary": "The added text (read-only). A placeholder is one U+FFFC character"
+      }
+    },
+    "krkr_jtypeset:JTypeset.Paragraph.length": {
+      "hash": "980de78a6af8",
+      "ja": {
+        "summary": "その長さ (読み取りのみ)"
+      },
+      "tr": {
+        "summary": "Its length (read-only)"
+      }
+    },
+    "krkr_jtypeset:JTypeset.Paragraph.clear": {
+      "hash": "5622d33731f7",
+      "ja": {
+        "summary": "文字と注記を消す。組み方の設定は残る"
+      },
+      "tr": {
+        "summary": "Clears the text and annotations. The layout settings are kept"
+      }
+    },
+    "krkr_jtypeset:JTypeset.Paragraph.add": {
+      "hash": "67d490616d6e",
+      "ja": {
+        "summary": "文字を足す。ruby を渡すと全体に掛かるルビになる。改行は \"\\n\"。足した文字の先頭の位置を返す"
+      },
+      "tr": {
+        "summary": "Adds text. If ruby is given, it applies to the whole text. Use \"\\n\" for a line break. Returns the position of the first added character"
+      }
+    },
+    "krkr_jtypeset:JTypeset.Paragraph.addPlaceholder": {
+      "hash": "8b2c073fce45",
+      "ja": {
+        "summary": "文字の並びに、width x height の空きを置く (画像などを後から重ねる)。その位置を返す"
+      },
+      "tr": {
+        "summary": "Places a width x height gap in the text (to draw an image or similar over it later). Returns its position"
+      }
+    },
+    "krkr_jtypeset:JTypeset.Paragraph.addTagged": {
+      "hash": "506448ff3cd9",
+      "ja": {
+        "summary": "タグ付きの文字列を足す。タグは jtypeset の docs/tags.md のもの",
+        "description": "<b> <i> <u> <s> <font size= face=> <color value=\"#rrggbb\"> <outline> <shadow> <style name=>\n<ruby text=> <emphasis> <tcy> <br> <link name=> <graph> <keywait> <wait> など",
+        "returns": "%[start, end, markers:[%[kind, value, index]], errors:[読めなかったタグの説明]]",
+        "params": {
+          "styles": "<style name=\"...\"> で使う %[名前 => Style]"
+        }
+      },
+      "tr": {
+        "summary": "Adds tagged text. The tags are those in docs/tags.md of jtypeset",
+        "description": "<b> <i> <u> <s> <font size= face=> <color value=\"#rrggbb\"> <outline> <shadow> <style name=>\n<ruby text=> <emphasis> <tcy> <br> <link name=> <graph> <keywait> <wait> and others",
+        "returns": "%[start, end, markers:[%[kind, value, index]], errors:[descriptions of tags that could not be read]]",
+        "params": {
+          "styles": "%[name => Style] used by <style name=\"...\">"
+        }
+      }
+    },
+    "krkr_jtypeset:JTypeset.Paragraph.addRuby": {
+      "hash": "7714caf1b9b5",
+      "ja": {
+        "summary": "mode: \"group\" \"mono\" \"jukugo\"。後の 2 つは text を | で区切る"
+      },
+      "tr": {
+        "summary": "mode: \"group\", \"mono\" or \"jukugo\". For the last two, separate the parts of text with |"
+      }
+    },
+    "krkr_jtypeset:JTypeset.Paragraph.addEmphasis": {
+      "hash": "0be0e922923d",
+      "ja": {
+        "summary": "圏点。mark: \"sesame\" \"open-sesame\" \"dot\" \"circle\" \"open-circle\" \"triangle\" \"open-triangle\" \"double-circle\" \"bullseye\" \"cross\""
+      },
+      "tr": {
+        "summary": "Emphasis marks. mark: \"sesame\", \"open-sesame\", \"dot\", \"circle\", \"open-circle\", \"triangle\", \"open-triangle\", \"double-circle\", \"bullseye\" or \"cross\""
+      }
+    },
+    "krkr_jtypeset:JTypeset.Paragraph.addTateChuYoko": {
+      "hash": "1c0388649d3c",
+      "ja": {
+        "summary": "縦中横"
+      },
+      "tr": {
+        "summary": "Horizontal text within a vertical line (tate-chu-yoko)"
+      }
+    },
+    "krkr_jtypeset:JTypeset.Paragraph.addWarichu": {
+      "hash": "4a8ed3d28740",
+      "ja": {
+        "summary": "割注"
+      },
+      "tr": {
+        "summary": "Inline note set in two small lines (warichu)"
+      }
+    },
+    "krkr_jtypeset:JTypeset.Paragraph.addJidori": {
+      "hash": "9fc3f0537068",
+      "ja": {
+        "summary": "字取り (em の長さに割り付ける)"
+      },
+      "tr": {
+        "summary": "Fits the text evenly into the given length in em (jidori)"
+      }
+    },
+    "krkr_jtypeset:JTypeset.Paragraph.addIndent": {
+      "hash": "606f7068575b",
+      "ja": {
+        "summary": "途中からの字下げ"
+      },
+      "tr": {
+        "summary": "Indent starting partway through"
+      }
+    },
+    "krkr_jtypeset:JTypeset.Paragraph.addMoveTo": {
+      "hash": "b8bd37373ca4",
+      "ja": {
+        "summary": "その文字を行頭から position (px) に置く"
+      },
+      "tr": {
+        "summary": "Places that character at position (px) from the start of the line"
+      }
+    },
+    "krkr_jtypeset:JTypeset.Paragraph.layout": {
+      "hash": "15a61b1233c5",
+      "ja": {
+        "summary": "組む",
+        "returns": "JTypeset.Layout。後で段落を変えても影響しない",
+        "params": {
+          "length": "行の長さ。0 以下なら改行以外で折らない",
+          "maxLines": "行数の上限 (-1 で無し)",
+          "minScale": "1 未満なら、maxLines に収まるまで文字をこの倍率まで縮める"
+        }
+      },
+      "tr": {
+        "summary": "Lays out the text",
+        "returns": "A JTypeset.Layout. Later changes to the paragraph do not affect it",
+        "params": {
+          "length": "Line length. 0 or less breaks only at line breaks in the text",
+          "maxLines": "Maximum number of lines (-1: no limit)",
+          "minScale": "If less than 1, the text is shrunk down to this scale until it fits in maxLines"
+        }
+      }
+    }
+  }
+}
